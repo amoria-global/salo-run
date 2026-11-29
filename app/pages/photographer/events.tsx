@@ -425,7 +425,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                 {/* Host an event here duplicated the Go live tile above, so this is the photographer's own sale instead. */}
                 {activeTab === 'events' && canCreateEvents ? (
                   <button type="button" onClick={handleSellPhotos} className="ck-btn ck-btn-primary" title={SELL_SUBTITLE}>
-                    <i className="bi bi-tag-fill" aria-hidden="true" /> Sell photos
+                    <i className="bi bi-tag-fill" aria-hidden="true" /> Sell Moments
                   </button>
                 ) : null}
                 {activeTab === 'photobooks' && canCreateEvents ? (

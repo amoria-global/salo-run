@@ -101,15 +101,15 @@ export const SELL_CHOOSER_TITLE = 'What do you want to sell?';
 export const SELL_CHOICES: { key: SellChoiceKey; title: string; body: string; icon: string; tone: string }[] = [
   {
     key: 'event',
-    title: 'Event photos',
-    body: 'People at an event find and buy their photos with face search on Find my photos.',
+    title: 'Event Memories',
+    body: 'Let attendees discover and buy your event photos and short video highlights, with facial search for easy discovery.',
     icon: 'bi-people',
     tone: '59,130,246',
   },
   {
     key: 'content',
-    title: 'Stock & content',
-    body: 'Nature, portraits and other work to sell or showcase. Reviewed before going live.',
+    title: 'Stock & Creative Content',
+    body: 'Sell your photos, videos, drone footage and other creative work. Reviewed before going live.',
     icon: 'bi-images',
     tone: '242,12,143',
   },

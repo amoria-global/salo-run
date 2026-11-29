@@ -59,7 +59,7 @@ describe('GlassEvents', () => {
     expect(document.querySelector('[data-stub=modals]')).toBeTruthy();
     await click(button(/^Accept$/));
     expect(c.openBookingAction).toHaveBeenCalledWith(expect.objectContaining({ id: 'e1' }), 'accept');
-    await click(button(/^Sell photos$/));
+    await click(button(/^Sell Moments$/));
     expect(c.handleSellPhotos).toHaveBeenCalled();
   });
 

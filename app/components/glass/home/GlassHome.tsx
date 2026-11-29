@@ -120,7 +120,7 @@ export default function GlassHome() {
             <div className="gh-actions">
               {hasPermission('events.create') && !isShared && (
                 <Link href={`${P}/events?${SELL_PHOTOS_QUERY}`} className="g-btn g-btn-primary" data-testid="home-sell-photos">
-                  <Tag size={16} aria-hidden /> {t('Sell photos')}
+                  <Tag size={16} aria-hidden /> {t('Sell Moments')}
                 </Link>
               )}
               {!isShared && (

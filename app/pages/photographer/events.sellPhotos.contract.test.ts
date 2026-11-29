@@ -13,7 +13,7 @@ const SOURCE = (readFileSync(path.join(__dirname, 'events.tsx'), 'utf8') + '\n' 
 
 describe('photographer Events page: Sell photos', () => {
   it('replaces the Host an event button on the events tab, leaving the Go live tiles and My hosted events alone', () => {
-    expect(SOURCE).toContain('<i className="bi bi-tag-fill" aria-hidden="true" /> Sell photos');
+    expect(SOURCE).toContain('<i className="bi bi-tag-fill" aria-hidden="true" /> Sell Moments');
     expect(SOURCE).not.toContain('<i className="bi bi-plus-lg" aria-hidden="true" /> {CREATE_LABEL.host}');
     expect(SOURCE).toContain('<HostEntryTiles caption={hostedCaption} />');
   });

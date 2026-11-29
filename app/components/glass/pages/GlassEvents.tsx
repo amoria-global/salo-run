@@ -202,7 +202,7 @@ function AlbumsSection({ c }: { c: Ctl }) {
 export default function GlassEvents({ ctl: c, modals }: { ctl: Ctl; modals: React.ReactNode }) {
   const { t } = useLanguage();
   const tab = c.activeTab as Section;
-  const action = tab === 'events' && c.canCreateEvents ? <button type="button" className="g-btn g-btn-primary" onClick={c.handleSellPhotos} title={t(SELL_SUBTITLE)}><Tag size={16} aria-hidden /> {t('Sell photos')}</button>
+  const action = tab === 'events' && c.canCreateEvents ? <button type="button" className="g-btn g-btn-primary" onClick={c.handleSellPhotos} title={t(SELL_SUBTITLE)}><Tag size={16} aria-hidden /> {t('Sell Moments')}</button>
     : tab === 'albums' && c.canCreateEvents ? <button type="button" className="g-btn g-btn-primary" onClick={() => c.handleOpenCreateAlbum()}><Plus size={16} aria-hidden /> {t(CREATE_LABEL.albums)}</button>
     : null;
   return (

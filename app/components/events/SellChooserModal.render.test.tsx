@@ -41,10 +41,10 @@ describe('Sell photos chooser (web)', () => {
     const text = document.body.textContent ?? '';
     expect(SELL_CHOOSER_TITLE).toBe('What do you want to sell?');
     expect(text).toContain('What do you want to sell?');
-    expect(text).toContain('Event photos');
-    expect(text).toContain('People at an event find and buy their photos with face search on Find my photos.');
-    expect(text).toContain('Stock & content');
-    expect(text).toContain('Nature, portraits and other work to sell or showcase. Reviewed before going live.');
+    expect(text).toContain('Event Memories');
+    expect(text).toContain('Let attendees discover and buy your event photos and short video highlights, with facial search for easy discovery.');
+    expect(text).toContain('Stock & Creative Content');
+    expect(text).toContain('Sell your photos, videos, drone footage and other creative work. Reviewed before going live.');
     expect(SELL_CHOICES.map((c) => c.key)).toEqual(['event', 'content']);
   });
 

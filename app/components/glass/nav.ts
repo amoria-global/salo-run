@@ -46,7 +46,7 @@ const photographer: GlassNavGroup[] = [
     { key: 'Opportunities', label: 'Opportunities', href: `${P}/opportunities`, icon: Radio, requires: ['events.view'], badge: 'opportunities' },
     { key: 'Clients', label: 'Clients', href: `${P}/clients`, icon: Users, requires: ['bookings.view'] },
     { key: 'Packages', label: 'Packages', href: `${P}/profile?tab=packages`, icon: Package },
-    { key: 'Sell photos', label: 'Sell photos', href: `${P}/events?${SELL_PHOTOS_QUERY}`, icon: Tag, requires: ['events.view'] },
+    { key: 'Sell photos', label: 'Sell Moments', href: `${P}/events?${SELL_PHOTOS_QUERY}`, icon: Tag, requires: ['events.view'] },
     { key: 'Collaborate', label: 'Collaborate', href: `${P}/collaborate`, icon: Handshake },
   ] },
   { label: 'Explore', items: [

@@ -12,7 +12,7 @@ const SOURCE = readFileSync(path.join(__dirname, 'dashboard.tsx'), 'utf8').repla
 describe('photographer Home: mobile parity', () => {
   it('has a Sell photos button that opens the sell preset, and no Create event button', () => {
     expect(SOURCE).toContain('/user/photographer/events?${SELL_PHOTOS_QUERY}');
-    expect(SOURCE).toContain('Sell photos');
+    expect(SOURCE).toContain('Sell Moments');
     expect(SOURCE).not.toContain('Create event');
   });
 
