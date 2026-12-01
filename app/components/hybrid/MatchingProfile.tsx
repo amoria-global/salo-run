@@ -7,8 +7,8 @@ import { FieldLabel, HybridStyles, MODE_META, Notice, useFieldStyle } from './hy
 
 /** Why we ask, in the same words on every platform. */
 export const INSTAGRAM_WHY = [
-  'Clients who use Post My Event are matched with photographers automatically. A public Instagram profile helps Connekyt recommend you.',
-  'We read only your public bio, follower and following counts, and profile photo. We never post, message or ask for your password.',
+  'Clients who use Post My Event are matched with photographers automatically. Your public Instagram profile is one of the things that helps us get to know your work.',
+  'We only look at public profile information. We never post, message or ask for your password.',
   'It is optional and you can remove it at any time.',
 ];
 
