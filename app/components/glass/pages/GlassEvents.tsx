@@ -77,7 +77,7 @@ function EventsSection({ c }: { c: Ctl }) {
                 <>
                   {event.isPublished && accepted && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => c.setQrEvent({ id: event.id, title: event.title })}><QrCode size={15} aria-hidden /> {t('QR code')}</button>}
                   {event.hasLiveStream && (event.status === 'upcoming' || event.status === 'ongoing') && (
-                    <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => { c.setSelectedEvent(event); if (!event.isPublished) c.setShowUnpublishedModal(true); else c.setShowStreamPreview(true); }}>
+                    <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => { c.setSelectedEvent(event); if (!event.isPublished && event.streamStatus !== 'stopped') c.setShowUnpublishedModal(true); else c.setShowStreamPreview(true); }}>
                       <Radio size={15} aria-hidden /> {t('Live stream')}
                     </button>
                   )}

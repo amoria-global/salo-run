@@ -99,7 +99,8 @@ export interface StreamConfig {
   eventId: string;
   whipUrl?: string;
   whepUrl?: string;
-  connectionStatus: 'disconnected' | 'connected' | 'paused' | 'ended';
+  connectionStatus: 'disconnected' | 'connected' | 'paused' | 'ended' | 'stopped';
+  isPublished?: boolean;
   streamHealth: 'good' | 'fair' | 'poor';
   uploadSpeed: string;
   viewerCount: number;
@@ -769,6 +770,7 @@ export function usePhotographerEvents() {
               configs[event.id] = {
                 ...cfg,
                 connectionStatus: connStatus as StreamConfig['connectionStatus'],
+                isPublished: cfg.isPublished,
                 playbackUrl: hlsUrl || cfg.hlsManifestUrl || '',
                 streamType: (streamType || '') as StreamConfig['streamType'],
               };
@@ -928,6 +930,23 @@ export function usePhotographerEvents() {
     }
   };
 
+  /** Publish again a stream the no-video check stopped. The server lets whoever broadcasts do it. */
+  const handlePublishAgain = async (eventId: string) => {
+    setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: undefined } }));
+    try {
+      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/events/${eventId}/stream/republish`, { method: 'POST' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.action === 0) {
+        setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: data.message || 'Failed to publish again. Please try again.' } }));
+      } else {
+        setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], isPublished: true } }));
+        setEvents(prev => prev.map(e => e.id === eventId ? { ...e, isPublished: true } : e));
+      }
+    } catch {
+      setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: 'Failed to publish again. Please try again.' } }));
+    }
+  };
+
   const handlePauseStream = async (eventId: string) => {
     setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: undefined } }));
     try {
@@ -1025,6 +1044,7 @@ export function usePhotographerEvents() {
                 whipUrl: cfg.whipUrl || prev[eventId]?.whipUrl || '',
                 whepUrl: cfg.whepUrl || pubWhepUrl || prev[eventId]?.whepUrl || '',
                 connectionStatus: connStatus as StreamConfig['connectionStatus'],
+                isPublished: cfg.isPublished,
                 streamHealth: cfg.streamHealth || 'unknown',
                 uploadSpeed: cfg.uploadSpeed || '0 Mbps',
                 viewerCount: cfg.viewerCount || 0,
@@ -2114,6 +2134,7 @@ export function usePhotographerEvents() {
     handleCopyInviteCode,
     handleStartStream,
     handleResumeStream,
+    handlePublishAgain,
     handlePauseStream,
     handleEndStream,
     handleResetStream,

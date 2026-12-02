@@ -19,7 +19,10 @@ interface StreamPreviewProps {
   whipUrl?: string;
   whepUrl?: string;
   inviteToken?: string;
-  connectionStatus: 'disconnected' | 'connected' | 'paused' | 'ended';
+  connectionStatus: 'disconnected' | 'connected' | 'paused' | 'ended' | 'stopped';
+  /** False while viewers cannot see the event, for example after the no-video check stopped the stream. */
+  isPublished?: boolean;
+  onPublishAgain?: () => void;
   streamHealth?: string;
   uploadSpeed?: string;
   viewerCount?: number;
@@ -134,6 +137,8 @@ export default function StreamPreview({
   onPauseStream,
   onEndStream,
   onResetStream,
+  isPublished,
+  onPublishAgain,
   theme,
   colors,
 }: StreamPreviewProps) {
@@ -158,7 +163,10 @@ export default function StreamPreview({
   const isLive = connectionStatus === 'connected';
   const isPaused = connectionStatus === 'paused';
   const isEnded = connectionStatus === 'ended';
+  const isStopped = connectionStatus === 'stopped';
   const isDisconnected = connectionStatus === 'disconnected';
+  // Publish again is offered whenever viewers cannot see an event whose stream has not been ended for good.
+  const needsPublish = isPublished === false && !isEnded;
   const isTestPreview = isDisconnected && hasCredentials && encoderDetected;
 
   // Detect OBS encoder connection via WHEP probe. Only runs in OBS mode;
@@ -403,6 +411,7 @@ export default function StreamPreview({
     disconnected: { color: 'var(--g-warning, #F59E0B)', label: 'Waiting for Encoder', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
     connected: { color: 'var(--g-success, #10B981)', label: 'Live', bg: isDark ? 'rgba(16,185,129,0.12)' : '#ECFDF5' },
     paused: { color: 'var(--g-warning, #F59E0B)', label: 'Paused', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
+    stopped: { color: 'var(--g-warning, #F59E0B)', label: 'Stopped', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
     ended: { color: '#6B7280', label: 'Ended', bg: isDark ? 'rgba(107,114,128,0.15)' : '#F3F4F6' },
   };
 
@@ -1350,6 +1359,39 @@ export default function StreamPreview({
       {/* Action Buttons */}
       {!isEnded && (
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+
+          {/* Stopped by the no-video check. Not ended: the host can start it again and publish it again. */}
+          {isStopped && (
+            <div role="status" style={{ padding: '0.8rem 0.95rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB', color: colors.textPrimary, fontSize: '0.8rem', lineHeight: 1.5 }}>
+              <strong>Your stream was stopped.</strong> No video reached it for 25 minutes, so it was stopped and unpublished. Nothing is lost: start the livestream and publish it again whenever you are ready.
+            </div>
+          )}
+          {isStopped && (
+            <button
+              onClick={onResumeStream}
+              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            >
+              <i className="bi bi-broadcast-pin" style={{ fontSize: 15 }} />
+              Start livestream
+            </button>
+          )}
+          {needsPublish && onPublishAgain && (
+            <button
+              onClick={onPublishAgain}
+              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            >
+              <i className="bi bi-cloud-arrow-up-fill" style={{ fontSize: 15 }} />
+              Publish again
+            </button>
+          )}
+          {isStopped && (
+            <button
+              onClick={() => setShowEndConfirm(true)}
+              style={{ width: '100%', padding: '0.7rem 1.25rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: 'transparent', color: colors.textSecondary, fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
+            >
+              End stream for good
+            </button>
+          )}
 
           {/* Go Live. encoder detected, ready to broadcast */}
           {isTestPreview && (

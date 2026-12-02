@@ -504,7 +504,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                                 <button type="button" onClick={() => setQrEvent({ id: event.id, title: event.title })} style={small}><i className="bi bi-qr-code" aria-hidden="true" /> QR code</button>
                               )}
                               {event.hasLiveStream && (event.status === 'upcoming' || event.status === 'ongoing') && (
-                                <button type="button" onClick={() => { setSelectedEvent(event); if (!event.isPublished) setShowUnpublishedModal(true); else setShowStreamPreview(true); }} style={{ ...small, color: isLive ? '#EF4444' : '#A78BFA' }}><i className="bi bi-broadcast-pin" aria-hidden="true" /> {isLive ? 'LIVE' : 'Live Stream'}</button>
+                                <button type="button" onClick={() => { setSelectedEvent(event); if (!event.isPublished && event.streamStatus !== 'stopped') setShowUnpublishedModal(true); else setShowStreamPreview(true); }} style={{ ...small, color: isLive ? '#EF4444' : '#A78BFA' }}><i className="bi bi-broadcast-pin" aria-hidden="true" /> {isLive ? 'LIVE' : 'Live Stream'}</button>
                               )}
                               {canCreateEvents && (event.status === 'completed' || event.bookingStatus?.toUpperCase() === 'ACCEPTED') && canCreateAlbumForEvent(event.id) && (
                                 <button type="button" onClick={() => { if (!event.isPublished) { setSelectedEvent(event); setShowUnpublishedModal(true); } else handleOpenCreateAlbum(event.id); }} style={{ ...small, color: 'var(--g-link, #7fa8ff)' }}><i className="bi bi-plus-circle-fill" aria-hidden="true" /> Create Album</button>
@@ -1722,7 +1722,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
     handleCopyLink,
     handleCopyInviteCode,
     handleStartStream,
-    handleResumeStream,
+    handleResumeStream, handlePublishAgain,
     handlePauseStream,
     handleEndStream,
     handleResetStream,
@@ -1992,6 +1992,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
           viewerCount={streamConfigs[selectedEvent.id]?.viewerCount || 0}
           peakViewers={streamConfigs[selectedEvent.id]?.peakViewers || 0}
           error={streamConfigs[selectedEvent.id]?.error}
+          isPublished={streamConfigs[selectedEvent.id]?.isPublished}
+          onPublishAgain={() => handlePublishAgain(selectedEvent.id)}
           onStartStream={() => handleStartStream(selectedEvent.id)}
           onResumeStream={() => handleResumeStream(selectedEvent.id)}
           onPauseStream={() => handlePauseStream(selectedEvent.id)}
