@@ -13,10 +13,10 @@ import { useTheme } from '../../context/ThemeContext';
 import { getApiUrl } from '@/lib/api';
 import HostLivePage from './HostLivePage';
 
-type ConnStatus = 'disconnected' | 'connected' | 'paused' | 'ended';
+type ConnStatus = 'disconnected' | 'connected' | 'paused' | 'ended' | 'stopped';
 type StreamState = {
   whipUrl?: string; whepUrl?: string; inviteToken?: string; connectionStatus: ConnStatus;
-  streamHealth?: string; uploadSpeed?: string; viewerCount?: number; peakViewers?: number; error?: string;
+  isPublished?: boolean; streamHealth?: string; uploadSpeed?: string; viewerCount?: number; peakViewers?: number; error?: string;
 };
 
 const POLL_MS = 5000;
@@ -55,7 +55,7 @@ export default function OwnerGoLive({ eventId, eventTitle, allowWishInvites, onC
         if (!stop && cfg) patch({
           whipUrl: cfg.whipUrl || undefined, whepUrl: cfg.whepUrl || undefined, inviteToken: cfg.inviteToken || undefined,
           connectionStatus: (cfg.connectionStatus || 'disconnected') as ConnStatus,
-          streamHealth: cfg.streamHealth, uploadSpeed: cfg.uploadSpeed, viewerCount: cfg.viewerCount || 0, peakViewers: cfg.peakViewers || 0,
+          isPublished: cfg.isPublished, streamHealth: cfg.streamHealth, uploadSpeed: cfg.uploadSpeed, viewerCount: cfg.viewerCount || 0, peakViewers: cfg.peakViewers || 0,
         });
       } catch { /* polling errors are ignored */ }
     };
@@ -79,6 +79,8 @@ export default function OwnerGoLive({ eventId, eventTitle, allowWishInvites, onC
       viewerCount={stream.viewerCount || 0}
       peakViewers={stream.peakViewers || 0}
       error={stream.error}
+      isPublished={stream.isPublished}
+      onPublishAgain={guarded(async () => { await post('republish', 'Failed to publish again. Please try again.'); patch({ isPublished: true }); }, 'Failed to publish again.')}
       onStartStream={guarded(async () => { const d = await post('start', 'Failed to start stream. Please try again.'); patch({ whipUrl: d.whipUrl, whepUrl: d.whepUrl }); }, 'Failed to start stream.')}
       onResumeStream={guarded(async () => { await post('resume', 'Failed to go live. Please try again.'); patch({ connectionStatus: 'connected' }); }, 'Failed to go live.')}
       onPauseStream={guarded(async () => { await post('pause', 'Failed to pause stream. Please try again.'); patch({ connectionStatus: 'paused' }); }, 'Failed to pause stream.')}

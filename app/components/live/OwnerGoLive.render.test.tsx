@@ -56,4 +56,25 @@ describe('OwnerGoLive', () => {
     expect(hostProps.error).toBe('You are not authorized to start streaming for this event');
     expect(hostProps.connectionStatus).toBe('disconnected');
   });
+
+  it('after the no-video check stopped the stream it is shown as stopped and unpublished, not ended', async () => {
+    mockFetch.mockImplementation(() => json({ action: 1, data: { whipUrl: 'https://cf/whip', connectionStatus: 'stopped', isPublished: false } }));
+    await mount();
+    expect(hostProps.connectionStatus).toBe('stopped');
+    expect(hostProps.isPublished).toBe(false);
+  });
+
+  it('Start livestream restarts it through resume, and Publish again goes through republish', async () => {
+    mockFetch.mockImplementation((url: string) => {
+      if (String(url).endsWith('/stream/config')) return json({ action: 1, data: { whipUrl: 'https://cf/whip', connectionStatus: 'stopped', isPublished: false } });
+      return json({ action: 1, data: {} });
+    });
+    await mount();
+    await act(async () => { await (hostProps.onResumeStream as () => Promise<void>)(); });
+    expect(mockFetch).toHaveBeenCalledWith('https://api.test/api/remote/photographer/events/e1/stream/resume', { method: 'POST' });
+    expect(hostProps.connectionStatus).toBe('connected');
+    await act(async () => { await (hostProps.onPublishAgain as () => Promise<void>)(); });
+    expect(mockFetch).toHaveBeenCalledWith('https://api.test/api/remote/photographer/events/e1/stream/republish', { method: 'POST' });
+    expect(hostProps.isPublished).toBe(true);
+  });
 });
