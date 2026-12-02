@@ -930,7 +930,7 @@ const PhotographerDashboard = () => {
                   className="ck-btn ck-btn-primary"
                   data-testid="home-sell-photos"
                 >
-                  <i className="bi bi-tag-fill" aria-hidden="true" /> Sell photos
+                  <i className="bi bi-tag-fill" aria-hidden="true" /> Sell Moments
                 </button>
               ) : null}
               <button

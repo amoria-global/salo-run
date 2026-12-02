@@ -10,8 +10,8 @@
  */
 import type { LucideIcon } from 'lucide-react';
 import {
-  Bell, Briefcase, CalendarDays, CreditCard, Handshake, Heart, House, Image as ImageIcon, MessageCircle, Package,
-  Radio, Search, SlidersHorizontal, Tag, User, Users, Wallet, Clapperboard,
+  Bookmark, BookOpen, Bell, Briefcase, CalendarDays, CreditCard, Handshake, Heart, House, Image as ImageIcon, MessageCircle, Package,
+  Radio, Search, ShoppingBag, SlidersHorizontal, Tag, User, Users, Wallet, Clapperboard,
 } from 'lucide-react';
 import { SELL_PHOTOS_QUERY } from '@/lib/albums/sellPhotos';
 
@@ -42,11 +42,16 @@ const photographer: GlassNavGroup[] = [
   ] },
   { label: 'Work', items: [
     { key: 'Events', label: 'Events', href: `${P}/events`, icon: CalendarDays, requires: ['events.view'], alsoActive: [`${P}/host`] },
+    { key: 'Photobooks', label: 'Photobooks', href: `${P}/photobooks`, icon: BookOpen, requires: ['events.view'] },
     { key: 'Opportunities', label: 'Opportunities', href: `${P}/opportunities`, icon: Radio, requires: ['events.view'], badge: 'opportunities' },
     { key: 'Clients', label: 'Clients', href: `${P}/clients`, icon: Users, requires: ['bookings.view'] },
     { key: 'Packages', label: 'Packages', href: `${P}/profile?tab=packages`, icon: Package },
-    { key: 'Sell photos', label: 'Sell photos', href: `${P}/events?${SELL_PHOTOS_QUERY}`, icon: Tag, requires: ['events.view'] },
+    { key: 'Sell photos', label: 'Sell Moments', href: `${P}/events?${SELL_PHOTOS_QUERY}`, icon: Tag, requires: ['events.view'] },
     { key: 'Collaborate', label: 'Collaborate', href: `${P}/collaborate`, icon: Handshake },
+  ] },
+  { label: 'Explore', items: [
+    { key: 'Saved', label: 'Saved', href: `${P}/explore/saved`, icon: Bookmark },
+    { key: 'My purchases', label: 'My purchases', href: `${P}/explore/purchases`, icon: ShoppingBag },
   ] },
   { label: 'Money', items: [
     { key: 'Wallet', label: 'Wallet', href: `${P}/wallet`, icon: Wallet, requires: ['payments.view'],
@@ -64,10 +69,15 @@ const buyer = (base: string): GlassNavGroup[] => [
     { key: 'My Events', label: 'My Events', href: `${base}/events`, icon: CalendarDays, requires: ['events.view'] },
     { key: 'Streams', label: 'Streams', href: `${base}/streams`, icon: Clapperboard },
     { key: 'Gallery', label: 'Gallery', href: `${base}/gallery`, icon: ImageIcon },
+    { key: 'Photobooks', label: 'Photobooks', href: `${base}/photobooks`, icon: BookOpen, alsoActive: [`${base}/gallery/photobooks`] },
   ] },
   { label: 'Book a photographer', items: [
     { key: 'Post My Event', label: 'Post My Event', href: `${base}/events?post=1`, icon: Briefcase, requires: ['events.view'] },
     { key: 'Find a Photographer', label: 'Find a Photographer', href: `${base}/photographers`, icon: Search, requires: ['bookings.view'] },
+  ] },
+  { label: 'Explore', items: [
+    { key: 'Saved', label: 'Saved', href: `${base}/explore/saved`, icon: Bookmark },
+    { key: 'My purchases', label: 'My purchases', href: `${base}/explore/purchases`, icon: ShoppingBag },
   ] },
   { label: 'Money', items: [
     { key: 'Payments', label: 'Payments', href: `${base}/payments`, icon: CreditCard, requires: ['payments.view'] },

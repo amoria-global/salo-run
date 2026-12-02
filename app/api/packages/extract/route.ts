@@ -1,15 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const DEFAULT_OPENAI_KEY = [
-  'sk-',
-  'proj-',
-  'WdNBObPXCUXKp9LUMuO0UFkaEBmae2FgqqFL_DPahn1_kp6reAGnBd251KFwlZH-',
-  'yYu39G6n1sT3BlbkFJ_kAF4syODc1zRgNBzqOx3_Sgyz3yOIa4OgjmZTgzasbPiWHd8AKcfX9ihor7m50O2te8J6un4A',
-].join('');
-
+// The key only ever comes from the server's environment. Without it this route steps aside and the
+// dashboard asks the backend's AI reader instead.
 function resolveOpenAiKey(): string {
-  const envKey = (process.env.OPENAI_API_KEY || '').trim();
-  return envKey || DEFAULT_OPENAI_KEY;
+  return (process.env.OPENAI_API_KEY || '').trim();
 }
 
 function resolveOpenAiModel(): string {
@@ -81,11 +75,8 @@ export async function POST(request: NextRequest) {
     const apiKey = resolveOpenAiKey();
     if (!apiKey) {
       return NextResponse.json(
-        {
-          action: 0,
-          message: 'OpenAI API key is not configured on the server.',
-        },
-        { status: 500 },
+        { action: 0, notConfigured: true },
+        { status: 503 },
       );
     }
 

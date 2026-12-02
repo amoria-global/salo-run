@@ -48,7 +48,7 @@ describe('Get started modal', () => {
 
   it('a row picks its flow; the primary button runs the first action', () => {
     const { onPick } = mount();
-    act(() => button('Sell photos').click());
+    act(() => button('Sell Moments').click());
     expect(onPick).toHaveBeenLastCalledWith('new-album');
     act(() => button('Host an event').click());
     expect(onPick).toHaveBeenLastCalledWith('go-live');
