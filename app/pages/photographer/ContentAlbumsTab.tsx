@@ -34,6 +34,7 @@ import ExploreStudio from './ExploreStudio';
 import {
   CONTENT_PHOTOS_ERROR, CONTENT_SAVED_DRAFT, CONTENT_SUBMITTED, contentSubmitFailed, type ContentOutcome,
 } from '../../../lib/albums/sellPhotos';
+import { guardImageInput, screenFiles } from '../../lib/imageQuality';
 
 interface ContentImageDto { id: string; fileUrl: string; }
 interface ContentAlbumDto {
@@ -793,8 +794,7 @@ function CreateContentAlbumModal({
               onDragLeave={() => setCoverDragOver(false)}
               onDrop={(e) => {
                 e.preventDefault(); setCoverDragOver(false);
-                const f = onlyImages(e.dataTransfer.files)[0];
-                if (f) setCoverImage(f);
+                void screenFiles(onlyImages(e.dataTransfer.files), 'delivery').then(ok => { if (ok[0]) setCoverImage(ok[0]); });
               }}
               style={{ ...dropZone(coverDragOver), padding: '0.9rem 1rem', minHeight: 70, display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
             >
@@ -822,7 +822,7 @@ function CreateContentAlbumModal({
               <input
                 ref={coverInputRef}
                 type="file" accept="image/*"
-                onChange={e => setCoverImage(e.target.files?.[0] || null)}
+                onChange={guardImageInput(e => setCoverImage(e.target.files?.[0] || null), 'delivery')}
                 style={{ display: 'none' }}
               />
             </div>
@@ -837,7 +837,7 @@ function CreateContentAlbumModal({
               onDragLeave={() => setPhotosDragOver(false)}
               onDrop={(e) => {
                 e.preventDefault(); setPhotosDragOver(false);
-                addPhotos(e.dataTransfer.files);
+                void screenFiles(e.dataTransfer.files, 'delivery').then(addPhotos);
               }}
               style={{ ...dropZone(photosDragOver), padding: '1.5rem 1rem', textAlign: 'center', cursor: 'pointer' }}
             >
@@ -854,7 +854,7 @@ function CreateContentAlbumModal({
               <input
                 ref={photosInputRef}
                 type="file" accept="image/*" multiple
-                onChange={e => { addPhotos(e.target.files); if (photosInputRef.current) photosInputRef.current.value = ''; }}
+                onChange={guardImageInput(e => { addPhotos(e.target.files); if (photosInputRef.current) photosInputRef.current.value = ''; }, 'delivery')}
                 style={{ display: 'none' }}
               />
             </div>
@@ -1167,8 +1167,7 @@ function EditContentAlbumModal({
               onDragLeave={() => setCoverDragOver(false)}
               onDrop={(e) => {
                 e.preventDefault(); setCoverDragOver(false);
-                const f = onlyImages(e.dataTransfer.files)[0];
-                if (f) setCoverImage(f);
+                void screenFiles(onlyImages(e.dataTransfer.files), 'delivery').then(ok => { if (ok[0]) setCoverImage(ok[0]); });
               }}
               style={{ ...dropZone(coverDragOver), padding: '0.9rem 1rem', minHeight: 70, display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
             >
@@ -1206,7 +1205,7 @@ function EditContentAlbumModal({
               <input
                 ref={coverInputRef}
                 type="file" accept="image/*"
-                onChange={e => setCoverImage(e.target.files?.[0] || null)}
+                onChange={guardImageInput(e => setCoverImage(e.target.files?.[0] || null), 'delivery')}
                 style={{ display: 'none' }}
               />
             </div>
@@ -1245,7 +1244,7 @@ function EditContentAlbumModal({
               onDragLeave={() => setPhotosDragOver(false)}
               onDrop={(e) => {
                 e.preventDefault(); setPhotosDragOver(false);
-                addNewPhotos(e.dataTransfer.files);
+                void screenFiles(e.dataTransfer.files, 'delivery').then(addNewPhotos);
               }}
               style={{ ...dropZone(photosDragOver), padding: '1.2rem 1rem', textAlign: 'center', cursor: 'pointer' }}
             >
@@ -1262,7 +1261,7 @@ function EditContentAlbumModal({
               <input
                 ref={photosInputRef}
                 type="file" accept="image/*" multiple
-                onChange={e => { addNewPhotos(e.target.files); if (photosInputRef.current) photosInputRef.current.value = ''; }}
+                onChange={guardImageInput(e => { addNewPhotos(e.target.files); if (photosInputRef.current) photosInputRef.current.value = ''; }, 'delivery')}
                 style={{ display: 'none' }}
               />
             </div>

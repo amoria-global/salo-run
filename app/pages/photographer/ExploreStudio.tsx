@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
+import { guardImageInput, screenFiles } from '../../lib/imageQuality';
 
 /**
  * Creator studio for one Explore album: drop photos and clips in, see what state each item is in, set a title, a price
@@ -234,12 +235,12 @@ export default function ExploreStudio({ albumId, albumTitle, currency, onClose }
 
         <div
           onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
-          onDrop={e => { e.preventDefault(); setDrag(false); void addFiles(e.dataTransfer.files); }}
+          onDrop={e => { e.preventDefault(); setDrag(false); void screenFiles(e.dataTransfer.files, 'delivery').then(addFiles); }}
           style={{ ...glass, borderStyle: 'dashed', borderColor: drag ? '#F20C8F' : 'rgba(255,255,255,0.3)', padding: 22, textAlign: 'center', marginBottom: 12 }}>
           <div style={{ fontWeight: 600, marginBottom: 6 }}>Drop photos and clips here</div>
           <button type="button" style={btn} onClick={() => fileRef.current?.click()}>Choose files</button>
           <input ref={fileRef} type="file" multiple hidden accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,.mp4,.mov"
-            onChange={e => { void addFiles(e.target.files); e.target.value = ''; }} />
+            onChange={guardImageInput(e => { void addFiles(e.target.files); e.target.value = ''; }, 'delivery')} />
         </div>
 
         {uploads.length > 0 && (

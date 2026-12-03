@@ -62,6 +62,7 @@ import { SearchIcon, CloseIcon, CalendarIcon, ClockIcon, LocationIcon, UserIcon,
 import { usePhotographerEvents, type PhotographerEventsController, type AssignedEvent, type Album } from '../../components/events/photographer/usePhotographerEvents';
 import { useUiGlass } from '../../lib/useUiGlass';
 import GlassEvents from '../../components/glass/pages/GlassEvents';
+import { guardImageInput } from '../../lib/imageQuality';
 
 /** The classic page body (header, tabs, lists). The modals are EventsModals, shared with the Compact Glass page. */
 const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
@@ -2430,7 +2431,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                     </div>
                     <p style={{ fontSize: '0.88rem', color: colors.textPrimary, margin: '0.5rem 0 0 0', fontWeight: 700, letterSpacing: '-0.005em' }}>Click to upload photos</p>
                     <p style={{ fontSize: '0.76rem', color: colors.textSecondary, margin: '2px 0 0 0' }}>or drag & drop your files here</p>
-                    <input id="album-file-input" type="file" multiple accept="image/*" onChange={(e) => { handleFileSelect(e); if (sellErrors.photos) setSellErrors(p => ({ ...p, photos: undefined })); }} style={{ display: 'none' }} {...invalidFieldProps('sell-photos-error', sellErrors.photos)} />
+                    <input id="album-file-input" type="file" multiple accept="image/*" onChange={guardImageInput((e) => { handleFileSelect(e); if (sellErrors.photos) setSellErrors(p => ({ ...p, photos: undefined })); }, 'delivery')} style={{ display: 'none' }} {...invalidFieldProps('sell-photos-error', sellErrors.photos)} />
                   </div>
                   <FieldError id="sell-photos-error" message={sellErrors.photos} />
                   {uploadedImagePreviews.length > 0 && (
@@ -3431,7 +3432,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                 onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                 ><i className="bi bi-plus-circle-fill" style={{ fontSize: 12 }} /> Add Photos</button>
-                <input id="edit-album-file-input" type="file" multiple accept="image/*" onChange={handleEditFileAdd} style={{ display: 'none' }} />
+                <input id="edit-album-file-input" type="file" multiple accept="image/*" onChange={guardImageInput(handleEditFileAdd, 'delivery')} style={{ display: 'none' }} />
               </div>
               {editImages.length > 0 ? (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8, maxHeight: 260, overflowY: 'auto', padding: 4 }}>

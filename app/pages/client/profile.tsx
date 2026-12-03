@@ -17,6 +17,7 @@ import KycVerificationModal from '../../components/KycVerificationModal';
 import { useClientProfile, type ClientProfileController } from '@/app/components/profile/useClientProfile';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassClientProfile from '@/app/components/glass/pages/GlassClientProfile';
+import { guardImageInput } from '../../lib/imageQuality';
 
 // Camera icon for avatar edit
 const CameraIcon = () => (
@@ -298,7 +299,7 @@ const ProfilePageBody = ({ ctl }: { ctl: ClientProfileController }) => {
                 <input
                   type="file"
                   ref={profileInputRef}
-                  onChange={handleProfileImageUpload}
+                  onChange={guardImageInput(handleProfileImageUpload, 'profile')}
                   accept="image/*"
                   style={{ display: 'none' }}
                 />

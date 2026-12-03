@@ -29,6 +29,7 @@ import KycVerificationModal from '@/app/components/KycVerificationModal';
 import { fmtDay } from '../format';
 import { Avatar, Card, Chip, ConfirmDialog, EmptyState, GlassModal, PageHeader } from '../ui';
 import type { PhotographerProfileController } from '@/app/components/profile/usePhotographerProfile';
+import { guardImageInput } from '../../../lib/imageQuality';
 
 type Ctl = PhotographerProfileController;
 type Tab = 'overview' | 'portfolio' | 'experience' | 'packages';
@@ -147,8 +148,8 @@ function ProfileCard({ c }: { c: Ctl }) {
   const reviews = u?.reviews ?? [];
   return (
     <Card className="gpf-card">
-      <input type="file" ref={profileInputRef} onChange={c.handleProfileImageUpload} accept="image/*" hidden />
-      <input type="file" ref={bannerInputRef} onChange={c.handleBannerImageUpload} accept="image/*" hidden />
+      <input type="file" ref={profileInputRef} onChange={guardImageInput(c.handleProfileImageUpload, 'profile')} accept="image/*" hidden />
+      <input type="file" ref={bannerInputRef} onChange={guardImageInput(c.handleBannerImageUpload, 'cover')} accept="image/*" hidden />
       <div className="gpf-cover" style={c.bannerImage ? { backgroundImage: `url(${c.bannerImage})` } : undefined}>
         <button type="button" className="g-icon-btn gpf-cam" aria-label={t('Change cover photo')} disabled={!c.isEditEnabled}
           title={c.isEditEnabled ? t('Change cover photo') : t('Turn on Editing to change it')} onClick={() => c.isEditEnabled && bannerInputRef.current?.click()}>
@@ -309,7 +310,7 @@ function PortfolioTab({ c }: { c: Ctl }) {
         <button type="button" className="g-btn g-btn-ghost" disabled={!c.isEditEnabled} onClick={c.addProject}><Plus size={15} aria-hidden /> {t('Add project')}</button>
       </div>
       <p className="gpf-help">{t('Show your best work with a photo, a title and a short description.')}</p>
-      <input type="file" ref={projectImageInputRef} onChange={c.handleProjectImageUpload} accept="image/*" hidden />
+      <input type="file" ref={projectImageInputRef} onChange={guardImageInput(c.handleProjectImageUpload, 'delivery')} accept="image/*" hidden />
       {!c.portfolioData.projects.length && !pending.length ? (
         <EmptyState title="No projects added yet" body="Show your best work to attract more clients."
           action={<button type="button" className="g-btn g-btn-primary" disabled={!c.isEditEnabled} onClick={c.addProject}><Plus size={15} aria-hidden /> {t('Add your first project')}</button>} />

@@ -46,6 +46,7 @@ import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, mo
 import { useCoordinatorEvents, type CoordinatorEventsController } from '@/app/components/events/coordinator/useCoordinatorEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassCoordinatorEvents from '@/app/components/glass/pages/GlassCoordinatorEvents';
+import { guardImageInput } from '../../lib/imageQuality';
 
 // Configure localforage for event form data 
 const eventFormStorage = localforage.createInstance({
@@ -1646,7 +1647,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                   </div>
                 ) : (
                   <label style={{ cursor: 'pointer', textAlign: 'center', padding: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                    <input type="file" accept="image/*" onChange={handleBannerImageChange} style={{ display: 'none' }} />
+                    <input type="file" accept="image/*" onChange={guardImageInput(handleBannerImageChange, 'cover')} style={{ display: 'none' }} />
                     <div style={{
                       width: 44, height: 44, borderRadius: 12,
                       background: '#fff',
@@ -3148,7 +3149,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                     </div>
                   ) : (
                     <label style={{ cursor: 'pointer', textAlign: 'center', padding: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                      <input type="file" accept="image/*" onChange={handleEditBannerImageChange} style={{ display: 'none' }} />
+                      <input type="file" accept="image/*" onChange={guardImageInput(handleEditBannerImageChange, 'cover')} style={{ display: 'none' }} />
                       <div style={{
                         width: 44, height: 44, borderRadius: 12,
                         background: '#fff',

@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { useTheme } from '../../context/ThemeContext';
 import { dashboardAuthFetch } from '../../providers/AuthProvider';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
+import { guardImageInput } from '../../lib/imageQuality';
 
 // Configure localforage for gallery album form data
 const galleryFormStorage = localforage.createInstance({
@@ -1921,7 +1922,7 @@ const Gallery = ({ userType = 'photographer' }: GalleryProps) => {
               id="file-upload"
               multiple
               accept="image/*"
-              onChange={handleFileSelect}
+              onChange={guardImageInput(handleFileSelect, 'delivery')}
               style={{ display: 'none' }}
             />
             <label

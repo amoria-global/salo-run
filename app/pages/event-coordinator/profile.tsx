@@ -17,6 +17,7 @@ import KycVerificationModal from '../../components/KycVerificationModal';
 import { useCoordinatorProfile, type CoordinatorProfileController } from '@/app/components/profile/useCoordinatorProfile';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassCoordinatorProfile from '@/app/components/glass/pages/GlassCoordinatorProfile';
+import { guardImageInput } from '../../lib/imageQuality';
 
 // API response types for coordinator profile
 interface CoordinatorProfilePayload {
@@ -290,7 +291,7 @@ const ProfilePageBody = ({ ctl }: { ctl: CoordinatorProfileController }) => {
                 <input
                   type="file"
                   ref={profileInputRef}
-                  onChange={handleProfileImageUpload}
+                  onChange={guardImageInput(handleProfileImageUpload, 'profile')}
                   accept="image/*"
                   style={{ display: 'none' }}
                 />

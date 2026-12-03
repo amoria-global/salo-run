@@ -16,6 +16,7 @@ import {
   getJoinedAlbum, leaveAlbum, submitPhoto, withdrawSubmission,
   type JoinedAlbumDetail, type SubmissionStatus,
 } from '@/app/lib/APIs/collab';
+import { guardImageInput, screenFiles } from '../../../lib/imageQuality';
 
 type Filter = 'ALL' | SubmissionStatus;
 // 'staged' = chosen but not yet sent. Nothing leaves the browser until the
@@ -170,7 +171,7 @@ export default function JoinedAlbum({ albumId }: { albumId: string }) {
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    if (e.dataTransfer.files?.length) addFiles(e.dataTransfer.files);
+    if (e.dataTransfer.files?.length) void screenFiles(e.dataTransfer.files, 'delivery').then(ok => { if (ok.length) addFiles(ok); });
   };
 
   const withdraw = async (id: string) => {
@@ -261,7 +262,7 @@ export default function JoinedAlbum({ albumId }: { albumId: string }) {
         <p className="mb-4 text-sm text-[var(--ck-text-soft)]">Full quality. JPEG, PNG or WebP, up to 20 MB each, at least Full HD. Photos are only sent to {owner.name} when you press Submit.</p>
         <Button onClick={() => inputRef.current?.click()} iconLeft={<i className="bi bi-plus-lg" aria-hidden />}>Choose photos</Button>
         <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" aria-label="Choose photos to submit"
-          onChange={(e) => { if (e.target.files?.length) addFiles(e.target.files); e.target.value = ''; }} />
+          onChange={guardImageInput((e) => { if (e.target.files?.length) addFiles(e.target.files); e.target.value = ''; }, 'delivery')} />
 
         {queue.length > 0 && (
           <div className="mx-auto mt-6 max-w-2xl text-left" aria-live="polite">

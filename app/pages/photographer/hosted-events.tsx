@@ -25,6 +25,7 @@ import { formatEventDay } from '@/lib/events/eventStatus';
 import { useHostedRow } from '../../components/useHostedRow';
 import { useUiGlass } from '../../lib/useUiGlass';
 import GlassHostedEvents from '../../components/glass/pages/GlassHostedEvents';
+import { guardImageInput } from '../../lib/imageQuality';
 
 const todayYmd = () => {
   const d = new Date();
@@ -358,7 +359,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
       <div style={{ background: colors.bgCard, borderRadius: 16, padding: 24, width: 'min(560px, 100%)', maxHeight: '90vh', overflow: 'auto', display: 'grid', gap: 14 }}>
         <h2 style={{ margin: 0, color: colors.textPrimary }}>Host an event</h2>
         <label style={label}>Cover photo *
-          <input type="file" accept="image/*" disabled={busy} onChange={(e) => { setCover(e.target.files?.[0] ?? null); setErrors((x) => ({ ...x, cover: undefined })); }} />
+          <input type="file" accept="image/*" disabled={busy} onChange={guardImageInput((e) => { setCover(e.target.files?.[0] ?? null); setErrors((x) => ({ ...x, cover: undefined })); }, 'cover')} />
           {err(errors.cover)}
         </label>
         <label style={label}>Title *

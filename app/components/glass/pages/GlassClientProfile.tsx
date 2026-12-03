@@ -20,6 +20,7 @@ import CountrySelect, { eastAfricanCountries } from '@/app/components/CountrySel
 import InternationalPhoneInput from '@/app/components/phone/InternationalPhoneInput';
 import { Card, Chip, PageHeader } from '../ui';
 import type { ClientProfileController } from '@/app/components/profile/useClientProfile';
+import { guardImageInput } from '../../../lib/imageQuality';
 
 /** The parts of the profile controller this view needs; the coordinator page's controller has the same shape. */
 export type ProfileCtl = Pick<ClientProfileController,
@@ -75,7 +76,7 @@ export function GlassProfileForm({ ctl, roleTitle, modals, extra }: { ctl: Profi
               )}
               {c.isUploadingImage ? <span className="gcp-photo-busy" aria-label={t('Uploading')}><Loader2 size={20} className="g-spin" aria-hidden /></span> : null}
             </div>
-            <input ref={profileInputRef} type="file" accept="image/*" hidden onChange={c.handleProfileImageUpload} />
+            <input ref={profileInputRef} type="file" accept="image/*" hidden onChange={guardImageInput(c.handleProfileImageUpload, 'profile')} />
             <button type="button" className="g-btn g-btn-ghost" disabled={!c.isEditEnabled || c.isUploadingImage}
               title={t(c.isEditEnabled ? 'Upload profile picture' : 'Turn on editing to change your photo')}
               onClick={() => profileInputRef.current?.click()}>

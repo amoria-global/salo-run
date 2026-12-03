@@ -43,6 +43,7 @@ import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, mo
 import { useClientEvents, type ClientEventsController } from '@/app/components/events/client/useClientEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassClientEvents from '@/app/components/glass/pages/GlassClientEvents';
+import { guardImageInput } from '../../lib/imageQuality';
 
 function parseTimeToApiString(timeStr: string): string {
   const [hours, minutes] = timeStr.split(':').map(Number);
@@ -1686,7 +1687,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
                   </div>
                 ) : (
                   <label style={{ cursor: 'pointer', textAlign: 'center', padding: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                    <input type="file" accept="image/*" onChange={handleBannerImageChange} style={{ display: 'none' }} />
+                    <input type="file" accept="image/*" onChange={guardImageInput(handleBannerImageChange, 'cover')} style={{ display: 'none' }} />
                     <div style={{
                       width: 44, height: 44, borderRadius: 12,
                       background: '#fff',
@@ -3175,7 +3176,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
                     </div>
                   ) : (
                     <label style={{ cursor: 'pointer', textAlign: 'center', padding: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                      <input type="file" accept="image/*" onChange={handleEditBannerImageChange} style={{ display: 'none' }} />
+                      <input type="file" accept="image/*" onChange={guardImageInput(handleEditBannerImageChange, 'cover')} style={{ display: 'none' }} />
                       <div style={{
                         width: 44, height: 44, borderRadius: 12,
                         background: '#fff',

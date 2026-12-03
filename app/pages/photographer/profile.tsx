@@ -26,6 +26,7 @@ import { usePermissions } from '@/app/lib/usePermissions';
 import { getApiUrl, normalizeImageUrl, autoCapitalize, capitalizeWords } from '@/lib/api';
 import { getPlatformConfig } from '@/lib/platformConfig';
 import { normalizeExperienceDraft, normalizeOverviewDraft, normalizePortfolioDraft } from '@/lib/profileDraft';
+import { guardImageInput } from '../../lib/imageQuality';
 
 // Icons
 const CameraIcon = () => (
@@ -1208,8 +1209,8 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                 border: `1px solid ${colors.borderPrimary}`,
               }}>
                 {/* Hidden file inputs */}
-                <input type="file" ref={profileInputRef} onChange={handleProfileImageUpload} accept="image/*" style={{ display: 'none' }} />
-                <input type="file" ref={bannerInputRef} onChange={handleBannerImageUpload} accept="image/*" style={{ display: 'none' }} />
+                <input type="file" ref={profileInputRef} onChange={guardImageInput(handleProfileImageUpload, 'profile')} accept="image/*" style={{ display: 'none' }} />
+                <input type="file" ref={bannerInputRef} onChange={guardImageInput(handleBannerImageUpload, 'cover')} accept="image/*" style={{ display: 'none' }} />
 
                 {/* Banner. Connekyt brand gradient */}
                 <div style={{
@@ -2090,7 +2091,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                     <input
                       type="file"
                       ref={projectImageInputRef}
-                      onChange={handleProjectImageUpload}
+                      onChange={guardImageInput(handleProjectImageUpload, 'delivery')}
                       accept="image/*"
                       style={{ display: 'none' }}
                     />
