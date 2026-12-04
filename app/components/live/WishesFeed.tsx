@@ -179,7 +179,7 @@ export function WishVideoDialog({ wish, onClose }: { wish: Wish | null; onClose:
             <Icon name="close" size={18} />
           </button>
         </div>
-        <WishVideo key={wish.videoUrl} src={wish.videoUrl} />
+        <WishVideo key={wish.videoUrl} src={wish.videoUrl} preparing={wish.videoStatus === 'PROCESSING'} />
       </div>
     </div>
   );
@@ -189,13 +189,13 @@ export function WishVideoDialog({ wish, onClose }: { wish: Wish | null; onClose:
  * The wish video: a skeleton while it loads, and when this browser cannot play the file (an old format, a dropped
  * connection) a clear message with a download link instead of an empty black box.
  */
-function WishVideo({ src }: { src: string }) {
+function WishVideo({ src, preparing }: { src: string; preparing?: boolean }) {
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   if (failed) {
     return (
       <div className="lv-state" role="alert">
-        <p>This video can’t be played here.</p>
+        <p>{preparing ? 'This video is still being prepared. Try again in a minute.' : 'This video can’t be played here.'}</p>
         <a className="lv-btn" href={src} target="_blank" rel="noopener noreferrer" download>Open or download the video</a>
       </div>
     );

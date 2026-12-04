@@ -37,4 +37,10 @@ describe('WishVideoDialog', () => {
     await act(async () => root.render(<WishVideoDialog wish={{ ...wish, videoUrl: undefined }} onClose={() => undefined} />));
     expect(host.textContent).toBe('');
   });
+
+  it('says the video is still being prepared when it failed to play while Cloudflare converts it', async () => {
+    await act(async () => root.render(<WishVideoDialog wish={{ ...wish, videoStatus: 'PROCESSING' }} onClose={() => undefined} />));
+    await act(async () => { host.querySelector('video')!.dispatchEvent(new Event('error')); });
+    expect(host.textContent).toContain('still being prepared');
+  });
 });

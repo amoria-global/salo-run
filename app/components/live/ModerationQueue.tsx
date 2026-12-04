@@ -92,6 +92,7 @@ export function ModerationQueue({
                     <Icon name="play" size={16} /> Watch
                   </button>
                 ) : null}
+                {w.type === 'video' && w.videoStatus === 'PROCESSING' ? <span className="lv-status">Preparing the video for every device…</span> : null}
                 {w.visibility === 'public' && w.status !== 'approved' ? (
                   <button type="button" className="lv-btn lv-btn--primary" disabled={busyId === w.id} onClick={() => onApprove(w)}>
                     <Icon name="check" size={16} /> Approve
