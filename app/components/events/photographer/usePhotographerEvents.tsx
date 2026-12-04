@@ -1175,7 +1175,7 @@ export function usePhotographerEvents() {
 
   const fetchEventMedia = async (eventId: string): Promise<{ id: string; url: string }[]> => {
     try {
-      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/events/${eventId}/media`);
+      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/events/${eventId}/media`);
       if (res.ok) {
         const data = await res.json();
         const mediaList = data.data || [];
@@ -1190,7 +1190,7 @@ export function usePhotographerEvents() {
 
   const deleteEventMedia = async (eventId: string, mediaId: string): Promise<boolean> => {
     try {
-      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/events/${eventId}/media/${mediaId}`, { method: 'DELETE' });
+      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/events/${eventId}/media/${mediaId}`, { method: 'DELETE' });
       return res.ok;
     } catch (err) {
       console.error('Error deleting media:', err);

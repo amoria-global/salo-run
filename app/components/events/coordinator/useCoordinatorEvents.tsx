@@ -412,6 +412,22 @@ export function useCoordinatorEvents() {
   // Go live (camera or OBS) for a private event the user streams themselves.
   const [goLiveEvent, setGoLiveEvent] = useState<Event | null>(null);
   const [shareEvent, setShareEvent] = useState<Event | null>(null);
+  // The event lists carry no viewer access code, so the share dialog asks for it when it opens.
+  const shareEventId = shareEvent?.id;
+  const shareHasToken = !!shareEvent?.streamInviteToken;
+  useEffect(() => {
+    if (!shareEventId || shareHasToken) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await dashboardAuthFetch(`${getApiUrl()}/api/remote/customer/events/${shareEventId}`);
+        const json = await res.json().catch(() => null);
+        const code = json?.action === 1 ? (json.data?.streamInviteToken as string | undefined) : undefined;
+        if (code && !cancelled) setShareEvent(prev => (prev && prev.id === shareEventId ? { ...prev, streamInviteToken: code } : prev));
+      } catch { /* the dialog still works without a code */ }
+    })();
+    return () => { cancelled = true; };
+  }, [shareEventId, shareHasToken]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteEvent, setDeleteEvent] = useState<Event | null>(null);
   const [showPauseModal, setShowPauseModal] = useState(false);

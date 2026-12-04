@@ -20,7 +20,7 @@ type StreamPreviewProps = React.ComponentProps<typeof StreamPreview>;
 type Props = Omit<StreamPreviewProps, 'embedded' | 'isOpen' | 'eventId'> & { eventId: string; /** The saved Wish invites setting; undefined on a server that predates it. */ wishInvites?: boolean };
 
 export default function HostLivePage(props: Props) {
-  const { eventId, eventTitle, onClose, connectionStatus, viewerCount = 0, theme } = props;
+  const { eventId, eventTitle, onClose, connectionStatus, viewerCount = 0, theme, inviteToken } = props;
   const [tab, setTab] = useState<LiveTab>('live');
   const [chatOpen, setChatOpen] = useState(false);
   const [playing, setPlaying] = useState<Wish | null>(null);
@@ -31,7 +31,8 @@ export default function HostLivePage(props: Props) {
 
   const onAir = connectionStatus === 'connected' || connectionStatus === 'paused';
   const share = async () => {
-    const url = `https://connekyt.com/user/events/live-stream?eventId=${encodeURIComponent(eventId)}`;
+    // The link carries the viewer access code, so a guest who opens it is let in without typing it.
+    const url = `https://connekyt.com/user/events/live-stream?eventId=${encodeURIComponent(eventId)}${inviteToken ? `&token=${encodeURIComponent(inviteToken)}` : ''}`;
     try {
       if (navigator.share) await navigator.share({ title: eventTitle, url });
       else await navigator.clipboard.writeText(url);
