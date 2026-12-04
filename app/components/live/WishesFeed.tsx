@@ -134,7 +134,12 @@ export function WishesFeed({
                 )}
                 <div className="lv-wish-body">
                   <span className="lv-wish-name">{w.authorName}</span>
-                  <p className="lv-wish-msg">{w.message && w.message !== '[Video Wish]' ? w.message : w.type === 'video' ? 'Video wish' : ''}</p>
+                  {w.cardUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={w.cardUrl} alt={`Wish card from ${w.authorName}: ${w.message}`} loading="lazy" style={{ width: '100%', borderRadius: 12, display: 'block', marginTop: 6 }} />
+                  ) : (
+                    <p className="lv-wish-msg">{w.message && w.message !== '[Video Wish]' ? w.message : w.type === 'video' ? 'Video wish' : ''}</p>
+                  )}
                 </div>
                 <Menu wish={w} canReport={canReport} onHideOwn={onHideOwn} onReport={onReport} />
               </li>

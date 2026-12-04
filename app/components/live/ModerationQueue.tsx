@@ -76,11 +76,16 @@ export function ModerationQueue({
                 <span className="lv-wish-name">{w.authorName}</span>
                 <span className="lv-status">{statusText(w)}</span>
               </div>
-              <p className="lv-wish-msg">
-                {w.type === 'video'
-                  ? `Video wish${w.durationSeconds ? ` (${formatClock(w.durationSeconds)})` : ''}${w.message && w.message !== '[Video Wish]' ? `: ${w.message}` : ''}`
-                  : w.message}
-              </p>
+              {w.cardUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={w.cardUrl} alt={`Wish card from ${w.authorName}: ${w.message}`} loading="lazy" style={{ width: '100%', borderRadius: 12, display: 'block' }} />
+              ) : (
+                <p className="lv-wish-msg">
+                  {w.type === 'video'
+                    ? `Video wish${w.durationSeconds ? ` (${formatClock(w.durationSeconds)})` : ''}${w.message && w.message !== '[Video Wish]' ? `: ${w.message}` : ''}`
+                    : w.message}
+                </p>
+              )}
               <div className="lv-btn-row">
                 {w.type === 'video' && w.videoUrl ? (
                   <button type="button" className="lv-btn" onClick={() => onPlay(w)}>
