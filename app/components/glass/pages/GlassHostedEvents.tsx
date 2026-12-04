@@ -13,6 +13,7 @@ import { formatEventDay } from '@/lib/events/eventStatus';
 import { wishInvitesStatus } from '@/lib/wishes/wishInvites';
 import { useHostedRow } from '../../useHostedRow';
 import { Card, Chip, ConfirmDialog, DateTile, EmptyState, ErrorState, PageHeader, RowsSkeleton, Segmented, type Tone } from '../ui';
+import { openHostWishes } from '@/app/components/live/hostWishesStore';
 
 const TABS: { key: HostedBucket; label: string }[] = [{ key: 'upcoming', label: 'Upcoming' }, { key: 'live', label: 'Live' }, { key: 'ended', label: 'Ended' }];
 
@@ -79,6 +80,7 @@ function GlassHostedRow({ event, deps }: { event: HostedEvent; deps: HostedRowDe
                 ) : (
                   <button type="button" role="menuitem" className="gp-menu-item" disabled={r.busy} onClick={() => r.run(true)}>{r.busy ? t('Republishing...') : t('Republish')}</button>
                 )}
+                <button type="button" role="menuitem" className="gp-menu-item" onClick={() => { r.setMenu(false); openHostWishes({ eventId: event.id, title: event.title }); }}>{t('Wishes')}</button>
                 <button type="button" role="menuitem" className="gp-menu-item" disabled={r.busy} onClick={r.toggleInvites}>
                   {wishInvitesStatus(r.invites)} <span className="gp-menu-accent">{r.invites ? t('Turn off') : t('Turn on')}</span>
                 </button>

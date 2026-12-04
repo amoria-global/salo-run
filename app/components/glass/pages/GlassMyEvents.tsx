@@ -9,7 +9,8 @@
  * place, guests, photographer) and the actions the classic card offered, in the same conditions. Publish keeps its
  * checks (photo, photographer, pending booking); Unpublish of a live event goes straight to the explanation.
  */
-import { CalendarDays, Camera, CircleHelp, Clock, Globe, MapPin, Pause, Pencil, Play, Plus, QrCode, Radio, RotateCw, Search, Share2, Trash2, Users, Check, EyeOff, Hourglass } from 'lucide-react';
+import { CalendarDays, Camera, CircleHelp, Clock, Globe, MapPin, Pause, Pencil, Play, Plus, QrCode, Radio, RotateCw, Search, Share2, Trash2, Users, Check, EyeOff, Hourglass, MessageCircleHeart } from 'lucide-react';
+import { openHostWishes } from '@/app/components/live/hostWishesStore';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { canOwnerGoLive } from '@/lib/events/ownerGoLive';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, modeOf } from '@/app/components/hybrid/hybridUi';
@@ -58,6 +59,7 @@ function EventCard({ c, e, role }: { c: Ctl; e: Ev; role: Role }) {
   };
 
   const menu = [
+    { key: 'wishes', label: <><MessageCircleHeart size={15} aria-hidden /> {t('Wishes')}</>, onSelect: () => openHostWishes({ eventId: e.id, title: e.title }) },
     ...(e.isPublished ? [{ key: 'share', label: <><Share2 size={15} aria-hidden /> {t('Share')}</>, onSelect: () => { c.setShareEvent(e); c.setShowShareModal(true); } }] : []),
     ...(editable && role === 'event-coordinator' ? [{ key: 'geo', label: <><Globe size={15} aria-hidden /> {t('Geo pricing')}</>, onSelect: () => c.setGeoEvent(e) }] : []),
     ...(editable ? [{ key: 'edit', label: <><Pencil size={15} aria-hidden /> {t('Edit')}</>, onSelect: () => c.openEditModal(e) }] : []),

@@ -47,6 +47,7 @@ import { useCoordinatorEvents, type CoordinatorEventsController } from '@/app/co
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassCoordinatorEvents from '@/app/components/glass/pages/GlassCoordinatorEvents';
 import { guardImageInput } from '../../lib/imageQuality';
+import { openHostWishes } from '@/app/components/live/hostWishesStore';
 
 // Configure localforage for event form data 
 const eventFormStorage = localforage.createInstance({
@@ -1026,6 +1027,9 @@ const MyEventsPageBody = ({ ctl }: { ctl: CoordinatorEventsController }) => {
                         {event.isPublished && <button onClick={() => { setShareEvent(event); setShowShareModal(true); }} title="Share" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
                           <ShareIcon />
                         </button>}
+                        <button onClick={() => openHostWishes({ eventId: event.id, title: event.title })} title="Wishes" aria-label="Wishes" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
+                          <i className="bi bi-chat-heart" aria-hidden />
+                        </button>
                         {isEventEditable(event) && (
                           <>
                           <button onClick={() => setGeoEvent(event)} title="Geo pricing" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>

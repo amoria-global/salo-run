@@ -26,6 +26,7 @@ import { useHostedRow } from '../../components/useHostedRow';
 import { useUiGlass } from '../../lib/useUiGlass';
 import GlassHostedEvents from '../../components/glass/pages/GlassHostedEvents';
 import { guardImageInput } from '../../lib/imageQuality';
+import { openHostWishes } from '@/app/components/live/hostWishesStore';
 
 const todayYmd = () => {
   const d = new Date();
@@ -232,6 +233,7 @@ function HostedRow({ event, now, colors, card, onLive, onChanged, setPublished, 
                 ) : (
                   <button type="button" role="menuitem" disabled={busy} onClick={() => run(true)} style={item}>{busy ? 'Republishing...' : 'Republish'}</button>
                 )}
+                <button type="button" role="menuitem" onClick={() => { setMenu(false); openHostWishes({ eventId: event.id, title: event.title }); }} style={item}>Wishes</button>
                 <button type="button" role="menuitem" disabled={busy} onClick={toggleInvites} style={item}>{wishInvitesStatus(invites)}{' '}<span style={{ color: colors.brandAccent }}>{invites ? 'Turn off' : 'Turn on'}</span></button>
                 {error && !confirm ? <p role="alert" style={{ color: RED, margin: '4px 12px' }}>{error}</p> : null}
               </div>

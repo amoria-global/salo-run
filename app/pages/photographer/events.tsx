@@ -63,6 +63,7 @@ import { usePhotographerEvents, type PhotographerEventsController, type Assigned
 import { useUiGlass } from '../../lib/useUiGlass';
 import GlassEvents from '../../components/glass/pages/GlassEvents';
 import { guardImageInput } from '../../lib/imageQuality';
+import { openHostWishes } from '@/app/components/live/hostWishesStore';
 
 /** The classic page body (header, tabs, lists). The modals are EventsModals, shared with the Compact Glass page. */
 const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
@@ -501,6 +502,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                             </>
                           ) : (
                             <>
+                              <button type="button" onClick={() => openHostWishes({ eventId: event.id, title: event.title })} style={small}><i className="bi bi-chat-heart" aria-hidden="true" /> Wishes</button>
                               {event.isPublished && event.bookingStatus?.toUpperCase() === 'ACCEPTED' && (
                                 <button type="button" onClick={() => setQrEvent({ id: event.id, title: event.title })} style={small}><i className="bi bi-qr-code" aria-hidden="true" /> QR code</button>
                               )}
