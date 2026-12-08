@@ -11,7 +11,7 @@ export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
 
 /** The backend base the dashboard uses everywhere else (see lib/api.ts getApiUrl). */
 export function apiBase(): string {
-  return (process.env.NEXT_PUBLIC_API_URL as string) || '';
+  return ((process.env.NEXT_PUBLIC_API_URL as string) || '').replace(/\/+$/, '');
 }
 
 const text = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v : undefined);

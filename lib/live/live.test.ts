@@ -61,6 +61,18 @@ describe('wish API', () => {
     await expect(listWishes('e1', 'd', 0, 20, vi.fn().mockResolvedValue(json({ action: 0, message: 'Nope' })))).rejects.toThrow('Nope');
   });
 
+  it('never doubles the slash when the API address ends in one', async () => {
+    // The landing's production address ends in "/", and the backend answers "//api/..." with 400. Keep this app safe from the same value.
+    vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://backend.connekyt.com/');
+    try {
+      const f = vi.fn().mockResolvedValue(json({ action: 1, data: { items: [], page: 0, totalPages: 0, total: 0 } }));
+      await listWishes('e1', 'dev-1', 0, 20, f);
+      expect(f.mock.calls[0][0]).toBe('https://backend.connekyt.com/api/remote/public/events/e1/wishes?page=0&size=20&deviceFingerprint=dev-1');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('sends visibility with a text wish and refuses with the shared wording', async () => {
     const f = vi.fn().mockResolvedValue(json({ action: 1 }));
     await sendTextWish('e1', { name: 'A', message: 'Hi', visibility: 'public', fingerprint: 'd' }, f);
