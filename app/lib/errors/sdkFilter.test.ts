@@ -17,12 +17,29 @@ describe('scrubSdkEvent: noise', () => {
     ['a browser extension', event({}, 'x is not a function', 'chrome-extension://abcdef/content.js')],
     ['a cross-origin script error', event({}, 'Script error.', '')],
     ['a dropped connection', event({}, 'Failed to fetch', 'https://connekyt.com/_next/static/chunks/app.js')],
+    ['a headless crawler runtime frame', event({}, "Cannot read properties of null (reading 'replace')", 'ext:core/01_core.js')],
+    ['a killed timer', event({}, 'callback `timer callback` was terminated', 'https://connekyt.com/_next/static/chunks/app.js')],
+    ['a missing manifest while a deploy swaps the build', event({}, 'Invariant: The client reference manifest for route "/x" does not exist. This is a bug in Next.js.', '/var/www/x.js')],
   ])('drops %s', (_n, e) => {
     expect(scrubSdkEvent(e)).toBeNull();
   });
 
   it('keeps a real error from our bundle', () => {
     expect(scrubSdkEvent(event({}, "Cannot read properties of undefined (reading 'id')"))).not.toBeNull();
+  });
+});
+
+describe('scrubSdkEvent: scanner probes', () => {
+  const probe = (over: Partial<ErrorEvent> = {}) =>
+    event({ request: { method: 'POST', url: 'https://dashboard.connekyt.com/' }, contexts: { nextjs: { route_type: 'action' } }, ...over }, 'useTheme must be used within a ThemeProvider');
+
+  it('drops a Server Action POST to a page that fails to render', () => {
+    expect(scrubSdkEvent(probe())).toBeNull();
+  });
+
+  it('keeps the same error on an ordinary page request, which would be a real bug', () => {
+    expect(scrubSdkEvent(probe({ request: { method: 'GET', url: 'https://dashboard.connekyt.com/' } }))).not.toBeNull();
+    expect(scrubSdkEvent(probe({ contexts: { nextjs: { route_type: 'render' } } }))).not.toBeNull();
   });
 });
 
