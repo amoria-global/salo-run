@@ -10,6 +10,7 @@ import { MatchingProfilePrompt } from '@/app/components/hybrid/MatchingProfile';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import { useWorkspace } from '@/app/providers/WorkspaceProvider';
 import WorkspaceBanner from '@/app/components/workspace/WorkspaceBanner';
+import UsernamePrompt from '@/app/components/UsernamePrompt';
 
 /**
  * Photographer-area layout. Wraps every /user/photographer/** route.
@@ -99,6 +100,7 @@ export default function PhotographerLayout({ children }: { children: React.React
     <RouteGuard>
       <GlassShell>
         <WorkspaceBanner />
+        <UsernamePrompt />
         {children}
       </GlassShell>
       {askMatching && !glass && <MatchingProfilePrompt />}

@@ -166,7 +166,7 @@ function ProfileCard({ c }: { c: Ctl }) {
         </span>
       </div>
       <div className="gpf-who">
-        <h2 className="g-display gpf-name g-ellipsis">{c.basicInfo.fullName || t('Your name')}</h2>
+        <h2 className="g-display gpf-name g-ellipsis">{c.basicInfo.username || c.basicInfo.fullName || t('Your name')}</h2>
         {u?.kycStatus === 'APPROVED' && <span><Chip tone="success"><ShieldCheck size={12} aria-hidden /> {t('KYC verified')}</Chip></span>}
         <p className="gpf-role">{t(c.basicInfo.specialty)}{c.basicInfo.address ? ` · ${c.basicInfo.address}` : ''}</p>
       </div>
@@ -217,9 +217,13 @@ function OverviewTab({ c, resetKey }: { c: Ctl; resetKey: number }) {
       <section className="gpf-section" id="profile-basic-info-section">
         <h3 className="gpf-h">{t('Basic information')}</h3>
         <div className="gpf-grid">
-          <Field label="Preferred name *" htmlFor="gpf-name" help="Your working name as clients know it. Real legal names are not required." error={c.validationErrors.fullName}>
+          <Field label="Username *" htmlFor="gpf-username" help="The name clients see on your card, in search, chats and bookings. Your real name stays on your profile page only." error={c.validationErrors.username}>
+            <input id="gpf-username" className={`gpf-input${c.validationErrors.username ? ' is-error' : ''}`} value={c.basicInfo.username || ''} disabled={off} maxLength={40}
+              onChange={(e) => c.handleUsernameChange(e.target.value)} placeholder={t('e.g. Lume Creatives')} aria-invalid={!!c.validationErrors.username} autoComplete="nickname" />
+          </Field>
+          <Field label="Full name *" htmlFor="gpf-name" help="Your real name. It shows under your username on your profile page and is never used on cards." error={c.validationErrors.fullName}>
             <input id="gpf-name" className={`gpf-input${c.validationErrors.fullName ? ' is-error' : ''}`} value={c.basicInfo.fullName} disabled={off}
-              onChange={(e) => c.handleFullNameChange(e.target.value)} placeholder={t('e.g. Joe Photocuts')} aria-invalid={!!c.validationErrors.fullName} />
+              onChange={(e) => c.handleFullNameChange(e.target.value)} placeholder={t('e.g. Joe Mugisha')} aria-invalid={!!c.validationErrors.fullName} />
           </Field>
           <Field label="Email" htmlFor="gpf-email" help="Your sign-in email cannot be changed here.">
             <input id="gpf-email" className="gpf-input" type="email" value={c.basicInfo.email} disabled readOnly />

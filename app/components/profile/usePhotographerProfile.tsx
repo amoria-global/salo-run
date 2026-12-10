@@ -14,6 +14,7 @@ import { useDashboardAuth, dashboardAuthFetch } from "@/app/providers/AuthProvid
 import { usePermissions } from "@/app/lib/usePermissions";
 import { getApiUrl, normalizeImageUrl, autoCapitalize, capitalizeWords } from "@/lib/api";
 import { getPlatformConfig } from "@/lib/platformConfig";
+import { usernameProblem } from "@/lib/publicName";
 import { normalizeExperienceDraft, normalizeOverviewDraft, normalizePortfolioDraft } from "@/lib/profileDraft";
 import { nowMs } from "../../lib/clock";
 
@@ -39,6 +40,7 @@ export interface DayAvailability {
 export interface ProfileFormData {
   basicInfo: {
     fullName: string;
+    username?: string;
     email: string;
     phoneCode: string;
     phoneNumber: string;
@@ -321,6 +323,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   // Basic Information State - initialized empty, loaded from user context
   const [basicInfo, setBasicInfo] = useState({
     fullName: '',
+    username: '',
     email: '',
     phoneCode: '+250',
     phoneNumber: '',
@@ -713,6 +716,15 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
       showToast('error', 'Please enter a valid phone number');
       return;
     }
+    const typedUsername = (basicInfo.username || '').trim();
+    if (typedUsername) {
+      const usernameIssue = usernameProblem(typedUsername);
+      if (usernameIssue) {
+        setValidationErrors(prev => ({ ...prev, username: usernameIssue }));
+        showToast('error', usernameIssue);
+        return;
+      }
+    }
     setIsSavingAll(true);
     try {
       const [firstName, ...rest] = capitalizeWords(basicInfo.fullName.trim()).split(' ');
@@ -723,6 +735,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
         // International digits without '+' (e.g. "250788123456") — the
         // canonical wire format per the backend phone-format audit.
         phone: phoneValue?.digits || undefined,
+        preferredUsername: typedUsername || undefined,
         about: autoCapitalize(overviewData.about),
         address: capitalizeWords(basicInfo.address),
         specialtyIds: overviewData.specialties,
@@ -743,7 +756,9 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
           setShowApprovalModal(true);
         }
       } else {
-        showToast('error', 'Failed to save profile');
+        const reason = lastSaveError.current;
+        if (reason && /username/i.test(reason)) setValidationErrors(prev => ({ ...prev, username: reason }));
+        showToast('error', reason || 'Failed to save profile');
       }
     } catch {
       showToast('error', 'Failed to save profile');
@@ -788,12 +803,12 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   };
 
   const handleUsernameChange = (value: string) => {
-    // Allow only alphanumeric characters and underscores
-    if (value === '' || /^[a-zA-Z0-9_]*$/.test(value)) {
+    // Typing is free; the rules are checked on save (and by the backend, which also refuses a taken one).
+    if (value.length <= 40) {
       setBasicInfo(prev => ({ ...prev, username: value }));
       setValidationErrors(prev => ({ ...prev, username: '' }));
     } else {
-      setValidationErrors(prev => ({ ...prev, username: 'Only letters, numbers and underscores allowed' }));
+      setValidationErrors(prev => ({ ...prev, username: 'Your username can be at most 40 characters.' }));
     }
   };
 
@@ -965,6 +980,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
       setBasicInfo(prev => ({
         ...prev,
         fullName: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
+        username: user.preferredUsername || prev.username || '',
         email: user.email || '',
         phoneCode: detectedCode,
         phoneNumber: phone,
@@ -1533,10 +1549,12 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   };
 
   // Save important details to API
+  const lastSaveError = useRef<string | null>(null);
   const saveImportantDetailsToAPI = async (data: {
     firstName?: string;
     lastName?: string;
     phone?: string;
+    preferredUsername?: string;
     about?: string;
     address?: string;
     specialtyIds?: string[];
@@ -1551,7 +1569,12 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (!response.ok) return false;
+      lastSaveError.current = null;
+      if (!response.ok) {
+        // The backend says exactly what to fix ("That username is already taken."), so show that.
+        try { lastSaveError.current = (await response.clone().json())?.message || null; } catch { /* not JSON */ }
+        return false;
+      }
       const isPending = await checkPendingResponse(response);
       if (isPending) {
         showToast('success', 'Some changes submitted for admin approval');
@@ -1571,6 +1594,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     firstName?: string;
     lastName?: string;
     phone?: string;
+    preferredUsername?: string;
     about?: string;
     address?: string;
     specialtyIds?: string[];

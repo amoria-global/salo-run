@@ -109,6 +109,11 @@ export interface DashboardUser {
   address?: string;
   about?: string;
   professionalPhilosophy?: string;
+  /** The username other people see. Photographers choose it; empty until they do. */
+  preferredUsername?: string;
+  displayName?: string;
+  /** True for a photographer who has not chosen a username yet: the dashboard prompts for it. */
+  needsUsername?: boolean;
   specialties?: string[];
   // Language codes the photographer speaks (EN, FR, RW, SWA, SPA, CHI).
   // Required by /update-important-details going forward; legacy rows
@@ -339,6 +344,9 @@ function mapProfileData(data: any): DashboardUser {
     address: data.address || undefined,
     about: data.about || undefined,
     professionalPhilosophy: data.professionalPhilosophy || undefined,
+    preferredUsername: data.preferredUsername || undefined,
+    displayName: data.displayName || undefined,
+    needsUsername: data.needsUsername === true,
     specialties: data.specialties || [],
     // Map the photographer's spoken-language codes through to the
     // React user object. Without this entry mapProfileData silently
