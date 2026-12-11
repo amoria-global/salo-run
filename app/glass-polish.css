@@ -188,3 +188,10 @@ html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(
   html.ui-glass .g-page-host *, html.ui-glass .g-menu, html.ui-glass .gp-menu, html.ui-glass .g-palette, html.ui-glass .ck-modal-card,
   html.ui-glass [role="dialog"][aria-modal="true"] > div:first-child { animation: none !important; }
 }
+
+/* the profile's identity card stays in view while the long form scrolls beside it */
+@media (min-width: 900px) { html.ui-glass .gpf-layout > :first-child { position: sticky; top: 8px; } }
+
+/* A dialog drawn inside the page lives in the content layer, which is fixed and so is its own stacking context: without help the top
+   bar and the sidebar paint over it. While such a dialog is open the whole layer rises above them, so the dimmed backdrop covers the screen. */
+html.ui-glass .g-content:has(:is([role="dialog"][aria-modal="true"], .ck-modal-shell, [style*="position: fixed"])) { z-index: 100; }

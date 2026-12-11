@@ -11,6 +11,9 @@ export default function GlassMotion() {
   const pathname = usePathname();
   const search = useSearchParams()?.toString() || '';
 
+  // The shell stays mounted between pages, so the page area would keep its old scroll position: every page opens at its top.
+  useEffect(() => { document.getElementById('g-main')?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }); }, [pathname]);
+
   // Place the pill behind the current menu item, in every menu on screen (sidebar and phone drawer).
   useEffect(() => {
     const place = () => {
