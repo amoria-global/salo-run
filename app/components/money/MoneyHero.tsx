@@ -54,7 +54,7 @@ export default function MoneyHero({ stats }: MoneyHeroProps) {
           {stats.hero.label}
         </span>
 
-        <span style={{
+        <span className="g-num" style={{
           fontSize: 'clamp(2.4rem, 5vw, 3.2rem)',
           fontWeight: 800,
           letterSpacing: '-0.025em',

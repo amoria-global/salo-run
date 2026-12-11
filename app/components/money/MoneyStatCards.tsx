@@ -58,7 +58,7 @@ export default function MoneyStatCards({ cards }: MoneyStatCardsProps) {
                 minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
               }}>{card.label}</div>
             </div>
-            <div style={{
+            <div className="g-num" style={{
               fontSize: '1.2rem', fontWeight: 800, letterSpacing: '-0.02em',
               color: p.text, lineHeight: 1.1,
             }}>{formatPrice(card.value)}</div>
