@@ -271,3 +271,9 @@ html.ui-glass .g-drawer .g-nav-bottom { margin-top: auto; }
 @keyframes gm-sheen { to { background-position: -200% 0; } }
 html.ui-glass .gh-name { background-image: linear-gradient(90deg, #5b8cff, #ee0e8f, #5b8cff); background-size: 200% 100%; animation: gm-sheen 7s linear infinite; }
 @media (prefers-reduced-motion: reduce) { html.ui-glass .gh-name { animation: none; } }
+
+/* the sidebar list scrolls on a short screen: a thin scrollbar and a fade at the foot say so (the list keeps room under the fade) */
+@media (min-width: 768px) {
+  html.ui-glass .g-sidebar .g-nav { scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; padding-bottom: 28px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+}
