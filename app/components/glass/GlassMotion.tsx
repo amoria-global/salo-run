@@ -183,7 +183,17 @@ export default function GlassMotion() {
       raf = requestAnimationFrame(() => {
         raf = 0;
         if (!card.hasAttribute('data-gm-glow') && !card.hasAttribute('data-gm-no')) {
-          const ok = getComputedStyle(card).position !== 'static' && getComputedStyle(card, '::after').content === 'none';
+          let ok = getComputedStyle(card, '::after').content === 'none';
+          if (ok && getComputedStyle(card).position === 'static') {
+            // the light is a layer inside the card, so the card must be a positioning box; skip cards whose content is positioned itself
+            const kids = card.querySelectorAll('*');
+            let positioned = false;
+            for (let i = 0; i < kids.length && i < 300 && !positioned; i++) {
+              const p = getComputedStyle(kids[i]).position;
+              positioned = p === 'absolute' || p === 'fixed';
+            }
+            if (positioned) ok = false; else card.style.position = 'relative';
+          }
           card.setAttribute(ok ? 'data-gm-glow' : 'data-gm-no', '1');
         }
         const r = card.getBoundingClientRect();
