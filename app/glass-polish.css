@@ -371,7 +371,8 @@ html.ui-glass .gh-wallet > * { position: relative; }
 html.ui-glass .gh-wallet-amount { margin-top: auto; font-size: 2.4rem; }
 html.ui-glass .gh-wallet-meta { margin-bottom: auto; }
 html.ui-glass .gpf-completion { flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 20px; }
-html.ui-glass .gpf-completion > * { align-items: flex-start; }
+html.ui-glass .gpf-completion .gc-two { align-items: flex-start; text-align: left; }
+html.ui-glass .gpf-completion .gpf-ring { align-items: center; justify-content: center; }
 
 /* ── Top bar, as the staff bar: theme toggle and currency chip a tap away ─────────────────────────────────────────── */
 html.ui-glass .gm-currencies { min-width: 180px; max-height: min(60vh, 420px); overflow-y: auto; right: 0; z-index: 90; background: var(--g-elevated); }
