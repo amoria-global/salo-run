@@ -279,3 +279,96 @@ html.ui-glass .gh-name { background-image: linear-gradient(90deg, #5b8cff, #ee0e
   html.ui-glass .g-sidebar .g-nav { scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; padding-bottom: 28px;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 }
+
+/* the greeting: each new variant rises in softly (the plain greeting is what the server renders and what a screen reader reads) */
+@keyframes gm-greet { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+html.ui-glass .gh-swap { display: inline-block; animation: gm-greet .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { html.ui-glass .gh-swap { animation: none; } }
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   Stat cards: the staff dashboards' gradient tiles. White text on teal, blue, sky and magenta in turn, a glossy edge, a
+   frosted icon tile, and no empty space inside (they were 130px tall with half of it unused).
+   ══════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+html.ui-glass {
+  --gg-teal: linear-gradient(135deg, #0b7f8c 0%, #0b5a9c 55%, #0a3d86 100%);
+  --gg-blue: linear-gradient(135deg, #2563d6 0%, #1a3f9e 55%, #12286f 100%);
+  --gg-sky: linear-gradient(135deg, #0f76c4 0%, #1255b0 55%, #0b3a8c 100%);
+  --gg-magenta: linear-gradient(135deg, #a31483 0%, #6a1f9e 55%, #2b1c80 100%);
+  --gg-green: linear-gradient(135deg, #0b7d56 0%, #0a6670 55%, #0a3f75 100%);
+  --gg-amber: linear-gradient(135deg, #9a6212 0%, #86441f 55%, #4d2a5a 100%);
+  --gg-red: linear-gradient(135deg, #b3174d 0%, #7a1a7e 55%, #35208c 100%);
+  --gg-slate: linear-gradient(135deg, #4a5d7c 0%, #2f4064 55%, #1b2a4a 100%);
+}
+html.ui-glass :is(.gh-kpi, .gc-sum, .gr-stat, .ck-statcard) {
+  position: relative; overflow: hidden; color: #fff; border: 1px solid rgb(255 255 255 / .2); border-radius: 18px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .14), transparent 46%), var(--gg, var(--gg-blue));
+  box-shadow: 0 12px 28px rgb(0 8 40 / .34), inset 0 1px 0 rgb(255 255 255 / .22);
+}
+html.ui-glass[data-theme="light"] :is(.gh-kpi, .gc-sum, .gr-stat, .ck-statcard) { box-shadow: 0 10px 24px rgb(30 60 140 / .26), inset 0 1px 0 rgb(255 255 255 / .26); }
+/* a soft round highlight in the corner, the way the staff tiles catch the light */
+html.ui-glass :is(.gh-kpi, .gc-sum, .gr-stat, .ck-statcard)::before {
+  content: ""; position: absolute; right: -22px; top: -26px; width: 96px; height: 96px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / .24), transparent 70%);
+}
+html.ui-glass :is(.gh-kpis, .gc-sums, .gr-stats) > :nth-child(4n+1) { --gg: var(--gg-teal); }
+html.ui-glass :is(.gh-kpis, .gc-sums, .gr-stats) > :nth-child(4n+2) { --gg: var(--gg-blue); }
+html.ui-glass :is(.gh-kpis, .gc-sums, .gr-stats) > :nth-child(4n+3) { --gg: var(--gg-sky); }
+html.ui-glass :is(.gh-kpis, .gc-sums, .gr-stats) > :nth-child(4n+4) { --gg: var(--gg-magenta); }
+html.ui-glass .ck-statcard[data-tone="green"] { --gg: var(--gg-green); }
+html.ui-glass .ck-statcard[data-tone="amber"] { --gg: var(--gg-amber); }
+html.ui-glass .ck-statcard[data-tone="blue"] { --gg: var(--gg-blue); }
+html.ui-glass .ck-statcard[data-tone="red"] { --gg: var(--gg-red); }
+html.ui-glass .ck-statcard[data-tone="purple"] { --gg: var(--gg-magenta); }
+html.ui-glass .ck-statcard[data-tone="neutral"] { --gg: var(--gg-slate); }
+@media (hover: hover) and (pointer: fine) {
+  html.ui-glass .g-page-host :is(.gh-kpi, .gc-sum, .gr-stat, .ck-statcard):hover {
+    transform: translateY(-2px); box-shadow: 0 16px 34px rgb(0 8 40 / .44), inset 0 1px 0 rgb(255 255 255 / .3);
+  }
+}
+
+/* Home cards: icon tile on the left, label, figure and change beside it */
+html.ui-glass .gh-kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; align-content: center; min-height: 0; padding: 12px 14px; }
+html.ui-glass .gh-kpi-head { display: contents; }
+html.ui-glass .gh-kpi-head > span:first-child { grid-column: 2; grid-row: 1; color: rgb(255 255 255 / .95); font-size: .9rem; font-weight: 700; min-width: 0; }
+html.ui-glass .gh-kpi .gh-kpi-icon { grid-column: 1; grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / .16); color: #fff;
+  border: 1px solid rgb(255 255 255 / .28); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+html.ui-glass .gh-kpi .gh-kpi-icon svg { width: 22px; height: 22px; }
+html.ui-glass .gh-kpi-value { grid-column: 2; grid-row: 2; min-height: 0; font-size: 1.55rem; color: #fff; }
+html.ui-glass .gh-kpi-value * { color: #fff; }
+html.ui-glass .gh-kpi-value .gh-of { color: rgb(255 255 255 / .8); }
+html.ui-glass .gh-kpi-foot { grid-column: 2; grid-row: 3; min-height: 0; margin-top: 0; flex-wrap: wrap; justify-content: flex-start; }
+html.ui-glass .gh-kpi .gh-goal { grid-column: 1 / -1; margin-top: 6px; background: rgb(255 255 255 / .2); }
+html.ui-glass .gh-kpi .gh-goal span { background: #fff; }
+html.ui-glass .gh-kpi :is(.gh-chip, .gh-chip-up, .gh-chip-down, .gh-chip-flat) { background: rgb(255 255 255 / .2); color: #fff; }
+html.ui-glass .gh-kpi .gh-vs { color: rgb(255 255 255 / .82); }
+html.ui-glass .gh-kpi svg path:not([fill]), html.ui-glass .gh-kpi svg path[fill="none"] { stroke: rgb(255 255 255 / .9); }
+html.ui-glass .gh-kpi .g-skeleton { background: rgb(255 255 255 / .2); }
+
+/* Clients, Events, Payments, Gallery summaries and Milestones stats */
+html.ui-glass .gc-sum { padding: 12px 16px; gap: 2px; }
+html.ui-glass .gc-sum-label { color: rgb(255 255 255 / .95); font-weight: 700; }
+html.ui-glass .gc-sum-value { color: #fff; font-size: 1.55rem; }
+html.ui-glass .gc-sum-sub { color: rgb(255 255 255 / .86); }
+html.ui-glass .gr-stat { padding: 12px 14px; }
+html.ui-glass .gr-stat small { color: rgb(255 255 255 / .92); font-weight: 600; }
+html.ui-glass .gr-stat :is(b, strong, .g-num) { color: #fff; }
+
+/* Wallet figures (inline-styled cards, so the overrides are marked important) */
+html.ui-glass .ck-statcard { padding: 12px 14px !important; border-top: 1px solid rgb(255 255 255 / .2) !important; }
+html.ui-glass .ck-statcard > div:first-child { margin-bottom: 6px !important; }
+html.ui-glass .ck-statcard > div:first-child > div:first-child { width: 34px !important; height: 34px !important; border-radius: 11px !important;
+  background: rgb(255 255 255 / .16) !important; border: 1px solid rgb(255 255 255 / .28); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+html.ui-glass .ck-statcard i { color: #fff !important; font-size: 15px !important; }
+html.ui-glass .ck-statcard > div:first-child > div:last-child { color: rgb(255 255 255 / .95) !important; }
+html.ui-glass .ck-statcard .g-num { color: #fff !important; }
+
+/* ── Cards that left space unused ───────────────────────────────────────────────────────────────────────────────── */
+html.ui-glass .gh-grid > :last-child { align-self: start; }
+html.ui-glass .gh-wallet { position: relative; overflow: hidden; }
+html.ui-glass .gh-wallet::before { content: ""; position: absolute; right: -40px; top: -50px; width: 190px; height: 190px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / .2), transparent 68%); }
+html.ui-glass .gh-wallet > * { position: relative; }
+html.ui-glass .gh-wallet-amount { margin-top: auto; font-size: 2.4rem; }
+html.ui-glass .gh-wallet-meta { margin-bottom: auto; }
+html.ui-glass .gpf-completion { flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 20px; }
+html.ui-glass .gpf-completion > * { align-items: flex-start; }

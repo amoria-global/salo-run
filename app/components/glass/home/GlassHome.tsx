@@ -6,6 +6,7 @@
  * switch driving the four cards and the chart, Upcoming and Recent activity. Each section has its own skeleton,
  * empty and error state; nothing shifts when data arrives.
  */
+import Greeting from './Greeting';
 import { useEffect, useMemo, useState } from 'react';
 import { useHostGuess } from './useHostGuess';
 import { MatchingProfileHomeCard } from '@/app/components/hybrid/MatchingProfile';
@@ -29,7 +30,7 @@ const WithdrawModal = dynamic(() => import('@/app/components/WithdrawModal'), { 
 import { SELL_PHOTOS_QUERY } from '@/lib/albums/sellPhotos';
 import { Money } from '../Money';
 import {
-  activityRows, greetingKey, periodQuery, progress, trendChip, upcoming,
+  activityRows, periodQuery, progress, trendChip, upcoming,
   type Chip, type Period, type RawActivity, type RawEvent, type Range, type Trend,
 } from './homeData';
 import { useResource, type Analytics, type PerfPoint, type Wallet } from './useHomeData';
@@ -99,7 +100,6 @@ export default function GlassHome() {
   // The wallet card is the viewer's own money: shown for their own business, not inside someone else's workspace.
   const showWallet = !moneyHidden && !isShared;
   const firstName = user?.firstName || '';
-  const greet = t(greetingKey(new Date().getHours()));
   const target = goals.active;
 
   return (
@@ -110,7 +110,7 @@ export default function GlassHome() {
           <div className="gh-hero-text">
             <div className="gh-eyebrow">{t('Photographer dashboard')}</div>
             <h1 id="gh-greeting" className="g-display gh-h1">
-              {greet}{firstName ? ', ' : ''}<span className="gh-name">{firstName}</span>
+              <Greeting name={firstName} />
             </h1>
             <p className="gh-sub">
               {thisMonth == null ? ' ' : liveNow > 0

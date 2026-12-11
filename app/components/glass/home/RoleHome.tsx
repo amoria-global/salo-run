@@ -7,6 +7,7 @@
  * Withdraw modal, one period switch for the cards and the chart, Upcoming, and Recent activity. Each section has its
  * own skeleton, empty and error state.
  */
+import Greeting from './Greeting';
 import { useMemo, useState } from 'react';
 import { useHostGuess } from './useHostGuess';
 import dynamic from 'next/dynamic';
@@ -21,7 +22,7 @@ import { useHostEntry } from '@/app/components/useHostEntry';
 // Loaded only when Withdraw is opened.
 const WithdrawModal = dynamic(() => import('@/app/components/WithdrawModal'), { ssr: false });
 import { Money } from '../Money';
-import { greetingKey, trendChip, upcoming, type Chip, type Period, type RawEvent, type Trend } from './homeData';
+import { trendChip, upcoming, type Chip, type Period, type RawEvent, type Trend } from './homeData';
 import { Empty, Kpi, ListSkeleton, SectionError, StatusChip } from './HomeParts';
 import { useResource, type PerfPoint, type Wallet } from './useHomeData';
 
@@ -126,7 +127,7 @@ export default function RoleHome({ role }: { role: RoleKey }) {
           <div className="gh-hero-text">
             <div className="gh-eyebrow">{t(cfg.eyebrow)}</div>
             <h1 id="gh-greeting" className="g-display gh-h1">
-              {t(greetingKey(new Date().getHours()))}{firstName ? ', ' : ''}<span className="gh-name">{firstName}</span>
+              <Greeting name={firstName} />
             </h1>
             <p className="gh-sub">{events.status === 'ready' ? `${t('Upcoming')}: ${next.length}` : ' '}</p>
             <div className="gh-actions">

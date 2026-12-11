@@ -40,7 +40,7 @@ export default function MoneyStatCards({ cards }: MoneyStatCardsProps) {
       {visible.map((card) => {
         const p = PALETTE[card.color] ?? PALETTE.neutral;
         return (
-          <div key={card.label} className="ck-card ck-card-hover"
+          <div key={card.label} className="ck-card ck-card-hover ck-statcard" data-tone={card.color}
             style={{ padding: 16, borderTop: `3px solid ${p.bar}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
               <div style={{

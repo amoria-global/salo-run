@@ -45,7 +45,7 @@ export function Kpi({ icon, tone, label, value, chip, goal, spark, loading }: {
 export function Spark({ values }: { values: number[] }) {
   const max = Math.max(...values, 1), w = 72, h = 24;
   const d = values.map((v, i) => `${i ? 'L' : 'M'}${((i * w) / Math.max(1, values.length - 1)).toFixed(1)},${(h - (v / max) * h).toFixed(1)}`).join(' ');
-  return <svg width={w} height={h} aria-hidden><path d={d} fill="none" stroke="var(--g-primary-light)" strokeWidth="2" strokeLinejoin="round" /></svg>;
+  return <svg width={w} height={h} aria-hidden><path className="gm-draw" pathLength={1} d={d} fill="none" stroke="var(--g-primary-light)" strokeWidth="2" strokeLinejoin="round" /></svg>;
 }
 
 export function StatusChip({ tone, label }: { tone: string; label: string }) {
