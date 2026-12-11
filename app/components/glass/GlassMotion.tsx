@@ -108,13 +108,9 @@ export default function GlassMotion() {
   // Numbers count up the first time they appear, and a soft light follows the pointer across cards.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const seen = new WeakSet<Element>();
-    const countUp = (el: Element) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      if (el.closest('[role="status"], [aria-live], .g-menu, .g-palette')) return;
-      const node = el.childNodes.length === 1 && el.firstChild?.nodeType === 3 ? (el.firstChild as Text) : null;
-      if (!node) return;
+    // The text this script last wrote into a number, per text node: a change to anything else is the page's own update.
+    const mine = new WeakMap<Text, string>();
+    const animate = (node: Text) => {
       const original = node.data;
       const m = /^(\D*?)(\d[\d,]*)(\.(\d+))?(\D*)$/.exec(original.trim());
       if (!m) return;
@@ -127,17 +123,29 @@ export default function GlassMotion() {
         return m[1] + (grouped ? Number(i).toLocaleString('en-US') : i) + (f ? '.' + f : '') + m[5];
       };
       const t0 = performance.now();
-      let last = '';
       const step = (now: number) => {
-        // somebody else (the page) changed the text: stop and leave it alone
-        if (last && node.data !== last) return;
+        // the page changed the text meanwhile: stop and leave it alone
+        const wrote = mine.get(node);
+        if (wrote !== undefined && node.data !== wrote) return;
         const p = Math.min(1, (now - t0) / 850);
         const v = target * (1 - Math.pow(1 - p, 3));
-        last = p >= 1 ? original : show(v);
-        node.data = last;
+        const next = p >= 1 ? original : show(v);
+        mine.set(node, next);
+        node.data = next;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
+    };
+    const numberNode = (el: Element) => {
+      if (el.closest('[role="status"], [aria-live], .g-menu, .g-palette')) return null;
+      return el.childNodes.length === 1 && el.firstChild?.nodeType === 3 ? (el.firstChild as Text) : null;
+    };
+    const seen = new WeakSet<Element>();
+    const countUp = (el: Element) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const node = numberNode(el);
+      if (node) animate(node);
     };
     const scan = (root: ParentNode) => {
       if ((root as Element).matches?.('.g-num')) countUp(root as Element);
@@ -146,9 +154,19 @@ export default function GlassMotion() {
     const host = document.getElementById('g-main');
     scan(host ?? document);
     const mo = new MutationObserver((muts) => {
-      for (const mu of muts) mu.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n as Element); });
+      for (const mu of muts) {
+        if (mu.type === 'characterData') {
+          // a number whose text the page rewrote (the balance after it loads, a new period): count to the new value
+          const node = mu.target as Text;
+          const el = node.parentElement;
+          if (!el?.matches('.g-num') || mine.get(node) === node.data) continue;
+          if (numberNode(el)) animate(node);
+        } else {
+          mu.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n as Element); });
+        }
+      }
     });
-    mo.observe(host ?? document.body, { childList: true, subtree: true });
+    mo.observe(host ?? document.body, { childList: true, subtree: true, characterData: true });
 
     let raf = 0;
     const glow = (e: PointerEvent) => {
