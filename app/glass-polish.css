@@ -32,7 +32,13 @@ html.ui-glass .g-page-host :is(b, strong, th, label) { font-weight: 700; }
 /* ── 2. Layout: the host scrolls, the page keeps the height of its content ─────────────────────────────────────────── */
 html.ui-glass .g-page-host > :last-child { flex: 1 0 auto !important; }
 html.ui-glass .g-page-host { scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
-html.ui-glass .g-page-host > .g-page { padding-bottom: 32px; }
+/* the wallet, payments, streams, photographers and detail pages have no side padding of their own: give them the same frame the other pages have */
+html.ui-glass .g-page-host > .g-page { width: 100%; max-width: 1180px; margin-inline: auto; box-sizing: border-box; padding: 20px 24px 32px; min-width: 0; }
+html.ui-glass .g-page-host > .g-page.gcp-page { padding-bottom: 72px; }
+@media (max-width: 767.98px) {
+  html.ui-glass .g-page-host > .g-page { padding: 12px 12px 24px; gap: 12px; }
+  html.ui-glass .g-page-host > .g-page.gcp-page { padding-bottom: 72px; }
+}
 /* a grid page never squeezes a card below its content */
 html.ui-glass .g-page { align-content: start; }
 html.ui-glass .g-page > * { min-height: min-content; }
@@ -240,3 +246,7 @@ html.ui-glass .gh-goal span, html.ui-glass .gpd-bar > span, html.ui-glass .ged-b
 }
 
 @media (prefers-reduced-motion: reduce) { html.ui-glass .gm-draw, html.ui-glass .gm-area, html.ui-glass .gh-goal span { animation: none; } html.ui-glass .gm-draw { stroke-dasharray: none; } }
+
+/* Milestones: same frame as the other pages (its cards touched both screen edges) */
+html.ui-glass .g-page-host > .gr-page { width: 100%; box-sizing: border-box; padding: 20px 24px 32px; }
+@media (max-width: 767.98px) { html.ui-glass .g-page-host > .gr-page { padding: 12px 12px 24px; } }
