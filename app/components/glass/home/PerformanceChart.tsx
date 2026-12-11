@@ -87,9 +87,9 @@ export default function PerformanceChart({ points, moneyHidden, moneyLabel = 'Ea
           </g>
         ))}
         {!moneyHidden && <text x={8} y={PAD.t - 4} fontSize="10" fill="var(--g-text-muted)">{code}</text>}
-        {!moneyHidden && <path d={area} fill="url(#g-earn)" />}
-        {!moneyHidden && <path d={earnPath} fill="none" stroke="var(--g-primary-light)" strokeWidth="2.5" strokeLinejoin="round" />}
-        <path d={line(book.map(yB))} fill="none" stroke="var(--g-accent)" strokeWidth="2" strokeDasharray="5 5" strokeLinejoin="round" />
+        {!moneyHidden && <path className="gm-area" d={area} fill="url(#g-earn)" />}
+        {!moneyHidden && <path className="gm-draw" pathLength={1} d={earnPath} fill="none" stroke="var(--g-primary-light)" strokeWidth="2.5" strokeLinejoin="round" />}
+        <path className="gm-area" d={line(book.map(yB))} fill="none" stroke="var(--g-accent)" strokeWidth="2" strokeDasharray="5 5" strokeLinejoin="round" />
         {points.map((p, i) => (
           <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--g-text-muted)">
             {points.length > 10 && i % Math.ceil(points.length / 8) !== 0 ? '' : p.day}

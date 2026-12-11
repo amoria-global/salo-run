@@ -72,5 +72,70 @@ export default function GlassMotion() {
     return () => { document.removeEventListener('mousedown', press); document.removeEventListener('keydown', esc); };
   }, []);
 
+  // Numbers count up the first time they appear, and a soft light follows the pointer across cards.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const seen = new WeakSet<Element>();
+    const countUp = (el: Element) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      if (el.closest('[role="status"], [aria-live], .g-menu, .g-palette')) return;
+      const node = el.childNodes.length === 1 && el.firstChild?.nodeType === 3 ? (el.firstChild as Text) : null;
+      if (!node) return;
+      const original = node.data;
+      const m = /^(\D*?)(\d[\d,]*)(\.(\d+))?(\D*)$/.exec(original.trim());
+      if (!m) return;
+      const target = Number(m[2].replace(/,/g, '') + (m[3] ?? ''));
+      if (!Number.isFinite(target) || target < 2) return;
+      const dec = m[4]?.length ?? 0;
+      const grouped = m[2].includes(',');
+      const show = (n: number) => {
+        const [i, f] = n.toFixed(dec).split('.');
+        return m[1] + (grouped ? Number(i).toLocaleString('en-US') : i) + (f ? '.' + f : '') + m[5];
+      };
+      const t0 = performance.now();
+      let last = '';
+      const step = (now: number) => {
+        // somebody else (the page) changed the text: stop and leave it alone
+        if (last && node.data !== last) return;
+        const p = Math.min(1, (now - t0) / 850);
+        const v = target * (1 - Math.pow(1 - p, 3));
+        last = p >= 1 ? original : show(v);
+        node.data = last;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const scan = (root: ParentNode) => {
+      if ((root as Element).matches?.('.g-num')) countUp(root as Element);
+      root.querySelectorAll?.('.g-num').forEach(countUp);
+    };
+    const host = document.getElementById('g-main');
+    scan(host ?? document);
+    const mo = new MutationObserver((muts) => {
+      for (const mu of muts) mu.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n as Element); });
+    });
+    mo.observe(host ?? document.body, { childList: true, subtree: true });
+
+    let raf = 0;
+    const glow = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || raf) return;
+      const card = (e.target as Element | null)?.closest<HTMLElement>('#g-main :is(.g-panel, .ck-card, .gh-kpi, .gh-tile, [class$="-card"])');
+      if (!card) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!card.hasAttribute('data-gm-glow') && !card.hasAttribute('data-gm-no')) {
+          const ok = getComputedStyle(card).position !== 'static' && getComputedStyle(card, '::after').content === 'none';
+          card.setAttribute(ok ? 'data-gm-glow' : 'data-gm-no', '1');
+        }
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    };
+    document.addEventListener('pointermove', glow, { passive: true });
+    return () => { mo.disconnect(); document.removeEventListener('pointermove', glow); if (raf) cancelAnimationFrame(raf); };
+  }, [pathname]);
+
   return null;
 }

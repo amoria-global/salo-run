@@ -11,7 +11,8 @@
  */
 
 /* ── 1. Type ───────────────────────────────────────────────────────────── */
-html.ui-glass { font-size: 15px; }
+/* Pragati Narrow is a narrow, low-x-height face: 17px gives it the reading size Inter has at 15px */
+html.ui-glass { font-size: 17px; }
 html.ui-glass body {
   --g-font-text: var(--font-pragati-narrow), 'Pragati Narrow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --g-font-display: var(--font-pragati-narrow), 'Pragati Narrow', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -211,3 +212,31 @@ html.ui-glass .g-page-host :where(button:not([class])) { min-height: 34px; min-w
 
 /* popovers are solid enough to read over the rows beneath them, and always above those rows */
 html.ui-glass :is(.gp-menu, .g-menu) { background: var(--g-elevated); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); z-index: 80; }
+
+/* ── Home: the page root is not a scroll box of its own (it trapped the mouse wheel and the touch, so Home did not scroll) ── */
+html.ui-glass .gh { height: auto; overflow: visible; overscroll-behavior: auto; }
+
+/* ── More of the staff look ───────────────────────────────────────────────────────────────────────────────────────── */
+/* chart lines draw themselves in, the area fades up */
+@keyframes gm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gm-area { from { opacity: 0; } }
+html.ui-glass .gm-draw { stroke-dasharray: 1 1; animation: gm-draw 1.2s cubic-bezier(.4, 0, .2, 1) .25s backwards; }
+html.ui-glass .gm-area { animation: gm-area .9s ease .6s backwards; }
+html.ui-glass .gh-goal span, html.ui-glass .gpd-bar > span, html.ui-glass .ged-bar i { transform-origin: left center; animation: gm-grow .8s cubic-bezier(.2, .7, .2, 1) .15s backwards; }
+@keyframes gm-grow { from { transform: scaleX(0); } }
+
+/* a soft light follows the pointer across a card (the script marks the cards that can hold it) */
+@media (hover: hover) and (pointer: fine) {
+  html.ui-glass [data-gm-glow]::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgb(91 140 255 / .16), rgb(238 14 143 / .06) 45%, transparent 70%);
+  }
+  html.ui-glass [data-gm-glow]:hover::after { opacity: 1; }
+}
+
+/* phones: text fields stay at 16px so the browser does not zoom into them */
+@media (max-width: 767.98px) {
+  html.ui-glass :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: max(1rem, 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) { html.ui-glass .gm-draw, html.ui-glass .gm-area, html.ui-glass .gh-goal span { animation: none; } html.ui-glass .gm-draw { stroke-dasharray: none; } }
