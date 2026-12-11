@@ -92,8 +92,9 @@ html.ui-glass [role="dialog"][aria-modal="true"] input[type="file"] { max-width:
   html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child {
     width: 100% !important; border-radius: 22px 22px 0 0 !important; max-height: 92dvh !important; padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
   }
-  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) { flex-direction: column-reverse; align-items: stretch; }
-  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) > button { width: 100%; justify-content: center; }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) > button { flex: 1 1 40%; justify-content: center; }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) > :is(.ck-btn-primary, .g-btn-primary, button:last-child) { order: -1; flex-basis: 100%; }
 }
 
 /* toasts and inline errors */
@@ -179,7 +180,7 @@ html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(
 /* scroll: cards ease in as they enter the screen, and the top bar lifts once the page moves */
 @supports (animation-timeline: view()) {
   @keyframes gm-reveal { from { opacity: 0; transform: translateY(26px) scale(.985); } }
-  html.ui-glass .g-page-host :is(.g-panel, .ck-card, [class$="-card"]):not(.gh-kpi):not(.gr-stat) { animation: gm-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  html.ui-glass .g-page-host > :last-child > :is(.g-panel, .ck-card, [class$="-card"]):not(.gh-kpi):not(.gr-stat) { animation: gm-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,3 +208,6 @@ html.ui-glass .gh-kpis-auto { grid-template-columns: repeat(auto-fit, minmax(min
 /* every plain button is a comfortable target (pagination, small text actions); a finger gets 40px */
 html.ui-glass .g-page-host :where(button:not([class])) { min-height: 34px; min-width: 34px; }
 @media (max-width: 767.98px) { html.ui-glass .g-page-host :where(button:not([class])) { min-height: 40px; min-width: 40px; } }
+
+/* popovers are solid enough to read over the rows beneath them, and always above those rows */
+html.ui-glass :is(.gp-menu, .g-menu) { background: var(--g-elevated); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); z-index: 80; }
