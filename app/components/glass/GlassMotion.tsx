@@ -143,9 +143,11 @@ export default function GlassMotion() {
     };
     const numberNode = (el: Element) => {
       if (el.closest('[role="status"], [aria-live], .g-menu, .g-palette')) return null;
-      // the one text node that holds digits (a currency code may sit beside it in its own element)
-      const texts = [...el.childNodes].filter((n) => n.nodeType === 3 && /[0-9]/.test((n as Text).data));
-      return texts.length === 1 ? (texts[0] as Text) : null;
+      // the one text node that holds digits, however deeply it is nested (a currency code may sit beside it in its own element)
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      for (let n = walker.nextNode(); n && texts.length < 3; n = walker.nextNode()) if (/[0-9]/.test((n as Text).data)) texts.push(n as Text);
+      return texts.length === 1 ? texts[0] : null;
     };
     const seen = new WeakSet<Element>();
     const countUp = (el: Element) => {
@@ -165,8 +167,8 @@ export default function GlassMotion() {
         if (mu.type === 'characterData') {
           // a number whose text the page rewrote (the balance after it loads, a new period): count to the new value
           const node = mu.target as Text;
-          const el = node.parentElement;
-          if (!el?.matches('.g-num') || mine.get(node) === node.data) continue;
+          const el = node.parentElement?.closest('.g-num') ?? null;
+          if (!el || mine.get(node) === node.data) continue;
           if (numberNode(el) === node) animate(node);
         } else {
           mu.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n as Element); });
