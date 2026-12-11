@@ -195,3 +195,15 @@ html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(
 /* A dialog drawn inside the page lives in the content layer, which is fixed and so is its own stacking context: without help the top
    bar and the sidebar paint over it. While such a dialog is open the whole layer rises above them, so the dimmed backdrop covers the screen. */
 html.ui-glass .g-content:has(:is([role="dialog"][aria-modal="true"], .ck-modal-shell, [style*="position: fixed"])) { z-index: 100; }
+
+/* ── Phones: nothing keeps a fixed minimum wider than the screen ─────────────────────────────────────────────────── */
+html.ui-glass :is(.gc-grid, .gev-grid, .gph-grid, .gst-grid) { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+html.ui-glass .gpf-projects { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+html.ui-glass .gh-kpis-auto { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+@media (max-width: 767.98px) {
+  html.ui-glass .ck-host-tile { max-width: none; width: 100%; }
+}
+
+/* every plain button is a comfortable target (pagination, small text actions); a finger gets 40px */
+html.ui-glass .g-page-host :where(button:not([class])) { min-height: 34px; min-width: 34px; }
+@media (max-width: 767.98px) { html.ui-glass .g-page-host :where(button:not([class])) { min-height: 40px; min-width: 40px; } }
