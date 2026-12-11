@@ -132,7 +132,7 @@ export default function GlassMotion() {
         // the page changed the text meanwhile: stop and leave it alone
         const wrote = mine.get(node);
         if (wrote !== undefined && node.data !== wrote) return;
-        const p = Math.min(1, (now - t0) / 850);
+        const p = Math.min(1, Math.max(0, (now - t0) / 850));
         const v = target * (1 - Math.pow(1 - p, 3));
         const next = p >= 1 ? original : show(v);
         mine.set(node, next);
