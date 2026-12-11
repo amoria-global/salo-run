@@ -259,3 +259,10 @@ html.ui-glass :is(.gh-eyebrow, .g-title small) { line-height: 1.5; padding-top: 
 html.ui-glass .g-drawer { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: env(safe-area-inset-bottom); }
 html.ui-glass .g-drawer .g-nav { flex: 0 0 auto; overflow: visible; }
 html.ui-glass .g-drawer .g-nav-bottom { margin-top: auto; }
+
+/* photobook tiles were a fixed 254px: on a phone they sit two to a row and fill their column */
+@media (max-width: 767.98px) {
+  html.ui-glass .pbk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html.ui-glass .pbk-card { width: 100%; min-width: 0; }
+}
+@media (max-width: 380px) { html.ui-glass .pbk-grid { grid-template-columns: minmax(0, 1fr); } }
