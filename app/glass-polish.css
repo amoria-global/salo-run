@@ -202,7 +202,9 @@ html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(
 
 /* A dialog drawn inside the page lives in the content layer, which is fixed and so is its own stacking context: without help the top
    bar and the sidebar paint over it. While such a dialog is open the whole layer rises above them, so the dimmed backdrop covers the screen. */
-html.ui-glass .g-content:has(:is([role="dialog"][aria-modal="true"], .ck-modal-shell, [style*="position: fixed"])) { z-index: 100; }
+html.ui-glass .g-content:has(:is([role="dialog"][aria-modal="true"], .ck-modal-shell, .gp-scrim, .gad-lightbox, .pbk-lightbox, [style*="position: fixed"])) { z-index: 100; }
+/* on a phone the open Inbox thread is a full-screen layer (its header and back button sat under the top bar, its composer under the tab bar) */
+@media (max-width: 1023.98px) { html.ui-glass .g-content:has(.gi-page.has-thread) { z-index: 100; } }
 
 /* ── Phones: nothing keeps a fixed minimum wider than the screen ─────────────────────────────────────────────────── */
 html.ui-glass :is(.gc-grid, .gev-grid, .gph-grid, .gst-grid) { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
@@ -250,3 +252,11 @@ html.ui-glass .gh-goal span, html.ui-glass .gpd-bar > span, html.ui-glass .ged-b
 /* Milestones: same frame as the other pages (its cards touched both screen edges) */
 html.ui-glass .g-page-host > .gr-page { width: 100%; box-sizing: border-box; padding: 20px 24px 32px; }
 @media (max-width: 767.98px) { html.ui-glass .g-page-host > .gr-page { padding: 12px 12px 24px; } }
+
+/* eyebrow labels keep their full capitals (the ellipsis box clipped the top of the first letter in Pragati) */
+html.ui-glass :is(.gh-eyebrow, .g-title small) { line-height: 1.5; padding-top: 1px; }
+
+/* the phone menu scrolls as one list (its links used to hide in a short inner box with no sign that there was more) */
+html.ui-glass .g-drawer { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: env(safe-area-inset-bottom); }
+html.ui-glass .g-drawer .g-nav { flex: 0 0 auto; overflow: visible; }
+html.ui-glass .g-drawer .g-nav-bottom { margin-top: auto; }
