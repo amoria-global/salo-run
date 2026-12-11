@@ -153,7 +153,9 @@ html.ui-glass .g-nav-ind {
   transition: transform .55s var(--gm-spring), height .35s var(--gm-spring), opacity .2s ease;
 }
 html.ui-glass .g-nav-link { z-index: 1; }
-html.ui-glass[data-nav-ind] .g-nav-link[aria-current="page"] { background: transparent; border-color: transparent; }
+html.ui-glass[data-nav-ind] .g-sidebar .g-nav-link[aria-current="page"] { background: transparent; border-color: transparent; }
+/* the phone drawer keeps the plain highlight */
+html.ui-glass .g-drawer .g-nav-ind { display: none; }
 
 /* a living backdrop: slow brand-colour light behind the glass, and a little depth as the pointer moves */
 html.ui-glass body::before {

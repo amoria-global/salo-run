@@ -33,8 +33,13 @@ export default function GlassMotion() {
       else document.documentElement.removeAttribute('data-nav-ind');
     };
     const raf = requestAnimationFrame(place);
+    // the menu gains and loses items as permissions and the workspace load, which moves every item: place the pill again each time
+    let again = 0;
+    const settle = () => { if (!again) again = requestAnimationFrame(() => { again = 0; place(); }); };
+    const mo = new MutationObserver(settle);
+    document.querySelectorAll('.g-nav').forEach((n) => mo.observe(n, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'] }));
     window.addEventListener('resize', place);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', place); document.documentElement.removeAttribute('data-nav-ind'); };
+    return () => { cancelAnimationFrame(raf); if (again) cancelAnimationFrame(again); mo.disconnect(); window.removeEventListener('resize', place); document.documentElement.removeAttribute('data-nav-ind'); };
   }, [pathname, search]);
 
   // Depth: the backdrop light follows the pointer on a mouse, never on a phone.
