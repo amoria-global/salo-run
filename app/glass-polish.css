@@ -184,11 +184,10 @@ html.ui-glass .g-page-host :is(.g-panel, .ck-card, .gh-kpi, .gh-tile, .gr-stat, 
 html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(--gm-spring), box-shadow .2s ease; }
 @media (hover: none) { html.ui-glass :is(.gh-tile, a[class$="-card"]):active { transform: scale(.985); transition: transform .12s ease; } }
 
-/* scroll: cards ease in as they enter the screen, and the top bar lifts once the page moves */
-@supports (animation-timeline: view()) {
-  @keyframes gm-reveal { from { opacity: 0; transform: translateY(26px) scale(.985); } }
-  html.ui-glass .g-page-host > :last-child > :is(.g-panel, .ck-card, [class$="-card"]):not(.gh-kpi):not(.gr-stat) { animation: gm-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
-}
+/* scroll: blocks below the fold ease in once as they enter the screen (GlassMotion adds and removes these classes, so no animation stays attached:
+   a running transform animation would become the containing block of every fixed element inside the block) */
+html.ui-glass .gm-pre { opacity: 0; transform: translateY(26px) scale(.985); }
+html.ui-glass .gm-go { transition: opacity .5s ease, transform .6s var(--gm-spring); }
 
 @media (prefers-reduced-motion: reduce) {
   html.ui-glass body::before, html.ui-glass .g-topbar::after { animation: none; translate: none; transition: none; }

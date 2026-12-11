@@ -51,6 +51,36 @@ export default function GlassMotion() {
     return () => { window.removeEventListener('pointermove', move); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
+  // Blocks that start below the fold fade up once as they scroll into view. If anything here fails the blocks simply stay visible.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const host = document.getElementById('g-main');
+    if (!host) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const el = en.target as HTMLElement;
+        io.unobserve(el);
+        el.classList.add('gm-go');
+        requestAnimationFrame(() => {
+          el.classList.remove('gm-pre');
+          window.setTimeout(() => el.classList.remove('gm-go'), 700);
+        });
+      }
+    }, { root: host, threshold: 0.05 });
+    const hb = host.getBoundingClientRect();
+    const timer = window.setTimeout(() => {
+      const root = host.lastElementChild;
+      if (!root) return;
+      root.querySelectorAll<HTMLElement>(':scope > :is(.g-panel, .ck-card, [class$="-card"])').forEach((el) => {
+        if (el.getBoundingClientRect().top < hb.bottom - 40) return;
+        el.classList.add('gm-pre');
+        io.observe(el);
+      });
+    }, 450);
+    return () => { window.clearTimeout(timer); io.disconnect(); host.querySelectorAll('.gm-pre, .gm-go').forEach((el) => el.classList.remove('gm-pre', 'gm-go')); };
+  }, [pathname]);
+
   // Dialogs built with inline styles have no backdrop or Esc handling of their own. A press on the dimmed area outside the card, or
   // Esc, presses the dialog's own Cancel or Close button, so whatever that button cleans up still runs.
   useEffect(() => {
