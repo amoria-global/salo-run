@@ -10,6 +10,7 @@ import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import { dashboardAuthFetch } from '../../providers/AuthProvider';
 import { useTheme } from '../../context/ThemeContext';
 import { HostWishInvitesRow } from '../wishes/HostWishInvitesRow';
+import { WishClipsPanel } from '../wishes/WishClipsPanel';
 import { EventHeader, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostWishes } from './index';
 import { closeHostWishes, getHostWishes, subscribeHostWishes, type HostWishesTarget } from './hostWishesStore';
 import { wishLink } from '@/lib/live/qr';
@@ -60,6 +61,7 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
         <aside className="lv-side" aria-label="Invitations">
           <HostWishInvitesRow eventId={eventId} fetcher={fetcher} />
           <InviteOthers eventId={eventId} title={title} prominent />
+          <WishClipsPanel eventId={eventId} title={title} fetcher={fetcher} />
         </aside>
       </div>
       <WishVideoDialog wish={playing} onClose={() => setPlaying(null)} />
