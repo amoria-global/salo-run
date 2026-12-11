@@ -1,0 +1,190 @@
+/*
+ * Compact Glass, polish layer. Loaded after every other glass file, scoped under html.ui-glass.
+ *
+ *  1. Type: Pragati Narrow (the landing site's font) everywhere, and a smaller scale to match the staff dashboards.
+ *  2. Layout: the page scrolls inside the shell instead of squeezing its own cards.
+ *  3. Shapes: the old global pill rule no longer overrides every glass radius.
+ *  4. Menus, dialogs and sheets that were built with inline styles.
+ *  5. Motion: the same set the staff dashboards use (springs, sliding menu pill, aurora, breathing edge, reveals).
+ *
+ * Every animation uses fill-mode "backwards" or none, so nothing keeps a stacking context once it has finished.
+ */
+
+/* ── 1. Type ───────────────────────────────────────────────────────────── */
+html.ui-glass { font-size: 15px; }
+html.ui-glass body {
+  --g-font-text: var(--font-pragati-narrow), 'Pragati Narrow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --g-font-display: var(--font-pragati-narrow), 'Pragati Narrow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--g-font-text);
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  font-synthesis: none;
+}
+html.ui-glass :is(input, select, textarea, button) { font-family: inherit; }
+html.ui-glass .g-display, html.ui-glass .g-num { letter-spacing: 0; }
+html.ui-glass .g-page-host :is(h1, h2, h3) { letter-spacing: 0; }
+html.ui-glass .g-num, html.ui-glass .g-page-host :is(.gwl-amount, .gh-kpi-value) { font-variant-numeric: tabular-nums; }
+html.ui-glass .gp-title { font-size: 1.5rem; }
+/* Pragati has only two weights: 600 and 500 would otherwise be synthesised, so they map to the real ones */
+html.ui-glass .g-page-host :is(b, strong, th, label) { font-weight: 700; }
+
+/* ── 2. Layout: the host scrolls, the page keeps the height of its content ─────────────────────────────────────────── */
+html.ui-glass .g-page-host > :last-child { flex: 1 0 auto !important; }
+html.ui-glass .g-page-host { scroll-behavior: smooth; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; }
+html.ui-glass .g-page-host > .g-page { padding-bottom: 32px; }
+/* a grid page never squeezes a card below its content */
+html.ui-glass .g-page { align-content: start; }
+html.ui-glass .g-page > * { min-height: min-content; }
+html.ui-glass .ck-card { overflow: visible; }
+html.ui-glass .gwl-card { overflow: hidden; }
+html.ui-glass .gwl-card > * { min-height: min-content; }
+
+/* ── 3. Shapes ─────────────────────────────────────────────────────────── */
+/* globals.css now leaves glass pages alone; a bare button gets a calm default, anything that sets its own radius keeps it */
+html.ui-glass :where(button, .btn, .ck-btn) { border-radius: 12px; }
+html.ui-glass :where(.ck-btn, .btn, .ck-btn-primary, .ck-btn-secondary, .ck-btn-ghost) { border-radius: 999px; }
+/* pictures that are buttons: flat, clipped by the card that holds them */
+html.ui-glass :is(.gev-cover, .gst-cover, .gph-cover, .pbk-cover, .xpl-media, .gad-thumb, .pbk-photo) { border-radius: 0; }
+html.ui-glass .gpf-project-img { border-radius: var(--g-r-md) var(--g-r-md) 0 0; }
+html.ui-glass :is(.gev-album, .gst-card, .gph-card, .pbk-card, .gpf-project) { overflow: hidden; border-radius: var(--g-r-lg); }
+html.ui-glass :where(button:has(> img:only-child)) { border-radius: var(--g-r-md); overflow: hidden; }
+/* controls that hold more than a word are never ovals */
+html.ui-glass :where(button, a):where([class*="tile"], [class*="-card"], [class*="option"]) { border-radius: var(--g-r-md); }
+
+/* ── 4. Menus, dialogs, sheets ─────────────────────────────────────────── */
+html.ui-glass .gp-menu { width: max-content; min-width: 220px; max-width: min(340px, calc(100vw - 24px)); }
+html.ui-glass .gp-menu-item, html.ui-glass .g-menu-item { white-space: nowrap; }
+html.ui-glass .gp-menu-item { justify-content: space-between; gap: 18px; }
+
+html.ui-glass [role="dialog"][aria-modal="true"] { overscroll-behavior: contain; }
+html.ui-glass .ck-modal-backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html.ui-glass .ck-modal-card {
+  background: linear-gradient(180deg, var(--g-glass-top), var(--g-glass-bottom)), var(--g-glass-solid);
+  border: 1px solid var(--g-stroke); border-radius: var(--g-r-xl); box-shadow: var(--g-shadow-3);
+  max-height: calc(100dvh - 32px);
+}
+html.ui-glass .ck-modal-header, html.ui-glass .ck-modal-footer { border-color: var(--g-stroke); }
+html.ui-glass .ck-modal-footer { background: transparent; flex-wrap: wrap; }
+html.ui-glass .ck-modal-body { overscroll-behavior: contain; }
+
+/* dialogs built with inline styles (the host-an-event form and its relatives): a glass card that scrolls inside the screen,
+   with its buttons pinned to the bottom edge so they are always reachable */
+html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: gm-fade .2s ease backwards; }
+html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child {
+  border: 1px solid var(--g-stroke); box-shadow: var(--g-shadow-3); max-height: calc(100dvh - 32px) !important;
+  overscroll-behavior: contain; scrollbar-width: thin; animation: gm-dialog .5s var(--gm-spring) backwards;
+}
+html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) {
+  position: sticky; bottom: -24px; margin: 0 -24px -24px; padding: 14px 24px; z-index: 2;
+  background: linear-gradient(180deg, transparent, var(--g-glass-solid) 28%); border-top: 1px solid var(--g-stroke);
+  justify-content: flex-end; align-items: center;
+}
+html.ui-glass [role="dialog"][aria-modal="true"] button:not([class]) {
+  min-height: 38px; padding: 0 16px; border: 1px solid var(--g-stroke); background: var(--g-tint); color: var(--g-text); font-weight: 700;
+}
+html.ui-glass [role="dialog"][aria-modal="true"] button:not([class]):hover:not(:disabled) { background: var(--g-well); }
+html.ui-glass [role="dialog"][aria-modal="true"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-radius: 12px; background: var(--g-well); min-height: 40px; font-size: 1rem;
+}
+html.ui-glass [role="dialog"][aria-modal="true"] input[type="file"] { max-width: 100%; font-size: 0.875rem; }
+@media (max-width: 640px) {
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] { align-items: flex-end !important; padding: 0 !important; place-items: end center !important; }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child {
+    width: 100% !important; border-radius: 22px 22px 0 0 !important; max-height: 92dvh !important; padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
+  }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) { flex-direction: column-reverse; align-items: stretch; }
+  html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child > div:last-child:has(> button) > button { width: 100%; justify-content: center; }
+}
+
+/* toasts and inline errors */
+html.ui-glass .gpf-toasts > * { animation: gm-pop .4s var(--gm-spring) backwards; }
+
+/* ── 5. Motion ─────────────────────────────────────────────────────────── */
+html.ui-glass { --gm-spring: cubic-bezier(.34, 1.4, .64, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  html.ui-glass { --gm-spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.077 22.5%, 1.121 26.3%, 1.149 30.4%, 1.159 34%, 1.151 38.2%, 1.131 43.3%, 1.017 63.9%, .991 72.6%, 1); }
+}
+@keyframes gm-fade { from { opacity: 0; } }
+@keyframes gm-pop { from { opacity: 0; transform: translateY(-6px) scale(.94); } }
+@keyframes gm-dialog { from { opacity: 0; transform: translateY(16px) scale(.94); } }
+@keyframes gm-sheet { from { transform: translateY(40px); opacity: 0; } }
+@keyframes gm-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes gm-item { from { opacity: 0; transform: translateY(8px); } }
+@keyframes gm-num { from { opacity: 0; transform: translateY(.35em); filter: blur(5px); } }
+@keyframes gm-aurora { to { transform: translate3d(-3%, 2.5%, 0) scale(1.09); } }
+@keyframes gm-edge { 50% { opacity: .95; } }
+
+/* a page rises in; its cards, tiles and rows follow one after another */
+html.ui-glass .g-page-host > :last-child { animation: gm-rise .38s cubic-bezier(.2, .7, .2, 1) backwards; }
+html.ui-glass .g-page-host :is(.gh-kpis, .gr-stats, .gpf-stats, .gh-tiles, .gwl-stats) > * { animation: gm-item .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+html.ui-glass .g-page-host :is(.gh-kpis, .gr-stats, .gpf-stats, .gh-tiles, .gwl-stats) > :nth-child(2) { animation-delay: .05s; }
+html.ui-glass .g-page-host :is(.gh-kpis, .gr-stats, .gpf-stats, .gh-tiles, .gwl-stats) > :nth-child(3) { animation-delay: .10s; }
+html.ui-glass .g-page-host :is(.gh-kpis, .gr-stats, .gpf-stats, .gh-tiles, .gwl-stats) > :nth-child(4) { animation-delay: .15s; }
+html.ui-glass .g-page-host :is(.gh-kpis, .gr-stats, .gpf-stats, .gh-tiles, .gwl-stats) > :nth-child(n+5) { animation-delay: .20s; }
+html.ui-glass .g-page-host :is(.gh-kpi-value, .gwl-amount, .gr-stat strong) { animation: gm-num .7s cubic-bezier(.2, .8, .2, 1) .12s backwards; }
+
+/* springy controls */
+html.ui-glass :is(.g-btn, .g-chip, .g-icon-btn, .ck-tab, .g-seg button, .g-nav-link, .g-activity-chip) {
+  transition: transform .45s var(--gm-spring), background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .2s ease, opacity .15s ease;
+}
+html.ui-glass :is(.g-btn, .g-chip, .ck-tab, .g-seg button, .g-activity-chip):active:not(:disabled) { transform: scale(.96); }
+html.ui-glass .g-icon-btn:active:not(:disabled) { transform: scale(.9); }
+html.ui-glass :is(input[type="checkbox"], input[type="radio"]) { transition: transform .35s var(--gm-spring); }
+html.ui-glass :is(input[type="checkbox"], input[type="radio"]):active { transform: scale(.85); }
+html.ui-glass :is(.g-menu, .gp-menu, .g-palette) { transform-origin: top right; animation: gm-pop .4s var(--gm-spring) backwards; }
+html.ui-glass :is(.g-scrim, .ck-modal-backdrop) { animation: gm-fade .2s ease backwards; }
+html.ui-glass .ck-modal-card { animation: ck-modal-pop .5s var(--gm-spring) both; }
+@media (max-width: 640px) { html.ui-glass .ck-modal-card { animation: gm-sheet .32s cubic-bezier(.2, .8, .2, 1) both; } }
+
+/* menu pill: one highlight that glides to the current page (the plain highlight shows until the script has placed it) */
+html.ui-glass .g-nav { position: relative; }
+html.ui-glass .g-nav-ind {
+  position: absolute; left: 12px; right: 12px; top: 0; height: var(--ind-h, 0); transform: translateY(var(--ind-y, 0)); border-radius: 12px;
+  background: var(--g-tint); border: 1px solid var(--g-stroke); opacity: var(--ind-on, 0); pointer-events: none; z-index: 0;
+  box-shadow: 0 0 22px -6px rgb(91 140 255 / .45);
+  transition: transform .55s var(--gm-spring), height .35s var(--gm-spring), opacity .2s ease;
+}
+html.ui-glass .g-nav-link { z-index: 1; }
+html.ui-glass[data-nav-ind] .g-nav-link[aria-current="page"] { background: transparent; border-color: transparent; }
+
+/* a living backdrop: slow brand-colour light behind the glass, and a little depth as the pointer moves */
+html.ui-glass body::before {
+  content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px); transition: translate .9s ease-out;
+  background: radial-gradient(38vmax 38vmax at 18% 12%, rgb(43 125 255 / .20), transparent 62%), radial-gradient(34vmax 34vmax at 88% 8%, rgb(238 14 143 / .12), transparent 64%), radial-gradient(44vmax 44vmax at 62% 104%, rgb(91 140 255 / .14), transparent 62%);
+  filter: blur(24px); animation: gm-aurora 42s ease-in-out infinite alternate;
+}
+html.ui-glass[data-theme="light"] body::before { opacity: .45; }
+@media (max-width: 900px) { html.ui-glass body::before { animation: none; filter: none; translate: none; transition: none; inset: 0; } }
+
+/* the top edge breathes in the brand colours */
+html.ui-glass .g-topbar { --hg: #5b8cff; --hg2: #ee0e8f; }
+html.ui-glass .g-topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--hg) 30%, var(--hg2) 70%, transparent); opacity: .5; animation: gm-edge 6s ease-in-out infinite;
+}
+
+/* cards lift a little and a brand-colour glow gathers under them (a shadow, so the glass gradient of the card is never replaced) */
+@property --gm-glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+html.ui-glass .g-page-host :is(.g-panel, .ck-card, .gh-kpi, .gh-tile, .gr-stat, .gp-tile, [class$="-card"]) { --gm-glow: 0; transition: --gm-glow .3s ease, box-shadow .3s ease, transform .45s var(--gm-spring); }
+@media (hover: hover) and (pointer: fine) {
+  html.ui-glass .g-page-host :is(.g-panel, .ck-card, .gh-kpi, .gh-tile, .gr-stat, .gp-tile, [class$="-card"]):hover {
+    --gm-glow: 1; box-shadow: var(--g-shadow-2), 0 14px 34px -16px rgb(91 140 255 / .5), 0 0 0 1px rgb(91 140 255 / .18);
+  }
+  html.ui-glass :is(a, button).gh-tile:hover, html.ui-glass a[class$="-card"]:hover { transform: translateY(-2px); }
+}
+html.ui-glass :is(.gh-tile, a[class$="-card"]) { transition: transform .45s var(--gm-spring), box-shadow .2s ease; }
+@media (hover: none) { html.ui-glass :is(.gh-tile, a[class$="-card"]):active { transform: scale(.985); transition: transform .12s ease; } }
+
+/* scroll: cards ease in as they enter the screen, and the top bar lifts once the page moves */
+@supports (animation-timeline: view()) {
+  @keyframes gm-reveal { from { opacity: 0; transform: translateY(26px) scale(.985); } }
+  html.ui-glass .g-page-host :is(.g-panel, .ck-card, [class$="-card"]):not(.gh-kpi):not(.gr-stat) { animation: gm-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ui-glass body::before, html.ui-glass .g-topbar::after { animation: none; translate: none; transition: none; }
+  html.ui-glass .g-nav-ind { transition: none; }
+  html.ui-glass .g-page-host *, html.ui-glass .g-menu, html.ui-glass .gp-menu, html.ui-glass .g-palette, html.ui-glass .ck-modal-card,
+  html.ui-glass [role="dialog"][aria-modal="true"] > div:first-child { animation: none !important; }
+}

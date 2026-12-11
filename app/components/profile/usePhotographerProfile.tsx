@@ -2021,6 +2021,11 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   };
 
   const removeProject = async (id: string) => {
+    // A project that was added on this page and never saved has a local timestamp id and nothing on the server: drop it from the page only.
+    if (/^[0-9]{12,}$/.test(id)) {
+      setPortfolioData(prev => ({ ...prev, projects: prev.projects.filter(p => p.id !== id) }));
+      return;
+    }
     const success = await deleteProjectFromAPI(id);
     if (success) {
       setPortfolioData(prev => ({

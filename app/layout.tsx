@@ -8,6 +8,7 @@ import "./glass-home.css";
 import "./glass-referral.css";
 import "./glass-pages.css";
 import "./glass-ui.css";
+import "./glass-polish.css";
 import { HEAD_SCRIPT, ICONS_CSS } from "./lib/uiGlass";
 // Bootstrap Icons 1.11.3 is self-hosted under public/vendor (no CDN): preloaded here, applied by the head script so
 // the stylesheet never blocks the first paint (app/lib/uiGlass.ts).

@@ -9,7 +9,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import {
   AlertTriangle, Bell, BellRing, CalendarCheck, ChevronDown, ChevronLeft, ChevronRight, LogOut, Menu, Monitor, Moon, Search,
   ShieldCheck, Sun, User, Wallet,
@@ -19,7 +19,7 @@ import { useCurrency } from '@/app/context/CurrencyContext';
 import { useTheme } from '@/app/context/ThemeContext';
 import { requestDesktopAlerts } from '@/app/lib/notificationAlerts';
 import type { useTopbarState } from '../topbarState';
-import { NAV, bottomNav, type GlassRole } from './nav';
+import { NAV, bottomNav, isActive, type GlassRole } from './nav';
 import dynamic from 'next/dynamic';
 const CommandPalette = dynamic(() => import('./CommandPalette'), { ssr: false });
 import { Money } from './Money';
@@ -44,14 +44,15 @@ export default function GlassTopbar({ role, state, onOpenMenu }: { role: GlassRo
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const search = useSearchParams()?.toString() || '';
+  // The same rule the sidebar uses to light an item up, so the title always names the item that is lit. A link that carries a
+  // query (Packages, Sell Moments) counts only when that query is present, and a plain route beats a longer one that merely starts with it.
   const title = useMemo(() => {
     const all = [...NAV[role].flatMap((g) => g.items), ...bottomNav(role)];
-    const hit = all.find((i) => {
-      const path = i.href.split('?')[0];
-      return pathname === path || pathname.startsWith(`${path}/`) || i.alsoActive?.some((p) => pathname.startsWith(p));
-    });
-    return hit?.label ?? 'Dashboard';
-  }, [pathname, role]);
+    const hits = all.filter((i) => isActive(i, pathname, search));
+    const best = hits.find((i) => i.href.includes('?')) ?? hits.sort((a, b) => b.href.split('?')[0].length - a.href.split('?')[0].length)[0];
+    return best?.label ?? 'Dashboard';
+  }, [pathname, search, role]);
 
   return (
     <header className="g-topbar g-blur">

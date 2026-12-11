@@ -21,6 +21,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import { useNavBadges } from '../navBadges';
 import { SHARED_WORKSPACE_HIDDEN } from '../sidebar';
 import { useTopbarState } from '../topbarState';
+import GlassMotion from './GlassMotion';
 import { NAV, bottomNav, isActive, roleFromPath, subTabsFor, tabNav, type GlassNavItem, type GlassRole } from './nav';
 import GlassTopbar from './GlassTopbar';
 import GlassBanners from './GlassBanners';
@@ -86,6 +87,7 @@ function GlassFrame({ children }: { children: ReactNode }) {
       </div>
 
       <Suspense fallback={null}><TabBar role={role} badges={badges} /></Suspense>
+      <Suspense fallback={null}><GlassMotion /></Suspense>
 
       {drawerOpen && (
         <>
@@ -194,6 +196,7 @@ function SidebarNav({ role, badges, onLogout }: { role: GlassRole; badges: Badge
   return (
     <>
       <nav className="g-nav">
+        <i className="g-nav-ind" aria-hidden="true" />
         {NAV[role].map((g) => {
           const items = g.items.filter(visible);
           if (!items.length) return null;
