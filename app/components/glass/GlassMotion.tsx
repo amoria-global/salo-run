@@ -138,7 +138,9 @@ export default function GlassMotion() {
     };
     const numberNode = (el: Element) => {
       if (el.closest('[role="status"], [aria-live], .g-menu, .g-palette')) return null;
-      return el.childNodes.length === 1 && el.firstChild?.nodeType === 3 ? (el.firstChild as Text) : null;
+      // the one text node that holds digits (a currency code may sit beside it in its own element)
+      const texts = [...el.childNodes].filter((n) => n.nodeType === 3 && /[0-9]/.test((n as Text).data));
+      return texts.length === 1 ? (texts[0] as Text) : null;
     };
     const seen = new WeakSet<Element>();
     const countUp = (el: Element) => {
@@ -160,7 +162,7 @@ export default function GlassMotion() {
           const node = mu.target as Text;
           const el = node.parentElement;
           if (!el?.matches('.g-num') || mine.get(node) === node.data) continue;
-          if (numberNode(el)) animate(node);
+          if (numberNode(el) === node) animate(node);
         } else {
           mu.addedNodes.forEach((n) => { if (n.nodeType === 1) scan(n as Element); });
         }
