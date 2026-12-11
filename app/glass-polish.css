@@ -266,3 +266,8 @@ html.ui-glass .g-drawer .g-nav-bottom { margin-top: auto; }
   html.ui-glass .pbk-card { width: 100%; min-width: 0; }
 }
 @media (max-width: 380px) { html.ui-glass .pbk-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the greeting name carries a slow brand-colour sheen */
+@keyframes gm-sheen { to { background-position: -200% 0; } }
+html.ui-glass .gh-name { background-image: linear-gradient(90deg, #5b8cff, #ee0e8f, #5b8cff); background-size: 200% 100%; animation: gm-sheen 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { html.ui-glass .gh-name { animation: none; } }
