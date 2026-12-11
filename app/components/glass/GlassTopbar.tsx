@@ -7,7 +7,7 @@
  *
  * Every behaviour comes from useTopbarState, the same hook the old top bar runs.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
@@ -18,6 +18,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import { useCurrency } from '@/app/context/CurrencyContext';
 import { useTheme } from '@/app/context/ThemeContext';
 import { requestDesktopAlerts } from '@/app/lib/notificationAlerts';
+import { currencyFlagSrc } from '@/lib/currencyFlag';
 import type { useTopbarState } from '../topbarState';
 import { NAV, bottomNav, isActive, type GlassRole } from './nav';
 import dynamic from 'next/dynamic';
@@ -83,11 +84,70 @@ export default function GlassTopbar({ role, state, onOpenMenu }: { role: GlassRo
       {role === 'photographer' && <AvailableToggle state={state} />}
       <PayRequiredChip role={role} state={state} />
       <BalanceChip role={role} state={state} />
+      <ThemeToggle state={state} />
+      <CurrencyChip state={state} />
       <Notifications role={role} state={state} />
       <AvatarMenu role={role} state={state} />
 
       {paletteOpen && <CommandPalette role={role} onClose={() => setPaletteOpen(false)} />}
     </header>
+  );
+}
+
+/* ── Theme and currency, one tap from the bar (the avatar menu keeps the full set) ─────────────────────────────────────── */
+
+function ThemeToggle({ state }: { state: TopState }) {
+  const { t } = useLanguage();
+  const { actualTheme } = useTheme();
+  const dark = actualTheme === 'dark';
+  return (
+    <button type="button" className="g-icon-btn g-only-desktop" onClick={() => state.setTheme(dark ? 'light' : 'dark')}
+      aria-label={dark ? t('Switch to light theme') : t('Switch to dark theme')} title={dark ? t('Light theme') : t('Dark theme')}>
+      {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+    </button>
+  );
+}
+
+function CurrencyChip({ state }: { state: TopState }) {
+  const { t } = useLanguage();
+  const { currencies } = useCurrency();
+  const { currency, setCurrency } = state;
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  if (!currencies?.length) return null;
+  const flag = currencyFlagSrc(currency);
+  return (
+    <div className="g-pop g-only-desktop" ref={ref}>
+      <button type="button" className="g-chip" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        aria-label={`${t('Currency')}: ${currency}`}>
+        {flag ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={flag} alt="" width={18} height={13} style={{ borderRadius: 3, objectFit: 'cover' }} /> : null}
+        {currency}
+        <ChevronDown size={14} aria-hidden />
+      </button>
+      {open && (
+        <div className="g-menu g-blur gm-currencies" role="listbox" aria-label={t('Currency')}>
+          {currencies.map((c) => {
+            const src = currencyFlagSrc(c.code);
+            return (
+              <button key={c.code} type="button" role="option" aria-selected={c.code === currency} className="g-menu-item"
+                onClick={() => { setCurrency(c.code as typeof currency); setOpen(false); }}>
+                {src ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" width={20} height={14} style={{ borderRadius: 3, objectFit: 'cover' }} /> : <span style={{ width: 20 }} />}
+                <b>{c.code}</b>
+                {c.code === currency && <span style={{ marginLeft: 'auto', color: 'var(--g-primary-light)' }}>&#10003;</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
