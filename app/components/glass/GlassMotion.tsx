@@ -7,6 +7,9 @@ import { usePathname, useSearchParams } from 'next/navigation';
  * The shell's motion, shared with the staff dashboards: the menu pill glides to the current page, and the backdrop drifts a
  * little with the pointer. Everything here is decoration. Without it (or with reduced motion) the plain highlight shows.
  */
+/** A full-screen overlay drawn with inline styles: a dialog, or a modal that carries no dialog role. */
+const OVERLAY = '[role="dialog"][aria-modal="true"][style*="fixed"], #g-main > * div[style*="position: fixed"][style*="inset"]';
+
 export default function GlassMotion() {
   const pathname = usePathname();
   const search = useSearchParams()?.toString() || '';
@@ -88,12 +91,12 @@ export default function GlassMotion() {
       .find((b) => !b.disabled && (/^(cancel|close|not now|no|back|done)$/i.test((b.textContent || '').trim()) || /^close/i.test(b.getAttribute('aria-label') || '')));
     const press = (e: MouseEvent) => {
       const t = e.target as Element | null;
-      if (!t?.matches?.('[role="dialog"][aria-modal="true"][style*="fixed"]')) return;
+      if (!t?.matches?.(OVERLAY)) return;
       closer(t)?.click();
     };
     const esc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      const all = document.querySelectorAll('[role="dialog"][aria-modal="true"][style*="fixed"]');
+      const all = document.querySelectorAll(OVERLAY);
       const top = all[all.length - 1];
       if (top) closer(top)?.click();
     };
