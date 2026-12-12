@@ -140,9 +140,28 @@ export default function GlassMotion() {
         card.insertBefore(x, card.firstChild);
       });
     };
+    // The shell's own dialogs (.gp-modal) that were built without a close button in their header get one too.
+    const decoratePanels = () => {
+      document.querySelectorAll<HTMLElement>('.gp-scrim > .gp-modal').forEach((card) => {
+        if (card.querySelector('[data-gm-x], button[aria-label*="lose" i], .gp-modal-x')) return;
+        const scrim = card.parentElement;
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.setAttribute('data-gm-x', 'panel');
+        x.setAttribute('aria-label', 'Close');
+        x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        x.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const b = closeOf(card);
+          if (b) b.click(); else scrim?.click();
+        });
+        card.appendChild(x);
+      });
+    };
     decorate();
+    decoratePanels();
     let raf = 0;
-    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; decorate(); }); });
+    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; decorate(); decoratePanels(); }); });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => { mo.disconnect(); if (raf) cancelAnimationFrame(raf); document.querySelectorAll('[data-gm-x]').forEach((n) => n.remove()); };
   }, []);

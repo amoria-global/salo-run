@@ -489,3 +489,8 @@ html.ui-glass [role="dialog"] .gc-search input:not([type="file"]):not([type="che
   html.ui-glass :is(.gpay-head, .gpay-row) { grid-template-columns: 100px minmax(0, 2.2fr) 120px minmax(0, 1.2fr) minmax(0, 150px) 104px; }
   html.ui-glass .gpay-invoice { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 }
+
+/* the close button added to the shell's own dialogs: the top right corner of the card */
+html.ui-glass .gp-modal { position: relative; }
+html.ui-glass [data-gm-x="panel"] { position: absolute; top: 14px; right: 14px; float: none; margin: 0; }
+html.ui-glass .gp-modal:has(> [data-gm-x="panel"]) > :first-child { padding-right: 44px; }
