@@ -309,7 +309,7 @@ function BookingRequests({ ctl }: { ctl: ClientsController }) {
                     {b.notes ? <small className="gc-quiet">“{b.notes}”</small> : null}
                   </span>
                   <span className="gc-req-side">
-                    <Money amount={ctl.getBookingAmount(b)} />
+                    <Money amount={ctl.getBookingAmount(b)} from={ctl.getBookingCurrency(b)} />
                     <Chip tone={tone(s)}>{t(label(s))}</Chip>
                     {s === 'pending' && (
                       <span className="gc-req-actions">

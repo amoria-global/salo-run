@@ -5,6 +5,8 @@
  * (usePhotobookDetail, moved verbatim): send to the photographer while a draft has photos, accept a resubmitted book,
  * pay for extra photos, delete a draft behind a confirmation, the status workflow and the photo lightbox.
  */
+import { useCurrency } from '@/app/context/CurrencyContext';
+import { currencyCodeById } from '@/lib/currencyRates';
 import { ArrowLeft, Check, CreditCard, Send, Trash2 } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatDateShort, getStatusLabel, getWorkflowStepIndex, WORKFLOW_STEPS, type PhotobookDetailController } from '@/app/components/gallery/usePhotobookDetail';
@@ -22,6 +24,8 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 export default function GlassPhotobookDetail({ ctl: c }: { ctl: Ctl }) {
   const { t } = useLanguage();
   const p = c.photobook;
+  const { currencies } = useCurrency();
+  const pbCode = currencyCodeById(currencies, p?.currencyId);
   if (c.loading) return <div className="gp-page ged-page"><RowsSkeleton rows={3} height={160} /></div>;
   if (c.error || !p) {
     return (
@@ -77,8 +81,8 @@ export default function GlassPhotobookDetail({ ctl: c }: { ctl: Ctl }) {
               <dl className="ged-facts">
                 <Row label="Free photos" value={String(p.freePhotosLimit)} />
                 {p.extraPhotosCount != null ? <Row label="Extra photos" value={String(p.extraPhotosCount)} /> : null}
-                {p.pricePerExtraPhoto != null ? <Row label="Price per extra photo" value={<Money amount={p.pricePerExtraPhoto} />} /> : null}
-                {p.extraPhotosAmount != null ? <Row label="Extras total" value={<Money amount={p.extraPhotosAmount} />} /> : null}
+                {p.pricePerExtraPhoto != null ? <Row label="Price per extra photo" value={<Money amount={p.pricePerExtraPhoto} from={pbCode} />} /> : null}
+                {p.extraPhotosAmount != null ? <Row label="Extras total" value={<Money amount={p.extraPhotosAmount} from={pbCode} />} /> : null}
                 <Row label="Payment required" value={t(p.paymentRequired ? 'Yes' : 'No')} />
               </dl>
             </Card>

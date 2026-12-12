@@ -35,3 +35,16 @@ describe('booking money', () => {
     expect(bookingDueUsd(b({ currency: 'RWF', totalAmountUsd: 10, paidAmountUsd: 12, billed: true }))).toBe(0);
   });
 });
+
+import { eventAmountUsd } from './bookingMoney';
+describe('event amount', () => {
+  it('uses the USD copy, never an RWF amount read as USD', () => {
+    expect(eventAmountUsd({ totalAmount: 60000, currency: 'RWF', totalAmountUsd: 41.4 })).toBe(41.4);
+    expect(eventAmountUsd({ totalAmount: 60000, currency: 'RWF', totalAmountUsd: 0 })).toBeNull();
+  });
+  it('a USD or currency-less (older backend) amount is its own USD value', () => {
+    expect(eventAmountUsd({ totalAmount: 25, currency: 'USD' })).toBe(25);
+    expect(eventAmountUsd({ totalAmount: 25 })).toBe(25);
+    expect(eventAmountUsd({ totalAmount: 0 })).toBeNull();
+  });
+});

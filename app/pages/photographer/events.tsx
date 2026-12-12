@@ -1,6 +1,7 @@
 "use client";
 
 
+import { eventAmountUsd } from '@/lib/bookingMoney';
 import MoneyInput from '../../components/MoneyInput';
 import { CURRENCY_FLAG_MAP } from '@/lib/currencyFlag';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
@@ -1853,7 +1854,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                 { icon: 'bi-box-seam-fill', label: 'Package', value: selectedEvent.packageName },
                 { icon: 'bi-tag-fill', label: 'Event Type', value: selectedEvent.eventType },
                 { icon: 'bi-people-fill', label: 'Guests', value: `${selectedEvent.guestCount} / ${selectedEvent.maxGuests}` },
-                { icon: 'bi-cash-stack', label: 'Amount', value: formatPrice(selectedEvent.totalAmount), highlight: true },
+                { icon: 'bi-cash-stack', label: 'Amount', value: eventAmountUsd(selectedEvent) != null ? formatPrice(eventAmountUsd(selectedEvent) as number) : '-', highlight: true },
               ].map((item, i) => (
                 <div key={i} style={{
                   display: 'flex', alignItems: 'center', gap: 8,
@@ -2080,7 +2081,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i className="bi bi-person-fill" style={{ fontSize: 11, color: '#F20C8F' }} /> {bookingActionTarget.clientName}</div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, overflow: 'hidden' }}><i className="bi bi-geo-alt-fill" style={{ fontSize: 11, color: '#F20C8F', flexShrink: 0 }} /> <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{bookingActionTarget.location.address || [bookingActionTarget.location.city, bookingActionTarget.location.country].filter(Boolean).join(', ') || 'N/A'}</span></div>
                 {bookingActionTarget.packageName && <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i className="bi bi-box-seam-fill" style={{ fontSize: 11, color: '#F20C8F' }} /> {bookingActionTarget.packageName}</div>}
-                {bookingActionTarget.totalAmount > 0 && <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, color: colors.textPrimary }}><i className="bi bi-cash-stack" style={{ fontSize: 11, color: '#F20C8F' }} /> {formatPrice(bookingActionTarget.totalAmount)}</div>}
+                {eventAmountUsd(bookingActionTarget) != null && <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, color: colors.textPrimary }}><i className="bi bi-cash-stack" style={{ fontSize: 11, color: '#F20C8F' }} /> {formatPrice(eventAmountUsd(bookingActionTarget) as number)}</div>}
               </div>
             </div>
 

@@ -4,6 +4,7 @@
 // source of truth (no behaviour change).
 
 import { bookingIsOwed, totalOwedUsd } from '@/lib/bookingMoney';
+import { mapCoordinatorStatus } from '../payments/useCoordinatorPayments';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -469,8 +470,39 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   );
 
   // Calculate total pending amount
-  // In USD, the unit formatPrice reads: the raw booking amounts are in whatever currency each was declared in.
-  const totalPendingAmount = photographers.reduce((sum, p) => sum + totalOwedUsd(p.bookings), 0);
+  // The banner says what the Payments page says: the same server side USD total, not a re-sum of the bookings listed here.
+  const [pendingPaid, setPendingPaid] = useState<{ usd: number | null; failed: boolean }>({ usd: null, failed: false });
+  useEffect(() => {
+    if (!user?.id) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const apiUrl = getApiUrl();
+        if (userRole === 'event-coordinator') {
+          const res = await dashboardAuthFetch(`${apiUrl}/api/remote/coordinator/payments`);
+          const result = res.ok ? await res.json() : null;
+          if (!result || result.action !== 1) throw new Error('payments');
+          const rows = result?.data?.content || result?.data || [];
+          const usd = (Array.isArray(rows) ? rows : []).reduce((sum: number, p: any) => {
+            const st = mapCoordinatorStatus(p.status);
+            if (st !== 'pending' && st !== 'partially_paid') return sum;
+            return sum + (Number(p.amountInUsd ?? p.amount ?? 0) - Number(p.paidAmountInUsd ?? p.paidAmount ?? 0));
+          }, 0);
+          if (!cancelled) setPendingPaid({ usd, failed: false });
+        } else {
+          const res = await dashboardAuthFetch(`${apiUrl}/api/remote/customer/payments/balance`, { headers: { 'Content-Type': 'application/json' } });
+          const result = res.ok ? await res.json() : null;
+          if (!result || result.action !== 1) throw new Error('balance'); // HTTP 200 + action 0 is a failure
+          if (!cancelled) setPendingPaid({ usd: Number(result.data?.totalPending) || 0, failed: false });
+        }
+      } catch {
+        if (!cancelled) setPendingPaid({ usd: null, failed: true });
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id, userRole]);
+  // Only if that total could not be loaded does the banner fall back to the bookings listed here, priced in USD.
+  const totalPendingAmount = pendingPaid.usd ?? (pendingPaid.failed ? photographers.reduce((sum, p) => sum + totalOwedUsd(p.bookings), 0) : 0);
 
   const filteredPhotographers = photographers.filter(photographer => {
     const matchesSearch = searchQuery === '' ||

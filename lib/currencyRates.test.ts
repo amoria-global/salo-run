@@ -11,6 +11,7 @@ import {
   isStale,
   mergeLiveRates,
   symbolPrefix,
+  currencyCodeById,
 } from './currencyRates';
 
 // The backend serves rateToUsd as "1 USD = X units" (RWF 1300 means 1 USD = 1300 RWF).
@@ -172,5 +173,14 @@ describe('the franc is always written RWF', () => {
     expect(symbolPrefix('KSh')).toBe('KSh ');
     expect(symbolPrefix('$')).toBe('$');
     expect(symbolPrefix(undefined)).toBe('');
+  });
+});
+
+describe('currencyCodeById', () => {
+  it('finds the code for a backend currency id and says nothing for an unknown one', () => {
+    const list = initialCurrencies().map((c) => (c.code === 'RWF' ? { ...c, id: 'rwf-id' } : c));
+    expect(currencyCodeById(list, 'rwf-id')).toBe('RWF');
+    expect(currencyCodeById(list, 'nope')).toBeUndefined();
+    expect(currencyCodeById(list, null)).toBeUndefined();
   });
 });

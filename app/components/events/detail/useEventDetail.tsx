@@ -1589,7 +1589,7 @@ export function useEventDetail(userRole: EventDetailPageProps['userRole']) {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '0.8rem', color: colors.textSecondary }}>Price</span>
                     <span style={{ fontSize: '0.85rem', fontWeight: '600', color: actualTheme === 'dark' ? '#60A5FA' : '#083A85' }}>
-                      {event.packageCurrencySymbol || ''}{formatPrice(event.packagePrice)} {event.packageCurrencyAbbreviation || ''}
+                      {formatPrice(event.packagePrice, event.packageCurrencyAbbreviation || undefined)}
                     </span>
                   </div>
                 )}

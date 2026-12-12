@@ -226,6 +226,7 @@ function ClassicClients({ ctl }: { ctl: ClientsController }) {
     getBookingStatus,
     getBookingClientName,
     getBookingAmount,
+    getBookingCurrency,
     filteredBookings,
     pendingCount,
     acceptedCount,
@@ -1518,7 +1519,7 @@ function ClassicClients({ ctl }: { ctl: ClientsController }) {
                           )}
                           {getBookingAmount(booking) > 0 && (
                             <span style={{ fontWeight: '600', color: colors.textPrimary }}>
-                              {formatPrice(getBookingAmount(booking))}
+                              {formatPrice(getBookingAmount(booking), getBookingCurrency(booking))}
                             </span>
                           )}
                         </div>

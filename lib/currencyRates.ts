@@ -177,3 +177,8 @@ export function formatMoney(
   if (own) return render(own, amount);
   return `${source} ${amount.toLocaleString('en-US')}`;
 }
+
+/** The ISO code for a backend currency id (an amount that arrives with `currencyId` only), or undefined when unknown. */
+export function currencyCodeById(currencies: CurrencyInfo[], id: string | null | undefined): string | undefined {
+  return id ? currencies.find((c) => c.id === id)?.code : undefined;
+}

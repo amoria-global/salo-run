@@ -1,5 +1,6 @@
 "use client";
 
+import { currencyCodeById } from '@/lib/currencyRates';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Sidebar from '../../components/sidebar';
@@ -205,6 +206,7 @@ const getWorkflowStepIndex = (status: string): number => {
 // ── Component ──────────────────────────────────────────────────────────────────
 
 const ClassicPhotobookDetailPage = ({ ctl }: { ctl: PhotobookDetailController }) => {
+  const { currencies } = useCurrency();
   const {
     colors,
     actualTheme,
@@ -588,12 +590,12 @@ const ClassicPhotobookDetailPage = ({ ctl }: { ctl: PhotobookDetailController })
                       <InfoRow label="Extra Photos" value={String(photobook.extraPhotosCount)} colors={colors} />
                     )}
                     {photobook.pricePerExtraPhoto != null && (
-                      <InfoRow label="Price per Extra" value={formatPrice(photobook.pricePerExtraPhoto)} colors={colors} />
+                      <InfoRow label="Price per Extra" value={formatPrice(photobook.pricePerExtraPhoto, currencyCodeById(currencies, photobook.currencyId))} colors={colors} />
                     )}
                     {photobook.extraPhotosAmount != null && (
                       <InfoRow
                         label="Total Extras Amount"
-                        value={formatPrice(photobook.extraPhotosAmount)}
+                        value={formatPrice(photobook.extraPhotosAmount, currencyCodeById(currencies, photobook.currencyId))}
                         colors={colors}
                         valueColor="#EF4444"
                       />

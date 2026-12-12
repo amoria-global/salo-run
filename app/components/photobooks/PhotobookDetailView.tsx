@@ -6,6 +6,7 @@
  * as the mobile app, for the owner (client, coordinator, or a photographer's own book) and for the photographer a book
  * was sent to. Photos the viewer does not own or hasn't bought arrive as watermarked thumbnails, or without a url.
  */
+import { currencyCodeById } from '@/lib/currencyRates';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -34,10 +35,12 @@ export default function PhotobookDetailView({ role }: { role: PbRole }) {
   const received = role === 'photographer' && search?.get('received') === '1';
   const shelf: Shelf = received ? 'received' : 'mine';
   const { language } = useLanguage();
-  const { formatPrice } = useCurrency();
+  const { formatPrice, currencies } = useCurrency();
   const t = useCallback((k: CopyKey, p?: Record<string, string | number>) => pbCopy(language, k, p), [language]);
 
   const [book, setBook] = useState<Pb | null>(null);
+  // The extra photo price is in the event package's currency (currencyId), never assumed to be USD.
+  const pbCode = currencyCodeById(currencies, book?.currencyId);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -157,7 +160,7 @@ export default function PhotobookDetailView({ role }: { role: PbRole }) {
               <p>{t('act_pay_body')}</p>
               {book.paymentDeclarationId ? (
                 <button type="button" className="g-btn g-btn-primary" onClick={() => router.push(`/user/${payBasePath}/payments/${book.paymentDeclarationId}`)}>
-                  <CreditCard size={15} aria-hidden /> {t('act_pay', { price: formatPrice(book.extraPhotosAmount ?? 0), n: book.extraPhotosCount ?? 0 })}
+                  <CreditCard size={15} aria-hidden /> {t('act_pay', { price: formatPrice(book.extraPhotosAmount ?? 0, pbCode), n: book.extraPhotosCount ?? 0 })}
                 </button>
               ) : null}
             </>) : null}
@@ -209,7 +212,7 @@ export default function PhotobookDetailView({ role }: { role: PbRole }) {
               <div><dt>{t('photos')}</dt><dd>{photos.length}</dd></div>
               {book.freePhotosLimit != null && isEvent ? <div><dt>{t('free_photos')}</dt><dd>{book.freePhotosLimit}</dd></div> : null}
               {isEvent ? <div><dt>{t('extras_count')}</dt><dd>{book.extraPhotosCount ?? 0}</dd></div> : null}
-              {book.pricePerExtraPhoto != null && isEvent ? <div><dt>{t('price_per_extra')}</dt><dd><Money amount={book.pricePerExtraPhoto} /></dd></div> : null}
+              {book.pricePerExtraPhoto != null && isEvent ? <div><dt>{t('price_per_extra')}</dt><dd><Money amount={book.pricePerExtraPhoto} from={pbCode} /></dd></div> : null}
             </dl>
           </Card>
         </div>

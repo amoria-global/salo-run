@@ -39,3 +39,12 @@ export function totalOwedUsd(bookings: BookingMoney[]): number {
     return open && bookingIsOwed(b) ? sum + (bookingDueUsd(b) ?? 0) : sum;
   }, 0);
 }
+
+/** An event's declared amount in USD for formatPrice: the backend's USD copy, the raw amount only when it is a USD (or legacy, currency-less) amount, else null. */
+export function eventAmountUsd(e: { totalAmount?: number | null; totalAmountUsd?: number | null; currency?: string | null }): number | null {
+  const usd = num(e.totalAmountUsd);
+  if (usd !== null && usd > 0) return usd;
+  const raw = num(e.totalAmount);
+  if (raw === null || raw <= 0) return null;
+  return !e.currency || e.currency.toUpperCase() === 'USD' ? raw : null;
+}

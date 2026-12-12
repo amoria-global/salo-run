@@ -92,6 +92,8 @@ export interface AssignedEvent {
   bookingStatus?: string;
   escrowPercentage?: number;
   totalAmount: number;
+  currency?: string | null;
+  totalAmountUsd?: number | null;
   createdAt: string;
 }
 
@@ -626,6 +628,8 @@ export function usePhotographerEvents() {
               bookingStatus: e.bookingStatus || '',
               escrowPercentage: e.escrowPercentage || 50,
               totalAmount: e.totalAmount || 0,
+              currency: e.currency || null,
+              totalAmountUsd: e.totalAmountUsd ?? null,
               createdAt: e.createdAt || '',
             }));
             // Enrich isPublished from public events (photographer DTO may omit it)

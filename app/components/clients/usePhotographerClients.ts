@@ -196,8 +196,10 @@ export function usePhotographerClients() {
 
   // Helper to get booking amount
   const getBookingAmount = (booking: APIBooking): number => {
-    return booking.totalAmount || booking.amount || booking.price || 0;
+    return booking.totalAmount || booking.amount || booking.price || booking.proposedPrice || 0;
   };
+  // The amount above is in the booking's own currency (the backend names it currency or currencyAbbreviation), never assumed USD.
+  const getBookingCurrency = (booking: APIBooking): string | undefined => booking.currencyAbbreviation || booking.currency || undefined;
 
   // Filter bookings
   const filteredBookings = bookings.filter(b => {
@@ -509,6 +511,7 @@ export function usePhotographerClients() {
     getBookingStatus,
     getBookingClientName,
     getBookingAmount,
+    getBookingCurrency,
     filteredBookings,
     pendingCount,
     acceptedCount,
