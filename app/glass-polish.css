@@ -436,3 +436,33 @@ html.ui-glass[data-theme="light"] div[style*="position: fixed"][style*="inset: 0
     width: 100% !important; max-width: none !important; border-radius: 22px 22px 0 0 !important; max-height: 92dvh !important; padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* the same button, field and heading tokens the other glass dialogs use (.ck-btn, .ck-input, .ck-modal-*) */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child:is([style*="background: rgb(255, 255, 255)"], [style*="background: white"], [style*="background: #fff"]) {
+  font-family: var(--g-font-text);
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(h1, h2, h3) { font-family: var(--g-font-display); letter-spacing: 0; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button {
+  border-radius: 12px !important; min-height: 40px; font-family: var(--g-font-text); font-weight: 700;
+  transition: filter .18s ease, box-shadow .18s ease, background .18s ease, transform .18s var(--gm-spring);
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:active:not(:disabled) { transform: scale(.97); }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:disabled { opacity: .55; cursor: not-allowed; }
+/* the main action: the raised blue gradient of .ck-btn-primary (the old pink and navy flat fills) */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="--g-primary-dark"], [style*="rgb(242, 12, 143)"], [style*="rgb(8, 58, 133)"], [style*="#F20C8F"], [style*="rgb(52, 97, 200)"]):not([style*="border-radius: 50%"]) {
+  background: var(--g-grad-raised) !important; color: #fff !important; border: 1px solid rgb(255 255 255 / .18) !important;
+  box-shadow: 0 6px 16px rgb(47 100 200 / .28), inset 0 1px 0 rgb(255 255 255 / .22);
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="--g-primary-dark"], [style*="rgb(242, 12, 143)"], [style*="rgb(8, 58, 133)"], [style*="#F20C8F"], [style*="rgb(52, 97, 200)"]):hover:not(:disabled) {
+  filter: brightness(1.08); box-shadow: 0 8px 20px rgb(47 100 200 / .34), inset 0 1px 0 rgb(255 255 255 / .26);
+}
+/* a destructive action: a soft red well */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="color: rgb(220, 38, 38)"], [style*="color: rgb(185, 28, 28)"], [style*="color: rgb(153, 27, 27)"]) {
+  background: rgb(239 68 68 / .14) !important; color: #fca5a5 !important; border: 1px solid rgb(239 68 68 / .35) !important;
+}
+html.ui-glass[data-theme="light"] div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="color: rgb(220, 38, 38)"], [style*="color: rgb(185, 28, 28)"], [style*="color: rgb(153, 27, 27)"]) { color: #b91c1c !important; }
+/* focus ring, as on .ck-input */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(input, select, textarea):focus {
+  border-color: var(--g-primary-light) !important; outline: none; box-shadow: 0 0 0 3px var(--g-tint);
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(button, a, [tabindex]):focus-visible { outline: 2px solid var(--g-primary-light); outline-offset: 2px; }
