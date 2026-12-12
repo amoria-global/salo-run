@@ -38,3 +38,10 @@ describe('getDashboardCanonical case-insensitive lookup', () => {
     expect(getDashboardCanonical('   ')).toBeNull();
   });
 });
+
+describe('short fragments are never read back from another language', () => {
+  it('the "s" of a plural is not turned into the seconds abbreviation', () => {
+    expect(getDashboardCanonical('s')).toBeNull();
+    expect(getDashboardCanonical(' s ')).toBeNull();
+  });
+});

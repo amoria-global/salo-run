@@ -108,7 +108,9 @@ export function getDashboardCanonical(raw: string): { canonical: string; leading
   if (keyMatch !== undefined) {
     return { canonical: keyMatch, leading, suffix, trailing };
   }
-  const rev = reverseDict.get(lower);
+  // A one or two letter fragment ("s" of a plural, "m", "h") is never a translated phrase: another language's abbreviation
+  // for seconds would turn the "s" of "payments" into "sec".
+  const rev = lower.length > 2 ? reverseDict.get(lower) : undefined;
   if (rev) {
     return { canonical: rev, leading, suffix, trailing };
   }

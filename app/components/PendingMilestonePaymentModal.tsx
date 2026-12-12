@@ -185,7 +185,7 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
         <Row label="Amount due" value={formatPrice(firstPayment.amount, firstPayment.currency)}
           valueStyle={{ color: isOverdue ? '#DC2626' : '#F59E0B', fontSize: '1.05rem', fontWeight: 800 }} />
         <Row label="Milestone"
-          value={`${firstPayment.milestoneSequence === 1 ? 'First payment' : 'Second payment'} (${firstPayment.escrowPercentage}%)`}
+          value={`${firstPayment.milestoneSequence === 1 ? 'First payment' : 'Second payment'}${Number.isFinite(Number(firstPayment.escrowPercentage)) && firstPayment.escrowPercentage != null ? ` (${firstPayment.escrowPercentage}%)` : ''}`}
           last />
       </div>
 
@@ -195,7 +195,7 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
           fontSize: '0.85rem', color: 'var(--ck-text-soft)',
           textAlign: 'center', fontStyle: 'italic',
         }}>
-          + {remainingCount} more pending payment{remainingCount > 1 ? 's' : ''}
+          {`+ ${remainingCount} more pending ${remainingCount > 1 ? 'payments' : 'payment'}`}
         </p>
       )}
     </>
