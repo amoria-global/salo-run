@@ -220,7 +220,7 @@ export function SpecialMessage({
               padding: '0.6rem 0.9rem',
               borderRadius: 16,
               fontSize: '0.92rem',
-              backgroundColor: isOwn ? '#083A85' : colors.bgCard,
+              background: isOwn ? 'var(--g-grad-raised, #083A85)' : 'var(--g-well, ' + colors.bgCard + ')',
               color: isOwn ? '#fff' : colors.textPrimary,
               border: isOwn ? 'none' : `1px solid ${colors.borderPrimary}`,
             }}
@@ -304,8 +304,8 @@ export function ShareAlbumButton({
             maxWidth: '80vw',
             padding: '0.75rem',
             borderRadius: 14,
-            border: `1px solid ${colors.borderPrimary}`,
-            background: colors.bgCard,
+            border: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')',
+            background: 'var(--g-elevated, ' + colors.bgCard + ')',
             boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
             zIndex: 20,
           }}
@@ -326,8 +326,8 @@ export function ShareAlbumButton({
               textAlign: 'left',
               padding: '0.7rem',
               borderRadius: 12,
-              border: `1px solid ${colors.borderPrimary}`,
-              background: colors.bgTertiary,
+              border: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')',
+              background: 'var(--g-well, ' + colors.bgTertiary + ')',
               cursor: 'pointer',
               color: colors.textPrimary,
             }}
@@ -446,7 +446,8 @@ function AlbumShareModal({
         cursor: 'pointer',
         fontWeight: 600,
         fontSize: '0.88rem',
-        background: tab === value ? '#083A85' : 'transparent',
+        background: tab === value ? 'var(--g-grad-raised, #083A85)' : 'transparent',
+        boxShadow: tab === value ? '0 6px 14px -6px rgba(8,58,133,0.6)' : 'none',
         color: tab === value ? '#fff' : colors.textSecondary,
       }}
     >
@@ -457,7 +458,7 @@ function AlbumShareModal({
   return (
     <div
       onMouseDown={(e) => e.target === e.currentTarget && !sending && onClose()}
-      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(8,16,32,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
+      style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'var(--g-scrim, rgba(5,10,22,0.62))', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
       className="album-share-scrim"
     >
       <style>{`
@@ -479,8 +480,9 @@ function AlbumShareModal({
           maxHeight: '86dvh',
           display: 'flex',
           flexDirection: 'column',
-          background: colors.bgCard,
-          color: colors.textPrimary,
+          background: 'var(--g-elevated, ' + colors.bgCard + ')',
+          color: 'var(--g-text, ' + colors.textPrimary + ')',
+          border: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')',
           borderRadius: 18,
           boxShadow: '0 24px 60px rgba(0,0,0,0.35)',
           outline: 'none',
@@ -493,7 +495,7 @@ function AlbumShareModal({
               Send to {partnerName} · Up to {MAX_ALBUMS_PER_SHARE} at once
             </div>
           </div>
-          <button type="button" onClick={onClose} disabled={sending} aria-label="Close" style={{ width: 44, height: 44, margin: '-0.5rem -0.75rem 0 0', border: 'none', background: 'transparent', fontSize: '1.3rem', cursor: 'pointer', color: colors.textSecondary }}>
+          <button type="button" onClick={onClose} disabled={sending} aria-label="Close" style={{ width: 36, height: 36, borderRadius: '50%', margin: '0 0 0 8px', flex: 'none', border: '1px solid var(--g-stroke, transparent)', background: 'var(--g-tint, transparent)', fontSize: '1rem', cursor: 'pointer', color: colors.textSecondary }}>
             ✕
           </button>
         </div>
@@ -502,7 +504,7 @@ function AlbumShareModal({
           {loadError ? (
             <div style={{ textAlign: 'center', padding: '2rem 0' }}>
               <div style={{ color: colors.textSecondary, marginBottom: 12 }}>Could not load your albums</div>
-              <button type="button" onClick={() => void load()} style={{ padding: '0.6rem 1.2rem', borderRadius: 9999, border: 'none', background: '#083A85', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>
+              <button type="button" onClick={() => void load()} style={{ padding: '0.6rem 1.2rem', borderRadius: 9999, border: 'none', background: 'var(--g-grad-raised, #083A85)', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>
                 Try again
               </button>
             </div>
@@ -522,13 +524,13 @@ function AlbumShareModal({
             <div style={{ textAlign: 'center', padding: '2rem 0 1.5rem' }}>
               <div style={{ fontWeight: 600, marginBottom: 4 }}>No albums yet</div>
               <div style={{ color: colors.textSecondary, fontSize: '0.88rem', marginBottom: 14 }}>Create an album, then share it here.</div>
-              <Link href="/user/photographer/events" style={{ display: 'inline-block', padding: '0.6rem 1.2rem', borderRadius: 9999, background: '#083A85', color: '#fff', fontWeight: 600, textDecoration: 'none' }}>
+              <Link href="/user/photographer/events" style={{ display: 'inline-block', padding: '0.6rem 1.2rem', borderRadius: 9999, background: 'var(--g-grad-raised, #083A85)', color: '#fff', fontWeight: 600, textDecoration: 'none' }}>
                 Create album
               </Link>
             </div>
           ) : (
             <>
-              <div role="tablist" style={{ display: 'flex', gap: 4, padding: 4, borderRadius: 12, background: colors.bgTertiary }}>
+              <div role="tablist" style={{ display: 'flex', gap: 4, padding: 4, borderRadius: 12, background: 'var(--g-well, ' + colors.bgTertiary + ')' }}>
                 {tabBtn('project', 'Project')}
                 {tabBtn('personal', 'Personal')}
               </div>
@@ -538,7 +540,7 @@ function AlbumShareModal({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search albums"
                 aria-label="Search albums"
-                style={{ padding: '0.65rem 0.9rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: colors.bgCard, color: colors.textPrimary, fontSize: '0.9rem', outline: 'none' }}
+                style={{ padding: '0.65rem 0.9rem', borderRadius: 12, border: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')', background: 'var(--g-well, ' + colors.bgCard + ')', color: 'var(--g-text, ' + colors.textPrimary + ')', fontSize: '1rem', outline: 'none' }}
               />
               <div style={{ overflowY: 'auto', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 8 }}>
                 {shown.length === 0 ? (
@@ -569,8 +571,8 @@ function AlbumShareModal({
                           textAlign: 'left',
                           padding: '0.5rem',
                           borderRadius: 12,
-                          border: `1px solid ${on ? '#083A85' : colors.borderPrimary}`,
-                          background: on ? 'rgba(8,58,133,0.08)' : colors.bgCard,
+                          border: `1px solid ${on ? 'var(--g-link, #083A85)' : 'var(--g-stroke, ' + colors.borderPrimary + ')'}`,
+                          background: on ? 'var(--g-tint, rgba(8,58,133,0.08))' : 'var(--g-well, ' + colors.bgCard + ')',
                           color: colors.textPrimary,
                           opacity: disabled ? 0.6 : 1,
                           cursor: disabled ? 'not-allowed' : 'pointer',
@@ -592,7 +594,7 @@ function AlbumShareModal({
                         </span>
                         <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
                           <Badge badge={a.badge} muted={disabled} />
-                          <span aria-hidden style={{ fontSize: '1.15rem', color: on ? '#083A85' : colors.textSecondary }}>{on ? '●' : '○'}</span>
+                          <span aria-hidden style={{ width: 22, height: 22, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 800, color: '#fff', border: on ? '0' : '2px solid var(--g-stroke, #9CA3AF)', background: on ? 'var(--g-grad-raised, #083A85)' : 'transparent' }}>{on ? '✓' : ''}</span>
                         </span>
                       </button>
                     );
@@ -604,7 +606,7 @@ function AlbumShareModal({
         </div>
 
         {albums && albums.length > 0 ? (
-          <div style={{ padding: '0.75rem 1.25rem 1rem', borderTop: `1px solid ${colors.borderPrimary}`, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ padding: '0.75rem 1.25rem 1rem', borderTop: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')', display: 'flex', flexDirection: 'column', gap: 8 }}>
             {problem ? (
               <div role="alert" style={{ color: 'var(--g-error, #DC2626)', fontSize: '0.85rem', fontWeight: 500 }}>
                 {problem}
@@ -618,7 +620,7 @@ function AlbumShareModal({
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Add a note (optional)"
                 aria-label="Add a note (optional)"
-                style={{ padding: '0.65rem 0.9rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: colors.bgCard, color: colors.textPrimary, fontSize: '0.9rem', outline: 'none' }}
+                style={{ padding: '0.65rem 0.9rem', borderRadius: 12, border: '1px solid var(--g-stroke, ' + colors.borderPrimary + ')', background: 'var(--g-well, ' + colors.bgCard + ')', color: 'var(--g-text, ' + colors.textPrimary + ')', fontSize: '1rem', outline: 'none' }}
               />
             ) : null}
             <button
@@ -631,8 +633,9 @@ function AlbumShareModal({
                 border: 'none',
                 fontWeight: 700,
                 fontSize: '0.95rem',
-                color: '#fff',
-                background: selected.length && !sending ? '#083A85' : '#9CA3AF',
+                color: selected.length && !sending ? '#fff' : 'var(--g-text-muted, #fff)',
+                background: selected.length && !sending ? 'var(--g-grad-raised, #083A85)' : 'var(--g-well, #9CA3AF)',
+                boxShadow: selected.length && !sending ? '0 10px 22px -8px rgba(8,58,133,0.65)' : 'none',
                 cursor: selected.length && !sending ? 'pointer' : 'not-allowed',
               }}
             >

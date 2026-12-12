@@ -546,3 +546,9 @@ html.ui-glass .gev-album .gp-menu-wrap .gp-menu { left: 0; right: auto; }
 /* Enable | Disable choice (Wish invites): each option is outlined so an empty choice still reads as two buttons */
 html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]) { border: 1px solid var(--g-stroke); transition: border-color .15s, box-shadow .15s; }
 html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]:hover), html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]:focus-visible) { border-color: var(--g-link); }
+
+/* flat navy and grey buttons hard-coded inside dialogs and modal overlays take the raised brand gradient / themed disabled look */
+html.ui-glass :is([role="dialog"], [style*="position: fixed"][style*="inset: 0"]) :is(button, a)[style*="background: rgb(8, 58, 133)"],
+html.ui-glass :is([role="dialog"], [style*="position: fixed"][style*="inset: 0"]) :is(button, a)[style*="background-color: rgb(8, 58, 133)"] { background: var(--g-grad-raised) !important; color: #fff !important; box-shadow: 0 10px 22px -8px rgba(8, 58, 133, 0.6); }
+html.ui-glass :is([role="dialog"], [style*="position: fixed"][style*="inset: 0"]) button[style*="background: rgb(156, 163, 175)"],
+html.ui-glass :is([role="dialog"], [style*="position: fixed"][style*="inset: 0"]) button[style*="background-color: rgb(156, 163, 175)"] { background: var(--g-well) !important; color: var(--g-text-muted) !important; box-shadow: none; }
