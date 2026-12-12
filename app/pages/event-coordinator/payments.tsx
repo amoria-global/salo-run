@@ -183,7 +183,13 @@ const ViewReportModal: React.FC<ViewReportModalProps> = ({ isOpen, onClose, paym
   const { colors, actualTheme } = useTheme();
   const { formatPrice } = useCurrency();
   const reportData = {
-    period: payments.length > 0 ? `${payments[payments.length - 1]?.date?.split(' ')[0] || ''} - ${payments[0]?.date?.split(' ')[0] || ''} ${new Date().getFullYear()}` : 'No data',
+    period: (() => {
+      const ts = payments.map((x) => new Date(x.date).getTime()).filter((n) => Number.isFinite(n));
+      if (!ts.length) return payments.length > 0 ? `${new Date().getFullYear()}` : 'No data';
+      const f = (n: number) => new Date(n).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      const lo = Math.min(...ts), hi = Math.max(...ts);
+      return f(lo) === f(hi) ? f(lo) : `${f(lo)} to ${f(hi)}`;
+    })(),
     totalPaid: payments.filter(p => p.status === 'paid').reduce((sum, p) => sum + p.amountNum, 0),
     pending: payments.filter(p => p.status === 'pending' || p.status === 'partially_paid').reduce((sum, p) => sum + (p.amountNum - p.paidAmount), 0),
     failed: payments.filter(p => p.status === 'failed').reduce((sum, p) => sum + p.amountNum, 0),
@@ -485,7 +491,7 @@ Amount: ${formatPrice(payment.amountNum)}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.85rem', color: colors.textSecondary }}>Date & Time</span>
-            <span style={{ fontSize: '0.85rem', fontWeight: '600', color: colors.textPrimary }}>{payment.date}</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: '600', color: colors.textPrimary }}>{(() => { const d = payment.date ? new Date(payment.date) : null; return d && !isNaN(d.getTime()) ? d.toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : (payment.date || '-'); })()}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.85rem', color: colors.textSecondary }}>Payment Method</span>
@@ -493,7 +499,7 @@ Amount: ${formatPrice(payment.amountNum)}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: '0.85rem', color: colors.textSecondary }}>Event Type</span>
-            <span style={{ fontSize: '0.85rem', fontWeight: '600', color: colors.textPrimary }}>{payment.eventType}</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: '600', color: colors.textPrimary }}>{payment.eventType || '-'}</span>
           </div>
         </div>
       </div>

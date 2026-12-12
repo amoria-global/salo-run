@@ -483,3 +483,9 @@ html.ui-glass [data-gm-x]:active { transform: rotate(90deg) scale(.94); }
    300px flex basis, and the dialog field rule does not draw a second box inside it */
 html.ui-glass .gi-modal-search, html.ui-glass .gp-modal-body > .gc-search { flex: 0 0 auto; width: 100%; height: 44px; }
 html.ui-glass [role="dialog"] .gc-search input:not([type="file"]):not([type="checkbox"]):not([type="radio"]) { background: transparent; border-radius: 0; min-height: 0; height: 42px; font-size: 0.9375rem; }
+
+/* payment rows: fixed columns so every row lines up whatever buttons it carries, and a long invoice number stays on one line */
+@media (min-width: 1024px) {
+  html.ui-glass :is(.gpay-head, .gpay-row) { grid-template-columns: 100px minmax(0, 2.2fr) 120px minmax(0, 1.2fr) minmax(0, 150px) 104px; }
+  html.ui-glass .gpay-invoice { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+}

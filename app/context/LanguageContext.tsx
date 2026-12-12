@@ -303,6 +303,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (!current.trim()) return;
 
       let orig = origTextMap.get(node);
+      if (orig !== undefined && current !== orig && current !== (language === "en" ? orig : translateDashboardText(orig, language))) {
+        // React reused this text node for new text (the top bar title when the page changes, a counter, a status word): the cached
+        // original is stale. Forget it, or it would be written back over the page's own update.
+        origTextMap.delete(node);
+        trackedNodes.delete(node);
+        orig = undefined;
+      }
       if (orig === undefined) {
         const info = getDashboardCanonical(current);
         if (info) {

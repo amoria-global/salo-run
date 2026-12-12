@@ -136,7 +136,7 @@ export function useCoordinatorPayments() {
             id: p.id || idx + 1,
             declarationId: p.declarationId || p.id?.toString(),
             eventId: p.eventId,
-            date: p.date || p.createdAt || '',
+            date: p.date || p.createdAt || p.dueDate || '',
             eventName: p.eventName || p.description || '',
             eventType: p.eventType || '',
             photographerName: p.photographerName || '',

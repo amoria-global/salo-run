@@ -50,7 +50,7 @@ export function PaymentRow({ p, formatPrice, onPay, onReceipt, onView, escrow, h
         <Avatar name={p.photographerName} src={p.photographerImage} size={36} />
         <span className="gpay-who-text">
           <strong>{p.eventName}</strong>
-          <small>{p.photographerName} · {t(p.eventType)}</small>
+          <small>{p.eventType ? `${p.photographerName} · ${t(p.eventType)}` : p.photographerName}</small>
         </span>
       </span>
       <strong className="g-num gpay-amount">{formatPrice(p.amountNum)}</strong>
