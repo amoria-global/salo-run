@@ -473,7 +473,7 @@ html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog
 /* the close button GlassMotion adds to older modals: pinned to the card's top corner while the card scrolls, out of the layout flow */
 html.ui-glass [data-gm-x] {
   position: sticky; top: 0; float: right; z-index: 3; width: 34px; height: 34px; min-height: 0 !important; margin: -8px -8px -26px 8px; padding: 0 !important;
-  display: grid; place-items: center; border-radius: 50% !important; cursor: pointer;
+  display: grid; place-items: center; border-radius: 50% !important; cursor: pointer; align-self: flex-end; justify-self: end; flex: none;
   background: var(--g-well) !important; color: var(--g-text-muted) !important; border: 1px solid var(--g-stroke) !important; box-shadow: none !important;
 }
 html.ui-glass [data-gm-x]:hover { color: var(--g-text) !important; background: var(--g-tint) !important; transform: rotate(90deg); }
@@ -521,3 +521,8 @@ html.ui-glass div[style*="grid-template-columns"]:has(> .ck-statcard) { grid-tem
    and the identity card stays in view beside the long form */
 html.ui-glass .gcp-field { align-content: start; }
 @media (min-width: 1024px) { html.ui-glass .gcp-side { position: sticky; top: 8px; } }
+
+/* Home hero actions on a phone wrap onto a second line, so the last button (Streams) is not hidden off the edge of the card */
+@media (max-width: 767.98px) {
+  html.ui-glass .gh-actions { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}

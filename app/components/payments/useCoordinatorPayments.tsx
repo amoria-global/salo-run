@@ -283,14 +283,19 @@ Amount: ${formatPrice(payment.amountNum)}
   // Derive spending chart data from actual payments
   const spendingData = (() => {
     if (apiPayments.length === 0) return [];
-    const grouped: Record<string, number> = {};
+    // only the chosen period, oldest first (the API order is not chronological)
+    const days = { '1W': 7, '1M': 30, '3M': 90, '6M': 182, '1Y': 365 }[activeTimeFilter];
+    const since = Date.now() - days * 86400000;
+    const byDay = new Map<number, number>();
     apiPayments.forEach(p => {
       if (!p.date) return;
-      const d = new Date(p.date);
-      const label = isNaN(d.getTime()) ? p.date.substring(0, 6) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      grouped[label] = (grouped[label] || 0) + p.amountNum;
+      const t = new Date(p.date).getTime();
+      if (isNaN(t) || t < since) return;
+      const day = new Date(t); day.setHours(0, 0, 0, 0);
+      byDay.set(day.getTime(), (byDay.get(day.getTime()) || 0) + p.amountNum);
     });
-    return Object.entries(grouped).slice(-7).map(([date, value]) => ({ date, value }));
+    return [...byDay.entries()].sort((a, b) => a[0] - b[0])
+      .map(([t, value]) => ({ date: new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), value }));
   })();
 
   const payments: Payment[] = apiPayments;

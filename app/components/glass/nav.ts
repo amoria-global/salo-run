@@ -109,7 +109,7 @@ export function tabNav(role: GlassRole): GlassNavItem[] {
     ? ['Home', 'Events', 'Opportunities', 'Inbox', 'Wallet']
     : ['Home', 'My Events', 'Find a Photographer', 'Inbox', 'Wallet'];
   return keys.map(pick).filter((i): i is GlassNavItem => !!i)
-    .map((i) => (i.key === 'Opportunities' ? { ...i, label: 'Jobs' } : i.key === 'My Events' ? { ...i, label: 'Events' } : i));
+    .map((i) => (i.key === 'Opportunities' ? { ...i, label: 'Jobs' } : i.key === 'My Events' ? { ...i, label: 'Events' } : i.key === 'Find a Photographer' ? { ...i, label: 'Find' } : i));
 }
 
 /** Whether a nav item is the current page. A link with a query is current only when its query is present too. */
