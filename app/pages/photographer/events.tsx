@@ -50,6 +50,7 @@ import { CREATE_LABEL } from '../../lib/getStarted';
 import LiveChatPreviewDrawer from '../../components/LiveChatPreviewDrawer';
 import PhotographerOpportunitiesView from '../../components/hybrid/PhotographerOpportunitiesView';
 import { AlbumShareCard } from '../../components/albums/AlbumShareCard';
+import { FreeAlbumAccessPanel } from '../../components/albums/FreeAlbumAccessPanel';
 import { FieldError, invalidFieldProps, invalidFieldStyle } from '../../components/errors/FieldError';
 import {
   describePublishFailure, LISTING_NOTE, notVisibleBadge, outcomeFromIndexing, publishOutcome, sellFieldErrors, SELL_FORM_NOTE, SELL_SUBTITLE,
@@ -739,7 +740,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               >
                                 <i className="bi bi-send-fill" style={{ fontSize: 11 }} /> Send
                               </button>
-                            )) : album.isFreeAlbum && !!album.recipientEmail ? (
+                            )) : album.isFreeAlbum ? (
                               // Free standalone albums were emailed at creation;
                               // the card-level action here is always a Resend
                               // (no terminal "Sent" chip. opens the send modal
@@ -755,7 +756,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                               >
-                                <i className="bi bi-arrow-clockwise" style={{ fontSize: 11 }} /> Resend
+                                <i className="bi bi-arrow-clockwise" style={{ fontSize: 11 }} /> {album.recipientEmail ? 'Resend' : 'Share'}
                               </button>
                             ) : null}
                             {notVisibleBadge(album) && (
@@ -1006,7 +1007,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                               ><i className="bi bi-send-fill" style={{ fontSize: 11 }} /> Send</button>
-                            )) : album.isFreeAlbum && !!album.recipientEmail ? (
+                            )) : album.isFreeAlbum ? (
                               // Free standalone albums: always offer Resend
                               // (emailed at creation; no terminal Sent state).
                               <button onClick={() => { setSelectedAlbum(album); setShowSendModal(true); }} style={{
@@ -1019,7 +1020,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               }}
                               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
-                              ><i className="bi bi-arrow-clockwise" style={{ fontSize: 11 }} /> Resend</button>
+                              ><i className="bi bi-arrow-clockwise" style={{ fontSize: 11 }} /> {album.recipientEmail ? 'Resend' : 'Share'}</button>
                             ) : null}
                             {notVisibleBadge(album) && (
                               <button onClick={() => handleOpenFaceAI(album)} data-testid="not-visible-badge" title="This album is saved but buyers cannot find it yet" style={{
@@ -2973,6 +2974,17 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
               </div>
             </div>
 
+            {selectedAlbum.isFreeAlbum && (
+              <FreeAlbumAccessPanel
+                album={selectedAlbum}
+                onChanged={(c) => {
+                  const next = { ...selectedAlbum, ...c };
+                  setAlbums((prev) => prev.map((a) => (a.id === selectedAlbum.id ? { ...a, ...c } : a)));
+                  setSelectedAlbum(next);
+                }}
+              />
+            )}
+
             {/* Recipient */}
             <div style={{ marginBottom: '1.25rem' }}>
               <label style={{
@@ -3038,7 +3050,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                         </div>
                         <div style={{ fontSize: '0.74rem', color: colors.textSecondary, marginTop: 1, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                           <i className={`bi ${sf ? 'bi-envelope-paper-heart-fill' : 'bi-bookmark-heart-fill'}`} style={{ fontSize: 9, color: '#F20C8F' }} />
-                          {sf ? 'Free album recipient · already invited' : 'Booked client'}
+                          {sf ? (selectedAlbum.recipientEmail ? 'Free album recipient · already invited' : 'Nobody invited by email') : 'Booked client'}
                         </div>
                       </div>
                     );
@@ -3051,6 +3063,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                   // multiple times). Event-linked albums keep the original
                   // "Send Now / Delivered" two-state UX.
                   const sf = (selectedAlbum.isStandalone || selectedAlbum.albumType === 'standalone') && !!selectedAlbum.isFreeAlbum;
+                  if (sf && !selectedAlbum.recipientEmail) return null; // public, or private shared by code: nobody to resend to
                   if (!sf && selectedAlbum.sharedWithClient) {
                     return (
                       <div style={{

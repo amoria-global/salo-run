@@ -583,3 +583,8 @@ html.ui-glass div[style*="position: fixed"][style*="inset: 0"] button[style*="ba
   html.ui-glass .g-topbar .g-pay-chip { width: 40px; padding: 0; justify-content: center; }
 }
 @media (max-width: 359.98px) { html.ui-glass .g-topbar .g-mob-theme { display: none !important; } }
+
+/* phone: a seven digit total in a half width summary card must fit, not be clipped by the card */
+@media (max-width: 480px) {
+  html.ui-glass .gc-sum-value { font-size: clamp(1.05rem, 5.2vw, 1.55rem); white-space: nowrap; }
+}
