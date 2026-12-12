@@ -560,3 +560,24 @@ html.ui-glass [role="dialog"] button[style*="background: rgb(156, 163, 175)"],
 html.ui-glass [role="dialog"] button[style*="background-color: rgb(156, 163, 175)"],
 html.ui-glass div[style*="position: fixed"][style*="inset: 0"] button[style*="background: rgb(156, 163, 175)"],
 html.ui-glass div[style*="position: fixed"][style*="inset: 0"] button[style*="background-color: rgb(156, 163, 175)"] { background: var(--g-well) !important; color: var(--g-text-muted) !important; box-shadow: none; }
+
+/* phone top bar: the logo sits against its name (as in the sidebar), and search, the theme switch and the availability switch
+   stay one tap away instead of disappearing with the desktop-only items */
+@media (max-width: 767.98px) {
+  html.ui-glass .g-topbar .g-mob-keep { display: inline-flex !important; }
+  html.ui-glass .g-topbar .g-brand.g-only-mobile { gap: 0 !important; }
+  html.ui-glass .g-topbar .g-brand.g-only-mobile img { width: 30px; height: 30px; flex: none; }
+  html.ui-glass .g-topbar .g-brand.g-only-mobile span { margin-left: -4px; letter-spacing: .3px; }
+  html.ui-glass .g-topbar .g-search.g-mob-keep { flex: 0 0 auto; width: 40px; min-width: 0; height: 40px; padding: 0; margin-left: 0 !important; justify-content: center; border-radius: 50%; }
+  html.ui-glass .g-topbar .g-search.g-mob-keep > :not(svg) { display: none; }
+  html.ui-glass .g-topbar .g-pop.g-mob-keep { display: block !important; }
+  html.ui-glass .g-topbar .g-pop.g-mob-keep .g-chip { padding: 0 11px; }
+  html.ui-glass .g-topbar .g-mob-hide { display: none; }
+  html.ui-glass .g-topbar .g-pop .g-menu { max-width: calc(100vw - 20px); }
+}
+/* on the narrowest phones the "Pay now" chip keeps only its warning icon, and the theme switch yields (it is also in the account menu) */
+@media (max-width: 420px) {
+  html.ui-glass .g-topbar .g-pay-chip strong { display: none; }
+  html.ui-glass .g-topbar .g-pay-chip { width: 40px; padding: 0; justify-content: center; }
+}
+@media (max-width: 359.98px) { html.ui-glass .g-topbar .g-mob-theme { display: none !important; } }

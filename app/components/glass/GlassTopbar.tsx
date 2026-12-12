@@ -78,7 +78,7 @@ export default function GlassTopbar({ role, state, onOpenMenu }: { role: GlassRo
         <strong className="g-ellipsis">{t(title)}</strong>
       </div>
 
-      <button type="button" className="g-search g-only-desktop" onClick={() => setPaletteOpen(true)}
+      <button type="button" className="g-search g-only-desktop g-mob-keep" onClick={() => setPaletteOpen(true)}
         aria-label={t('Search')} style={{ marginLeft: 16 }}>
         <Search size={16} aria-hidden />
         <span className="g-ellipsis">{t('Search pages and actions')}</span>
@@ -107,7 +107,7 @@ function ThemeToggle({ state }: { state: TopState }) {
   const { actualTheme } = useTheme();
   const dark = actualTheme === 'dark';
   return (
-    <button type="button" className="g-icon-btn g-only-desktop" onClick={() => state.setTheme(dark ? 'light' : 'dark')}
+    <button type="button" className="g-icon-btn g-only-desktop g-mob-keep g-mob-theme" onClick={() => state.setTheme(dark ? 'light' : 'dark')}
       aria-label={dark ? t('Switch to light theme') : t('Switch to dark theme')} title={dark ? t('Light theme') : t('Dark theme')}>
       {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>
@@ -191,13 +191,13 @@ function AvailableToggle({ state }: { state: TopState }) {
   });
 
   return (
-    <div className="g-pop g-only-desktop" ref={availabilityRef}>
+    <div className="g-pop g-only-desktop g-mob-keep" ref={availabilityRef}>
       <button type="button" className="g-chip" aria-expanded={isAvailabilityOpen}
         onClick={() => setIsAvailabilityOpen((o: boolean) => !o)}
         title={t('Days you mark here cannot be booked')}>
         <span className={`g-dot${available ? '' : ' off'}`} aria-hidden />
-        {available ? t('Available') : t('Unavailable today')}
-        <ChevronDown size={14} aria-hidden />
+        <span className="g-mob-hide">{available ? t('Available') : t('Unavailable today')}</span>
+        <ChevronDown size={14} aria-hidden className="g-mob-hide" />
       </button>
       {isAvailabilityOpen && (
         <div className="g-menu g-blur" role="dialog" aria-label={t('Availability')} style={{ width: 320 }}>
