@@ -293,7 +293,10 @@ html.ui-glass .gh-name { background-image: linear-gradient(90deg, #5b8cff, #ee0e
 }
 
 /* the logo and the name sit together, as in the landing navbar */
-html.ui-glass .g-sidebar .g-brand { gap: 6px; padding-left: 16px; justify-content: flex-start; }
+/* logo.png carries about 22% of empty margin on each side, so the name is pulled over it: about 5px between the mark and the word, as on the landing */
+html.ui-glass .g-sidebar .g-brand { gap: 0; padding-left: 8px; justify-content: flex-start; }
+html.ui-glass .g-sidebar .g-brand img { width: 44px; height: 44px; flex: none; }
+html.ui-glass .g-sidebar .g-brand span { margin-left: -5px; letter-spacing: .3px; }
 html.ui-glass .g-shell[data-collapsed="true"] .g-sidebar .g-brand { justify-content: center; padding: 0; }
 
 /* the greeting: each new variant rises in softly (the plain greeting is what the server renders and what a screen reader reads) */
