@@ -877,19 +877,19 @@ export function DashboardAuthProvider({ children }: { children: React.ReactNode 
         alignItems: 'center',
         justifyContent: 'center',
         height: '100vh',
-        backgroundColor: '#f9fafb'
+        backgroundColor: 'var(--g-bg, #f9fafb)'
       }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{
             width: '40px',
             height: '40px',
-            border: '3px solid #e5e7eb',
-            borderTopColor: '#083A85',
+            border: '3px solid var(--g-stroke, #e5e7eb)',
+            borderTopColor: 'var(--g-primary-light, #083A85)',
             borderRadius: '50%',
             animation: 'spin 1s linear infinite',
             margin: '0 auto 16px'
           }} />
-          <p style={{ color: '#6b7280', fontSize: '14px' }}>Loading...</p>
+          <p style={{ color: 'var(--g-text-muted, #6b7280)', fontSize: '14px' }}>Loading...</p>
         </div>
         <style>{`
           @keyframes spin {

@@ -494,3 +494,9 @@ html.ui-glass [role="dialog"] .gc-search input:not([type="file"]):not([type="che
 html.ui-glass .gp-modal { position: relative; }
 html.ui-glass [data-gm-x="panel"] { position: absolute; top: 14px; right: 14px; float: none; margin: 0; }
 html.ui-glass .gp-modal:has(> [data-gm-x="panel"]) > :first-child { padding-right: 44px; }
+
+/* the page name in the top bar keeps its full width (it was squeezed to "Preferen..." beside the search field) */
+@media (min-width: 1024px) {
+  html.ui-glass .g-topbar .g-title { flex: 0 0 auto; min-width: 120px; max-width: 220px; }
+  html.ui-glass .g-topbar .g-search { flex: 0 1 340px; min-width: 160px; width: auto; }
+}
