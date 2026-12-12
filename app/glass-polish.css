@@ -396,3 +396,43 @@ html.ui-glass .g-topbar .g-chip { height: 40px; }
 html.ui-glass .g-topbar .g-icon-btn:hover { background: var(--g-tint); color: var(--g-text); }
 html.ui-glass .g-topbar .g-icon-btn svg { transition: transform .5s var(--gm-spring); }
 html.ui-glass .g-topbar .g-icon-btn:hover svg { transform: rotate(18deg) scale(1.08); }
+
+/* ── 5. Older modals ────────────────────────────────────────────────────────
+   Many forms draw their own full-screen overlay with inline styles and a plain white card (new album, withdraw, survey and so on).
+   Whatever the card hard-codes (white, grey text, white fields) is brought onto the glass look: a glass card, readable text, glass
+   fields, soft buttons, and a bottom sheet on a phone. A dialog that already carries role="dialog" is handled in section 4. */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: gm-fade .2s ease backwards; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child:is([style*="background: rgb(255, 255, 255)"], [style*="background: white"], [style*="background: #fff"], [style*="background-color: rgb(255, 255, 255)"]) {
+  background: linear-gradient(180deg, var(--g-glass-top), var(--g-glass-bottom)), var(--g-glass-solid) !important;
+  color: var(--g-text); border: 1px solid var(--g-stroke); border-radius: var(--g-r-xl, 22px) !important; box-shadow: var(--g-shadow-3) !important;
+  max-height: calc(100dvh - 32px) !important; overscroll-behavior: contain; scrollbar-width: thin; animation: gm-dialog .5s var(--gm-spring) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child { animation: none !important; }
+}
+/* the text colours the old cards hard-code */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(
+  [style*="color: rgb(17, 17, 17)"], [style*="color: rgb(17, 24, 39)"], [style*="color: rgb(31, 41, 55)"], [style*="color: rgb(0, 0, 0)"], [style*="color: #111"], h1, h2, h3, h4) { color: var(--g-text) !important; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(
+  [style*="color: rgb(55, 65, 81)"], [style*="color: rgb(75, 85, 99)"], [style*="color: rgb(107, 114, 128)"], [style*="color: rgb(156, 163, 175)"], [style*="color: rgb(102, 102, 102)"], p, label) { color: var(--g-text-muted) !important; }
+/* fields, soft buttons, light panels and drop zones */
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: var(--g-well) !important; color: var(--g-text) !important; border: 1px solid var(--g-stroke) !important; border-radius: 12px !important; min-height: 40px; font-size: 1rem;
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(input, textarea)::placeholder { color: var(--g-text-muted); opacity: .7; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="background: rgb(255, 255, 255)"], [style*="background: white"], [style*="background: #fff"]) {
+  background: var(--g-tint) !important; color: var(--g-text) !important; border: 1px solid var(--g-stroke) !important;
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is([style*="background: rgb(249, 250, 251)"], [style*="background: rgb(243, 244, 246)"], [style*="background: rgb(248, 250, 252)"]):not(button) {
+  background: var(--g-tint) !important; border-color: var(--g-stroke) !important;
+}
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child [style*="background: rgb(254, 242, 242)"] { background: rgb(239 68 68 / .16) !important; color: #fca5a5 !important; border-color: rgb(239 68 68 / .35) !important; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child [style*="dashed"] { background: rgb(238 14 143 / .07) !important; }
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child [style*="dashed"] :is(div, span) { color: var(--g-text); }
+html.ui-glass[data-theme="light"] div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child [style*="background: rgb(254, 242, 242)"] { color: #b91c1c !important; }
+@media (max-width: 640px) {
+  html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) { align-items: flex-end !important; padding: 0 !important; }
+  html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child:is([style*="background: rgb(255, 255, 255)"], [style*="background: white"], [style*="background: #fff"]) {
+    width: 100% !important; max-width: none !important; border-radius: 22px 22px 0 0 !important; max-height: 92dvh !important; padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
+  }
+}
