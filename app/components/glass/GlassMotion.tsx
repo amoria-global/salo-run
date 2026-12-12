@@ -117,16 +117,26 @@ export default function GlassMotion() {
     const WHITE = /background(-color)?:\s*(rgb\(255, 255, 255\)|white|#fff)/i;
     const closeOf = (card: Element) => [...card.querySelectorAll<HTMLButtonElement>('button')]
       .find((b) => !b.disabled && !b.hasAttribute('data-gm-x') && (/^(cancel|close|not now|no|back|done|dismiss)$/i.test((b.textContent || '').trim()) || /^close/i.test(b.getAttribute('aria-label') || '')));
+    // a backdrop that closes the modal when pressed has a click handler of its own (React keeps it on the element)
+    const closesOnBackdrop = (ov: Element | null) => {
+      if (!ov) return false;
+      const k = Object.keys(ov).find((n) => n.startsWith('__reactProps'));
+      return !!k && typeof (ov as unknown as Record<string, { onClick?: unknown }>)[k]?.onClick === 'function';
+    };
     const decorate = () => {
       document.querySelectorAll<HTMLElement>(LEGACY).forEach((card) => {
         if (card.querySelector(':scope > [data-gm-x]') || !WHITE.test(card.getAttribute('style') || '')) return;
-        if (!closeOf(card)) return;
+        if (!closeOf(card) && !closesOnBackdrop(card.parentElement)) return;
         const x = document.createElement('button');
         x.type = 'button';
         x.setAttribute('data-gm-x', '1');
         x.setAttribute('aria-label', 'Close');
         x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-        x.addEventListener('click', (e) => { e.stopPropagation(); closeOf(card)?.click(); });
+        x.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const b = closeOf(card);
+          if (b) b.click(); else card.parentElement?.click();
+        });
         card.insertBefore(x, card.firstChild);
       });
     };
