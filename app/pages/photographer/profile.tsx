@@ -3150,7 +3150,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                                       type="button"
                                       onClick={() => setGeoPkg({ id: pkg.id, name: pkg.packageName })}
                                       style={{
-                                        backgroundColor: 'white', color: '#083A85', border: '2px solid #083A85',
+                                        backgroundColor: 'var(--g-tint, white)', color: 'var(--g-link, #083A85)', border: '2px solid var(--g-link, #083A85)',
                                         borderRadius: '0.5rem', padding: '0.5rem 1rem', fontSize: '0.85rem',
                                         fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem',
                                       }}

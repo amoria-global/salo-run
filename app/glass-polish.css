@@ -423,7 +423,7 @@ html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog
 html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child button:is([style*="background: rgb(255, 255, 255)"], [style*="background: white"], [style*="background: #fff"]) {
   background: var(--g-tint) !important; color: var(--g-text) !important; border: 1px solid var(--g-stroke) !important;
 }
-html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is([style*="background: rgb(249, 250, 251)"], [style*="background: rgb(243, 244, 246)"], [style*="background: rgb(248, 250, 252)"]):not(button) {
+html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is([style*="background: rgb(249, 250, 251)"], [style*="background: rgb(243, 244, 246)"], [style*="background: rgb(248, 250, 252)"]):not(button):not(:has(img, canvas, svg)) {
   background: var(--g-tint) !important; border-color: var(--g-stroke) !important;
 }
 html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child [style*="background: rgb(254, 242, 242)"] { background: rgb(239 68 68 / .16) !important; color: #fca5a5 !important; border-color: rgb(239 68 68 / .35) !important; }
