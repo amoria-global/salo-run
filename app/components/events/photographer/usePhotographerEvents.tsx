@@ -145,6 +145,7 @@ export interface Album {
   isFreeAlbum?: boolean;
   recipientEmail?: string;
   accessCode?: string;
+  freeAccessMode?: 'PRIVATE' | 'PUBLIC';
   location?: string;
   albumDate?: string;
 }
@@ -305,6 +306,8 @@ export function usePhotographerEvents() {
   const faceAILimit = usePaymentLimit(faceAICurrencyCode);
   const faceAIMsg = faceAIPrice ? priceError(faceAIPrice, faceAILimit) : null;
   const [freeAlbumEmail, setFreeAlbumEmail] = useState('');
+  // Free albums: PRIVATE needs the access code (optionally emailed to one person), PUBLIC opens with the link.
+  const [freeAccessMode, setFreeAccessMode] = useState<'PRIVATE' | 'PUBLIC'>('PRIVATE');
   // Optional free-album download cap + price per extra image (blank = all free).
   // freeExtraCurrencyId required by the backend when freeExtraPrice > 0 so
   // the client cap+pay flow on knockout knows what to charge in. Defaults to
@@ -315,7 +318,7 @@ export function usePhotographerEvents() {
   const [freeExtraCurrencyId, setFreeExtraCurrencyId] = useState('');
   const [showSendFreeInvitationModal, setShowSendFreeInvitationModal] = useState(false);
   const [freeAlbumToSend, setFreeAlbumToSend] = useState<{ albumId: string; title: string; email: string; accessCode: string } | null>(null);
-  const [albumSuccessModal, setAlbumSuccessModal] = useState<{ type: 'paid' | 'free'; albumId?: string; title: string; inviteCode?: string; email?: string; accessCode?: string; photoCount: number; rejected?: string[]; outcome?: PublishOutcome; price?: string; currencyId?: string } | null>(null);
+  const [albumSuccessModal, setAlbumSuccessModal] = useState<{ type: 'paid' | 'free'; albumId?: string; title: string; inviteCode?: string; email?: string; accessMode?: 'PRIVATE' | 'PUBLIC'; accessCode?: string; photoCount: number; rejected?: string[]; outcome?: PublishOutcome; price?: string; currencyId?: string } | null>(null);
   // "Sell photos" presets the album form to a standalone PAID album, which is what Find my photos lists.
   const [sellPreset, setSellPreset] = useState(false);
   // Every Sell photos entry opens this chooser first; the album forms open from its two options.
@@ -558,6 +561,7 @@ export function usePhotographerEvents() {
       isFreeAlbum: a.freeAlbum || a.isFreeAlbum || a.albumType === 'free' || false,
       recipientEmail: a.recipientEmail || '',
       accessCode: a.accessCode || '',
+      freeAccessMode: a.freeAccessMode === 'PUBLIC' ? 'PUBLIC' : 'PRIVATE',
       location: a.location || '',
       albumDate: a.albumDate || '',
       isLocked: a.isLocked === true,
@@ -1432,8 +1436,9 @@ export function usePhotographerEvents() {
         return;
       }
     }
-    if (isStandalone && standaloneAlbumType === 'FREE' && !freeAlbumEmail) {
-      platformAlert('Please enter recipient email for FREE album');
+    if (isStandalone && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && freeAlbumEmail
+        && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) {
+      platformAlert('That email address does not look right. Fix it, or leave it empty to share the access code yourself.');
       return;
     }
     if (!selectedFiles || selectedFiles.length === 0) {
@@ -1463,13 +1468,15 @@ export function usePhotographerEvents() {
           formData.append('currencyId', paidAlbumCurrencyId);
         } else {
           endpoint = `${apiUrl}/api/remote/photographer/albums/free`;
-          formData.append('recipientEmail', freeAlbumEmail);
-          // Optional download cap + price for extras. Blank = whole album
+          formData.append('accessMode', freeAccessMode);
+          // A recipient email is only for a private album sent to one person. Empty = the photographer shares the code.
+          if (freeAccessMode === 'PRIVATE' && freeAlbumEmail.trim()) formData.append('recipientEmail', freeAlbumEmail.trim());
+          // Optional download cap + price for extras (private albums only). Blank = whole album
           // free to download (unchanged behaviour).
-          if (freeMaxDownloads && String(freeMaxDownloads).trim() !== '') {
+          if (freeAccessMode === 'PRIVATE' && freeMaxDownloads && String(freeMaxDownloads).trim() !== '') {
             formData.append('maxFreeDownloads', String(freeMaxDownloads).trim());
           }
-          if (freeExtraPrice && String(freeExtraPrice).trim() !== '') {
+          if (freeAccessMode === 'PRIVATE' && freeExtraPrice && String(freeExtraPrice).trim() !== '') {
             formData.append('pricePerExtraImage', String(freeExtraPrice).trim());
             // Currency only relevant when there's actually a price to charge.
             // Fall back to the paid-album currency the photographer just
@@ -1492,7 +1499,8 @@ export function usePhotographerEvents() {
         backendAccessCode = result?.data?.accessCode || '';
 
         // For FREE albums, send invitation email automatically
-        if (isStandalone && standaloneAlbumType === 'FREE' && backendAlbumId) {
+        // (the create call already emailed it; this only refreshes the code, and only private albums with a recipient have one)
+        if (isStandalone && standaloneAlbumType === 'FREE' && backendAlbumId && freeAccessMode === 'PRIVATE' && freeAlbumEmail.trim()) {
           try {
             setUploadProgress('Sending invitation...');
             const sendRes = await dashboardAuthFetch(
@@ -1607,7 +1615,8 @@ export function usePhotographerEvents() {
         albumId: backendAlbumId,
         title: albumTitle,
         inviteCode: backendInviteCode || undefined,
-        email: standaloneAlbumType === 'FREE' ? freeAlbumEmail : undefined,
+        email: standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && freeAlbumEmail.trim() ? freeAlbumEmail.trim() : undefined,
+        accessMode: standaloneAlbumType === 'FREE' ? freeAccessMode : undefined,
         accessCode: backendAccessCode || undefined,
         photoCount: albumImages.length,
         rejected: rejectedMessages.length > 0 ? rejectedMessages : undefined,
@@ -1626,6 +1635,7 @@ export function usePhotographerEvents() {
     setPaidAlbumPrice('');
     setPaidAlbumCurrencyId('');
     setFreeAlbumEmail('');
+    setFreeAccessMode('PRIVATE');
     setUploadedImagePreviews([]);
     setSelectedFiles(null);
 
@@ -2055,6 +2065,8 @@ export function usePhotographerEvents() {
     faceAIMsg,
     freeAlbumEmail,
     setFreeAlbumEmail,
+    freeAccessMode,
+    setFreeAccessMode,
     freeMaxDownloads,
     setFreeMaxDownloads,
     freeExtraPrice,

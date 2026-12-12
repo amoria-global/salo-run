@@ -237,6 +237,8 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
     faceAIMsg,
     freeAlbumEmail,
     setFreeAlbumEmail,
+    freeAccessMode,
+    setFreeAccessMode,
     freeMaxDownloads,
     setFreeMaxDownloads,
     freeExtraPrice,
@@ -737,7 +739,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               >
                                 <i className="bi bi-send-fill" style={{ fontSize: 11 }} /> Send
                               </button>
-                            )) : album.isFreeAlbum ? (
+                            )) : album.isFreeAlbum && !!album.recipientEmail ? (
                               // Free standalone albums were emailed at creation;
                               // the card-level action here is always a Resend
                               // (no terminal "Sent" chip. opens the send modal
@@ -1004,7 +1006,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
                               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}
                               ><i className="bi bi-send-fill" style={{ fontSize: 11 }} /> Send</button>
-                            )) : album.isFreeAlbum ? (
+                            )) : album.isFreeAlbum && !!album.recipientEmail ? (
                               // Free standalone albums: always offer Resend
                               // (emailed at creation; no terminal Sent state).
                               <button onClick={() => { setSelectedAlbum(album); setShowSendModal(true); }} style={{
@@ -1647,6 +1649,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
     faceAIMsg,
     freeAlbumEmail,
     setFreeAlbumEmail,
+    freeAccessMode,
+    setFreeAccessMode,
     freeMaxDownloads,
     setFreeMaxDownloads,
     freeExtraPrice,
@@ -2391,6 +2395,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                       <FreeAlbumForm
                         recipientEmail={freeAlbumEmail}
                         onEmailChange={setFreeAlbumEmail}
+                        accessMode={freeAccessMode}
+                        onAccessModeChange={setFreeAccessMode}
                         maxFreeDownloads={freeMaxDownloads}
                         onMaxFreeDownloadsChange={setFreeMaxDownloads}
                         pricePerExtraImage={freeExtraPrice}
@@ -2457,7 +2463,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                       !albumTitle ||
                       (createAlbumMode === 'event' && !createAlbumEventId) ||
                       (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' && (!paidAlbumPrice || !paidAlbumCurrencyId || !!paidAlbumPriceMsg)) ||
-                      (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && !freeAlbumEmail) ||
+                      (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) ||
                       !selectedFiles || selectedFiles.length === 0
                       ))
                     }
@@ -2467,12 +2473,12 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                         !albumTitle ||
                         (createAlbumMode === 'event' && !createAlbumEventId) ||
                         (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' && (!paidAlbumPrice || !paidAlbumCurrencyId || !!paidAlbumPriceMsg)) ||
-                        (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && !freeAlbumEmail) ||
+                        (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) ||
                         !selectedFiles || selectedFiles.length === 0
                       ))) ? 0.5 : 1
                     }}
                   >
-                    {isUploadingAlbum ? (uploadProgress || 'Uploading...') : sellPreset ? 'Upload and publish' : (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' ? 'Publish to Face AI' : createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' ? 'Create & Send Invitation' : 'Create Album')}
+                    {isUploadingAlbum ? (uploadProgress || 'Uploading...') : sellPreset ? 'Upload and publish' : (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' ? 'Publish to Face AI' : createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' ? (freeAccessMode === 'PUBLIC' ? 'Create public album' : freeAlbumEmail.trim() ? 'Create & Send Invitation' : 'Create private album') : 'Create Album')}
                   </button>
                 </div>
               </>
@@ -2569,9 +2575,15 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                   <div style={{ fontSize: '0.95rem', fontWeight: 600, color: colors.textPrimary }}>{albumSuccessModal.email}</div>
                 </div>
               )}
-              {albumSuccessModal.type === 'free' && albumSuccessModal.accessCode && (
+              {albumSuccessModal.type === 'free' && albumSuccessModal.accessMode === 'PUBLIC' && (
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ fontSize: '0.7rem', color: colors.textTertiary, marginBottom: '0.5rem', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }}>Access Code</div>
+                  <div style={{ fontSize: '0.7rem', color: colors.textTertiary, marginBottom: '0.3rem', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }}>Public Album</div>
+                  <div style={{ fontSize: '0.85rem', color: colors.textPrimary }}>Anyone with the link below can view and download these photos. No code or email needed.</div>
+                </div>
+              )}
+              {albumSuccessModal.type === 'free' && albumSuccessModal.accessMode !== 'PUBLIC' && albumSuccessModal.accessCode && (
+                <div style={{ marginBottom: '1.25rem' }}>
+                  <div style={{ fontSize: '0.7rem', color: colors.textTertiary, marginBottom: '0.5rem', textTransform: 'uppercase' as const, letterSpacing: '0.05em' }}>{albumSuccessModal.email ? 'Access Code' : 'Access Code (share it with your clients)'}</div>
                   <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--g-success, #10B981)', letterSpacing: '0.3em', fontFamily: 'monospace' }}>{albumSuccessModal.accessCode}</div>
                 </div>
               )}
