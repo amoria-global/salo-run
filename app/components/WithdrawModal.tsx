@@ -10,6 +10,7 @@ import { HeartIcon } from './UnlockModal';
 import KycVerificationModal from './KycVerificationModal';
 import OtpInput from './OtpInput';
 import { formatCountdown, serverWait } from '../lib/otp';
+import { symbolPrefix } from '@/lib/currencyRates';
 
 interface WithdrawAccount {
   id: string;
@@ -76,11 +77,11 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
   const usdToDisplay = (usd: number) => usd * displayRate;
   // Format an RWF amount as it should appear in the modal's chosen display
   // currency, with the right symbol + decimal precision.
-  const fmtFromRwf = (rwf: number) => `${displayInfo.symbol}${rwfToDisplay(rwf).toLocaleString('en-US', {
+  const fmtFromRwf = (rwf: number) => `${symbolPrefix(displayInfo.symbol)}${rwfToDisplay(rwf).toLocaleString('en-US', {
     minimumFractionDigits: displayInfo.decimals,
     maximumFractionDigits: displayInfo.decimals,
   })}`;
-  const fmtFromUsd = (usd: number) => `${displayInfo.symbol}${usdToDisplay(usd).toLocaleString('en-US', {
+  const fmtFromUsd = (usd: number) => `${symbolPrefix(displayInfo.symbol)}${usdToDisplay(usd).toLocaleString('en-US', {
     minimumFractionDigits: displayInfo.decimals,
     maximumFractionDigits: displayInfo.decimals,
   })}`;
@@ -874,7 +875,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
               <div className="mobile-input-section" style={{ marginBottom: '1.5rem' }}>
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>Amount</label>
                 <div style={{ position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', fontSize: '1.1rem', fontWeight: '600', color: colors.textSecondary }}>{displayInfo.symbol}</span>
+                  <span style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', fontSize: '1.1rem', fontWeight: '600', color: colors.textSecondary }}>{symbolPrefix(displayInfo.symbol).trim()}</span>
                   <input type="text" placeholder="0.00" value={withdrawAmount}
                     onChange={e => setWithdrawAmount(e.target.value)}
                     style={{
@@ -910,7 +911,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                     const disabled = sourceBalanceRwf <= 0;
                     return (
                       <button key={label} disabled={disabled} onClick={() => setWithdrawAmount(dispStr)}
-                        title={dispVal > 0 ? `${displayInfo.symbol}${dispStr}` : undefined}
+                        title={dispVal > 0 ? `${symbolPrefix(displayInfo.symbol)}${dispStr}` : undefined}
                         style={{
                           padding: '0.5rem', border: selected ? '2px solid #083A85' : `2px solid ${colors.borderPrimary}`,
                           borderRadius: '0.5rem', background: selected ? (actualTheme === 'dark' ? '#1E3A5F' : '#EFF6FF') : colors.bgCard,

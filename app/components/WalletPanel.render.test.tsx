@@ -108,7 +108,7 @@ describe('wallet panel as rendered, RWF display', () => {
   it('converts at the backend rate when the rates loaded: 95.50 USD is RF 124,150', async () => {
     mockRates('live');
     const text = await render(<WalletPanel wallet={fixture('wallet-me-photographer.json')} role="photographer" title="My earnings" />);
-    expect(text).toContain('RF 124,150');
+    expect(text).toContain('RWF 124,150');
   });
 
   it.each(['failing', 'not-ok', 'malformed'] as const)(

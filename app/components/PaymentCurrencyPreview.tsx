@@ -18,6 +18,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useCurrency, type CurrencyCode } from "../context/CurrencyContext";
 import { useTheme } from "../context/ThemeContext";
+import { symbolPrefix } from "@/lib/currencyRates";
 
 export interface PaymentCurrencyPreviewAmount {
   label: string;
@@ -273,7 +274,7 @@ const PaymentCurrencyPreview: React.FC<PaymentCurrencyPreviewProps> = ({
           >
             <span style={{ color: colors.textSecondary }}>{label}</span>
             <span style={{ color: colors.textPrimary, fontWeight: 600 }}>
-              {toInfo.symbol}
+              {symbolPrefix(toInfo.symbol)}
               {fmt(value)}
             </span>
           </div>

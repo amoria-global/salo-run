@@ -10,6 +10,7 @@ import {
   isRateLive,
   isStale,
   mergeLiveRates,
+  symbolPrefix,
 } from './currencyRates';
 
 // The backend serves rateToUsd as "1 USD = X units" (RWF 1300 means 1 USD = 1300 RWF).
@@ -95,18 +96,18 @@ describe('conversion and display', () => {
 
   it('shows an amount in its own currency when the display currency has no rate', () => {
     expect(formatMoney(95.5, 'USD', 'RWF', none())).toBe('$95.50');
-    expect(formatMoney(124150, 'RWF', 'USD', none())).toBe('RF 124,150');
+    expect(formatMoney(124150, 'RWF', 'USD', none())).toBe('RWF 124,150');
     expect(formatMoney(5, 'XYZ', 'USD', live())).toBe('XYZ 5');
   });
 
   it('converts for display when rates are live', () => {
-    expect(formatMoney(95.5, 'USD', 'RWF', live())).toBe('RF 124,150');
+    expect(formatMoney(95.5, 'USD', 'RWF', live())).toBe('RWF 124,150');
     expect(formatMoney(130000, 'RWF', 'USD', live())).toBe('$100.00');
   });
 
   it('an amount shown in the currency it was recorded in never depends on a rate', () => {
     const later = mergeLiveRates(initialCurrencies(), { RWF: { rateToUsd: 1500 } });
-    expect(formatMoney(130000, 'RWF', 'RWF', none())).toBe('RF 130,000');
+    expect(formatMoney(130000, 'RWF', 'RWF', none())).toBe('RWF 130,000');
     expect(formatMoney(130000, 'RWF', 'RWF', live())).toBe(formatMoney(130000, 'RWF', 'RWF', later));
     expect(formatMoney(95.5, 'USD', 'USD', none())).toBe('$95.50');
   });
@@ -114,8 +115,8 @@ describe('conversion and display', () => {
   it('rounds at the currency precision, display only', () => {
     expect(formatMoney(0.125, 'USD', 'USD', live())).toBe('$0.13');
     expect(formatMoney(0.124999, 'USD', 'USD', live())).toBe('$0.12');
-    expect(formatMoney(0.5, 'RWF', 'RWF', live())).toBe('RF 1');
-    expect(formatMoney(0.49, 'RWF', 'RWF', live())).toBe('RF 0');
+    expect(formatMoney(0.5, 'RWF', 'RWF', live())).toBe('RWF 1');
+    expect(formatMoney(0.49, 'RWF', 'RWF', live())).toBe('RWF 0');
     expect(formatMoney(0, 'USD', 'USD', live())).toBe('$0.00'); // a genuine zero still shows as zero
   });
 });
@@ -156,6 +157,20 @@ describe('ISO codes in the Compact Glass UI (the mobile rule)', () => {
     expect(moneyParts(10, 'USD', 'RWF', none())).toMatchObject({ code: 'USD', prefix: 'USD', text: '10.00' });
   });
   it('leaves the old formatter as it was', () => {
-    expect(formatMoney(10, 'USD', 'RWF', live())).toBe('RF 13,000');
+    expect(formatMoney(10, 'USD', 'RWF', live())).toBe('RWF 13,000');
+  });
+});
+
+describe('the franc is always written RWF', () => {
+  it('ignores the backend symbol RF when rates merge', () => {
+    const merged = mergeLiveRates(initialCurrencies(), { RWF: { rateToUsd: 1300, symbol: 'RF' } });
+    expect(merged.find((c) => c.code === 'RWF')!.symbol).toBe('RWF');
+    expect(formatMoney(5000, 'RWF', 'RWF', merged)).toBe('RWF 5,000');
+  });
+  it('symbolPrefix spaces letters, not signs, and rewrites RF', () => {
+    expect(symbolPrefix('RF')).toBe('RWF ');
+    expect(symbolPrefix('KSh')).toBe('KSh ');
+    expect(symbolPrefix('$')).toBe('$');
+    expect(symbolPrefix(undefined)).toBe('');
   });
 });

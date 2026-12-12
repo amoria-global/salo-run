@@ -2,6 +2,7 @@
 
 import { cachedPaymentLimit, priceError } from '@/lib/paymentLimits';
 import MoneyInput from './MoneyInput';
+import { symbolPrefix } from '@/lib/currencyRates';
 import React from 'react';
 
 // The minimum price is per currency and comes from the backend (GET /payments/limits), the same figure the server
@@ -98,9 +99,9 @@ const PaidAlbumForm: React.FC<PaidAlbumFormProps> = ({
           {pricePerImage && !isNaN(parseFloat(pricePerImage)) && (
             <>
               <br />
-              <strong>Example:</strong> {selectedCurrency?.symbol || '$'}
+              <strong>Example:</strong> {symbolPrefix(selectedCurrency?.symbol || '$')}
               {parseFloat(pricePerImage).toFixed(2)} per photo → You earn{' '}
-              {selectedCurrency?.symbol || '$'}
+              {symbolPrefix(selectedCurrency?.symbol || '$')}
               {(parseFloat(pricePerImage) * 0.7).toFixed(2)}
             </>
           )}

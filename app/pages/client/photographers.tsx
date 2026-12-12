@@ -20,6 +20,7 @@ import SortDropdown from '../../components/SortDropdown';
 import { StarIcon, useBookedPhotographers, type BookedPhotographersController } from '@/app/components/photographers/useBookedPhotographers';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassPhotographers from '@/app/components/glass/pages/GlassPhotographers';
+import { symbolPrefix } from '@/lib/currencyRates';
 
 // Icons
 const SearchIcon = () => (
@@ -2175,7 +2176,7 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
                           letterSpacing: '-0.01em',
                           marginBottom: 4,
                         }}>
-                          {pkg.currency?.symbol || pkg.currencySymbol || ''}{pkg.price}
+                          {symbolPrefix(pkg.currency?.symbol || pkg.currencySymbol || '')}{pkg.price}
                           <span style={{ fontWeight: 600, fontSize: '0.78rem', color: colors.textSecondary, marginLeft: 5, WebkitTextFillColor: 'initial', background: 'none' }}>
                             {pkg.currency?.abbreviation || pkg.currencyAbbreviation || ''}
                           </span>

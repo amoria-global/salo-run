@@ -31,7 +31,7 @@ export interface CurrencyInfo {
 
 const META: Omit<CurrencyInfo, 'rate' | 'rateLive'>[] = [
   { code: 'USD', name: 'US Dollar', symbol: '$', flag: 'us', decimals: 2 },
-  { code: 'RWF', name: 'Rwandan Franc', symbol: 'RF', flag: 'rw', decimals: 0 },
+  { code: 'RWF', name: 'Rwandan Franc', symbol: 'RWF', flag: 'rw', decimals: 0 },
   { code: 'EUR', name: 'Euro', symbol: '€', flag: 'eu', decimals: 2 },
   { code: 'KES', name: 'Kenyan Shilling', symbol: 'KSh', flag: 'ke', decimals: 0 },
   { code: 'UGX', name: 'Ugandan Shilling', symbol: 'USh', flag: 'ug', decimals: 0 },
@@ -68,7 +68,8 @@ export function mergeLiveRates(base: CurrencyInfo[], apiData: unknown): Currency
       rate,
       rateLive: true,
       rateUpdatedAt: typeof entry.rateUpdatedAt === 'string' ? entry.rateUpdatedAt : null,
-      symbol: typeof entry.symbol === 'string' && entry.symbol ? entry.symbol : c.symbol,
+      // the franc is always written RWF; the backend's local symbol (RF) is never shown
+      symbol: c.code !== 'RWF' && typeof entry.symbol === 'string' && entry.symbol ? entry.symbol : c.symbol,
       name: typeof entry.name === 'string' && entry.name ? entry.name : c.name,
     };
   });
@@ -99,6 +100,12 @@ export function convertAmount(
   const t = currencies.find((c) => c.code === to);
   if (!f || !t || !f.rateLive || !t.rateLive || f.rate <= 0 || t.rate <= 0) return null;
   return (amount / f.rate) * t.rate;
+}
+
+/** A symbol ready to sit before an amount: letters (RWF, KSh) take a space, signs ($, €) do not. The franc's RF becomes RWF. */
+export function symbolPrefix(symbol: string | undefined | null): string {
+  const s = symbol === 'RF' ? 'RWF' : (symbol ?? '');
+  return /[A-Za-z]$/.test(s) ? `${s} ` : s;
 }
 
 function render(info: CurrencyInfo, value: number): string {
