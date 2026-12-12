@@ -3,6 +3,7 @@
 // app/pages/client/photographers.tsx's state, effects and handlers, moved verbatim so the classic page and the Compact Glass page share one
 // source of truth (no behaviour change).
 
+import { bookingIsOwed, totalOwedUsd } from '@/lib/bookingMoney';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -35,6 +36,10 @@ export interface Booking {
   packageName: string;
   totalAmount: number;
   paidAmount: number;
+  currency?: string | null;
+  totalAmountUsd?: number | null;
+  paidAmountUsd?: number | null;
+  billed?: boolean;
   paymentStatus: PaymentStatus;
   status: 'upcoming' | 'completed' | 'cancelled';
 }
@@ -259,6 +264,10 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
             packageName: b.packageName || '',
             totalAmount: b.totalAmount || 0,
             paidAmount: b.paidAmount || 0,
+            currency: b.currency || null,
+            totalAmountUsd: b.totalAmountUsd ?? null,
+            paidAmountUsd: b.paidAmountUsd ?? null,
+            billed: b.billed,
             paymentStatus: b.paymentStatus || 'pending',
             status: b.status || 'upcoming',
           })),
@@ -456,18 +465,12 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
   // Get photographers with pending payments
   const photographersWithPendingPayments = photographers.filter(p =>
-    p.bookings.some(b => b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed')
+    p.bookings.some(b => (b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed') && bookingIsOwed(b))
   );
 
   // Calculate total pending amount
-  const totalPendingAmount = photographers.reduce((sum, p) => {
-    return sum + p.bookings.reduce((bookingSum, b) => {
-      if (b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed') {
-        return bookingSum + (b.totalAmount - b.paidAmount);
-      }
-      return bookingSum;
-    }, 0);
-  }, 0);
+  // In USD, the unit formatPrice reads: the raw booking amounts are in whatever currency each was declared in.
+  const totalPendingAmount = photographers.reduce((sum, p) => sum + totalOwedUsd(p.bookings), 0);
 
   const filteredPhotographers = photographers.filter(photographer => {
     const matchesSearch = searchQuery === '' ||
@@ -478,7 +481,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
     const matchesTab = activeTab === 'all' ||
       (activeTab === 'favorites' && photographer.isFavorite) ||
       (activeTab === 'pending_payments' && photographer.bookings.some(b =>
-        b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed'
+        (b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed') && bookingIsOwed(b)
       ));
     return matchesSearch && matchesSpecialization && matchesTab;
   }).sort((a, b) => {

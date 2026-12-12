@@ -21,6 +21,7 @@ import { StarIcon, useBookedPhotographers, type BookedPhotographersController } 
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassPhotographers from '@/app/components/glass/pages/GlassPhotographers';
 import { symbolPrefix } from '@/lib/currencyRates';
+import { bookingDueUsd, bookingIsOwed } from '@/lib/bookingMoney';
 
 // Icons
 const SearchIcon = () => (
@@ -182,6 +183,10 @@ interface Booking {
   packageName: string;
   totalAmount: number;
   paidAmount: number;
+  currency?: string | null;
+  totalAmountUsd?: number | null;
+  paidAmountUsd?: number | null;
+  billed?: boolean;
   paymentStatus: PaymentStatus;
   status: 'upcoming' | 'completed' | 'cancelled';
 }
@@ -1097,11 +1102,11 @@ const BookedPhotographersPageBody = ({ ctl }: { ctl: BookedPhotographersControll
                     </div>
 
                     {/* Payment Status for Pending Bookings */}
-                    {photographer.bookings.some(b => b.paymentStatus !== 'paid') && (
+                    {photographer.bookings.some(bookingIsOwed) && (
                       <div style={{ marginTop: '0.75rem', padding: '0.5rem', backgroundColor: actualTheme === 'dark' ? '#78350F' : '#FEF3C7', borderRadius: '0.375rem' }}>
-                        {photographer.bookings.filter(b => b.paymentStatus !== 'paid').slice(0, 1).map((booking) => {
+                        {photographer.bookings.filter(bookingIsOwed).slice(0, 1).map((booking) => {
                           const paymentColor = getPaymentStatusColor(booking.paymentStatus);
-                          const amountDue = booking.totalAmount - booking.paidAmount;
+                          const amountDue = bookingDueUsd(booking) ?? 0;
                           return (
                             <div key={booking.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                               <div>
@@ -1325,11 +1330,11 @@ const BookedPhotographersPageBody = ({ ctl }: { ctl: BookedPhotographersControll
                       <div style={{ fontSize: '1.25rem', fontWeight: '700', color: actualTheme === 'dark' ? '#60A5FA' : '#083A85' }}>{formatPrice(photographer.totalSpent)}</div>
                     </div>
                     {/* Payment Status in List View */}
-                    {photographer.bookings.some(b => b.paymentStatus !== 'paid') && (
+                    {photographer.bookings.some(bookingIsOwed) && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        {photographer.bookings.filter(b => b.paymentStatus !== 'paid').slice(0, 1).map((booking) => {
+                        {photographer.bookings.filter(bookingIsOwed).slice(0, 1).map((booking) => {
                           const paymentColor = getPaymentStatusColor(booking.paymentStatus);
-                          const amountDue = booking.totalAmount - booking.paidAmount;
+                          const amountDue = bookingDueUsd(booking) ?? 0;
                           return (
                             <button
                               key={booking.id}
@@ -1895,7 +1900,7 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {selectedPhotographer.bookings.map((booking) => {
                     const paymentColor = getPaymentStatusColor(booking.paymentStatus);
-                    const amountDue = booking.totalAmount - booking.paidAmount;
+                    const amountDue = bookingDueUsd(booking) ?? 0;
                     const statusColor = booking.status === 'completed'
                       ? { bg: actualTheme === 'dark' ? '#14532D' : '#DCFCE7', text: actualTheme === 'dark' ? '#86EFAC' : '#15803D' }
                       : booking.status === 'cancelled'

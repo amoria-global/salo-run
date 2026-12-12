@@ -12,6 +12,7 @@
  *
  * Message opens the inbox on that photographer (the classic button had no action).
  */
+import { bookingDueUsd, bookingIsOwed } from '@/lib/bookingMoney';
 import Link from 'next/link';
 import { BadgeCheck, Heart, MapPin, MessageCircle, RotateCw, Search, SlidersHorizontal, Star, UserPlus, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -43,8 +44,8 @@ function openReview(c: Ctl, p: Photographer) {
 function PhotographerCard({ c, p, list }: { c: Ctl; p: Photographer; list: boolean }) {
   const { t } = useLanguage();
   const name = `${p.firstName} ${p.lastName}`.trim();
-  const unpaid = p.bookings.find((b) => b.paymentStatus !== 'paid');
-  const due = unpaid ? unpaid.totalAmount - unpaid.paidAmount : 0;
+  const unpaid = p.bookings.find(bookingIsOwed);
+  const due = unpaid ? bookingDueUsd(unpaid) ?? 0 : 0;
   const place = [p.location.city, p.location.country].filter(Boolean).join(', ');
   const inbox = `/user/${c.userRole === 'event-coordinator' ? 'event-coordinator' : 'client'}/inbox?photographerId=${encodeURIComponent(p.id)}`;
   const action = (e: React.MouseEvent, fn: () => void) => { e.stopPropagation(); fn(); };
