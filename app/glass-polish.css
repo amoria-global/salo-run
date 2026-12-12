@@ -59,6 +59,8 @@ html.ui-glass :where(button:has(> img:only-child)) { border-radius: var(--g-r-md
 html.ui-glass :where(button, a):where([class*="tile"], [class*="-card"], [class*="option"]) { border-radius: var(--g-r-md); }
 
 /* ── 4. Menus, dialogs, sheets ─────────────────────────────────────────── */
+/* menus float over other cards, so they take a solid surface, never the see-through panel gradient */
+html.ui-glass .gp-menu.g-panel { background: var(--g-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--g-shadow-3); }
 html.ui-glass .gp-menu { width: max-content; min-width: 220px; max-width: min(340px, calc(100vw - 24px)); }
 html.ui-glass .gp-menu-item, html.ui-glass .g-menu-item { white-space: nowrap; }
 html.ui-glass .gp-menu-item { justify-content: space-between; gap: 18px; }
