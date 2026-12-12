@@ -536,3 +536,9 @@ html.ui-glass .mobile-profile-card-name > div > span { flex: 0 0 auto; align-sel
 
 /* the "View" link inside the event details dialog: raised brand gradient with clear contrast */
 html.ui-glass [role="dialog"] a[href$="/event-coordinator/photographers"] { background: var(--g-grad-raised) !important; color: #fff !important; }
+
+/* the "..." menu on an event card opens from its own button and is not clipped by the card
+   (the card is overflow hidden and content-visibility auto, so the open menu was cut off and ran off the left edge) */
+html.ui-glass .gev-album:has(.gp-menu) { overflow: visible; content-visibility: visible; }
+html.ui-glass .gev-album:has(.gp-menu) .gev-cover { border-radius: var(--g-r-lg) var(--g-r-lg) 0 0; overflow: hidden; }
+html.ui-glass .gev-album .gp-menu-wrap .gp-menu { left: 0; right: auto; }
