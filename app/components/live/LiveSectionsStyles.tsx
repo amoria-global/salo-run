@@ -6,17 +6,17 @@
  * web 1024 and up (player, info and tabs in the left two thirds, a sticky sidebar on the right).
  */
 export const LIVE_SECTIONS_CSS = `
-.lv { --lv-bg:#0e0e10; --lv-card:rgba(255,255,255,0.045); --lv-card-2:rgba(255,255,255,0.08); --lv-line:rgba(255,255,255,0.12);
-  --lv-text:#f4f5f7; --lv-soft:#c9ced8; --lv-mute:#9aa3b2; --lv-navy:#083A85; --lv-blue:#4d8dff; --lv-pink:#F20C8F; --lv-live:#E61220;
-  --lv-dialog:#121626; --lv-option:rgba(0,0,0,0.25); --lv-menu:#171b27;
+.lv { --lv-bg:var(--g-bg,#0e0e10); --lv-card:var(--g-surface,rgba(255,255,255,0.045)); --lv-card-2:var(--g-tint,rgba(255,255,255,0.08)); --lv-line:var(--g-stroke,rgba(255,255,255,0.12));
+  --lv-text:var(--g-text,#f4f5f7); --lv-soft:var(--g-text-soft,#c9ced8); --lv-mute:var(--g-text-muted,#9aa3b2); --lv-navy:var(--g-primary,#083A85); --lv-blue:var(--g-link,#4d8dff); --lv-pink:var(--g-accent,#F20C8F); --lv-live:var(--g-danger-fill,#E61220);
+  --lv-dialog:var(--g-elevated,#121626); --lv-option:var(--g-well,rgba(0,0,0,0.25)); --lv-menu:var(--g-elevated,#171b27);
   color:var(--lv-text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
 .lv *, .lv *::before, .lv *::after { box-sizing:border-box; }
-.lv[data-theme="light"] { --lv-bg:#f4f6fb; --lv-card:#ffffff; --lv-card-2:#eef1f7; --lv-line:rgba(15,23,42,0.14); --lv-text:#0f172a; --lv-soft:#334155; --lv-mute:#566176;
-  --lv-blue:#1d4fd7; --lv-dialog:#ffffff; --lv-option:#f4f6fb; --lv-menu:#ffffff; }
+.lv[data-theme="light"] { --lv-bg:var(--g-bg,#f4f6fb); --lv-card:var(--g-surface,#ffffff); --lv-card-2:var(--g-tint,#eef1f7); --lv-line:var(--g-stroke,rgba(15,23,42,0.14)); --lv-text:var(--g-text,#0f172a); --lv-soft:var(--g-text-soft,#334155); --lv-mute:var(--g-text-muted,#566176);
+  --lv-blue:var(--g-link,#1d4fd7); --lv-dialog:var(--g-elevated,#ffffff); --lv-option:var(--g-well,#f4f6fb); --lv-menu:var(--g-elevated,#ffffff); }
 .lv button { font:inherit; color:var(--lv-text); cursor:pointer; }
 /* Filled controls keep white text in either theme. */
 .lv .lv-btn--primary, .lv .lv-btn--danger, .lv .lv-btn--pink, .lv .lv-tab[aria-selected="true"] { color:#fff; }
-.lv :focus-visible { outline:2px solid #ffffff; outline-offset:2px; box-shadow:0 0 0 4px rgba(77,141,255,0.6); }
+.lv :focus-visible { outline:2px solid #ffffff; outline-offset:2px; box-shadow:0 0 0 4px color-mix(in srgb, var(--lv-blue) 60%, transparent); }
 
 /* The page: header on top, then the grid. */
 .lv-page { display:flex; flex-direction:column; width:100%; min-height:100vh; background:var(--lv-bg); }
@@ -65,7 +65,7 @@ export const LIVE_SECTIONS_CSS = `
 /* 4 Tabs */
 .lv-tabs { display:flex; gap:8px; flex-wrap:wrap; padding:4px 0; }
 .lv-tab { min-height:44px; padding:0 18px; border-radius:999px; background:var(--lv-card-2); border:1px solid var(--lv-line); font-weight:700; font-size:14px; color:var(--lv-soft); }
-.lv-tab[aria-selected="true"] { background:var(--lv-navy); border-color:var(--lv-navy); color:#fff; box-shadow:0 0 0 1px rgba(77,141,255,0.45) inset; }
+.lv-tab[aria-selected="true"] { background:var(--lv-navy); border-color:var(--lv-navy); color:#fff; box-shadow:0 0 0 1px color-mix(in srgb, var(--lv-blue) 45%, transparent) inset; }
 
 /* Cards */
 .lv-card { background:var(--lv-card); border:1px solid var(--lv-line); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:12px; }
@@ -83,7 +83,7 @@ export const LIVE_SECTIONS_CSS = `
 .lv-btn:hover:not(:disabled) { background:var(--lv-line); }
 .lv-btn:disabled { opacity:.5; cursor:not-allowed; }
 .lv-btn--primary { background:var(--lv-navy); border-color:var(--lv-navy); color:#fff; }
-.lv-btn--primary:hover:not(:disabled) { background:#0a4aa8; }
+.lv-btn--primary:hover:not(:disabled) { background:color-mix(in srgb, var(--lv-navy) 85%, #000); }
 .lv-btn--danger { background:var(--lv-live); border-color:var(--lv-live); color:#fff; }
 .lv-btn--pink { background:#c4086f; border-color:#c4086f; color:#fff; }
 .lv-btn-row { display:flex; flex-wrap:wrap; gap:8px; }
@@ -131,7 +131,7 @@ export const LIVE_SECTIONS_CSS = `
 .lv-status { font-size:12px; color:var(--lv-mute); }
 
 /* Composer dialog */
-.lv-overlay { position:fixed; inset:0; z-index:2000; background:rgba(5,8,16,0.72); backdrop-filter:blur(6px); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+.lv-overlay { position:fixed; inset:0; z-index:2000; background:var(--g-scrim,rgba(5,8,16,0.72)); backdrop-filter:blur(6px); display:flex; align-items:flex-end; justify-content:center; padding:0; }
 @media (min-width:640px) { .lv-overlay { align-items:center; padding:24px; } }
 .lv-dialog { width:100%; max-width:520px; max-height:92vh; overflow:auto; background:var(--lv-dialog); border:1px solid var(--lv-line); border-radius:20px 20px 0 0; padding:18px; display:flex; flex-direction:column; gap:14px; }
 @media (min-width:640px) { .lv-dialog { border-radius:20px; } }
@@ -141,14 +141,14 @@ export const LIVE_SECTIONS_CSS = `
 .lv-field label, .lv-legend { font-size:13px; font-weight:700; color:var(--lv-soft); }
 .lv-input, .lv-textarea { width:100%; min-height:44px; padding:10px 12px; border-radius:10px; background:var(--lv-card-2); border:1px solid var(--lv-line); color:var(--lv-text); font:inherit; font-size:15px; }
 .lv-textarea { min-height:104px; resize:vertical; }
-.lv-input[aria-invalid="true"], .lv-textarea[aria-invalid="true"] { border-color:#ff6b78; }
-.lv-err { margin:0; color:#ff8a95; font-size:13px; }
+.lv-input[aria-invalid="true"], .lv-textarea[aria-invalid="true"] { border-color:var(--g-error,#ff6b78); }
+.lv-err { margin:0; color:var(--g-error,#ff8a95); font-size:13px; }
 .lv-count { align-self:flex-end; font-size:12px; color:var(--lv-mute); }
 .lv-radios { display:grid; grid-template-columns:1fr 1fr; gap:10px; border:0; margin:0; padding:0; }
 .lv-radio { position:relative; display:flex; flex-direction:column; gap:4px; padding:12px; min-height:88px; border-radius:12px; border:1px solid var(--lv-line); background:var(--lv-card); cursor:pointer; }
 .lv-radio input { position:absolute; opacity:0; inset:0; cursor:pointer; }
-.lv-radio:has(input:checked) { border-color:var(--lv-blue); background:rgba(77,141,255,0.12); }
-.lv-radio:has(input:focus-visible) { outline:2px solid #fff; box-shadow:0 0 0 4px rgba(77,141,255,.6); }
+.lv-radio:has(input:checked) { border-color:var(--lv-blue); background:color-mix(in srgb, var(--lv-blue) 12%, transparent); }
+.lv-radio:has(input:focus-visible) { outline:2px solid #fff; box-shadow:0 0 0 4px color-mix(in srgb, var(--lv-blue) 60%, transparent); }
 .lv-radio b { display:flex; align-items:center; gap:6px; font-size:15px; }
 .lv-radio small { color:var(--lv-mute); font-size:12px; line-height:1.35; }
 .lv-preview { width:100%; aspect-ratio:16/9; border-radius:12px; background:#000; }

@@ -55,6 +55,11 @@ html.ui-glass {
   --g-active: #0B7C8C;
   --g-active-bg: rgba(11, 124, 140, 0.10);
   --g-danger-fill: #B91C1C;
+  /* Solid fills that carry white text (status buttons, avatars): the status text tokens are too light for that in dark. */
+  --g-success-fill: #047857;
+  --g-warning-fill: #B45309;
+  --g-info-fill: #1D4ED8;
+  --g-neutral-fill: #4B5563;
 
   --g-live: #FF0033;
   --g-live-text: #C8001F;
@@ -169,6 +174,10 @@ html.ui-glass[data-theme="dark"] {
   --g-active: #22C7D9;
   --g-active-bg: rgba(34, 199, 217, 0.14);
   --g-danger-fill: #C2353F;
+  --g-success-fill: #15803D;
+  --g-warning-fill: #B45309;
+  --g-info-fill: #2B5AB8;
+  --g-neutral-fill: #475569;
 
   --g-live-text: #FF8FA3;
   --g-live-surface: #30101A;

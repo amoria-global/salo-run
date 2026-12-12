@@ -107,7 +107,7 @@ const EyeOnIcon = () => (
 
 
 const WarningIcon = () => (
-  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--g-error, #DC2626)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
     <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
   </svg>
@@ -340,7 +340,7 @@ export default function StreamPreview({
 
   const overlay: React.CSSProperties = {
     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: 'var(--g-scrim, rgba(0, 0, 0, 0.45))',
     backdropFilter: 'blur(2px)',
     WebkitBackdropFilter: 'blur(2px)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -356,7 +356,7 @@ export default function StreamPreview({
     maxWidth: '960px',
     maxHeight: '94vh',
     overflowY: 'auto',
-    boxShadow: '0 25px 60px -12px rgba(8, 58, 133, 0.30)',
+    boxShadow: '0 25px 60px -12px color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)',
     border: `1px solid ${colors.borderPrimary}`,
   };
 
@@ -408,15 +408,15 @@ export default function StreamPreview({
 
   // Status configuration
   const statusConfig: Record<string, { color: string; label: string; bg: string }> = {
-    disconnected: { color: 'var(--g-warning, #F59E0B)', label: 'Waiting for Encoder', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
-    connected: { color: 'var(--g-success, #10B981)', label: 'Live', bg: isDark ? 'rgba(16,185,129,0.12)' : '#ECFDF5' },
-    paused: { color: 'var(--g-warning, #F59E0B)', label: 'Paused', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
-    stopped: { color: 'var(--g-warning, #F59E0B)', label: 'Stopped', bg: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB' },
-    ended: { color: '#6B7280', label: 'Ended', bg: isDark ? 'rgba(107,114,128,0.15)' : '#F3F4F6' },
+    disconnected: { color: 'var(--g-warning, #F59E0B)', label: 'Waiting for Encoder', bg: isDark ? 'color-mix(in srgb, var(--g-warning, #F59E0B) 12%, transparent)' : 'var(--g-warning-bg, #FFFBEB)' },
+    connected: { color: 'var(--g-success, #10B981)', label: 'Live', bg: isDark ? 'color-mix(in srgb, var(--g-success, #10B981) 12%, transparent)' : 'var(--g-success-bg, #ECFDF5)' },
+    paused: { color: 'var(--g-warning, #F59E0B)', label: 'Paused', bg: isDark ? 'color-mix(in srgb, var(--g-warning, #F59E0B) 12%, transparent)' : 'var(--g-warning-bg, #FFFBEB)' },
+    stopped: { color: 'var(--g-warning, #F59E0B)', label: 'Stopped', bg: isDark ? 'color-mix(in srgb, var(--g-warning, #F59E0B) 12%, transparent)' : 'var(--g-warning-bg, #FFFBEB)' },
+    ended: { color: 'var(--g-text-muted, #6B7280)', label: 'Ended', bg: isDark ? 'color-mix(in srgb, var(--g-text-muted, #6B7280) 15%, transparent)' : 'var(--g-well, #F3F4F6)' },
   };
 
   const status = isTestPreview
-    ? { color: 'var(--g-link, #3B82F6)', label: 'Test Preview', bg: isDark ? 'rgba(59,130,246,0.12)' : '#EFF6FF' }
+    ? { color: 'var(--g-link, #3B82F6)', label: 'Test Preview', bg: isDark ? 'color-mix(in srgb, var(--g-info, #3B82F6) 12%, transparent)' : 'var(--g-info-bg, #EFF6FF)' }
     : statusConfig[connectionStatus] || statusConfig.disconnected;
 
   // ============================================
@@ -433,16 +433,16 @@ export default function StreamPreview({
         borderRadius: 14,
         overflow: 'hidden',
         border: isLive
-          ? '2px solid #10B981'
+          ? '2px solid var(--g-success, #10B981)'
           : isTestPreview
-            ? '2px solid #3B82F6'
+            ? '2px solid var(--g-info, #3B82F6)'
             : `1px solid ${colors.borderPrimary}`,
         backgroundColor: '#000',
         boxShadow: isLive
-          ? '0 12px 28px rgba(16,185,129,0.20)'
+          ? '0 12px 28px color-mix(in srgb, var(--g-success, #10B981) 20%, transparent)'
           : isTestPreview
-            ? '0 12px 28px rgba(59,130,246,0.20)'
-            : '0 8px 20px rgba(8,58,133,0.12)',
+            ? '0 12px 28px color-mix(in srgb, var(--g-info, #3B82F6) 20%, transparent)'
+            : '0 8px 20px color-mix(in srgb, var(--g-primary, #083A85) 12%, transparent)',
       }}>
         {/* Live or Test Preview: show WHEP player or local camera preview */}
         {(isLive || isTestPreview) && (whepUrl || isBrowserCapturing) ? (
@@ -483,7 +483,7 @@ export default function StreamPreview({
             {/* Status badge */}
             <div style={{
               position: 'absolute', top: '10px', left: '10px',
-              backgroundColor: isTestPreview ? '#3B82F6' : '#DC2626',
+              backgroundColor: isTestPreview ? 'var(--g-info-fill, #3B82F6)' : 'var(--g-danger-fill, #DC2626)',
               color: 'white',
               padding: isTestPreview ? '0.25rem 0.65rem' : '0.2rem 0.55rem',
               borderRadius: isTestPreview ? '0.35rem' : '0.25rem',
@@ -491,7 +491,7 @@ export default function StreamPreview({
               fontWeight: 800,
               letterSpacing: '0.1em',
               display: 'flex', alignItems: 'center', gap: '0.35rem',
-              boxShadow: isTestPreview ? '0 0 8px rgba(59,130,246,0.5)' : '0 2px 8px rgba(220,38,38,0.4)',
+              boxShadow: isTestPreview ? '0 0 8px color-mix(in srgb, var(--g-info, #3B82F6) 50%, transparent)' : '0 2px 8px color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)',
               animation: isTestPreview ? 'twinkle 2s ease-in-out infinite' : 'none',
             }}>
               {isTestPreview ? (
@@ -529,7 +529,7 @@ export default function StreamPreview({
             position: 'absolute', inset: 0,
             display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center',
-            background: 'radial-gradient(ellipse at center, rgba(8,58,133,0.30) 0%, rgba(0,0,0,1) 70%), linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%)',
+            background: 'radial-gradient(ellipse at center, color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent) 0%, rgba(0,0,0,1) 70%), linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%)',
             padding: '1.5rem 1rem',
             color: '#CBD5E1',
           }}>
@@ -537,8 +537,8 @@ export default function StreamPreview({
               <>
                 <div style={{
                   width: 64, height: 64, borderRadius: 18,
-                  background: 'linear-gradient(135deg, rgba(107,114,128,0.30) 0%, rgba(75,85,99,0.20) 100%)',
-                  border: '1px solid rgba(107,114,128,0.40)',
+                  background: 'linear-gradient(135deg, color-mix(in srgb, var(--g-text-muted, #6B7280) 30%, transparent) 0%, rgba(75,85,99,0.20) 100%)',
+                  border: '1px solid color-mix(in srgb, var(--g-text-muted, #6B7280) 40%, transparent)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: '0.85rem',
                   backdropFilter: 'blur(6px)',
@@ -561,15 +561,15 @@ export default function StreamPreview({
               <>
                 <div style={{
                   width: 64, height: 64, borderRadius: 18,
-                  background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                  background: 'linear-gradient(135deg, var(--g-warning-fill, #F59E0B) 0%, color-mix(in srgb, var(--g-warning-fill, #D97706) 82%, #000) 100%)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: '0.85rem',
-                  boxShadow: '0 12px 28px rgba(245,158,11,0.40)',
+                  boxShadow: '0 12px 28px color-mix(in srgb, var(--g-warning, #F59E0B) 40%, transparent)',
                 }}>
-                  <i className="bi bi-pause-fill" style={{ fontSize: 30, color: '#fff' }} />
+                  <i className="bi bi-pause-fill" style={{ fontSize: 30, color: 'var(--g-on-primary, #fff)' }} />
                 </div>
                 <div style={{
-                  background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                  background: 'linear-gradient(135deg, var(--g-warning-fill, #F59E0B) 0%, color-mix(in srgb, var(--g-warning-fill, #D97706) 82%, #000) 100%)',
                   color: 'white',
                   padding: '0.28rem 0.75rem',
                   borderRadius: 9999,
@@ -580,7 +580,7 @@ export default function StreamPreview({
                   marginBottom: '0.6rem',
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   border: '1px solid rgba(255,255,255,0.25)',
-                  boxShadow: '0 4px 12px rgba(245,158,11,0.36)',
+                  boxShadow: '0 4px 12px color-mix(in srgb, var(--g-warning, #F59E0B) 36%, transparent)',
                 }}>
                   <i className="bi bi-pause-fill" style={{ fontSize: 10 }} />
                   Paused
@@ -594,29 +594,29 @@ export default function StreamPreview({
                 <div style={{
                   width: 64, height: 64, borderRadius: 18,
                   background: hasCredentials
-                    ? 'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(217,119,6,0.14) 100%)'
-                    : 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
-                  border: hasCredentials ? '1px solid rgba(245,158,11,0.40)' : 'none',
+                    ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-warning, #F59E0B) 20%, transparent) 0%, color-mix(in srgb, var(--g-warning, #D97706) 14%, transparent) 100%)'
+                    : 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
+                  border: hasCredentials ? '1px solid color-mix(in srgb, var(--g-warning, #F59E0B) 40%, transparent)' : 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   marginBottom: '0.85rem',
-                  boxShadow: hasCredentials ? 'none' : '0 12px 28px rgba(8,58,133,0.36)',
+                  boxShadow: hasCredentials ? 'none' : '0 12px 28px color-mix(in srgb, var(--g-primary, #083A85) 36%, transparent)',
                   backdropFilter: hasCredentials ? 'blur(6px)' : 'none',
                 }}>
                   {hasCredentials ? (
                     <div style={{
                       width: 32, height: 32,
-                      border: '3px solid rgba(245,158,11,0.30)',
-                      borderTopColor: '#F59E0B',
+                      border: '3px solid color-mix(in srgb, var(--g-warning, #F59E0B) 30%, transparent)',
+                      borderTopColor: 'var(--g-warning, #F59E0B)',
                       borderRadius: '50%',
                       animation: 'spin 1s linear infinite',
                     }} />
                   ) : (
-                    <i className="bi bi-broadcast-pin" style={{ fontSize: 28, color: '#fff' }} />
+                    <i className="bi bi-broadcast-pin" style={{ fontSize: 28, color: 'var(--g-on-primary, #fff)' }} />
                   )}
                 </div>
                 <div style={{
                   fontSize: '0.62rem', fontWeight: 700,
-                  color: hasCredentials ? '#FCD34D' : '#F20C8F',
+                  color: hasCredentials ? 'var(--g-warning, #FCD34D)' : 'var(--g-accent-text, #F20C8F)',
                   letterSpacing: '0.08em', textTransform: 'uppercase',
                   marginBottom: 4,
                 }}>{hasCredentials ? 'Encoder pending' : 'Ready to set up'}</div>
@@ -633,7 +633,7 @@ export default function StreamPreview({
                     padding: '0.7rem 1.5rem',
                     borderRadius: 11,
                     border: 'none',
-                    background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+                    background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
                     color: 'white',
                     fontSize: '0.85rem',
                     fontWeight: 800,
@@ -642,11 +642,11 @@ export default function StreamPreview({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 7,
-                    boxShadow: '0 10px 24px rgba(8,58,133,0.40)',
+                    boxShadow: '0 10px 24px color-mix(in srgb, var(--g-primary, #083A85) 40%, transparent)',
                     transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px rgba(242,12,143,0.45)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px rgba(8,58,133,0.40)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px color-mix(in srgb, var(--g-accent, #F20C8F) 45%, transparent)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px color-mix(in srgb, var(--g-primary, #083A85) 40%, transparent)'; }}
                   >
                     <i className="bi bi-broadcast-pin" style={{ fontSize: 14 }} />
                     Get Stream Credentials
@@ -674,10 +674,10 @@ export default function StreamPreview({
       {(isLive || isPaused) && (
         <div style={{ display: 'flex', gap: 6, marginTop: '0.65rem' }}>
           {[
-            { label: 'Health', value: streamHealth ? streamHealth.charAt(0).toUpperCase() + streamHealth.slice(1) : 'N/A', icon: 'bi-activity', color: streamHealth === 'good' ? '#10B981' : streamHealth === 'fair' ? '#F59E0B' : '#6B7280' },
+            { label: 'Health', value: streamHealth ? streamHealth.charAt(0).toUpperCase() + streamHealth.slice(1) : 'N/A', icon: 'bi-activity', color: streamHealth === 'good' ? 'var(--g-success, #10B981)' : streamHealth === 'fair' ? 'var(--g-warning, #F59E0B)' : 'var(--g-text-muted, #6B7280)' },
             { label: 'Upload', value: uploadSpeed || 'N/A', icon: 'bi-arrow-up-circle-fill', color: 'var(--g-link, #3B82F6)' },
-            { label: 'Viewers', value: viewerCount.toLocaleString(), icon: 'bi-eye-fill', color: '#8B5CF6' },
-            { label: 'Peak', value: peakViewers.toLocaleString(), icon: 'bi-graph-up-arrow', color: '#F20C8F' },
+            { label: 'Viewers', value: viewerCount.toLocaleString(), icon: 'bi-eye-fill', color: 'var(--g-primary-light, #8B5CF6)' },
+            { label: 'Peak', value: peakViewers.toLocaleString(), icon: 'bi-graph-up-arrow', color: 'var(--g-accent-text, #F20C8F)' },
           ].map(stat => (
             <div key={stat.label} style={{
               flex: 1,
@@ -695,7 +695,7 @@ export default function StreamPreview({
                 display: 'inline-flex', alignItems: 'center', gap: 4,
                 fontSize: '0.6rem',
                 fontWeight: 700,
-                color: '#F20C8F',
+                color: 'var(--g-accent-text, #F20C8F)',
                 textTransform: 'uppercase', letterSpacing: '0.06em',
               }}>
                 <i className={`bi ${stat.icon}`} style={{ fontSize: 9, color: stat.color }} />
@@ -748,7 +748,7 @@ export default function StreamPreview({
             border: `1px solid ${colors.borderPrimary}`,
             fontWeight: 600,
           }}>
-            <i className="bi bi-eye-fill" style={{ fontSize: 9, color: '#8B5CF6' }} />
+            <i className="bi bi-eye-fill" style={{ fontSize: 9, color: 'var(--g-primary-light, #8B5CF6)' }} />
             {viewerCount} watching
           </span>
         )}
@@ -758,9 +758,9 @@ export default function StreamPreview({
       {!isEnded && hasCredentials && (
         <div style={{
           background: isDark
-            ? 'linear-gradient(135deg, rgba(8,58,133,0.16) 0%, rgba(242,12,143,0.08) 100%)'
-            : 'linear-gradient(135deg, rgba(8,58,133,0.04) 0%, rgba(242,12,143,0.03) 100%)',
-          border: `1px solid ${isDark ? 'rgba(8,58,133,0.30)' : 'rgba(8,58,133,0.12)'}`,
+            ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary, #083A85) 16%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 8%, transparent) 100%)'
+            : 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary, #083A85) 4%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 3%, transparent) 100%)',
+          border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)' : 'color-mix(in srgb, var(--g-primary, #083A85) 12%, transparent)'}`,
           borderRadius: 14,
           padding: '0.9rem 0.95rem',
           position: 'relative',
@@ -768,15 +768,15 @@ export default function StreamPreview({
         }}>
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-            background: 'linear-gradient(90deg, #083A85 0%, #F20C8F 100%)',
+            background: 'linear-gradient(90deg, var(--g-primary, #083A85) 0%, var(--g-accent, #F20C8F) 100%)',
           }} />
 
           {/* Publish mode toggle */}
           <div style={{
             display: 'flex',
             gap: 4,
-            background: isDark ? 'rgba(0,0,0,0.20)' : 'rgba(8,58,133,0.05)',
-            border: `1px solid ${isDark ? 'rgba(8,58,133,0.24)' : 'rgba(8,58,133,0.12)'}`,
+            background: isDark ? 'var(--g-well, rgba(0,0,0,0.20))' : 'color-mix(in srgb, var(--g-primary, #083A85) 5%, transparent)',
+            border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-primary, #083A85) 24%, transparent)' : 'color-mix(in srgb, var(--g-primary, #083A85) 12%, transparent)'}`,
             borderRadius: 11,
             padding: 4,
             marginBottom: '0.9rem',
@@ -798,9 +798,9 @@ export default function StreamPreview({
                     letterSpacing: '-0.005em',
                     color: active ? 'white' : colors.textSecondary,
                     background: active
-                      ? 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)'
+                      ? 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))'
                       : 'transparent',
-                    boxShadow: active ? '0 4px 10px rgba(8,58,133,0.26)' : 'none',
+                    boxShadow: active ? '0 4px 10px color-mix(in srgb, var(--g-primary, #083A85) 26%, transparent)' : 'none',
                     transition: 'all 0.18s',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -822,19 +822,19 @@ export default function StreamPreview({
                 <>
                   <div style={{
                     display: 'flex', alignItems: 'flex-start', gap: 12,
-                    background: isDark ? 'rgba(8,58,133,0.12)' : 'rgba(8,58,133,0.04)',
-                    border: `1px solid ${isDark ? 'rgba(8,58,133,0.24)' : 'rgba(8,58,133,0.10)'}`,
+                    background: isDark ? 'color-mix(in srgb, var(--g-primary, #083A85) 12%, transparent)' : 'color-mix(in srgb, var(--g-primary, #083A85) 4%, transparent)',
+                    border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-primary, #083A85) 24%, transparent)' : 'color-mix(in srgb, var(--g-primary, #083A85) 10%, transparent)'}`,
                     borderRadius: 12,
                     padding: '0.85rem 1rem',
                     marginBottom: '0.85rem',
                   }}>
                     <div style={{
                       width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                      background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+                      background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      boxShadow: '0 4px 10px rgba(8,58,133,0.26)',
+                      boxShadow: '0 4px 10px color-mix(in srgb, var(--g-primary, #083A85) 26%, transparent)',
                     }}>
-                      <i className="bi bi-camera-video-fill" style={{ fontSize: 15, color: '#fff' }} />
+                      <i className="bi bi-camera-video-fill" style={{ fontSize: 15, color: 'var(--g-on-primary, #fff)' }} />
                     </div>
                     <div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 700, color: colors.textPrimary, marginBottom: 3 }}>
@@ -848,15 +848,15 @@ export default function StreamPreview({
 
                   {browserCaptureError && (
                     <div style={{
-                      background: isDark ? 'rgba(239,68,68,0.10)' : 'rgba(239,68,68,0.06)',
-                      border: '1px solid rgba(239,68,68,0.30)',
+                      background: isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 10%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 6%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--g-error, #EF4444) 30%, transparent)',
                       borderRadius: 10,
                       padding: '0.65rem 0.9rem',
                       marginBottom: '0.85rem',
                       display: 'flex', alignItems: 'flex-start', gap: 8,
                     }}>
                       <i className="bi bi-exclamation-triangle-fill" style={{ color: 'var(--g-error, #EF4444)', fontSize: 12, marginTop: 2, flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.82rem', color: isDark ? '#FCA5A5' : '#B91C1C', fontWeight: 500, lineHeight: 1.45 }}>{browserCaptureError}</span>
+                      <span style={{ fontSize: '0.82rem', color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #B91C1C)', fontWeight: 500, lineHeight: 1.45 }}>{browserCaptureError}</span>
                     </div>
                   )}
 
@@ -867,18 +867,18 @@ export default function StreamPreview({
                       padding: '0.75rem 1rem',
                       borderRadius: 11,
                       border: 'none',
-                      background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+                      background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
                       color: 'white',
                       fontSize: '0.92rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-                      boxShadow: '0 8px 18px rgba(8,58,133,0.28)',
+                      boxShadow: '0 8px 18px color-mix(in srgb, var(--g-primary, #083A85) 28%, transparent)',
                       letterSpacing: '-0.005em',
                       transition: 'transform 0.15s, box-shadow 0.15s',
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(8,58,133,0.34)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px rgba(8,58,133,0.28)'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px color-mix(in srgb, var(--g-primary, #083A85) 34%, transparent)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px color-mix(in srgb, var(--g-primary, #083A85) 28%, transparent)'; }}
                   >
                     <i className="bi bi-camera-video-fill" style={{ fontSize: 13 }} />
                     Start Camera
@@ -887,8 +887,8 @@ export default function StreamPreview({
               ) : (
                 <>
                   <div style={{
-                    background: isDark ? 'rgba(16,185,129,0.10)' : 'rgba(16,185,129,0.06)',
-                    border: '1px solid rgba(16,185,129,0.28)',
+                    background: isDark ? 'color-mix(in srgb, var(--g-success, #10B981) 10%, transparent)' : 'color-mix(in srgb, var(--g-success, #10B981) 6%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--g-success, #10B981) 28%, transparent)',
                     borderRadius: 12,
                     padding: '0.85rem 1rem',
                     marginBottom: '0.85rem',
@@ -896,14 +896,14 @@ export default function StreamPreview({
                   }}>
                     <div style={{
                       width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                      background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                      background: 'linear-gradient(135deg, var(--g-success-fill, #10B981) 0%, color-mix(in srgb, var(--g-success-fill, #059669) 82%, #000) 100%)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      boxShadow: '0 4px 10px rgba(16,185,129,0.30)',
+                      boxShadow: '0 4px 10px color-mix(in srgb, var(--g-success, #10B981) 30%, transparent)',
                     }}>
                       <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'white', boxShadow: '0 0 8px rgba(255,255,255,0.8)', animation: 'pulse 2s infinite' }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.88rem', fontWeight: 700, color: isDark ? '#6EE7B7' : '#065F46', marginBottom: 3 }}>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 700, color: isDark ? 'var(--g-success, #6EE7B7)' : 'var(--g-success, #065F46)', marginBottom: 3 }}>
                         Camera Active
                       </div>
                       <div style={{ fontSize: '0.78rem', color: colors.textSecondary, lineHeight: 1.5 }}>
@@ -918,9 +918,9 @@ export default function StreamPreview({
                       width: '100%',
                       padding: '0.72rem 1rem',
                       borderRadius: 11,
-                      border: `1px solid ${isDark ? 'rgba(239,68,68,0.35)' : 'rgba(239,68,68,0.30)'}`,
-                      background: isDark ? 'rgba(239,68,68,0.12)' : 'rgba(239,68,68,0.06)',
-                      color: isDark ? '#FCA5A5' : '#B91C1C',
+                      border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 35%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 30%, transparent)'}`,
+                      background: isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 12%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 6%, transparent)',
+                      color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #B91C1C)',
                       fontSize: '0.9rem',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -928,8 +928,8 @@ export default function StreamPreview({
                       letterSpacing: '-0.005em',
                       transition: 'border-color 0.15s, background 0.15s',
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(239,68,68,0.55)'; e.currentTarget.style.background = isDark ? 'rgba(239,68,68,0.18)' : 'rgba(239,68,68,0.10)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = isDark ? 'rgba(239,68,68,0.35)' : 'rgba(239,68,68,0.30)'; e.currentTarget.style.background = isDark ? 'rgba(239,68,68,0.12)' : 'rgba(239,68,68,0.06)'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--g-error, #EF4444) 55%, transparent)'; e.currentTarget.style.background = isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 18%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 10%, transparent)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 35%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 30%, transparent)'; e.currentTarget.style.background = isDark ? 'color-mix(in srgb, var(--g-error, #EF4444) 12%, transparent)' : 'color-mix(in srgb, var(--g-error, #EF4444) 6%, transparent)'; }}
                   >
                     <i className="bi bi-camera-video-off-fill" style={{ fontSize: 12 }} />
                     Stop Camera
@@ -943,15 +943,15 @@ export default function StreamPreview({
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '0.75rem' }}>
                 <div style={{
                   width: 30, height: 30, borderRadius: 9,
-                  background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
-                  boxShadow: '0 4px 10px rgba(8,58,133,0.28)',
+                  background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
+                  boxShadow: '0 4px 10px color-mix(in srgb, var(--g-primary, #083A85) 28%, transparent)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
-                  <i className="bi bi-broadcast-pin" style={{ fontSize: 14, color: '#fff' }} />
+                  <i className="bi bi-broadcast-pin" style={{ fontSize: 14, color: 'var(--g-on-primary, #fff)' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.6rem', fontWeight: 700, color: '#F20C8F', textTransform: 'uppercase', letterSpacing: '0.08em' }}>WebRTC streaming</div>
+                  <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>WebRTC streaming</div>
                   <div style={{ fontSize: '0.95rem', fontWeight: 800, color: colors.textPrimary, letterSpacing: '-0.005em' }}>OBS Setup (WHIP)</div>
                 </div>
               </div>
@@ -973,15 +973,15 @@ export default function StreamPreview({
                     border: `1px solid ${colors.borderPrimary}`,
                     transition: 'border-color 0.15s, box-shadow 0.15s',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(8,58,133,0.25)'; e.currentTarget.style.boxShadow = '0 4px 10px rgba(8,58,133,0.08)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--g-primary, #083A85) 25%, transparent)'; e.currentTarget.style.boxShadow = '0 4px 10px color-mix(in srgb, var(--g-primary, #083A85) 8%, transparent)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = colors.borderPrimary; e.currentTarget.style.boxShadow = 'none'; }}
                   >
                     <div style={{
                       width: 22, height: 22, borderRadius: '50%', flexShrink: 0,
-                      background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 100%)',
+                      background: 'var(--g-grad-brand, linear-gradient(135deg, var(--g-primary, #083A85) 0%, var(--g-accent, #F20C8F) 100%))',
                       color: 'white', fontSize: '0.68rem', fontWeight: 800,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      boxShadow: '0 3px 6px rgba(8,58,133,0.24)',
+                      boxShadow: '0 3px 6px color-mix(in srgb, var(--g-primary, #083A85) 24%, transparent)',
                       letterSpacing: '-0.005em',
                     }}>{i + 1}</div>
                     <span style={{ fontSize: '0.82rem', color: colors.textPrimary, lineHeight: 1.5 }}>{text}</span>
@@ -992,7 +992,7 @@ export default function StreamPreview({
               {/* WHIP URL */}
               <label style={{
                 display: 'block',
-                fontSize: '0.62rem', fontWeight: 700, color: '#F20C8F',
+                fontSize: '0.62rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)',
                 textTransform: 'uppercase', letterSpacing: '0.08em',
                 marginBottom: '0.4rem',
               }}>WHIP URL</label>
@@ -1006,10 +1006,10 @@ export default function StreamPreview({
                   style={{
                     ...smallBtn,
                     ...(copiedField === 'whipUrl' ? {
-                      background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                      background: 'linear-gradient(135deg, var(--g-success-fill, #10B981) 0%, color-mix(in srgb, var(--g-success-fill, #059669) 82%, #000) 100%)',
                       color: 'white',
                       border: 'none',
-                      boxShadow: '0 4px 10px rgba(16,185,129,0.30)',
+                      boxShadow: '0 4px 10px color-mix(in srgb, var(--g-success, #10B981) 30%, transparent)',
                     } : {}),
                   }}
                 >
@@ -1024,16 +1024,16 @@ export default function StreamPreview({
                 fontStyle: 'italic',
                 opacity: 0.85,
               }}>
-                <i className="bi bi-info-circle" style={{ fontSize: 10, color: '#F20C8F' }} />
+                <i className="bi bi-info-circle" style={{ fontSize: 10, color: 'var(--g-accent-text, #F20C8F)' }} />
                 No stream key or bearer token needed. The URL is self-authenticating.
               </div>
 
               {/* Recommended OBS Encoder Settings */}
               <div style={{
                 background: isDark
-                  ? 'linear-gradient(135deg, rgba(14,165,233,0.10) 0%, rgba(8,58,133,0.08) 100%)'
-                  : 'linear-gradient(135deg, rgba(14,165,233,0.06) 0%, rgba(240,249,255,0.55) 100%)',
-                border: `1px solid ${isDark ? 'rgba(14,165,233,0.22)' : 'rgba(14,165,233,0.18)'}`,
+                  ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-info, #0EA5E9) 10%, transparent) 0%, color-mix(in srgb, var(--g-primary, #083A85) 8%, transparent) 100%)'
+                  : 'linear-gradient(135deg, color-mix(in srgb, var(--g-info, #0EA5E9) 6%, transparent) 0%, color-mix(in srgb, var(--g-info-bg, #F0F9FF) 55%, transparent) 100%)',
+                border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-info, #0EA5E9) 22%, transparent)' : 'color-mix(in srgb, var(--g-info, #0EA5E9) 18%, transparent)'}`,
                 borderRadius: 12,
                 padding: '0.85rem 0.95rem',
                 position: 'relative',
@@ -1041,13 +1041,13 @@ export default function StreamPreview({
               }}>
                 <span aria-hidden style={{
                   position: 'absolute', top: 0, left: 0, bottom: 0, width: 3,
-                  background: 'linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%)',
+                  background: 'linear-gradient(180deg, var(--g-info-fill, #0EA5E9) 0%, color-mix(in srgb, var(--g-info-fill, #0284C7) 82%, #000) 100%)',
                 }} />
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: '0.55rem', paddingLeft: 4 }}>
-                  <i className="bi bi-sliders" style={{ fontSize: 13, color: isDark ? '#7DD3FC' : '#0369A1' }} />
+                  <i className="bi bi-sliders" style={{ fontSize: 13, color: isDark ? 'var(--g-info, #7DD3FC)' : 'var(--g-info, #0369A1)' }} />
                   <div style={{
                     fontSize: '0.78rem', fontWeight: 800,
-                    color: isDark ? '#7DD3FC' : '#0369A1',
+                    color: isDark ? 'var(--g-info, #7DD3FC)' : 'var(--g-info, #0369A1)',
                     letterSpacing: '-0.005em',
                   }}>Recommended OBS Output Settings</div>
                 </div>
@@ -1059,12 +1059,12 @@ export default function StreamPreview({
                   display: 'inline-flex', alignItems: 'center', gap: 5,
                   flexWrap: 'wrap',
                 }}>
-                  <i className="bi bi-arrow-right-short" style={{ fontSize: 14, color: '#F20C8F' }} />
+                  <i className="bi bi-arrow-right-short" style={{ fontSize: 14, color: 'var(--g-accent-text, #F20C8F)' }} />
                   <span>Go to OBS &rarr; File &rarr; Settings &rarr; Output (Simple mode).</span>
                 </div>
                 <div style={{
                   background: colors.bgCard,
-                  border: `1px solid ${isDark ? 'rgba(14,165,233,0.18)' : 'rgba(14,165,233,0.15)'}`,
+                  border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-info, #0EA5E9) 18%, transparent)' : 'color-mix(in srgb, var(--g-info, #0EA5E9) 15%, transparent)'}`,
                   borderRadius: 10,
                   overflow: 'hidden',
                   marginBottom: '0.55rem',
@@ -1072,24 +1072,24 @@ export default function StreamPreview({
                   <table style={{ width: '100%', fontSize: '0.74rem', borderCollapse: 'collapse' }}>
                     <thead>
                       <tr style={{
-                        background: isDark ? 'rgba(14,165,233,0.10)' : 'rgba(240,249,255,0.85)',
-                        borderBottom: `1px solid ${isDark ? 'rgba(14,165,233,0.18)' : 'rgba(14,165,233,0.15)'}`,
+                        background: isDark ? 'color-mix(in srgb, var(--g-info, #0EA5E9) 10%, transparent)' : 'color-mix(in srgb, var(--g-info-bg, #F0F9FF) 85%, transparent)',
+                        borderBottom: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-info, #0EA5E9) 18%, transparent)' : 'color-mix(in srgb, var(--g-info, #0EA5E9) 15%, transparent)'}`,
                       }}>
-                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: '#F20C8F', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Internet Speed</th>
-                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: '#F20C8F', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Bitrate</th>
-                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: '#F20C8F', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Resolution</th>
-                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: '#F20C8F', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>FPS</th>
+                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: 'var(--g-accent-text, #F20C8F)', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Internet Speed</th>
+                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: 'var(--g-accent-text, #F20C8F)', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Bitrate</th>
+                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: 'var(--g-accent-text, #F20C8F)', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Resolution</th>
+                        <th style={{ textAlign: 'left', padding: '0.45rem 0.6rem', color: 'var(--g-accent-text, #F20C8F)', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>FPS</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[
-                        { speed: '5–10 Mbps', bitrate: '1500 Kbps', resolution: '854 × 480', fps: '30', tier: 'Basic', tierColor: '#9CA3AF' },
-                        { speed: '10–25 Mbps', bitrate: '2500 Kbps', resolution: '1280 × 720', fps: '30', tier: 'Standard', tierColor: '#0EA5E9' },
-                        { speed: '25–50 Mbps', bitrate: '4000 Kbps', resolution: '1280 × 720', fps: '30', tier: 'High', tierColor: '#10B981' },
-                        { speed: '50+ Mbps', bitrate: '6000 Kbps', resolution: '1920 × 1080', fps: '30', tier: 'Premium', tierColor: '#F20C8F' },
+                        { speed: '5–10 Mbps', bitrate: '1500 Kbps', resolution: '854 × 480', fps: '30', tier: 'Basic', tierColor: 'var(--g-text-muted, #9CA3AF)' },
+                        { speed: '10–25 Mbps', bitrate: '2500 Kbps', resolution: '1280 × 720', fps: '30', tier: 'Standard', tierColor: 'var(--g-info, #0EA5E9)' },
+                        { speed: '25–50 Mbps', bitrate: '4000 Kbps', resolution: '1280 × 720', fps: '30', tier: 'High', tierColor: 'var(--g-success, #10B981)' },
+                        { speed: '50+ Mbps', bitrate: '6000 Kbps', resolution: '1920 × 1080', fps: '30', tier: 'Premium', tierColor: 'var(--g-accent-text, #F20C8F)' },
                       ].map((row, i) => (
                         <tr key={i} style={{
-                          borderBottom: i < 3 ? `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(14,165,233,0.08)'}` : 'none',
+                          borderBottom: i < 3 ? `1px solid ${isDark ? 'var(--g-stroke, rgba(255,255,255,0.04))' : 'color-mix(in srgb, var(--g-info, #0EA5E9) 8%, transparent)'}` : 'none',
                         }}>
                           <td style={{ padding: '0.5rem 0.6rem', color: colors.textPrimary, fontWeight: 700, letterSpacing: '-0.005em' }}>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -1115,13 +1115,13 @@ export default function StreamPreview({
                       display: 'inline-flex', alignItems: 'center', gap: 4,
                       padding: '0.22rem 0.55rem',
                       background: colors.bgCard,
-                      border: `1px solid ${isDark ? 'rgba(14,165,233,0.20)' : 'rgba(14,165,233,0.18)'}`,
+                      border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-info, #0EA5E9) 20%, transparent)' : 'color-mix(in srgb, var(--g-info, #0EA5E9) 18%, transparent)'}`,
                       borderRadius: 9999,
                       fontSize: '0.66rem',
                       color: colors.textPrimary,
                       fontWeight: 600,
                     }}>
-                      <i className={`bi ${chip.icon}`} style={{ fontSize: 10, color: '#0EA5E9' }} />
+                      <i className={`bi ${chip.icon}`} style={{ fontSize: 10, color: 'var(--g-info, #0EA5E9)' }} />
                       <span style={{ color: colors.textSecondary }}>{chip.label}:</span> <strong style={{ fontWeight: 700, letterSpacing: '-0.005em' }}>{chip.value}</strong>
                     </span>
                   ))}
@@ -1150,17 +1150,17 @@ export default function StreamPreview({
           {/* Icon */}
           <div style={{
             width: 76, height: 76, borderRadius: 20,
-            background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+            background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 14px 32px rgba(8,58,133,0.32)',
+            boxShadow: '0 14px 32px color-mix(in srgb, var(--g-primary, #083A85) 32%, transparent)',
           }}>
-            <i className="bi bi-broadcast-pin" style={{ fontSize: 32, color: '#fff' }} />
+            <i className="bi bi-broadcast-pin" style={{ fontSize: 32, color: 'var(--g-on-primary, #fff)' }} />
           </div>
 
           {/* Title + description */}
           <div style={{ textAlign: 'center' }}>
             <div style={{
-              fontSize: '0.66rem', fontWeight: 700, color: '#F20C8F',
+              fontSize: '0.66rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)',
               letterSpacing: '0.08em', textTransform: 'uppercase',
               marginBottom: 5,
               display: 'inline-flex', alignItems: 'center', gap: 5,
@@ -1193,23 +1193,23 @@ export default function StreamPreview({
                 border: `1px solid ${colors.borderPrimary}`,
                 transition: 'border-color 0.15s, box-shadow 0.15s, transform 0.15s',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(8,58,133,0.30)'; e.currentTarget.style.boxShadow = '0 6px 14px rgba(8,58,133,0.10)'; e.currentTarget.style.transform = 'translateX(2px)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)'; e.currentTarget.style.boxShadow = '0 6px 14px color-mix(in srgb, var(--g-primary, #083A85) 10%, transparent)'; e.currentTarget.style.transform = 'translateX(2px)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = colors.borderPrimary; e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateX(0)'; }}
               >
                 <div style={{
                   width: 30, height: 30, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 100%)',
+                  background: 'var(--g-grad-brand, linear-gradient(135deg, var(--g-primary, #083A85) 0%, var(--g-accent, #F20C8F) 100%))',
                   color: 'white', fontSize: '0.82rem', fontWeight: 800,
                   letterSpacing: '-0.005em',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 4px 10px rgba(8,58,133,0.28)',
+                  boxShadow: '0 4px 10px color-mix(in srgb, var(--g-primary, #083A85) 28%, transparent)',
                 }}>{item.step}</div>
                 <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                    <i className={`bi ${item.icon}`} style={{ fontSize: 11, color: '#F20C8F' }} />
+                    <i className={`bi ${item.icon}`} style={{ fontSize: 11, color: 'var(--g-accent-text, #F20C8F)' }} />
                     <span style={{
-                      fontSize: '0.6rem', fontWeight: 700, color: '#F20C8F',
+                      fontSize: '0.6rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)',
                       textTransform: 'uppercase', letterSpacing: '0.08em',
                     }}>Step {idx + 1}</span>
                   </div>
@@ -1222,7 +1222,7 @@ export default function StreamPreview({
           {/* CTA Button */}
           <button onClick={onStartStream} style={{
             width: '100%',
-            background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+            background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
             border: 'none',
             borderRadius: 12,
             padding: '0.9rem 1.25rem',
@@ -1230,12 +1230,12 @@ export default function StreamPreview({
             gap: 8,
             cursor: 'pointer',
             transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-            boxShadow: '0 12px 28px rgba(8,58,133,0.32)',
+            boxShadow: '0 12px 28px color-mix(in srgb, var(--g-primary, #083A85) 32%, transparent)',
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 16px 34px rgba(242,12,143,0.38)'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 12px 28px rgba(8,58,133,0.32)'; }}
+          onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 16px 34px color-mix(in srgb, var(--g-accent, #F20C8F) 38%, transparent)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 12px 28px color-mix(in srgb, var(--g-primary, #083A85) 32%, transparent)'; }}
           >
-            <i className="bi bi-broadcast-pin" style={{ fontSize: 16, color: '#fff' }} />
+            <i className="bi bi-broadcast-pin" style={{ fontSize: 16, color: 'var(--g-on-primary, #fff)' }} />
             <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'white', letterSpacing: '-0.005em' }}>Get Stream Credentials &amp; Test Stream</span>
           </button>
         </div>
@@ -1245,9 +1245,9 @@ export default function StreamPreview({
       {!isEnded && inviteToken && (
         <div style={{
           background: isDark
-            ? 'linear-gradient(135deg, rgba(139,92,246,0.14) 0%, rgba(242,12,143,0.08) 100%)'
-            : 'linear-gradient(135deg, rgba(139,92,246,0.06) 0%, rgba(242,12,143,0.04) 100%)',
-          border: `1px solid ${isDark ? 'rgba(139,92,246,0.30)' : 'rgba(139,92,246,0.20)'}`,
+            ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary-light, #8B5CF6) 14%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 8%, transparent) 100%)'
+            : 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary-light, #8B5CF6) 6%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 4%, transparent) 100%)',
+          border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-primary-light, #8B5CF6) 30%, transparent)' : 'color-mix(in srgb, var(--g-primary-light, #8B5CF6) 20%, transparent)'}`,
           borderRadius: 12,
           padding: '0.85rem 0.95rem',
           position: 'relative',
@@ -1255,11 +1255,11 @@ export default function StreamPreview({
         }}>
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, bottom: 0, width: 3,
-            background: 'linear-gradient(180deg, #8B5CF6 0%, #F20C8F 100%)',
+            background: 'linear-gradient(180deg, var(--g-primary-light, #8B5CF6) 0%, var(--g-accent, #F20C8F) 100%)',
           }} />
           <label style={{
             display: 'inline-flex', alignItems: 'center', gap: 5,
-            fontSize: '0.62rem', fontWeight: 700, color: '#F20C8F',
+            fontSize: '0.62rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)',
             textTransform: 'uppercase', letterSpacing: '0.08em',
             marginBottom: '0.45rem',
             paddingLeft: 4,
@@ -1273,11 +1273,11 @@ export default function StreamPreview({
               fontSize: '1.05rem', fontWeight: 800, letterSpacing: '0.18em',
               fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
               background: isDark
-                ? 'linear-gradient(135deg, rgba(8,58,133,0.16) 0%, rgba(242,12,143,0.08) 100%)'
+                ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary, #083A85) 16%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 8%, transparent) 100%)'
                 : colors.bgCard,
               color: 'var(--g-link, #083A85)',
               padding: '0.65rem 0.85rem',
-              border: `1px solid ${isDark ? 'rgba(139,92,246,0.30)' : 'rgba(139,92,246,0.20)'}`,
+              border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-primary-light, #8B5CF6) 30%, transparent)' : 'color-mix(in srgb, var(--g-primary-light, #8B5CF6) 20%, transparent)'}`,
               borderRadius: 10,
             }} />
             <button
@@ -1288,10 +1288,10 @@ export default function StreamPreview({
                 fontSize: '0.78rem',
                 borderRadius: 10,
                 ...(copiedField === 'inviteToken' ? {
-                  background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                  background: 'linear-gradient(135deg, var(--g-success-fill, #10B981) 0%, color-mix(in srgb, var(--g-success-fill, #059669) 82%, #000) 100%)',
                   color: 'white',
                   border: 'none',
-                  boxShadow: '0 4px 10px rgba(16,185,129,0.30)',
+                  boxShadow: '0 4px 10px color-mix(in srgb, var(--g-success, #10B981) 30%, transparent)',
                 } : {}),
               }}
             >
@@ -1299,7 +1299,7 @@ export default function StreamPreview({
             </button>
           </div>
           <div style={{ fontSize: '0.72rem', color: colors.textSecondary, marginTop: '0.45rem', paddingLeft: 4, display: 'inline-flex', alignItems: 'center', gap: 5, fontStyle: 'italic', opacity: 0.85 }}>
-            <i className="bi bi-info-circle" style={{ fontSize: 10, color: '#8B5CF6' }} />
+            <i className="bi bi-info-circle" style={{ fontSize: 10, color: 'var(--g-primary-light, #8B5CF6)' }} />
             Share this with viewers to grant stream access.
           </div>
         </div>
@@ -1310,8 +1310,8 @@ export default function StreamPreview({
       {/* Error */}
       {error && (
         <div style={{
-          background: isDark ? 'rgba(220,38,38,0.16)' : 'rgba(254,242,242,0.85)',
-          border: `1px solid ${isDark ? 'rgba(220,38,38,0.40)' : 'rgba(220,38,38,0.25)'}`,
+          background: isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 16%, transparent)' : 'var(--g-error-bg, rgba(254,242,242,0.85))',
+          border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)' : 'color-mix(in srgb, var(--g-error, #DC2626) 25%, transparent)'}`,
           borderRadius: 11,
           padding: '0.65rem 0.85rem',
           display: 'flex', alignItems: 'center', gap: 7,
@@ -1319,18 +1319,18 @@ export default function StreamPreview({
         }}>
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, bottom: 0, width: 3,
-            background: 'linear-gradient(180deg, #EF4444 0%, #DC2626 100%)',
+            background: 'linear-gradient(180deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
           }} />
           <i className="bi bi-exclamation-triangle-fill" style={{ fontSize: 14, color: 'var(--g-error, #DC2626)', flexShrink: 0, marginLeft: 4 }} />
-          <span style={{ fontSize: '0.82rem', color: isDark ? '#FCA5A5' : '#B91C1C', lineHeight: 1.4 }}>{error}</span>
+          <span style={{ fontSize: '0.82rem', color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #B91C1C)', lineHeight: 1.4 }}>{error}</span>
         </div>
       )}
 
       {/* Test Preview info */}
       {isTestPreview && (
         <div style={{
-          background: isDark ? 'rgba(59,130,246,0.14)' : 'rgba(239,246,255,0.85)',
-          border: `1px solid ${isDark ? 'rgba(59,130,246,0.32)' : 'rgba(59,130,246,0.22)'}`,
+          background: isDark ? 'color-mix(in srgb, var(--g-info, #3B82F6) 14%, transparent)' : 'var(--g-info-bg, rgba(239,246,255,0.85))',
+          border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-info, #3B82F6) 32%, transparent)' : 'color-mix(in srgb, var(--g-info, #3B82F6) 22%, transparent)'}`,
           borderRadius: 11,
           padding: '0.7rem 0.9rem',
           display: 'flex', alignItems: 'flex-start', gap: 8,
@@ -1338,19 +1338,19 @@ export default function StreamPreview({
         }}>
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, bottom: 0, width: 3,
-            background: 'linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)',
+            background: 'linear-gradient(180deg, var(--g-info-fill, #3B82F6) 0%, color-mix(in srgb, var(--g-info-fill, #2563EB) 82%, #000) 100%)',
           }} />
           <div style={{
             width: 24, height: 24, borderRadius: 7,
-            background: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
+            background: 'linear-gradient(135deg, var(--g-info-fill, #3B82F6) 0%, color-mix(in srgb, var(--g-info-fill, #2563EB) 82%, #000) 100%)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0, marginLeft: 4,
-            boxShadow: '0 3px 8px rgba(59,130,246,0.32)',
+            boxShadow: '0 3px 8px color-mix(in srgb, var(--g-info, #3B82F6) 32%, transparent)',
           }}>
-            <i className="bi bi-check-circle-fill" style={{ fontSize: 11, color: '#fff' }} />
+            <i className="bi bi-check-circle-fill" style={{ fontSize: 11, color: 'var(--g-on-primary, #fff)' }} />
           </div>
           <div>
-            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isDark ? '#93C5FD' : '#1D4ED8', letterSpacing: '-0.005em' }}>Encoder Connected</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isDark ? 'var(--g-info, #93C5FD)' : 'var(--g-info, #1D4ED8)', letterSpacing: '-0.005em' }}>Encoder Connected</div>
             <div style={{ fontSize: '0.74rem', color: colors.textSecondary, marginTop: 2, lineHeight: 1.45 }}>Preview your stream above. When ready, click Go Live to broadcast to viewers.</div>
           </div>
         </div>
@@ -1362,14 +1362,14 @@ export default function StreamPreview({
 
           {/* Stopped by the no-video check. Not ended: the host can start it again and publish it again. */}
           {isStopped && (
-            <div role="status" style={{ padding: '0.8rem 0.95rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: isDark ? 'rgba(245,158,11,0.12)' : '#FFFBEB', color: colors.textPrimary, fontSize: '0.8rem', lineHeight: 1.5 }}>
+            <div role="status" style={{ padding: '0.8rem 0.95rem', borderRadius: 12, border: `1px solid ${colors.borderPrimary}`, background: isDark ? 'color-mix(in srgb, var(--g-warning, #F59E0B) 12%, transparent)' : 'var(--g-warning-bg, #FFFBEB)', color: colors.textPrimary, fontSize: '0.8rem', lineHeight: 1.5 }}>
               <strong>Your stream was stopped.</strong> No video reached it for 25 minutes, so it was stopped and unpublished. Nothing is lost: start the livestream and publish it again whenever you are ready.
             </div>
           )}
           {isStopped && (
             <button
               onClick={onResumeStream}
-              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
               <i className="bi bi-broadcast-pin" style={{ fontSize: 15 }} />
               Start livestream
@@ -1378,7 +1378,7 @@ export default function StreamPreview({
           {needsPublish && onPublishAgain && (
             <button
               onClick={onPublishAgain}
-              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+              style={{ width: '100%', padding: '0.8rem 1.25rem', borderRadius: 12, border: 'none', background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))', color: 'white', fontSize: '0.92rem', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
               <i className="bi bi-cloud-arrow-up-fill" style={{ fontSize: 15 }} />
               Publish again
@@ -1402,18 +1402,18 @@ export default function StreamPreview({
                 padding: '0.8rem 1.25rem',
                 borderRadius: 12,
                 border: 'none',
-                background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
+                background: 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
                 color: 'white',
                 fontSize: '0.92rem',
                 fontWeight: 800,
                 letterSpacing: '-0.005em',
                 cursor: 'pointer',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                boxShadow: '0 10px 24px rgba(220,38,38,0.36)',
+                boxShadow: '0 10px 24px color-mix(in srgb, var(--g-error, #DC2626) 36%, transparent)',
                 transition: 'transform 0.15s, box-shadow 0.15s',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px rgba(220,38,38,0.45)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px rgba(220,38,38,0.36)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px color-mix(in srgb, var(--g-error, #DC2626) 45%, transparent)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px color-mix(in srgb, var(--g-error, #DC2626) 36%, transparent)'; }}
             >
               <i className="bi bi-broadcast-pin" style={{ fontSize: 15 }} />
               Go Live
@@ -1429,7 +1429,7 @@ export default function StreamPreview({
                 padding: '0.8rem 1.25rem',
                 borderRadius: 12,
                 border: `1px solid ${colors.borderPrimary}`,
-                background: isDark ? 'rgba(107,114,128,0.20)' : 'rgba(243,244,246,0.85)',
+                background: isDark ? 'color-mix(in srgb, var(--g-text-muted, #6B7280) 20%, transparent)' : 'var(--g-well, rgba(243,244,246,0.85))',
                 color: colors.textSecondary,
                 fontSize: '0.92rem',
                 fontWeight: 700,
@@ -1453,18 +1453,18 @@ export default function StreamPreview({
                 padding: '0.8rem 1.25rem',
                 borderRadius: 12,
                 border: 'none',
-                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, var(--g-success-fill, #10B981) 0%, color-mix(in srgb, var(--g-success-fill, #059669) 82%, #000) 100%)',
                 color: 'white',
                 fontSize: '0.92rem',
                 fontWeight: 800,
                 letterSpacing: '-0.005em',
                 cursor: 'pointer',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                boxShadow: '0 10px 24px rgba(16,185,129,0.36)',
+                boxShadow: '0 10px 24px color-mix(in srgb, var(--g-success, #10B981) 36%, transparent)',
                 transition: 'transform 0.15s, box-shadow 0.15s',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px rgba(16,185,129,0.45)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px rgba(16,185,129,0.36)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px color-mix(in srgb, var(--g-success, #10B981) 45%, transparent)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px color-mix(in srgb, var(--g-success, #10B981) 36%, transparent)'; }}
             >
               <i className="bi bi-play-fill" style={{ fontSize: 16 }} />
               Resume Stream
@@ -1481,18 +1481,18 @@ export default function StreamPreview({
                   padding: '0.8rem 1.25rem',
                   borderRadius: 12,
                   border: 'none',
-                  background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                  background: 'linear-gradient(135deg, var(--g-warning-fill, #F59E0B) 0%, color-mix(in srgb, var(--g-warning-fill, #D97706) 82%, #000) 100%)',
                   color: 'white',
                   fontSize: '0.92rem',
                   fontWeight: 800,
                   letterSpacing: '-0.005em',
                   cursor: 'pointer',
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                  boxShadow: '0 10px 24px rgba(245,158,11,0.36)',
+                  boxShadow: '0 10px 24px color-mix(in srgb, var(--g-warning, #F59E0B) 36%, transparent)',
                   transition: 'transform 0.15s, box-shadow 0.15s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px rgba(245,158,11,0.45)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px rgba(245,158,11,0.36)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 14px 30px color-mix(in srgb, var(--g-warning, #F59E0B) 45%, transparent)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 24px color-mix(in srgb, var(--g-warning, #F59E0B) 36%, transparent)'; }}
               >
                 <i className="bi bi-pause-fill" style={{ fontSize: 15 }} />
                 Pause Stream
@@ -1503,9 +1503,9 @@ export default function StreamPreview({
                   width: '100%',
                   padding: '0.7rem 1.25rem',
                   borderRadius: 12,
-                  border: `1px solid ${isDark ? 'rgba(220,38,38,0.40)' : 'rgba(220,38,38,0.30)'}`,
-                  background: isDark ? 'rgba(220,38,38,0.12)' : 'rgba(254,242,242,0.55)',
-                  color: isDark ? '#FCA5A5' : '#DC2626',
+                  border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)' : 'color-mix(in srgb, var(--g-error, #DC2626) 30%, transparent)'}`,
+                  background: isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 12%, transparent)' : 'var(--g-error-bg, rgba(254,242,242,0.55))',
+                  color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #DC2626)',
                   fontSize: '0.88rem',
                   fontWeight: 700,
                   letterSpacing: '-0.005em',
@@ -1513,8 +1513,8 @@ export default function StreamPreview({
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
                   transition: 'background 0.15s, color 0.15s, border-color 0.15s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'transparent'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = isDark ? 'rgba(220,38,38,0.12)' : 'rgba(254,242,242,0.55)'; e.currentTarget.style.color = isDark ? '#FCA5A5' : '#DC2626'; e.currentTarget.style.borderColor = isDark ? 'rgba(220,38,38,0.40)' : 'rgba(220,38,38,0.30)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'transparent'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 12%, transparent)' : 'var(--g-error-bg, rgba(254,242,242,0.55))'; e.currentTarget.style.color = isDark ? 'var(--g-error, #FCA5A5)' : '#DC2626'; e.currentTarget.style.borderColor = isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)' : 'color-mix(in srgb, var(--g-error, #DC2626) 30%, transparent)'; }}
               >
                 <i className="bi bi-stop-fill" style={{ fontSize: 14 }} />
                 End Stream
@@ -1530,9 +1530,9 @@ export default function StreamPreview({
                 width: '100%',
                 padding: '0.7rem 1.25rem',
                 borderRadius: 12,
-                border: `1px solid ${isDark ? 'rgba(220,38,38,0.40)' : 'rgba(220,38,38,0.30)'}`,
-                background: isDark ? 'rgba(220,38,38,0.12)' : 'rgba(254,242,242,0.55)',
-                color: isDark ? '#FCA5A5' : '#DC2626',
+                border: `1px solid ${isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)' : 'color-mix(in srgb, var(--g-error, #DC2626) 30%, transparent)'}`,
+                background: isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 12%, transparent)' : 'var(--g-error-bg, rgba(254,242,242,0.55))',
+                color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #DC2626)',
                 fontSize: '0.88rem',
                 fontWeight: 700,
                 letterSpacing: '-0.005em',
@@ -1540,8 +1540,8 @@ export default function StreamPreview({
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
                 transition: 'background 0.15s, color 0.15s, border-color 0.15s',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'transparent'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = isDark ? 'rgba(220,38,38,0.12)' : 'rgba(254,242,242,0.55)'; e.currentTarget.style.color = isDark ? '#FCA5A5' : '#DC2626'; e.currentTarget.style.borderColor = isDark ? 'rgba(220,38,38,0.40)' : 'rgba(220,38,38,0.30)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = 'transparent'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 12%, transparent)' : 'var(--g-error-bg, rgba(254,242,242,0.55))'; e.currentTarget.style.color = isDark ? 'var(--g-error, #FCA5A5)' : '#DC2626'; e.currentTarget.style.borderColor = isDark ? 'color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)' : 'color-mix(in srgb, var(--g-error, #DC2626) 30%, transparent)'; }}
             >
               <i className="bi bi-stop-fill" style={{ fontSize: 14 }} />
               End Stream
@@ -1553,7 +1553,7 @@ export default function StreamPreview({
       {/* Ended state message + Reset option */}
       {isEnded && (
         <div style={{
-          background: isDark ? 'rgba(107,114,128,0.14)' : 'rgba(249,250,251,0.85)',
+          background: isDark ? 'color-mix(in srgb, var(--g-text-muted, #6B7280) 14%, transparent)' : 'var(--g-well, rgba(249,250,251,0.85))',
           border: `1px solid ${colors.borderPrimary}`,
           borderRadius: 12,
           padding: '1.1rem 1rem',
@@ -1563,15 +1563,15 @@ export default function StreamPreview({
         }}>
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-            background: 'linear-gradient(90deg, #6B7280 0%, #9CA3AF 100%)',
+            background: 'linear-gradient(90deg, var(--g-neutral-fill, #6B7280) 0%, color-mix(in srgb, var(--g-neutral-fill, #9CA3AF) 82%, #000) 100%)',
           }} />
           <div style={{
             width: 44, height: 44, margin: '0 auto 0.5rem', borderRadius: 12,
-            background: 'linear-gradient(135deg, #6B7280 0%, #4B5563 100%)',
+            background: 'linear-gradient(135deg, var(--g-neutral-fill, #6B7280) 0%, color-mix(in srgb, var(--g-neutral-fill, #4B5563) 82%, #000) 100%)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 6px 14px rgba(107,114,128,0.30)',
+            boxShadow: '0 6px 14px color-mix(in srgb, var(--g-text-muted, #6B7280) 30%, transparent)',
           }}>
-            <i className="bi bi-stop-circle-fill" style={{ fontSize: 20, color: '#fff' }} />
+            <i className="bi bi-stop-circle-fill" style={{ fontSize: 20, color: 'var(--g-on-primary, #fff)' }} />
           </div>
           <div style={{ fontSize: '0.95rem', fontWeight: 800, color: colors.textPrimary, marginBottom: 4, letterSpacing: '-0.005em' }}>Stream Ended</div>
           <div style={{ fontSize: '0.78rem', color: colors.textSecondary, marginBottom: onResetStream ? '0.85rem' : 0, lineHeight: 1.45 }}>
@@ -1584,18 +1584,18 @@ export default function StreamPreview({
                 padding: '0.6rem 1.2rem',
                 borderRadius: 11,
                 border: 'none',
-                background: 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+                background: 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
                 color: 'white',
                 fontSize: '0.85rem',
                 fontWeight: 800,
                 letterSpacing: '-0.005em',
                 cursor: 'pointer',
                 display: 'inline-flex', alignItems: 'center', gap: 7,
-                boxShadow: '0 8px 18px rgba(8,58,133,0.30)',
+                boxShadow: '0 8px 18px color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)',
                 transition: 'transform 0.15s, box-shadow 0.15s',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(242,12,143,0.35)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px rgba(8,58,133,0.30)'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px color-mix(in srgb, var(--g-accent, #F20C8F) 35%, transparent)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)'; }}
             >
               <i className="bi bi-arrow-clockwise" style={{ fontSize: 13 }} />
               Reset &amp; Restart Stream
@@ -1633,7 +1633,7 @@ export default function StreamPreview({
     showEndConfirm && (
         <div style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.45)',
+          backgroundColor: 'var(--g-scrim, rgba(0, 0, 0, 0.45))',
           backdropFilter: 'blur(2px)',
           WebkitBackdropFilter: 'blur(2px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -1648,21 +1648,21 @@ export default function StreamPreview({
             paddingTop: 'calc(1.5rem + 3px)',
             maxWidth: 440,
             width: '95%',
-            boxShadow: '0 25px 60px -12px rgba(8, 58, 133, 0.30)',
+            boxShadow: '0 25px 60px -12px color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)',
             border: `1px solid ${colors.borderPrimary}`,
           }} onClick={e => e.stopPropagation()}>
             <span aria-hidden style={{
               position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-              background: 'linear-gradient(90deg, #EF4444 0%, #DC2626 100%)',
+              background: 'linear-gradient(90deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
             }} />
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.9rem' }}>
               <div style={{
                 width: 60, height: 60, borderRadius: 18,
-                background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
+                background: 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 12px 28px rgba(220,38,38,0.40)',
+                boxShadow: '0 12px 28px color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)',
               }}>
-                <i className="bi bi-stop-circle-fill" style={{ fontSize: 26, color: '#fff' }} />
+                <i className="bi bi-stop-circle-fill" style={{ fontSize: 26, color: 'var(--g-on-primary, #fff)' }} />
               </div>
             </div>
             <div style={{ textAlign: 'center', marginBottom: '0.85rem' }}>
@@ -1678,7 +1678,7 @@ export default function StreamPreview({
             <p style={{ fontSize: '0.9rem', color: colors.textSecondary, lineHeight: 1.55, margin: '0 auto 0.65rem', textAlign: 'center', maxWidth: 380 }}>
               This will end the live stream for <strong style={{ color: colors.textPrimary }}>{eventTitle}</strong>. All viewers will be disconnected.
             </p>
-            <p style={{ fontSize: '0.82rem', color: isDark ? '#FCA5A5' : '#B91C1C', lineHeight: 1.5, margin: '0 0 1.3rem', textAlign: 'center', fontWeight: 600 }}>
+            <p style={{ fontSize: '0.82rem', color: isDark ? 'var(--g-error, #FCA5A5)' : 'var(--g-error, #B91C1C)', lineHeight: 1.5, margin: '0 0 1.3rem', textAlign: 'center', fontWeight: 600 }}>
               You can restart the stream later using Reset &amp; Restart.
             </p>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -1697,7 +1697,7 @@ export default function StreamPreview({
                   cursor: 'pointer',
                   transition: 'border-color 0.15s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(8,58,133,0.30)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = colors.borderPrimary; }}
               >
                 Cancel
@@ -1709,18 +1709,18 @@ export default function StreamPreview({
                   padding: '0.75rem 1rem',
                   borderRadius: 11,
                   border: 'none',
-                  background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
+                  background: 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
                   color: 'white',
                   fontSize: '0.92rem',
                   fontWeight: 700,
                   letterSpacing: '-0.005em',
                   cursor: 'pointer',
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-                  boxShadow: '0 8px 18px rgba(220,38,38,0.32)',
+                  boxShadow: '0 8px 18px color-mix(in srgb, var(--g-error, #DC2626) 32%, transparent)',
                   transition: 'transform 0.15s, box-shadow 0.15s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(220,38,38,0.38)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px rgba(220,38,38,0.32)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px color-mix(in srgb, var(--g-error, #DC2626) 38%, transparent)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 18px color-mix(in srgb, var(--g-error, #DC2626) 32%, transparent)'; }}
               >
                 <i className="bi bi-stop-circle-fill" style={{ fontSize: 13 }} />
                 End Stream
@@ -1741,10 +1741,10 @@ export default function StreamPreview({
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes twinkle {
-          0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(59,130,246,0.4), 0 0 8px rgba(59,130,246,0.2); }
-          25% { opacity: 0.85; box-shadow: 0 0 8px rgba(59,130,246,0.6), 0 0 16px rgba(59,130,246,0.3); }
-          50% { opacity: 1; box-shadow: 0 0 12px rgba(59,130,246,0.8), 0 0 24px rgba(59,130,246,0.4); }
-          75% { opacity: 0.9; box-shadow: 0 0 6px rgba(59,130,246,0.5), 0 0 12px rgba(59,130,246,0.25); }
+          0%, 100% { opacity: 1; box-shadow: 0 0 4px color-mix(in srgb, var(--g-info, #3B82F6) 40%, transparent), 0 0 8px color-mix(in srgb, var(--g-info, #3B82F6) 20%, transparent); }
+          25% { opacity: 0.85; box-shadow: 0 0 8px color-mix(in srgb, var(--g-info, #3B82F6) 60%, transparent), 0 0 16px color-mix(in srgb, var(--g-info, #3B82F6) 30%, transparent); }
+          50% { opacity: 1; box-shadow: 0 0 12px color-mix(in srgb, var(--g-info, #3B82F6) 80%, transparent), 0 0 24px color-mix(in srgb, var(--g-info, #3B82F6) 40%, transparent); }
+          75% { opacity: 0.9; box-shadow: 0 0 6px color-mix(in srgb, var(--g-info, #3B82F6) 50%, transparent), 0 0 12px color-mix(in srgb, var(--g-info, #3B82F6) 25%, transparent); }
         }
         @keyframes twinkleDot {
           0%, 100% { opacity: 1; transform: scale(1); }
@@ -1753,7 +1753,7 @@ export default function StreamPreview({
         .stream-modal { animation: slideUp 0.3s ease-out; }
         .stream-modal::-webkit-scrollbar { width: 6px; }
         .stream-modal::-webkit-scrollbar-track { background: transparent; }
-        .stream-modal::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
+        .stream-modal::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--g-primary-light, #8B5CF6) 30%, transparent); border-radius: 3px; }
       `}</style>
         {bodyEl}
         {endConfirmEl}
@@ -1768,10 +1768,10 @@ export default function StreamPreview({
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes twinkle {
-          0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(59,130,246,0.4), 0 0 8px rgba(59,130,246,0.2); }
-          25% { opacity: 0.85; box-shadow: 0 0 8px rgba(59,130,246,0.6), 0 0 16px rgba(59,130,246,0.3); }
-          50% { opacity: 1; box-shadow: 0 0 12px rgba(59,130,246,0.8), 0 0 24px rgba(59,130,246,0.4); }
-          75% { opacity: 0.9; box-shadow: 0 0 6px rgba(59,130,246,0.5), 0 0 12px rgba(59,130,246,0.25); }
+          0%, 100% { opacity: 1; box-shadow: 0 0 4px color-mix(in srgb, var(--g-info, #3B82F6) 40%, transparent), 0 0 8px color-mix(in srgb, var(--g-info, #3B82F6) 20%, transparent); }
+          25% { opacity: 0.85; box-shadow: 0 0 8px color-mix(in srgb, var(--g-info, #3B82F6) 60%, transparent), 0 0 16px color-mix(in srgb, var(--g-info, #3B82F6) 30%, transparent); }
+          50% { opacity: 1; box-shadow: 0 0 12px color-mix(in srgb, var(--g-info, #3B82F6) 80%, transparent), 0 0 24px color-mix(in srgb, var(--g-info, #3B82F6) 40%, transparent); }
+          75% { opacity: 0.9; box-shadow: 0 0 6px color-mix(in srgb, var(--g-info, #3B82F6) 50%, transparent), 0 0 12px color-mix(in srgb, var(--g-info, #3B82F6) 25%, transparent); }
         }
         @keyframes twinkleDot {
           0%, 100% { opacity: 1; transform: scale(1); }
@@ -1780,59 +1780,59 @@ export default function StreamPreview({
         .stream-modal { animation: slideUp 0.3s ease-out; }
         .stream-modal::-webkit-scrollbar { width: 6px; }
         .stream-modal::-webkit-scrollbar-track { background: transparent; }
-        .stream-modal::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }
+        .stream-modal::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--g-primary-light, #8B5CF6) 30%, transparent); border-radius: 3px; }
       `}</style>
       <div style={overlay} onClick={onClose}>
         <div className="stream-modal" style={modal} onClick={e => e.stopPropagation()}>
           {/* Brand top stripe */}
           <span aria-hidden style={{
             position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-            background: 'linear-gradient(90deg, #083A85 0%, #F20C8F 100%)',
+            background: 'linear-gradient(90deg, var(--g-primary, #083A85) 0%, var(--g-accent, #F20C8F) 100%)',
             zIndex: 5,
           }} />
           {/* Header */}
           <div style={{
             background: isEnded
               ? (isDark
-                ? 'linear-gradient(135deg, rgba(75,85,99,0.20) 0%, rgba(107,114,128,0.10) 100%)'
-                : 'linear-gradient(135deg, rgba(243,244,246,0.95) 0%, rgba(229,231,235,0.95) 100%)')
+                ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-neutral-fill, #4B5563) 20%, transparent) 0%, color-mix(in srgb, var(--g-text-muted, #6B7280) 10%, transparent) 100%)'
+                : 'linear-gradient(135deg, var(--g-well, rgba(243,244,246,0.95)) 0%, var(--g-border, rgba(229,231,235,0.95)) 100%)')
               : (isDark
-                ? 'linear-gradient(135deg, rgba(8,58,133,0.30) 0%, rgba(242,12,143,0.18) 100%)'
-                : 'linear-gradient(135deg, rgba(8,58,133,0.08) 0%, rgba(242,12,143,0.06) 100%)'),
+                ? 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 18%, transparent) 100%)'
+                : 'linear-gradient(135deg, color-mix(in srgb, var(--g-primary, #083A85) 8%, transparent) 0%, color-mix(in srgb, var(--g-accent, #F20C8F) 6%, transparent) 100%)'),
             padding: '1.15rem 1.5rem',
             borderRadius: '18px 18px 0 0',
             position: 'relative',
             overflow: 'hidden',
             borderBottom: `1px solid ${colors.borderPrimary}`,
           }}>
-            <div aria-hidden style={{ position: 'absolute', top: '-40px', right: '-40px', width: 160, height: 160, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(242,12,143,0.18), rgba(242,12,143,0))', pointerEvents: 'none' }} />
-            <div aria-hidden style={{ position: 'absolute', bottom: '-50px', left: '-30px', width: 140, height: 140, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(8,58,133,0.18), rgba(8,58,133,0))', pointerEvents: 'none' }} />
+            <div aria-hidden style={{ position: 'absolute', top: '-40px', right: '-40px', width: 160, height: 160, borderRadius: '50%', background: 'radial-gradient(closest-side, color-mix(in srgb, var(--g-accent, #F20C8F) 18%, transparent), color-mix(in srgb, var(--g-accent, #F20C8F) 0%, transparent))', pointerEvents: 'none' }} />
+            <div aria-hidden style={{ position: 'absolute', bottom: '-50px', left: '-30px', width: 140, height: 140, borderRadius: '50%', background: 'radial-gradient(closest-side, color-mix(in srgb, var(--g-primary, #083A85) 18%, transparent), color-mix(in srgb, var(--g-primary, #083A85) 0%, transparent))', pointerEvents: 'none' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, gap: 12 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                 <div style={{
                   width: 42, height: 42, borderRadius: 11,
                   background: isLive
-                    ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)'
+                    ? 'linear-gradient(135deg, var(--g-success-fill, #10B981) 0%, color-mix(in srgb, var(--g-success-fill, #059669) 82%, #000) 100%)'
                     : isTestPreview
-                      ? 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)'
+                      ? 'linear-gradient(135deg, var(--g-info-fill, #3B82F6) 0%, color-mix(in srgb, var(--g-info-fill, #2563EB) 82%, #000) 100%)'
                       : isEnded
-                        ? 'linear-gradient(135deg, #6B7280 0%, #4B5563 100%)'
-                        : 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
+                        ? 'linear-gradient(135deg, var(--g-neutral-fill, #6B7280) 0%, color-mix(in srgb, var(--g-neutral-fill, #4B5563) 82%, #000) 100%)'
+                        : 'var(--g-grad-brand, linear-gradient(135deg, #083A85 0%, #F20C8F 130%))',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                   boxShadow: isLive
-                    ? '0 8px 20px rgba(16,185,129,0.36)'
+                    ? '0 8px 20px color-mix(in srgb, var(--g-success, #10B981) 36%, transparent)'
                     : isTestPreview
-                      ? '0 8px 20px rgba(59,130,246,0.32)'
+                      ? '0 8px 20px color-mix(in srgb, var(--g-info, #3B82F6) 32%, transparent)'
                       : isEnded
-                        ? '0 6px 14px rgba(107,114,128,0.24)'
-                        : '0 8px 20px rgba(8,58,133,0.30)',
+                        ? '0 6px 14px color-mix(in srgb, var(--g-text-muted, #6B7280) 24%, transparent)'
+                        : '0 8px 20px color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)',
                 }}>
-                  <i className={`bi ${isEnded ? 'bi-stop-circle-fill' : 'bi-broadcast-pin'}`} style={{ fontSize: 18, color: '#fff' }} />
+                  <i className={`bi ${isEnded ? 'bi-stop-circle-fill' : 'bi-broadcast-pin'}`} style={{ fontSize: 18, color: 'var(--g-on-primary, #fff)' }} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{
-                    fontSize: '0.62rem', fontWeight: 700, color: '#F20C8F',
+                    fontSize: '0.62rem', fontWeight: 700, color: 'var(--g-accent-text, #F20C8F)',
                     letterSpacing: '0.08em', textTransform: 'uppercase',
                     marginBottom: 1,
                     display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -1849,7 +1849,7 @@ export default function StreamPreview({
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
                 {isTestPreview && (
                   <div style={{
-                    background: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
+                    background: 'linear-gradient(135deg, var(--g-info-fill, #3B82F6) 0%, color-mix(in srgb, var(--g-info-fill, #2563EB) 82%, #000) 100%)',
                     color: 'white',
                     padding: '0.28rem 0.65rem',
                     borderRadius: 9999,
@@ -1859,7 +1859,7 @@ export default function StreamPreview({
                     textTransform: 'uppercase',
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     border: '1px solid rgba(255,255,255,0.25)',
-                    boxShadow: '0 4px 10px rgba(59,130,246,0.36)',
+                    boxShadow: '0 4px 10px color-mix(in srgb, var(--g-info, #3B82F6) 36%, transparent)',
                   }}>
                     <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'white', boxShadow: '0 0 6px #fff', animation: 'pulse 2s infinite' }} />
                     Test
@@ -1867,7 +1867,7 @@ export default function StreamPreview({
                 )}
                 {isLive && (
                   <div style={{
-                    background: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
+                    background: 'linear-gradient(135deg, var(--g-danger-fill, #EF4444) 0%, color-mix(in srgb, var(--g-danger-fill, #DC2626) 82%, #000) 100%)',
                     color: 'white',
                     padding: '0.28rem 0.65rem',
                     borderRadius: 9999,
@@ -1877,7 +1877,7 @@ export default function StreamPreview({
                     textTransform: 'uppercase',
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     border: '1px solid rgba(255,255,255,0.25)',
-                    boxShadow: '0 4px 12px rgba(220,38,38,0.40)',
+                    boxShadow: '0 4px 12px color-mix(in srgb, var(--g-error, #DC2626) 40%, transparent)',
                     animation: 'pulse 2s infinite',
                   }}>
                     <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'white', boxShadow: '0 0 6px #fff' }} />
@@ -1886,7 +1886,7 @@ export default function StreamPreview({
                 )}
                 {isPaused && (
                   <div style={{
-                    background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                    background: 'linear-gradient(135deg, var(--g-warning-fill, #F59E0B) 0%, color-mix(in srgb, var(--g-warning-fill, #D97706) 82%, #000) 100%)',
                     color: 'white',
                     padding: '0.28rem 0.65rem',
                     borderRadius: 9999,
@@ -1896,7 +1896,7 @@ export default function StreamPreview({
                     textTransform: 'uppercase',
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     border: '1px solid rgba(255,255,255,0.25)',
-                    boxShadow: '0 4px 10px rgba(245,158,11,0.32)',
+                    boxShadow: '0 4px 10px color-mix(in srgb, var(--g-warning, #F59E0B) 32%, transparent)',
                   }}>
                     <i className="bi bi-pause-fill" style={{ fontSize: 10 }} />
                     Paused
@@ -1915,7 +1915,7 @@ export default function StreamPreview({
                     color: colors.textSecondary,
                     transition: 'border-color 0.15s, color 0.15s',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(8,58,133,0.30)'; e.currentTarget.style.color = colors.textPrimary; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--g-primary, #083A85) 30%, transparent)'; e.currentTarget.style.color = colors.textPrimary; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = colors.borderPrimary; e.currentTarget.style.color = colors.textSecondary; }}
                 >
                   <i className="bi bi-x-lg" style={{ fontSize: 13 }} />
