@@ -334,8 +334,8 @@ export default function ContentAlbumsTab({ currencies, defaultCurrencyId, openCr
         if (albums.length === 0) {
           return (
             <div style={{
-              background: '#fff', border: '1px dashed #d1d5db', borderRadius: 12,
-              padding: 36, textAlign: 'center', color: '#6b7280',
+              background: 'var(--g-well, #fff)', border: '1px dashed var(--g-stroke, #d1d5db)', borderRadius: 12,
+              padding: 36, textAlign: 'center', color: 'var(--g-text-muted, #6b7280)',
             }}>
               {hasPermission('albums.create')
                 ? <>No content albums yet. Click <strong>+ New content album</strong> to create one.</>
@@ -346,8 +346,8 @@ export default function ContentAlbumsTab({ currencies, defaultCurrencyId, openCr
         if (filtered.length === 0) {
           return (
             <div style={{
-              background: '#fff', border: '1px dashed #d1d5db', borderRadius: 12,
-              padding: 30, textAlign: 'center', color: '#6b7280',
+              background: 'var(--g-well, #fff)', border: '1px dashed var(--g-stroke, #d1d5db)', borderRadius: 12,
+              padding: 30, textAlign: 'center', color: 'var(--g-text-muted, #6b7280)',
             }}>
               No content albums match your filters.
               {filtersActive && (

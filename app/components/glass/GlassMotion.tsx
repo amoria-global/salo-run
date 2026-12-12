@@ -110,6 +110,33 @@ export default function GlassMotion() {
     return () => { document.removeEventListener('mousedown', press); document.removeEventListener('keydown', esc); };
   }, []);
 
+  // Older modals draw a card with no close button of their own. Give each one a close button in its top corner that presses the
+  // card's own Cancel or Close button (so whatever that button cleans up still runs). A card with no such button is left alone.
+  useEffect(() => {
+    const LEGACY = 'div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child';
+    const WHITE = /background(-color)?:\s*(rgb\(255, 255, 255\)|white|#fff)/i;
+    const closeOf = (card: Element) => [...card.querySelectorAll<HTMLButtonElement>('button')]
+      .find((b) => !b.disabled && !b.hasAttribute('data-gm-x') && (/^(cancel|close|not now|no|back|done|dismiss)$/i.test((b.textContent || '').trim()) || /^close/i.test(b.getAttribute('aria-label') || '')));
+    const decorate = () => {
+      document.querySelectorAll<HTMLElement>(LEGACY).forEach((card) => {
+        if (card.querySelector(':scope > [data-gm-x]') || !WHITE.test(card.getAttribute('style') || '')) return;
+        if (!closeOf(card)) return;
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.setAttribute('data-gm-x', '1');
+        x.setAttribute('aria-label', 'Close');
+        x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        x.addEventListener('click', (e) => { e.stopPropagation(); closeOf(card)?.click(); });
+        card.insertBefore(x, card.firstChild);
+      });
+    };
+    decorate();
+    let raf = 0;
+    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; decorate(); }); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { mo.disconnect(); if (raf) cancelAnimationFrame(raf); document.querySelectorAll('[data-gm-x]').forEach((n) => n.remove()); };
+  }, []);
+
   // Numbers count up the first time they appear, and a soft light follows the pointer across cards.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

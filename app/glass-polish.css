@@ -466,3 +466,12 @@ html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog
   border-color: var(--g-primary-light) !important; outline: none; box-shadow: 0 0 0 3px var(--g-tint);
 }
 html.ui-glass div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child :is(button, a, [tabindex]):focus-visible { outline: 2px solid var(--g-primary-light); outline-offset: 2px; }
+
+/* the close button GlassMotion adds to older modals: pinned to the card's top corner while the card scrolls, out of the layout flow */
+html.ui-glass [data-gm-x] {
+  position: sticky; top: 0; float: right; z-index: 3; width: 34px; height: 34px; min-height: 0 !important; margin: -8px -8px -26px 8px; padding: 0 !important;
+  display: grid; place-items: center; border-radius: 50% !important; cursor: pointer;
+  background: var(--g-well) !important; color: var(--g-text-muted) !important; border: 1px solid var(--g-stroke) !important; box-shadow: none !important;
+}
+html.ui-glass [data-gm-x]:hover { color: var(--g-text) !important; background: var(--g-tint) !important; transform: rotate(90deg); }
+html.ui-glass [data-gm-x]:active { transform: rotate(90deg) scale(.94); }
