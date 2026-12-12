@@ -48,6 +48,7 @@ import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassCoordinatorEvents from '@/app/components/glass/pages/GlassCoordinatorEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
+import { cleanEventDescription } from '@/app/lib/offerBrief';
 
 // Configure localforage for event form data 
 const eventFormStorage = localforage.createInstance({
@@ -2443,9 +2444,11 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
               {showEventDetails.title}
             </h2>
 
+            {cleanEventDescription(showEventDetails.description) ? (
             <p style={{ fontSize: '0.9rem', color: colors.textSecondary, lineHeight: '1.6', marginBottom: '1.25rem' }}>
-              {showEventDetails.description}
+              {cleanEventDescription(showEventDetails.description)}
             </p>
+            ) : null}
 
             {/* Details Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '1.25rem' }}>
