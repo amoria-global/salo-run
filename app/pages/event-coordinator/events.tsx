@@ -2455,7 +2455,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                   <span style={{ fontSize: '0.8rem' }}>Date & Time</span>
                 </div>
                 <div style={{ fontSize: '0.95rem', fontWeight: '600', color: colors.textPrimary }}>
-                  {formatDate(showEventDetails.date)} at {showEventDetails.time}
+                  {formatDate(showEventDetails.date)}{showEventDetails.time ? ` at ${String(showEventDetails.time).replace(/^(\d{1,2}:\d{2}):\d{2}(\.\d+)?$/, '$1')}` : ''}
                 </div>
               </div>
               <div style={{ backgroundColor: colors.bgTertiary, borderRadius: '0.5rem', padding: '0.75rem' }}>
@@ -2463,7 +2463,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                   <ClockIcon />
                   <span style={{ fontSize: '0.8rem' }}>Duration</span>
                 </div>
-                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: colors.textPrimary }}>{showEventDetails.duration}</div>
+                <div style={{ fontSize: '0.95rem', fontWeight: '600', color: colors.textPrimary }}>{showEventDetails.duration || '-'}</div>
               </div>
               <div style={{ backgroundColor: colors.bgTertiary, borderRadius: '0.5rem', padding: '0.75rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', color: colors.textSecondary }}>
@@ -2471,10 +2471,10 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                   <span style={{ fontSize: '0.8rem' }}>Location</span>
                 </div>
                 <div style={{ fontSize: '0.95rem', fontWeight: '600', color: colors.textPrimary }}>
-                  {showEventDetails.location.address}
+                  {showEventDetails.location.address || (showEventDetails.location.city || showEventDetails.location.country ? '' : '-')}
                 </div>
                 <div style={{ fontSize: '0.8rem', color: colors.textSecondary }}>
-                  {showEventDetails.location.city}, {showEventDetails.location.country}
+                  {[showEventDetails.location.city, showEventDetails.location.country].filter(Boolean).join(', ')}
                 </div>
               </div>
               <div style={{ backgroundColor: colors.bgTertiary, borderRadius: '0.5rem', padding: '0.75rem' }}>

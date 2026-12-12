@@ -85,10 +85,10 @@ function EventCard({ c, e, role }: { c: Ctl; e: Ev; role: Role }) {
         </span>
         <ul className="gme-facts">
           <li><CalendarDays size={14} aria-hidden /> {c.formatDate(e.date)}</li>
-          {e.time ? <li><Clock size={14} aria-hidden /> {e.time}</li> : null}
+          {e.time ? <li><Clock size={14} aria-hidden /> {String(e.time).replace(/^(\d{1,2}:\d{2}):\d{2}(\.\d+)?$/, '$1')}</li> : null}
           {place ? <li className="g-ellipsis"><MapPin size={14} aria-hidden /> {place}</li> : null}
           <li><Users size={14} aria-hidden /> {e.guestCount}/{e.maxGuests}</li>
-          {e.hasPhotographer ? <li className="g-ellipsis"><Camera size={14} aria-hidden /> {e.photographerName}</li> : null}
+          {e.hasPhotographer ? <li><Camera size={14} aria-hidden /> <span className="g-ellipsis">{e.photographerName}</span></li> : null}
         </ul>
         <div className="gev-actions">
           {canOwnerGoLive(e) && <button type="button" className="g-btn g-btn-primary gev-act" onClick={() => c.setGoLiveEvent(e)} aria-label={`${t('Go live')}: ${e.title}`}><Radio size={15} aria-hidden /> {t('Go live')}</button>}

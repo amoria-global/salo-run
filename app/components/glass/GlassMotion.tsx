@@ -114,6 +114,7 @@ export default function GlassMotion() {
   // card's own Cancel or Close button (so whatever that button cleans up still runs). A card with no such button is left alone.
   useEffect(() => {
     const LEGACY = 'div[style*="position: fixed"][style*="inset: 0"]:not([role="dialog"]) > div:first-child';
+    const DIALOG = '[role="dialog"][aria-modal="true"][style*="fixed"] > div:first-child';
     const WHITE = /background(-color)?:\s*(rgb\(255, 255, 255\)|white|#fff)/i;
     const closeOf = (card: Element) => [...card.querySelectorAll<HTMLButtonElement>('button')]
       .find((b) => !b.disabled && !b.hasAttribute('data-gm-x') && (/^(cancel|close|not now|no|back|done|dismiss)$/i.test((b.textContent || '').trim()) || /^close/i.test(b.getAttribute('aria-label') || '')));
@@ -124,8 +125,10 @@ export default function GlassMotion() {
       return !!k && typeof (ov as unknown as Record<string, { onClick?: unknown }>)[k]?.onClick === 'function';
     };
     const decorate = () => {
-      document.querySelectorAll<HTMLElement>(LEGACY).forEach((card) => {
-        if (card.querySelector(':scope > [data-gm-x]') || !WHITE.test(card.getAttribute('style') || '')) return;
+      document.querySelectorAll<HTMLElement>(`${LEGACY}, ${DIALOG}`).forEach((card) => {
+        const isDialog = card.parentElement?.getAttribute('role') === 'dialog';
+        if (card.querySelector(':scope > [data-gm-x], :scope > * > [data-gm-x]') || (!isDialog && !WHITE.test(card.getAttribute('style') || ''))) return;
+        if (isDialog && card.querySelector('button[aria-label*="lose" i]')) return;
         if (!closeOf(card) && !closesOnBackdrop(card.parentElement)) return;
         const x = document.createElement('button');
         x.type = 'button';

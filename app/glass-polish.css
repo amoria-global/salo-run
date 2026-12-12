@@ -500,3 +500,24 @@ html.ui-glass .gp-modal:has(> [data-gm-x="panel"]) > :first-child { padding-righ
   html.ui-glass .g-topbar .g-title { flex: 0 0 auto; min-width: 120px; max-width: 220px; }
   html.ui-glass .g-topbar .g-search { flex: 0 1 340px; min-width: 160px; width: auto; }
 }
+
+/* event card facts: a long name ends in an ellipsis instead of being cut */
+html.ui-glass .gme-facts li > .g-ellipsis { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* a summary figure that carries an icon (Favorites) keeps the icon beside the number, so the tile is as tall as its neighbours */
+html.ui-glass .gc-sum-value { display: inline-flex; align-items: center; gap: 8px; }
+
+/* photographer card: a long name ends in an ellipsis, and the location pin sits on the same line as the place */
+html.ui-glass .gph-name { min-width: 0; flex: 1 1 auto; text-align: left; }
+html.ui-glass .gph-name > strong, html.ui-glass .gph-name > small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-glass .gph-name > strong > svg, html.ui-glass .gph-name > small > svg { display: inline-block; vertical-align: -2px; margin-right: 4px; flex: none; }
+html.ui-glass .gph-name > strong > svg { margin: 0 0 0 6px; }
+
+/* wallet figure tiles: the row fills the card whatever the number of tiles (it reserved a fifth, empty column) */
+html.ui-glass div[style*="grid-template-columns"]:has(> .ck-statcard) { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)) !important; }
+
+/* profile: fields keep their label and box together (a neighbour with a hint line made the row taller and pushed the box down),
+   and the identity card stays in view beside the long form */
+html.ui-glass .gcp-field { align-content: start; }
+@media (min-width: 1024px) { html.ui-glass .gcp-side { position: sticky; top: 8px; } }

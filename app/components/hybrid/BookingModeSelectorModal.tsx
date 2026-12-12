@@ -165,7 +165,7 @@ export default function BookingModeSelectorModal({
                 gap: 6,
                 padding: '9px 15px',
                 borderRadius: 10,
-                background: MODE_META.DIRECT.color,
+                background: `var(--g-grad-raised, ${MODE_META.DIRECT.color})`,
                 color: '#fff',
                 fontWeight: 800,
                 fontSize: '0.84rem',

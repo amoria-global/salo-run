@@ -53,7 +53,7 @@ export default function GlassStreams({ ctl: c, modals }: { ctl: Ctl; modals: Rea
                     <Trash2 size={16} aria-hidden />
                   </button>
                 </div>
-                <small className="gst-meta"><CalendarDays size={13} aria-hidden /> {fmtDay(s.streamDate, language) || c.formatDate(s.streamDate)}{s.streamTime ? ` · ${s.streamTime}` : ''}</small>
+                <small className="gst-meta"><CalendarDays size={13} aria-hidden /> {fmtDay(s.streamDate, language) || c.formatDate(s.streamDate)}{s.streamTime ? ` · ${String(s.streamTime).replace(/^(\d{1,2}:\d{2}):\d{2}(\.\d+)?$/, '$1')}` : ''}</small>
                 {s.photographerName ? (
                   <span className="gst-person"><Avatar name={s.photographerName} src={s.photographerImage || null} size={28} /> {s.photographerName}</span>
                 ) : null}

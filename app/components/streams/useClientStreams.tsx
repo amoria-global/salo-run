@@ -223,7 +223,7 @@ export function useClientStreams({ userRole = 'client' }: StreamsPageProps) {
             eventType: s.eventType || evt?.eventCategory?.name || '',
             photographerName: s.photographerName || evtPhotographerName || '',
             photographerImage: normalizeImg(s.photographerImage || evtPhotographerImage),
-            streamTitle: s.streamTitle || '',
+            streamTitle: s.streamTitle || s.eventTitle || evt?.title || '',
             description: s.description || evt?.description || '',
             streamDate: s.streamDate || evt?.eventDate || '',
             streamTime: s.streamTime || evt?.startTime || '',

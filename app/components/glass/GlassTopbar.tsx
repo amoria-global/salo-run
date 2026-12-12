@@ -52,7 +52,13 @@ export default function GlassTopbar({ role, state, onOpenMenu }: { role: GlassRo
     const all = [...NAV[role].flatMap((g) => g.items), ...bottomNav(role)];
     const hits = all.filter((i) => isActive(i, pathname, search));
     const best = hits.find((i) => i.href.includes('?')) ?? hits.sort((a, b) => b.href.split('?')[0].length - a.href.split('?')[0].length)[0];
-    return best?.label ?? 'Dashboard';
+    if (best) return best.label;
+    // pages that are reached from another page and so have no menu item of their own
+    const extra: Array<[RegExp, string]> = [
+      [/\/host(\/|$)/, 'My hosted events'], [/\/gallery\/albums(\/|$)/, 'Gallery'], [/\/gallery\/photobooks(\/|$)/, 'Photobooks'],
+      [/\/chat(\/|$)/, 'Inbox'], [/\/events\/[^/]+/, 'My Events'], [/\/transactions?(\/|$)/, 'Wallet'], [/\/(all-transactions|payroll-report)(\/|$)/, 'Wallet'],
+    ];
+    return extra.find(([re]) => re.test(pathname))?.[1] ?? 'Dashboard';
   }, [pathname, search, role]);
 
   return (
