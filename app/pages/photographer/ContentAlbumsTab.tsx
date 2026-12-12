@@ -199,7 +199,7 @@ export default function ContentAlbumsTab({ currencies, defaultCurrencyId, openCr
   };
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '12px 4px' }}>
+    <div style={{ padding: '12px 0' }}>
       <header style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
         gap: 12, flexWrap: 'wrap', marginBottom: 18,
@@ -774,6 +774,7 @@ function CreateContentAlbumModal({
               ))}
             </select>
           </label>
+          <div style={{ marginTop: 14 }}>
           <MoneyInput
             label="Price per image"
             required
@@ -784,6 +785,7 @@ function CreateContentAlbumModal({
             currencies={currencies.map(c => ({ value: c.id || c.code, code: c.code, name: c.name }))}
             placeholder="e.g. 500"
           />
+          </div>
 
           {/* Cover image - drag-drop zone with preview */}
           <div style={{ marginTop: 14 }}>
@@ -1147,6 +1149,7 @@ function EditContentAlbumModal({
           <label style={lbl}>Description (optional)
             <textarea value={description} onChange={e => setDescription(e.target.value)} style={{ ...inp, minHeight: 70, resize: 'vertical' }} />
           </label>
+          <div style={{ marginTop: 14 }}>
           <MoneyInput
             label="Price per image"
             required
@@ -1157,6 +1160,7 @@ function EditContentAlbumModal({
             currencies={currencies.map(c => ({ value: c.id || c.code, code: c.code, name: c.name }))}
             placeholder="e.g. 500"
           />
+          </div>
 
           {/* Cover image */}
           <div style={{ marginTop: 14 }}>
