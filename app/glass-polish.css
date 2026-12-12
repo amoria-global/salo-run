@@ -542,3 +542,7 @@ html.ui-glass [role="dialog"] a[href$="/event-coordinator/photographers"] { back
 html.ui-glass .gev-album:has(.gp-menu) { overflow: visible; content-visibility: visible; }
 html.ui-glass .gev-album:has(.gp-menu) .gev-cover { border-radius: var(--g-r-lg) var(--g-r-lg) 0 0; overflow: hidden; }
 html.ui-glass .gev-album .gp-menu-wrap .gp-menu { left: 0; right: auto; }
+
+/* Enable | Disable choice (Wish invites): each option is outlined so an empty choice still reads as two buttons */
+html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]) { border: 1px solid var(--g-stroke); transition: border-color .15s, box-shadow .15s; }
+html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]:hover), html.ui-glass fieldset[aria-required="true"] label:has(> input[type="radio"]:focus-visible) { border-color: var(--g-link); }
