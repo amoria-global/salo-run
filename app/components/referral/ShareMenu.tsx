@@ -117,7 +117,7 @@ export default function ShareMenu({ canCreateAlbum, referral }: { canCreateAlbum
       </div>
 
       {open && (
-        <div role="menu" className="g-panel" style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 40, padding: 6, boxShadow: '0 12px 32px rgba(0,0,0,.28)' }}>
+        <div role="menu" className="g-panel" style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 40, padding: 6, background: 'var(--g-elevated)', backgroundImage: 'none', border: '1px solid var(--g-stroke)', borderRadius: 14, boxShadow: '0 12px 32px rgba(0,0,0,.35)' }}>
           {canCreateAlbum && (
             <button role="menuitem" type="button" style={item} onClick={() => { setOpen(false); router.push(`${P}/events?tab=albums`); }}>
               <ImageIcon size={18} aria-hidden />
