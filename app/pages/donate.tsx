@@ -404,10 +404,10 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
             {!isAnonymous && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <input type="text" placeholder={tl('Full Name')} value={donorName} onChange={e => setDonorName(e.target.value)}
-                  style={{ padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '13px', color: colors.textPrimary, background: colors.bgInput, outline: 'none' }}
+                  style={{ padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '15px', color: colors.textPrimary, background: colors.bgInput, outline: 'none' }}
                 />
                 <input type="email" placeholder={tl('Email')} value={donorEmail} onChange={e => setDonorEmail(e.target.value)}
-                  style={{ padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '13px', color: colors.textPrimary, background: colors.bgInput, outline: 'none' }}
+                  style={{ padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '15px', color: colors.textPrimary, background: colors.bgInput, outline: 'none' }}
                 />
               </div>
             )}
@@ -416,7 +416,7 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
           {/* Message */}
           <div style={{ marginBottom: '20px' }}>
             <textarea placeholder={tl('Add a message (optional)')} value={message} onChange={e => setMessage(e.target.value)} rows={2}
-              style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '13px', color: colors.textPrimary, background: colors.bgInput, outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
+              style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: `1px solid ${colors.borderPrimary}`, fontSize: '15px', color: colors.textPrimary, background: colors.bgInput, outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
             />
           </div>
 

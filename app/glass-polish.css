@@ -526,3 +526,13 @@ html.ui-glass .gcp-field { align-content: start; }
 @media (max-width: 767.98px) {
   html.ui-glass .gh-actions { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
 }
+
+/* native file pickers inside dialogs: a themed field with a brand button instead of the browser's grey one */
+html.ui-glass [role="dialog"] input[type="file"] { width: 100%; padding: 8px; border: 1px dashed var(--g-stroke); border-radius: 12px; background: var(--g-well); color: var(--g-text-muted); font-size: 0.85rem; cursor: pointer; }
+html.ui-glass [role="dialog"] input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--g-grad-raised); color: #fff; font-weight: 700; cursor: pointer; }
+
+/* the verified badge keeps its own width wherever a layout rule stretches children */
+html.ui-glass .mobile-profile-card-name > div > span { flex: 0 0 auto; align-self: center; width: auto; }
+
+/* the "View" link inside the event details dialog: raised brand gradient with clear contrast */
+html.ui-glass [role="dialog"] a[href$="/event-coordinator/photographers"] { background: var(--g-grad-raised) !important; color: #fff !important; }
