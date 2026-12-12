@@ -276,9 +276,25 @@ html.ui-glass .gh-name { background-image: linear-gradient(90deg, #5b8cff, #ee0e
 
 /* the sidebar list scrolls on a short screen: a thin scrollbar and a fade at the foot say so (the list keeps room under the fade) */
 @media (min-width: 768px) {
-  html.ui-glass .g-sidebar .g-nav { scrollbar-width: thin; scrollbar-color: var(--g-border) transparent; padding-bottom: 28px;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+  /* a visible track and thumb, plus a shadow at whichever edge has more list beyond it (it disappears once that end is reached) */
+  html.ui-glass .g-sidebar .g-nav { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--g-text) 38%, transparent) color-mix(in srgb, var(--g-text) 8%, transparent); padding-bottom: 20px;
+    --fade-t: 0px; --fade-b: 30px;
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-t), #000 calc(100% - var(--fade-b)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--fade-t), #000 calc(100% - var(--fade-b)), transparent); }
+  @supports (animation-timeline: scroll()) {
+    @property --fade-t { syntax: '<length>'; inherits: false; initial-value: 0px; }
+    @property --fade-b { syntax: '<length>'; inherits: false; initial-value: 30px; }
+    @keyframes gm-nav-fade { 0% { --fade-t: 0px; } 4% { --fade-t: 30px; } 96% { --fade-b: 30px; } 100% { --fade-b: 0px; } }
+    html.ui-glass .g-sidebar .g-nav { animation: gm-nav-fade linear both; animation-timeline: scroll(self block); }
+  }
+  html.ui-glass .g-sidebar .g-nav::-webkit-scrollbar { width: 6px; }
+  html.ui-glass .g-sidebar .g-nav::-webkit-scrollbar-track { background: color-mix(in srgb, var(--g-text) 8%, transparent); border-radius: 3px; }
+  html.ui-glass .g-sidebar .g-nav::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--g-text) 38%, transparent); border-radius: 3px; }
 }
+
+/* the logo and the name sit together, as in the landing navbar */
+html.ui-glass .g-sidebar .g-brand { gap: 6px; padding-left: 16px; justify-content: flex-start; }
+html.ui-glass .g-shell[data-collapsed="true"] .g-sidebar .g-brand { justify-content: center; padding: 0; }
 
 /* the greeting: each new variant rises in softly (the plain greeting is what the server renders and what a screen reader reads) */
 @keyframes gm-greet { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
