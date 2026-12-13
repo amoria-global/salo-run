@@ -61,6 +61,7 @@ import { albumShareUrl } from '@/lib/albums/albumShare';
 
 
 import { SearchIcon, CloseIcon, CalendarIcon, ClockIcon, LocationIcon, UserIcon, PackageIcon, BroadcastIcon, PlayIcon, StopIcon, CopyIcon, EyeIcon, EyeOffIcon, HeartIcon, DownloadIcon, ShareIcon, SendIcon, ImageIcon, EditIcon, TrashIcon, GridIcon, ListIcon, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, CheckCircleIcon, WhatsAppIcon, FacebookIcon, TwitterIcon, EmailIcon, LinkIcon, QRCodeIcon, ServerIcon, PlusIcon, FaceRecognitionIcon, InviteCodeIcon, EventsViewIcon, AlbumsViewIcon, PhotobooksViewIcon } from './icons';
+import { isPlausibleEmail } from '@/lib/emailCheck';
 
 export type EventStatus = 'pending' | 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
 
@@ -1441,7 +1442,7 @@ export function usePhotographerEvents() {
       }
     }
     if (isStandalone && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && freeAlbumEmail
-        && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) {
+        && !isPlausibleEmail(freeAlbumEmail.trim())) {
       platformAlert('That email address does not look right. Fix it, or leave it empty to share the access code yourself.');
       return;
     }
