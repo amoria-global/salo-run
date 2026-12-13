@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { useSearchParams, usePathname } from 'next/navigation';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
 import { getPlatformConfig } from '@/lib/platformConfig';
+import { fetchWithRetry as retryingFetch } from '@/lib/fetchRetry';
 import { WORKSPACE_LOST_EVENT, WORKSPACE_NOT_AVAILABLE, setActiveWorkspaceId, workspaceHeaders } from '../lib/workspace';
 
 /**
@@ -956,24 +957,9 @@ export async function dashboardAuthFetch(
   // to our own domains.
   const fetchOpts: RequestInit = { ...options, headers, credentials: 'include' };
 
-  // Retry network-level failures (e.g. dev backend reloading) up to 2 extra times
-  // with short backoff. Only retries on fetch throws. HTTP error statuses pass through.
-  const fetchWithRetry = async (u: string, init: RequestInit): Promise<Response> => {
-    const bodyIsStream = init.body instanceof ReadableStream;
-    const maxAttempts = bodyIsStream ? 1 : 3;
-    let lastErr: unknown;
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      try {
-        return await fetch(u, init);
-      } catch (err) {
-        lastErr = err;
-        if (attempt < maxAttempts) {
-          await new Promise(r => setTimeout(r, 300 * attempt));
-        }
-      }
-    }
-    throw new Error(`Network request failed for ${u}: ${lastErr instanceof Error ? lastErr.message : 'Failed to fetch'}`);
-  };
+  // Reads are tried again when the connection drops; anything that can change something is sent once and fails
+  // with an unknown-outcome error (lib/fetchRetry.ts). HTTP error statuses pass through.
+  const fetchWithRetry = (u: string, init: RequestInit): Promise<Response> => retryingFetch((a, b) => fetch(a, b), u, init);
 
   let response = await fetchWithRetry(url, fetchOpts);
 

@@ -170,7 +170,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   // XentriPay states
   const [paymentPhone, setPaymentPhone] = useState<PhoneValue | null>(null);
-  const [xentriPayStep, setXentriPayStep] = useState<'select' | 'processing' | 'success' | 'failed'>('select');
+  const [xentriPayStep, setXentriPayStep] = useState<'select' | 'processing' | 'success' | 'failed' | 'unconfirmed'>('select');
   const [xentriPayError, setXentriPayError] = useState<string>('');
   const stopPollingRef = React.useRef<(() => void) | null>(null);
   // Donation states for tip payment modal

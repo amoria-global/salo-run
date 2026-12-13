@@ -31,7 +31,7 @@ const CATEGORIES = [
   { icon: 'bi-heart-pulse-fill', title: 'Disability Support', description: 'Provide assistive devices and care for individuals with disabilities.' },
 ];
 
-type Step = 'form' | 'payment' | 'polling' | 'success' | 'failed';
+type Step = 'form' | 'payment' | 'polling' | 'success' | 'failed' | 'unconfirmed';
 
 type DonateRole = 'photographer' | 'client' | 'event-coordinator';
 
@@ -190,6 +190,8 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
         redirectUrl: typeof window !== 'undefined' ? window.location.href : undefined,
         country: payCountry || undefined,
       });
+      // A start we cannot confirm is not a failure: the prompt may already be on the phone, so no Pay button comes back.
+      if (res.ambiguous) { setStep('unconfirmed'); return; }
       if (!res.success || !res.data) throw new Error(res.error || tl('Failed to initiate payment'));
       if (res.data.paymentUrl) setPaymentUrl(res.data.paymentUrl);
       setStep('polling');
@@ -197,8 +199,9 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
       stopPollingRef.current = pollDonationStatus(res.data.refid, {
         onSuccess: () => setStep('success'),
         onFailure: () => setStep('failed'),
-        onError: (err) => { setError(err); setStep('failed'); },
-      });
+        // Running out of time is not a failure: the payment may still have gone through (docs/PAYMENTS.md rule 2).
+        onError: () => setStep('unconfirmed'),
+      }, 5000, 60, method === 'CARD' ? 180_000 : 0);
       // Open card URL
       if (res.data.paymentUrl && paymentMethod === 'card') {
         window.open(res.data.paymentUrl, '_blank');
@@ -562,6 +565,31 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
             fontSize: '14px', fontWeight: 600, cursor: 'pointer',
           }}>
             {tl('Try Again')}
+          </button>
+        </div>
+      )}
+
+      {/* ═══════ NOT CONFIRMED STEP: the charge may have landed, so there is no Try Again ═══════ */}
+      {step === 'unconfirmed' && (
+        <div style={{
+          background: colors.bgSecondary, borderRadius: '16px', padding: '40px 28px', textAlign: 'center',
+          border: `1px solid ${colors.borderPrimary}`, boxShadow: colors.shadowCard,
+        }}>
+          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+            <i className="bi bi-hourglass-split" style={{ fontSize: '24px', color: '#B45309' }} />
+          </div>
+          <h3 style={{ fontSize: '18px', fontWeight: 700, color: colors.textPrimary, marginBottom: '8px' }}>{tl("We couldn't confirm this payment yet")}</h3>
+          <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: 1.5, marginBottom: '8px' }}>
+            {tl("If you approved it, the money may already have left your account, so please don't pay again yet.")}
+          </p>
+          <p style={{ fontSize: '13px', color: colors.textSecondary, lineHeight: 1.6, marginBottom: '20px' }}>
+            {tl('Check your phone for the payment message. If nothing arrives in a few minutes, you can safely start again.')}
+          </p>
+          <button onClick={resetAll} style={{
+            padding: '12px 28px', borderRadius: '12px', border: 'none', background: accentFill, color: '#fff',
+            fontSize: '14px', fontWeight: 600, cursor: 'pointer',
+          }}>
+            {tl('Done')}
           </button>
         </div>
       )}

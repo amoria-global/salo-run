@@ -2833,17 +2833,19 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
             const phone = selectedPaymentMethod === 'card' ? '' : (paymentPhone?.digits ?? '');
             const result = await initiateBookingPayment(String(declId), phone, telecom, methodType, undefined, undefined, currencyId, undefined, payCountry || undefined);
             if (!result.success || !result.data) {
-              setXentriPayError(result.error || 'Failed to initiate payment'); setXentriPayStep('failed'); setIsProcessingPayment(false); return;
+              setXentriPayError(result.error || 'Failed to initiate payment'); setXentriPayStep(result.ambiguous ? 'unconfirmed' : 'failed'); setIsProcessingPayment(false); return;
             }
             if (selectedPaymentMethod === 'card' && result.data.paymentUrl) window.open(result.data.paymentUrl, '_blank');
             const stopPolling = pollPaymentStatus(result.data.refid, {
               onSuccess: () => { setXentriPayStep('success'); setIsProcessingPayment(false); },
               onFailure: () => { setXentriPayStep('failed'); setXentriPayError('Payment was not completed. Please try again.'); setIsProcessingPayment(false); },
-              onError: (error) => { setXentriPayStep('failed'); setXentriPayError(error); setIsProcessingPayment(false); },
-            });
+              // A timeout or a status error is not a failure: the charge may have landed (docs/PAYMENTS.md rule 2).
+              onError: () => { setXentriPayStep('unconfirmed'); setIsProcessingPayment(false); },
+            }, 2000, 150, selectedPaymentMethod === 'card' ? 180_000 : 0);
             stopPollingRef.current = stopPolling;
           } catch (error) {
-            setXentriPayError(error instanceof Error ? error.message : 'Payment failed'); setXentriPayStep('failed'); setIsProcessingPayment(false);
+            // The request may have reached the gateway before it threw, so a prompt may already be on the phone.
+            setXentriPayStep('unconfirmed'); setIsProcessingPayment(false);
           }
         };
 
@@ -2879,6 +2881,27 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
                 <h4 style={{ fontSize: '1.1rem', fontWeight: '600', color: colors.textPrimary, margin: '0 0 0.5rem' }}>Payment Completed!</h4>
                 <p style={{ fontSize: '0.9rem', color: colors.textSecondary, margin: '0 0 1.5rem' }}>Your payment of {formatPrice(payTotalAmount)} has been received successfully.</p>
                 <button onClick={() => { handlePayClose(); setSuccessMessage('Payment processed successfully'); setTimeout(() => setSuccessMessage(''), 3000); }} style={{ padding: '0.75rem 2rem', border: '2px solid #062a63', borderRadius: '0.5rem', background: '#083A85', color: 'white', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}>Done</button>
+              </div>
+            </Modal>
+          );
+        }
+
+        // XentriPay Not Confirmed View: the charge may have landed, so there is no Try Again here.
+        if (xentriPayStep === 'unconfirmed') {
+          return (
+            <Modal isOpen={showPaymentModal} onClose={handlePayClose} title="Payment not confirmed yet" maxWidth="450px">
+              <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
+                <div style={{ width: '64px', height: '64px', margin: '0 auto 1.5rem', borderRadius: '50%', backgroundColor: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <i className="bi bi-hourglass-split" style={{ fontSize: 28, color: '#B45309' }} />
+                </div>
+                <h4 style={{ fontSize: '1.1rem', fontWeight: '600', color: colors.textPrimary, margin: '0 0 0.5rem' }}>We couldn&apos;t confirm this payment yet</h4>
+                <p style={{ fontSize: '0.9rem', color: colors.textSecondary, margin: '0 0 1rem', lineHeight: '1.5' }}>
+                  If you approved it, the money may already have left your account, so please don&apos;t pay again yet.
+                </p>
+                <p style={{ fontSize: '0.85rem', color: colors.textSecondary, margin: '0 0 1.5rem', lineHeight: '1.6' }}>
+                  Check your phone for the payment message and your email. If neither arrives in a few minutes, you can safely start over from this page.
+                </p>
+                <button onClick={handlePayClose} style={{ padding: '0.75rem 1.5rem', border: '2px solid #c00a72', borderRadius: '0.5rem', background: '#F20C8F', color: '#fff', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}>Close and check later</button>
               </div>
             </Modal>
           );
