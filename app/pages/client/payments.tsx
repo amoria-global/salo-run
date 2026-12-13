@@ -25,6 +25,7 @@ import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
 import { useClientPayments, type ClientPaymentsController } from '@/app/components/payments/useClientPayments';
 import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassClientPayments from '@/app/components/glass/pages/GlassClientPayments';
+import { isOwedType } from '@/lib/owedPayments';
 
 // Icons
 const DownloadIcon = () => (
@@ -2558,7 +2559,10 @@ const PaymentsPageBody = ({ ctl }: { ctl: ClientPaymentsController }) => {
                     </td>
                     <td style={{ padding: '0.875rem 1.25rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        {(payment.status === 'pending' || payment.status === 'partially_paid') && payment.escrowStatus !== 'HELD' && (
+                        {(payment.status === 'pending' || payment.status === 'partially_paid') && payment.escrowStatus !== 'HELD' && !isOwedType(payment.eventType) && (
+                          <span style={{ fontSize: '0.8rem', color: colors.textSecondary }}>Not completed</span>
+                        )}
+                        {(payment.status === 'pending' || payment.status === 'partially_paid') && payment.escrowStatus !== 'HELD' && isOwedType(payment.eventType) && (
                           <button
                             onClick={() => handlePayNow(payment)}
                             style={{

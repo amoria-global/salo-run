@@ -12,6 +12,7 @@ import { useCurrency } from '@/app/context/CurrencyContext';
 import { useTheme } from '../context/ThemeContext';
 import Modal from './ui/Modal';
 import Button from './ui/Button';
+import { isOwedType } from '@/lib/owedPayments';
 
 interface PendingDeclaration {
   id: string;
@@ -77,7 +78,7 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
       try {
         const res = await dashboardAuthFetch(`${getApiUrl()}/api/remote/payments/pending-declarations`);
         const data = await res.json();
-        if (data.action === 1) setPendingPayments(data.data || []);
+        if (data.action === 1) setPendingPayments((data.data || []).filter((d: { paymentType?: string }) => isOwedType(d.paymentType)));
       } catch (err) {
         console.error('Failed to fetch pending payments:', err);
       } finally {
