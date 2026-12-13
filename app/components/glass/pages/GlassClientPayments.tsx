@@ -17,6 +17,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import { plural } from '../format';
 import { Avatar, Card, Chip, EmptyState, ErrorState, PageHeader, RowsSkeleton, Segmented, type Tone } from '../ui';
 import type { ClientPaymentsController, PaymentStatus } from '@/app/components/payments/useClientPayments';
+import { isOwedType } from '@/lib/owedPayments';
 
 const STATUS: Record<PaymentStatus, { label: string; tone: Tone }> = {
   paid: { label: 'Paid', tone: 'success' },
@@ -42,6 +43,8 @@ export function PaymentRow({ p, formatPrice, onPay, onReceipt, onView, escrow, h
   const { t } = useLanguage();
   const st = STATUS[p.status] ?? STATUS.pending;
   const held = escrow && p.escrowStatus === 'HELD';
+  // Only what the client owes can be paid from here; an unfinished stream ticket or gift is an abandoned checkout.
+  const owed = isOwedType(p.eventType);
   const completed = p.eventCompletionStatus === 'COMPLETED';
   return (
     <li ref={highlighted ? rowRef : undefined} className={`gpay-row${highlighted ? ' is-highlighted' : ''}`}>
@@ -61,12 +64,13 @@ export function PaymentRow({ p, formatPrice, onPay, onReceipt, onView, escrow, h
       </span>
       <span className="gpay-invoice">{p.invoiceNumber}</span>
       <span className="gpay-actions">
-        {(p.status === 'pending' || p.status === 'partially_paid') && !held ? (
+        {(p.status === 'pending' || p.status === 'partially_paid') && !held && owed ? (
           <button type="button" className="g-btn g-btn-primary" onClick={onPay}>{t('Pay now')}</button>
         ) : null}
+        {(p.status === 'pending' || p.status === 'partially_paid') && !held && !owed ? <span className="gpay-wait">{t('Not completed')}</span> : null}
         {held && completed ? <button type="button" className="g-btn g-btn-primary" onClick={onPay}>{t('Release funds')}</button> : null}
         {held && !completed ? <span className="gpay-wait">{t('Awaiting completion')}</span> : null}
-        {p.status === 'failed' ? <button type="button" className="g-btn" onClick={onPay}>{t('Retry')}</button> : null}
+        {p.status === 'failed' && owed ? <button type="button" className="g-btn" onClick={onPay}>{t('Retry')}</button> : null}
         {p.status === 'paid' ? (
           <button type="button" className="g-btn g-btn-ghost gpay-icon" onClick={onReceipt} aria-label={`${t('Download receipt')} ${p.invoiceNumber}`} title={t('Download receipt')}>
             <Download size={16} aria-hidden />
