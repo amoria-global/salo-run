@@ -66,6 +66,7 @@ import { useUiGlass } from '../../lib/useUiGlass';
 import GlassEvents from '../../components/glass/pages/GlassEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
+import { isPlausibleEmail } from '@/lib/emailCheck';
 
 /** The classic page body (header, tabs, lists). The modals are EventsModals, shared with the Compact Glass page. */
 const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
@@ -2465,7 +2466,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                       !albumTitle ||
                       (createAlbumMode === 'event' && !createAlbumEventId) ||
                       (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' && (!paidAlbumPrice || !paidAlbumCurrencyId || !!paidAlbumPriceMsg)) ||
-                      (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) ||
+                      (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !isPlausibleEmail(freeAlbumEmail.trim())) ||
                       !selectedFiles || selectedFiles.length === 0
                       ))
                     }
@@ -2475,7 +2476,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                         !albumTitle ||
                         (createAlbumMode === 'event' && !createAlbumEventId) ||
                         (createAlbumMode === 'standalone' && standaloneAlbumType === 'PAID' && (!paidAlbumPrice || !paidAlbumCurrencyId || !!paidAlbumPriceMsg)) ||
-                        (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !/^[^s@]+@[^s@]+.[^s@]+$/.test(freeAlbumEmail.trim())) ||
+                        (createAlbumMode === 'standalone' && standaloneAlbumType === 'FREE' && freeAccessMode === 'PRIVATE' && !!freeAlbumEmail && !isPlausibleEmail(freeAlbumEmail.trim())) ||
                         !selectedFiles || selectedFiles.length === 0
                       ))) ? 0.5 : 1
                     }}

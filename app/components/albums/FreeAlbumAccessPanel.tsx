@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
 import { albumShareUrl } from '@/lib/albums/albumShare';
+import { EMAIL_RE } from '@/lib/emailCheck';
 
 export type FreeAccessAlbum = {
   id: string;
@@ -16,7 +17,6 @@ export type FreeAccessAlbum = {
 
 export type FreeAccessChange = { freeAccessMode: 'PRIVATE' | 'PUBLIC'; accessCode: string; recipientEmail: string };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Switch a free album between private (access code, optionally emailed to one person) and public (anyone with the
