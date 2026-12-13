@@ -342,7 +342,8 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
       // "Try again" that started a second withdrawal on top of the held one.
       setStep('success');
     } catch {
-      setVerificationError('Network error. Please try again.');
+      // The request may have reached the server and created the withdrawal before the connection dropped.
+      setVerificationError('We could not confirm this. Check your withdrawal history before trying again.');
     }
     setIsVerifying(false);
   };

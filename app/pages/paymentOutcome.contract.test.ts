@@ -127,3 +127,49 @@ describe('pollPaymentStatus card grace', () => {
     expect(cb.onFailure).not.toHaveBeenCalled();
   });
 });
+
+describe.each([
+  'app/pages/client/payments.tsx',
+  'app/pages/event-coordinator/payments.tsx',
+])('%s unconfirmed payment start', (file) => {
+  it('sends a start the backend could not confirm to the unknown screen, not to declined', () => {
+    expect(code(file)).toMatch(/failPayment\(result\.ambiguous \? 'unknown' : 'declined'/);
+  });
+});
+
+describe('client photographers pay modal payment outcome', () => {
+  const src = code('app/pages/client/photographers.tsx');
+
+  it('sends an unconfirmed start, a timeout and a dropped connection to unconfirmed', () => {
+    expect(src).toMatch(/setXentriPayStep\(result\.ambiguous \? 'unconfirmed' : 'failed'\)/);
+    expect(src).toMatch(/onError: \(\) => \{ setXentriPayStep\('unconfirmed'\)/);
+    expect(src).toMatch(/catch \(error\) \{[\s\S]{0,260}?setXentriPayStep\('unconfirmed'\)/);
+  });
+
+  it('offers no retry on the unconfirmed screen and gives card payments the grace window', () => {
+    const start = src.indexOf("if (xentriPayStep === 'unconfirmed')");
+    const end = src.indexOf("if (xentriPayStep === 'failed')", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    expect(src.slice(start, end)).not.toMatch(/Try Again/i);
+    expect(src).toMatch(/selectedPaymentMethod === 'card' \? 180_000 : 0/);
+  });
+});
+
+describe('donate page payment outcome', () => {
+  const src = code('app/pages/donate.tsx');
+
+  it('sends an unconfirmed start and a poll timeout to the unconfirmed screen', () => {
+    expect(src).toMatch(/if \(res\.ambiguous\) \{ setStep\('unconfirmed'\); return; \}/);
+    expect(src).toMatch(/onError: \(\) => setStep\('unconfirmed'\)/);
+  });
+
+  it('offers no retry on the unconfirmed screen and gives card payments the grace window', () => {
+    const start = src.indexOf("step === 'unconfirmed' && (");
+    const end = src.indexOf('@keyframes spin', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    expect(src.slice(start, end)).not.toMatch(/Try Again/i);
+    expect(src).toMatch(/method === 'CARD' \? 180_000 : 0/);
+  });
+});

@@ -4,6 +4,7 @@
  */
 
 import { getApiUrl } from './api';
+import { isUnconfirmedAnswer, unconfirmedStart } from './paymentStart';
 
 // ==================== Types ====================
 
@@ -136,7 +137,7 @@ export async function initiateDonationPayment(data: {
   redirectUrl?: string;
   /** ISO-2 country code. Drives backend PawaPay/XentriPay gateway selection. */
   country?: string;
-}): Promise<{ success: boolean; data?: { refid: string; tid: string; paymentUrl?: string; status: string }; error?: string }> {
+}): Promise<{ success: boolean; data?: { refid: string; tid: string; paymentUrl?: string; status: string }; error?: string; ambiguous?: boolean }> {
   try {
     const res = await fetch(`${getApiUrl()}/api/remote/public/payments/xentripay/initiate-donation`, {
       method: 'POST',
@@ -147,9 +148,12 @@ export async function initiateDonationPayment(data: {
     if (json.action === 1 && json.data) {
       return { success: true, data: json.data };
     }
+    // The backend does not know how the start ended: a prompt may already be on the donor's phone.
+    if (isUnconfirmedAnswer(json)) return unconfirmedStart();
     return { success: false, error: json.message || 'Failed to initiate donation payment' };
   } catch {
-    return { success: false, error: 'Network error' };
+    // The request may have reached the gateway before the connection dropped. Never a plain failure with a retry.
+    return unconfirmedStart();
   }
 }
 
@@ -176,10 +180,13 @@ export function pollDonationStatus(
   refid: string,
   callbacks: { onSuccess: () => void; onFailure: () => void; onError: (err: string) => void },
   intervalMs = 5000,
-  maxAttempts = 60
+  maxAttempts = 60,
+  /** A card session can report FAILED before the buyer finishes on the gateway page, so a card waits this long (ms). */
+  cardGraceMs = 0
 ): () => void {
   let attempts = 0;
   let stopped = false;
+  const startedAt = Date.now();
 
   const poll = async () => {
     if (stopped) return;
@@ -189,7 +196,7 @@ export function pollDonationStatus(
       if (stopped) return;
       if (res.success) {
         if (res.status === 'SUCCESS') { callbacks.onSuccess(); return; }
-        if (res.status === 'FAILED') { callbacks.onFailure(); return; }
+        if (res.status === 'FAILED' && Date.now() - startedAt >= cardGraceMs) { callbacks.onFailure(); return; }
       }
       if (attempts >= maxAttempts) { callbacks.onError('Payment status check timed out.'); return; }
       setTimeout(poll, intervalMs);

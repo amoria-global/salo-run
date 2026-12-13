@@ -138,7 +138,8 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
 
       if (!result.success || !result.data) {
         setError(result.error || 'Payment could not be initiated. Please check your payment details and try again.');
-        setStep('failed');
+        // An unconfirmed start (the prompt may already be on the phone) is never offered again as a plain retry.
+        setStep(result.ambiguous ? 'unconfirmed' : 'failed');
         setSubmitting(false);
         return;
       }

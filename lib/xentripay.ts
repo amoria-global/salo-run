@@ -5,6 +5,9 @@
 
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from './api';
+import { isUnconfirmedAnswer, startThrown, unconfirmedStart } from './paymentStart';
+
+export { UNCONFIRMED_START_MESSAGE, isUnconfirmedAnswer, startThrown, unconfirmedStart } from './paymentStart';
 
 // ==================== Types ====================
 
@@ -113,7 +116,7 @@ export async function initiateBookingPayment(
   escrowPercentage?: number,
   /** ISO-2 country code. Drives backend gateway selection. */
   country?: string
-): Promise<{ success: boolean; data?: XentriPayResponse; error?: string }> {
+): Promise<{ success: boolean; data?: XentriPayResponse; error?: string; ambiguous?: boolean }> {
   try {
     const body: Record<string, unknown> = { declarationId, paymentMethod, redirectUrl };
     if (phone) body.phone = phone;
@@ -146,9 +149,11 @@ export async function initiateBookingPayment(
       };
     }
 
+    if (isUnconfirmedAnswer(result)) return unconfirmedStart();
+
     return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 
@@ -166,7 +171,7 @@ export async function initiateArchivePayment(
   donationAmount?: number,
   /** ISO-2 country code. Drives backend gateway selection. */
   country?: string
-): Promise<{ success: boolean; data?: XentriPayResponse; error?: string }> {
+): Promise<{ success: boolean; data?: XentriPayResponse; error?: string; ambiguous?: boolean }> {
   try {
     const body: Record<string, unknown> = { eventId, amount, currencyId, paymentMethod };
     if (phone) body.phone = phone;
@@ -198,9 +203,11 @@ export async function initiateArchivePayment(
       };
     }
 
+    if (isUnconfirmedAnswer(result)) return unconfirmedStart();
+
     return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate archive payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 
@@ -248,7 +255,7 @@ export async function initiateGalleryRestorePayment(
     }
     return { success: false, error: sanitizeErrorMessage(result?.message, 'Failed to start the restore payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 
@@ -264,7 +271,7 @@ export async function initiateTipPayment(
   donationAmount?: number,
   /** ISO-2 country code. Drives backend gateway selection. */
   country?: string
-): Promise<{ success: boolean; data?: XentriPayResponse; error?: string }> {
+): Promise<{ success: boolean; data?: XentriPayResponse; error?: string; ambiguous?: boolean }> {
   try {
     const body: Record<string, unknown> = { eventId, amount, currencyId, phone, telecomProvider };
     if (donationAmount && donationAmount > 0) body.donationAmount = donationAmount;
@@ -293,9 +300,11 @@ export async function initiateTipPayment(
       };
     }
 
+    if (isUnconfirmedAnswer(result)) return unconfirmedStart();
+
     return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate tip payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 
@@ -311,7 +320,7 @@ export async function initiateStreamingPayment(
   donationAmount?: number,
   /** ISO-2 country code. Drives backend gateway selection. */
   country?: string
-): Promise<{ success: boolean; data?: XentriPayResponse; error?: string }> {
+): Promise<{ success: boolean; data?: XentriPayResponse; error?: string; ambiguous?: boolean }> {
   try {
     const body: Record<string, unknown> = { eventId, amount, currencyId, phone, telecomProvider };
     if (donationAmount && donationAmount > 0) body.donationAmount = donationAmount;
@@ -340,9 +349,11 @@ export async function initiateStreamingPayment(
       };
     }
 
+    if (isUnconfirmedAnswer(result)) return unconfirmedStart();
+
     return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate streaming payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 
@@ -357,7 +368,7 @@ export async function initiatePhotobookExtrasPayment(
   donationAmount?: number,
   /** ISO-2 country code. Drives backend gateway selection. */
   country?: string
-): Promise<{ success: boolean; data?: XentriPayResponse; error?: string }> {
+): Promise<{ success: boolean; data?: XentriPayResponse; error?: string; ambiguous?: boolean }> {
   try {
     const body: Record<string, unknown> = { photobookId, phone, telecomProvider, currencyId };
     if (donationAmount && donationAmount > 0) body.donationAmount = donationAmount;
@@ -386,9 +397,11 @@ export async function initiatePhotobookExtrasPayment(
       };
     }
 
+    if (isUnconfirmedAnswer(result)) return unconfirmedStart();
+
     return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate photobook extras payment. Please try again.') };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
+    return startThrown(error);
   }
 }
 

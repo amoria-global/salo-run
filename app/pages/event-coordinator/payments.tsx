@@ -728,7 +728,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
       const result = await initiateBookingPayment(payment.declarationId!, phone, telecom, methodType, redirectUrl, donationValue > 0 ? donationValue : undefined, currencyId, escrowPct, payCountry || undefined);
 
       if (!result.success || !result.data) {
-        failPayment('declined', result.error || 'Payment could not be initiated. Please check your payment details and try again.');
+        // An unconfirmed start (the prompt may already be on the phone) is never offered again as a plain retry.
+        failPayment(result.ambiguous ? 'unknown' : 'declined', result.error || 'Payment could not be initiated. Please check your payment details and try again.');
         return;
       }
 
