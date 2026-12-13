@@ -43,6 +43,7 @@ import HybridEventWizardModal from '@/app/components/hybrid/HybridEventWizardMod
 import CandidatesShortlistModal from '@/app/components/hybrid/CandidatesShortlistModal';
 import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '@/app/components/hybrid/hybridUi';
+import { applyEffectivePrices } from '@/lib/packagePrice';
 
 function parseTimeToApiString(timeStr: string): string {
   const [hours, minutes] = timeStr.split(':').map(Number);
@@ -609,7 +610,7 @@ export function useClientEvents() {
         }
         const data = await response.json();
         const pkgs = data.action === 1 && Array.isArray(data.data) ? data.data : [];
-        setPhotographerPackages(pkgs.filter((p: Record<string, unknown>) => p.isActive !== false).map((p: Record<string, unknown>) => ({
+        const mappedPackages = pkgs.filter((p: Record<string, unknown>) => p.isActive !== false).map((p: Record<string, unknown>) => ({
           id: (p.id as string) || '',
           packageName: (p.packageName as string) || 'Package',
           price: (p.price as number) || 0,
@@ -621,7 +622,9 @@ export function useClientEvents() {
           hasLiveStream: (p.hasLiveStream as boolean) ?? false,
           includedPhotos: (p.includedPhotos as number) || 0,
           includedVideos: (p.includedVideos as number) || 0,
-        })));
+        }));
+        // Show what the booking will charge for this booker's country, not the base price.
+        setPhotographerPackages(await applyEffectivePrices(mappedPackages, apiUrl));
       } catch {
         setPackagesError('Could not load packages. Please try again.');
       } finally {

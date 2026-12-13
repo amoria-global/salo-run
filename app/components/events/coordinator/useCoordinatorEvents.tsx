@@ -46,6 +46,7 @@ import BookingModeSelectorModal from '@/app/components/hybrid/BookingModeSelecto
 import HybridEventWizardModal from '@/app/components/hybrid/HybridEventWizardModal';
 import CandidatesShortlistModal from '@/app/components/hybrid/CandidatesShortlistModal';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '@/app/components/hybrid/hybridUi';
+import { applyEffectivePrices } from '@/lib/packagePrice';
 
 // Configure localforage for event form data 
 const eventFormStorage = localforage.createInstance({
@@ -796,7 +797,7 @@ export function useCoordinatorEvents() {
         }
         const data = await response.json();
         const pkgs = data.action === 1 && Array.isArray(data.data) ? data.data : [];
-        setPhotographerPackages(pkgs.filter((p: Record<string, unknown>) => p.isActive !== false).map((p: Record<string, unknown>) => ({
+        const mappedPackages = pkgs.filter((p: Record<string, unknown>) => p.isActive !== false).map((p: Record<string, unknown>) => ({
           id: (p.id as string) || '',
           packageName: (p.packageName as string) || 'Package',
           price: (p.price as number) || 0,
@@ -807,7 +808,9 @@ export function useCoordinatorEvents() {
           durationHours: (p.durationHours as number) || 0,
           includedPhotos: (p.includedPhotos as number) || 0,
           includedVideos: (p.includedVideos as number) || 0,
-        })));
+        }));
+        // Show what the booking will charge for this booker's country, not the base price.
+        setPhotographerPackages(await applyEffectivePrices(mappedPackages, apiUrl));
       } catch {
         setPackagesError('Could not load packages. Please try again.');
       } finally {
