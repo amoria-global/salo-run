@@ -104,6 +104,11 @@ export function isNoise(report: ErrorReport): boolean {
   if (/__firefox__/.test(message) || /callback `timer callback` was terminated/.test(message)) return true;
   // A request that lands while a deploy swaps `.next`: Next cannot find a manifest that is being replaced.
   if (/client reference manifest for route .* does not exist/.test(message) || /Could not find the module .* in the React Client Manifest/.test(message)) return true;
+  // The browser's page translator or an extension rewrote the text nodes React owns, so React's own commit cannot find
+  // the node it is removing. Every frame is React's, none of ours (CONNEKYT-DASHBOARD-6, 7, 8).
+  if (/Failed to execute '(removeChild|insertBefore)' on 'Node'/.test(message)) return true;
+  // A script injected by the browser or an extension reading a global it defined itself (CONNEKYT-DASHBOARD-9).
+  if (/window\.__routes is not iterable/.test(message)) return true;
   // A dropped connection or a cancelled request, not a defect.
   if (/^(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)$/.test(message)) return true;
   return false;

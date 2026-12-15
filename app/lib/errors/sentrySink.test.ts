@@ -162,6 +162,8 @@ describe('isNoise', () => {
     ['a cross-origin script error', crash('Script error.')],
     ['the iOS in-app bridge with no frame of ours', crash("undefined is not an object (evaluating 'window.webkit.messageHandlers')")],
     ['a dropped connection', crash('Failed to fetch')],
+    ['a page translator rewriting the nodes React owns', crash("Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.")],
+    ['a script injected by an extension', crash('window.__routes is not iterable')],
   ])('drops %s', (_name, report) => {
     expect(isNoise(report)).toBe(true);
   });
