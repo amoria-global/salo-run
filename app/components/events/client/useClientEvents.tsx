@@ -1372,6 +1372,13 @@ export function useClientEvents() {
         // Empty means no limit and sends nothing. Only clearing a limit that was set sends 0, the one way to remove it.
         maxGuests: maxGuestsPayload(editMaxGuests) ?? ((editEvent.maxGuests ?? 0) > 0 ? 0 : undefined),
       };
+      // An event the owner streams themselves is paid by its viewers, and the paywall is the stream fee, not the price.
+      // Editing only the price left the paywall at the old amount.
+      if (editEvent.eventVisibility === 'PRIVATE') {
+        editPayload.streamFee = editNumericPrice ? Number(editNumericPrice) : 0;
+        const editCurrencyId = currencies.find((c) => c.code === (editPriceCurrency || 'RWF'))?.id;
+        if (editCurrencyId) editPayload.streamFeeCurrencyId = editCurrencyId;
+      }
       const validEditPhotographerId = (editPhotographerId && isValidUUID(editPhotographerId)) ? editPhotographerId : null;
       if (validEditPhotographerId) {
         editPayload.photographerId = validEditPhotographerId;

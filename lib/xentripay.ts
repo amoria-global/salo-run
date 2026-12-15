@@ -38,6 +38,19 @@ export interface XentriPayAccountValidation {
  * Sanitize backend error messages to be user-friendly.
  * Filters out technical Java/Spring exceptions and replaces with clear messages.
  */
+/**
+ * The message for a payment start the server refused. A place the event keeps out, a location that could not be
+ * confirmed and a price that could not be worked out each have a code and a plain sentence of their own, instead of the
+ * server's raw text. Anything else falls back to the usual sanitised message.
+ */
+export function startFailureMessage(result: { message?: string; errorCode?: string; code?: string } | null | undefined, fallback: string): string {
+  const code = result?.errorCode ?? result?.code;
+  if (code === 'REGION_BLOCKED') return "This isn't available in your region.";
+  if (code === 'LOCATION_UNKNOWN') return "We couldn't confirm your location. Please try again.";
+  if (code === 'PRICE_UNAVAILABLE') return "The price isn't available right now. Please try again in a moment.";
+  return sanitizeErrorMessage(result?.message ?? '', fallback);
+}
+
 export function sanitizeErrorMessage(msg: string, fallback: string): string {
   if (!msg) return fallback;
 
@@ -151,7 +164,7 @@ export async function initiateBookingPayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate payment. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to initiate payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
@@ -205,7 +218,7 @@ export async function initiateArchivePayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate archive payment. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to initiate archive payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
@@ -302,7 +315,7 @@ export async function initiateTipPayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate tip payment. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to initiate tip payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
@@ -351,7 +364,7 @@ export async function initiateStreamingPayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate streaming payment. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to initiate streaming payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
@@ -399,7 +412,7 @@ export async function initiatePhotobookExtrasPayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to initiate photobook extras payment. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to initiate photobook extras payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
@@ -431,7 +444,7 @@ export async function checkPaymentStatus(
       };
     }
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to check payment status. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to check payment status. Please try again.') };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Network error' };
   }
@@ -560,7 +573,7 @@ export async function releaseEscrowFunds(
       };
     }
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to release escrow funds. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to release escrow funds. Please try again.') };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Network error' };
   }
@@ -661,7 +674,7 @@ export async function validateWithdrawalAccount(
       };
     }
 
-    return { success: false, error: sanitizeErrorMessage(result.message, 'Failed to validate account. Please try again.') };
+    return { success: false, error: startFailureMessage(result, 'Failed to validate account. Please try again.') };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Network error' };
   }
@@ -691,7 +704,7 @@ export async function validateAccountDetails(
       };
     }
 
-    return { valid: false, error: sanitizeErrorMessage(result.message, 'Account validation failed. Please check the account number.') };
+    return { valid: false, error: startFailureMessage(result, 'Account validation failed. Please check the account number.') };
   } catch (error) {
     return { valid: false, error: error instanceof Error ? error.message : 'Network error during validation' };
   }
