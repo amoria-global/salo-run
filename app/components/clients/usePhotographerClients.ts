@@ -171,7 +171,8 @@ export function usePhotographerClients() {
     try {
       const response = await dashboardAuthFetch(
         `${getApiUrl()}/api/remote/photographer/bookings/${bookingId}/reject`,
-        { method: 'POST' }
+        // The route reads a JSON body. A POST with none was answered 400, so Decline did nothing.
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }
       );
       const result = await response.json();
       if (result.action === 1) {
