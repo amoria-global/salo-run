@@ -3797,6 +3797,10 @@
     } ]
   }, {
     "method" : "GET",
+    "path" : "/api/remote/customer/bookings",
+    "controller" : "CustomerRebookController#myBookingRequests"
+  }, {
+    "method" : "GET",
     "path" : "/api/remote/customer/events",
     "controller" : "EventRemoteController#getCustomerEvents",
     "params" : [ {
@@ -5973,6 +5977,14 @@
     "controller" : "PhotographerAlbumController#createFreeAlbum"
   }, {
     "method" : "PUT",
+    "path" : "/api/remote/photographer/albums/free/{albumId}/access",
+    "controller" : "PhotographerAlbumController#changeFreeAlbumAccess",
+    "body" : {
+      "type" : "Map"
+    },
+    "pathVariables" : [ "albumId" ]
+  }, {
+    "method" : "PUT",
     "path" : "/api/remote/photographer/albums/free/{albumId}/pricing",
     "controller" : "PhotographerAlbumController#updateFreeAlbumPricing",
     "body" : {
@@ -7130,9 +7142,28 @@
       "required" : false
     } ]
   }, {
+    "method" : "GET",
+    "path" : "/api/remote/public/albums/free/public/{token}",
+    "controller" : "PublicRemoteController#getPublicFreeAlbum",
+    "pathVariables" : [ "token" ]
+  }, {
     "method" : "POST",
     "path" : "/api/remote/public/albums/free/request-access",
     "controller" : "PublicRemoteController#requestFreeAlbumAccess",
+    "body" : {
+      "type" : "Map"
+    }
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/public/albums/free/unlock-payment",
+    "controller" : "PublicRemoteController#freeAlbumUnlockPayment",
+    "body" : {
+      "type" : "Map"
+    }
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/public/albums/free/unlock-quote",
+    "controller" : "PublicRemoteController#freeAlbumUnlockQuote",
     "body" : {
       "type" : "Map"
     }

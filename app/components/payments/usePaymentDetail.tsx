@@ -12,6 +12,7 @@ import { useDashboardAuth, dashboardAuthFetch } from '@/app/providers/AuthProvid
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
 import PayNowModal, { Payment as PayNowPayment } from '@/app/components/UnlockModal';
 import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
+import { buildPaymentStatement } from '@/lib/paymentStatement';
 
 
 // ── Icons ──────────────────────────────────────────────────────────────────────
@@ -319,35 +320,26 @@ export function usePaymentDetail(userRole: PaymentDetailPageProps['userRole']) {
   const handleDownloadReceipt = () => {
     if (!payment) return;
     const invoiceNumber = `INV-${String(payment.id).substring(0, 8).toUpperCase()}`;
-    const receiptContent = `
-=====================================
-        PAYMENT RECEIPT
-=====================================
-
-Invoice: ${invoiceNumber}
-Date: ${formatDateTime(payment.createdAt)}
-Status: ${getStatusLabel(payment.status)}
-
-Event: ${payment.eventTitle}
-Photographer: ${payment.photographerName}
-Payment Type: ${payment.paymentType}
-
-Amount: ${payment.currencyAbbreviation} ${payment.amount}
-Paid: ${payment.currencyAbbreviation} ${payment.paidAmount}
-Remaining: ${payment.currencyAbbreviation} ${Math.max(payment.amount - payment.paidAmount, 0)}
-${isBooking && payment.escrowPercentage ? `
-Escrow: ${payment.escrowPercentage}%
-Escrow Status: ${getEscrowStatusLabel(payment.escrowStatus || '')}
-` : ''}
-=====================================
-    Thank you for using Connekt
-=====================================
-    `;
+    const receiptContent = buildPaymentStatement({
+      invoiceNumber,
+      dateText: formatDateTime(payment.createdAt),
+      statusLabel: getStatusLabel(payment.status),
+      settled: !!isPaid,
+      eventTitle: payment.eventTitle,
+      photographerName: payment.photographerName,
+      paymentType: payment.paymentType,
+      currency: payment.currencyAbbreviation,
+      amount: payment.amount,
+      paidAmount: payment.paidAmount,
+      escrowLines: isBooking && payment.escrowPercentage
+        ? [`Escrow: ${payment.escrowPercentage}%`, `Escrow Status: ${getEscrowStatusLabel(payment.escrowStatus || '')}`]
+        : [],
+    });
     const blob = new Blob([receiptContent], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `receipt-${invoiceNumber}.txt`;
+    a.download = `${isPaid ? 'receipt' : 'statement'}-${invoiceNumber}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };

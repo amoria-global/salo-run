@@ -19,6 +19,7 @@ const ALLOWED_ORIGINS = new Set<string>([
 // Only proxy paths under these prefixes; anything else → 403
 const ALLOWED_PATH_PREFIXES = [
   'api/remote/',
+  'api/public/content/',
   'uploads/',
 ];
 
