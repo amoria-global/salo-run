@@ -477,6 +477,14 @@ export function buildPackagePayload(input: CreatePackageInput): Record<string, u
 }
 
 /**
+ * Add-ons, the delivery policy and other policies are stored as feature rows named "Add-on: ...", "Delivery Policy: ..."
+ * and "Policy: ...". An update replaces every feature row, so a save that only sends the selectable features deletes them.
+ */
+export function isPackageSettingLine(featureName: string | undefined | null): boolean {
+  return /^(Add-on|Delivery Policy|Policy):/i.test((featureName ?? '').trim());
+}
+
+/**
  * An update that does not name the extra photo and video prices leaves the saved ones alone. The package builder has no
  * field for them, and sending 0 used to wipe what the photographer set in the profile editor.
  */

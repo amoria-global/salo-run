@@ -10,6 +10,7 @@ import { eastAfricanCountries } from "@/app/components/CountrySelect";
 import { type PhoneValue } from "@/app/components/phone/InternationalPhoneInput";
 import { parsePhone } from "@/lib/phone/phoneKit";
 import { useTheme } from "@/app/context/ThemeContext";
+import { isPackageSettingLine } from "@/app/lib/packagesApi";
 import { useDashboardAuth, dashboardAuthFetch } from "@/app/providers/AuthProvider";
 import { usePermissions } from "@/app/lib/usePermissions";
 import { getApiUrl, normalizeImageUrl, autoCapitalize, capitalizeWords } from "@/lib/api";
@@ -595,7 +596,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
           // upsert key honest for both kinds.
           serviceType: pkg.serviceType === 'STUDIO' ? 'STUDIO' : 'OUTDOOR',
           features: pkg.features
-            .filter(f => f.featureName && f.featureName !== 'Same-day preview' && (SELECTABLE_FEATURES[pkg.packageName] || []).includes(f.featureName))
+            .filter(f => f.featureName && f.featureName !== 'Same-day preview' && ((SELECTABLE_FEATURES[pkg.packageName] || []).includes(f.featureName) || isPackageSettingLine(f.featureName)))
             .map((f, idx) => ({ featureName: f.featureName, isIncluded: f.isIncluded, displayOrder: idx })),
         }),
       });
