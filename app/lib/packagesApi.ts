@@ -476,6 +476,15 @@ export function buildPackagePayload(input: CreatePackageInput): Record<string, u
   };
 }
 
+/**
+ * An update that does not name the extra photo and video prices leaves the saved ones alone. The package builder has no
+ * field for them, and sending 0 used to wipe what the photographer set in the profile editor.
+ */
+export function withoutExtraPrices(payload: Record<string, unknown>): Record<string, unknown> {
+  const { extraPhotoPrice: _photo, extraVideoPrice: _video, ...rest } = payload;
+  return rest;
+}
+
 export async function listPackages(): Promise<Package[]> {
   const apiUrl = getApiUrl();
   const res = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/packages`);
@@ -508,7 +517,7 @@ export async function updatePackage(id: string, input: CreatePackageInput): Prom
     {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildPackagePayload(input)),
+      body: JSON.stringify(withoutExtraPrices(buildPackagePayload(input))),
     },
   );
   const body = await res.json().catch(() => ({}));
@@ -546,8 +555,6 @@ export async function deletePackage(id: string, existingPkg?: Package): Promise<
           hasLiveStream: Boolean(existingPkg.hasLiveStream),
           includedPhotos: existingPkg.includedPhotos || 0,
           includedVideos: existingPkg.includedVideos || 0,
-          extraPhotoPrice: 0,
-          extraVideoPrice: 0,
           photobookPhotos: existingPkg.photobookPhotos ?? null,
           deliveryDays: existingPkg.deliveryDays || 0,
           serviceType: existingPkg.serviceType || 'OUTDOOR',
