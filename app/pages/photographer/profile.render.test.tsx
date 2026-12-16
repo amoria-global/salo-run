@@ -8,6 +8,8 @@ const complete = {
   id: 'me', firstName: 'Joseph', lastName: 'Maranatha', email: 'j@x.test', phone: '+250788123456', address: 'Kigali', profilePicture: 'https://img.test/me.jpg',
   profileReviewStatus: 'ACCEPTED', kycStatus: 'APPROVED', customerType: 'Photographer', rating: 5, reviews: [], completedEvents: 3,
   specialties: [{ id: 's1', name: 'Wedding' }, { id: 's2', name: 'Portrait' }], spokenLanguages: ['EN'],
+  // A complete profile has one active package (20% of the score, same rule as the server).
+  packages: [{ id: 'k1', packageName: 'Silver', price: 150000, currencyId: 'RWF', priceUnit: 'per event', isActive: true, features: [] }],
   projects: [{ id: 'p1', title: 'Wedding at Serena', description: 'Two days', year: '2025', image: '' }],
   workExperiences: [{ id: 'e1', position: 'Lead photographer', company: 'Studio', location: 'Kigali', startDate: '2020', endDate: 'Present', description: 'Covered more than one hundred weddings and corporate events across the region.' }],
 };
@@ -139,6 +141,16 @@ describe('Edit profile (Compact Glass)', () => {
     await click(document.querySelector('[role=switch]'));
     expect((document.querySelector('.gpf-desktop-only .gpf-save') as HTMLButtonElement).textContent).toContain('Submit profile');
     expect((document.querySelector('.gpf-desktop-only .gpf-save') as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('a profile with no package is incomplete; the dialog lists packages and Jump there opens that tab', async () => {
+    auth.user = { ...complete, packages: [], profileReviewStatus: 'PENDING' };
+    await mount();
+    const dialog = document.querySelector('[role=dialog]')?.textContent ?? '';
+    expect(dialog).toContain('Finish your profile');
+    expect(dialog).toContain('At least 1 package with your prices');
+    await click(button(/^Jump there$/));
+    expect(document.querySelector('[role=tab][aria-selected=true]')?.textContent).toContain('Delivery packages');
   });
 
   it('team members without profile.edit see a view-only notice and a disabled form', async () => {
