@@ -16,6 +16,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import AddReferralCode from '@/app/components/referral/AddReferralCode';
 import InternationalPhoneInput from '@/app/components/phone/InternationalPhoneInput';
 import TwoFactorMethods from '@/app/components/TwoFactorMethods';
+import DeleteAccountSection from '@/app/components/preferences/DeleteAccountSection';
 import { TabParamHandler, type PreferencesController } from '@/app/components/preferences/usePreferences';
 import { Card, Chip, ConfirmDialog, EmptyState, GlassModal, PageHeader } from '../ui';
 
@@ -153,7 +154,7 @@ function Notifications({ c, role }: { c: Ctl; role: Role }) {
   );
 }
 
-function Security({ c }: { c: Ctl }) {
+function Security({ c, role }: { c: Ctl; role: Role }) {
   const { t } = useLanguage();
   return (
     <>
@@ -169,6 +170,10 @@ function Security({ c }: { c: Ctl }) {
           <strong>{t('Email code')}</strong>
           <p>{`${t('When you confirm a withdrawal we email a 6-digit code to')} ${c.user?.email || t('your account email')}. ${t('Enter it to finish. You can ask for a new code on the confirmation step, and you get an email again once the withdrawal is completed.')}`}</p>
         </div>
+      </Card>
+      <Card className="gpr-card">
+        <SectionHead icon={<Trash2 size={18} />} eyebrow="Danger zone" title="Delete account" body="Permanently remove your account and personal data." />
+        <DeleteAccountSection role={role} />
       </Card>
     </>
   );
@@ -274,7 +279,7 @@ export default function GlassPreferences({ ctl: c, userType }: { ctl: Ctl; userT
         {tab === 'appearance' && <Appearance c={c} />}
         {tab === 'payments' && <Payments c={c} />}
         {tab === 'notifications' && <Notifications c={c} role={userType} />}
-        {tab === 'security' && <Security c={c} />}
+        {tab === 'security' && <Security c={c} role={userType} />}
         {tab === 'referral' && userType === 'photographer' && (
           <Card className="gpr-card"><AddReferralCode initialCode={typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('ref') || '' : ''} autoOpen /></Card>
         )}

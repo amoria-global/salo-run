@@ -517,6 +517,16 @@ html.ui-glass .gpr-row { display: flex; align-items: center; justify-content: sp
 html.ui-glass .gpr-row .gc-two small { line-height: 1.4; }
 html.ui-glass .gpr-note { padding: 12px 14px; border-radius: 14px; background: var(--g-well); color: var(--g-text); }
 html.ui-glass .gpr-note p { margin: 4px 0 0; color: var(--g-text-soft); font-size: 0.875rem; line-height: 1.5; }
+html.ui-glass .gpr-note span { display: block; margin-top: 4px; color: var(--g-text-soft); font-size: 0.875rem; line-height: 1.5; }
+html.ui-glass .gpr-delete { display: flex; flex-direction: column; gap: 12px; }
+html.ui-glass .gpr-delete-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+html.ui-glass .gpr-delete-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+html.ui-glass .gpr-delete-list li span { flex: 1 1 220px; margin: 0; color: var(--g-text); }
+html.ui-glass .gpr-delete-label { display: flex; flex-direction: column; gap: 6px; color: var(--g-text-soft); font-size: 0.875rem; }
+html.ui-glass .gpr-delete-label input { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--g-stroke); background: var(--g-well); color: var(--g-text); font: inherit; }
+html.ui-glass .gpr-delete-label input:focus-visible { outline: 2px solid var(--g-link); outline-offset: 2px; }
+html.ui-glass .gpr-delete-error { margin: 0; color: var(--g-error); font-size: 0.875rem; }
+html.ui-glass .gpr-delete .gp-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
 html.ui-glass .gpr-types { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 html.ui-glass .gpr-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
 html.ui-glass .gpr-mismatch { flex-direction: column; }
