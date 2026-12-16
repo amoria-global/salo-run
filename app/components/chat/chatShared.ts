@@ -162,3 +162,16 @@ export function partnerProfileHref(partner: { id: string; userType?: string }): 
   const site = (process.env.NEXT_PUBLIC_LANDING_URL || 'https://connekyt.com').replace(/\/$/, '');
   return `${site}/user/photographers/view-profile?id=${encodeURIComponent(partner.id)}`;
 }
+
+/**
+ * The link a shared album card opens (ALB-01). The server picks it by album type, because the Explore page (browse-photos)
+ * resolves Explore albums only and an event or standalone album would open a not found page. An older server sends no
+ * `shareUrl`, so fall back to the Explore link it did send.
+ */
+export function cardOpenUrl(
+  card: { shareUrl?: string; shareSlug?: string },
+  slugUrl: (slug: string) => string,
+): string | undefined {
+  if (card.shareUrl) return card.shareUrl;
+  return card.shareSlug ? slugUrl(card.shareSlug) : undefined;
+}

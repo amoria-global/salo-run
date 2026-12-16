@@ -3,6 +3,7 @@ import {
   albumSharePreview,
   badgeFor,
   buildTimeline,
+  cardOpenUrl,
   dayLabel,
   filterAlbums,
   mapShareable,
@@ -104,5 +105,20 @@ describe('albumSharePreview', () => {
   it('ignores every other message', () => {
     expect(albumSharePreview('text', 'Shared an album: x', fmt)).toBeUndefined();
     expect(albumSharePreview(undefined, undefined, fmt)).toBeUndefined();
+  });
+});
+
+describe('cardOpenUrl (ALB-01)', () => {
+  const slugUrl = (s: string) => `https://web/user/browse-photos/${s}`;
+  it('opens the server chosen link, code included for a code gated album', () => {
+    expect(cardOpenUrl({ shareUrl: 'https://connekyt.com/user/find-my-photos?code=ABC', shareSlug: 's' }, slugUrl)).toBe(
+      'https://connekyt.com/user/find-my-photos?code=ABC',
+    );
+  });
+  it('falls back to the Explore link from an older server', () => {
+    expect(cardOpenUrl({ shareSlug: 'wedding-1' }, slugUrl)).toBe('https://web/user/browse-photos/wedding-1');
+  });
+  it('opens nothing when the server sent neither', () => {
+    expect(cardOpenUrl({}, slugUrl)).toBeUndefined();
   });
 });

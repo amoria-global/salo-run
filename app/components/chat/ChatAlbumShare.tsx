@@ -13,6 +13,7 @@ import {
   type ShareBadge,
   type ShareTab,
   type ShareableAlbum,
+  cardOpenUrl,
 } from './chatShared';
 
 const BADGE_LABEL: Record<ShareBadge, string> = { PAID: 'Paid', PRIVATE: 'Private', FREE: 'Free' };
@@ -43,6 +44,8 @@ type CardData =
       coverImage?: string;
       photographerName?: string;
       shareSlug?: string;
+      /** Chosen by the server by album type (ALB-01). Older servers omit it. */
+      shareUrl?: string;
       thumbnails: string[];
     };
 
@@ -81,6 +84,7 @@ export function AlbumShareCard({ albumId, isOwn }: { albumId: string; isOwn: boo
           coverImage: normalizeImageUrl(d.coverImage) || undefined,
           photographerName: d.photographerName || undefined,
           shareSlug: d.shareSlug || undefined,
+          shareUrl: typeof d.shareUrl === 'string' && d.shareUrl ? d.shareUrl : undefined,
           thumbnails: Array.isArray(d.thumbnails) ? d.thumbnails.map((u: string) => normalizeImageUrl(u)).filter(Boolean) : [],
         });
       } catch {
@@ -123,7 +127,7 @@ export function AlbumShareCard({ albumId, isOwn }: { albumId: string; isOwn: boo
 
   const photos = card.photoCount === 1 ? '1 photo' : `${card.photoCount} photos`;
   const thumbs = card.thumbnails.length >= 3 ? card.thumbnails.slice(0, 3) : [];
-  const href = card.shareSlug ? albumShareUrl(card.shareSlug) : undefined;
+  const href = cardOpenUrl(card, albumShareUrl);
   const img: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
 
   return (
@@ -610,6 +614,11 @@ function AlbumShareModal({
             {problem ? (
               <div role="alert" style={{ color: 'var(--g-error, #DC2626)', fontSize: '0.85rem', fontWeight: 500 }}>
                 {problem}
+              </div>
+            ) : null}
+            {selected.length ? (
+              <div style={{ color: 'var(--g-text-muted, ' + colors.textSecondary + ')', fontSize: '0.8rem' }}>
+                Sharing gives {partnerName} access to these albums, including any access code.
               </div>
             ) : null}
             {selected.length ? (
