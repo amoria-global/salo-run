@@ -25,6 +25,13 @@ import {
   type PackageFeatureItem,
   type ServiceType,
 } from '@/app/lib/packagesApi';
+import {
+  assumedNote,
+  initialNumbers,
+  readingStage,
+  retarget,
+  withoutAssumed,
+} from '@/app/lib/packageReading';
 
 interface CurrencyOption {
   id: string;
@@ -151,10 +158,13 @@ export default function PhotographerPackagesManager({
   const [manualPrice, setManualPrice] = useState('350000');
   const [currencyId, setCurrencyId] = useState<string>('');
   const [manualPriceUnit, setManualPriceUnit] = useState('per event');
-  const [manualDurationHours, setManualDurationHours] = useState('6');
-  const [manualIncludedPhotos, setManualIncludedPhotos] = useState('250');
-  const [manualIncludedVideos, setManualIncludedVideos] = useState('1');
-  const [manualDeliveryDays, setManualDeliveryDays] = useState('7');
+  const startNumbers = initialNumbers('OUTDOOR', 'Diamond');
+  const [manualDurationHours, setManualDurationHours] = useState(startNumbers.durationHours);
+  const [manualIncludedPhotos, setManualIncludedPhotos] = useState(startNumbers.includedPhotos);
+  const [manualIncludedVideos, setManualIncludedVideos] = useState(startNumbers.includedVideos);
+  const [manualDeliveryDays, setManualDeliveryDays] = useState(startNumbers.deliveryDays);
+  const lastPreset = useRef<{ session: ServiceType; tier: string | null }>({ session: 'OUTDOOR', tier: 'Diamond' });
+  const [waited, setWaited] = useState(0);
   const [manualDeliveryPolicy, setManualDeliveryPolicy] = useState('');
   const [manualOtherPolicies, setManualOtherPolicies] = useState<string[]>([]);
   const [newManualPolicyText, setNewManualPolicyText] = useState('');
@@ -244,16 +254,47 @@ export default function PhotographerPackagesManager({
   }, [packages, sessionFilter]);
 
   // ─── Handlers ───
-  const handleRunAiExtraction = async () => {
+  // While a price list is being read, count the seconds so the button can say what is happening.
+  useEffect(() => {
+    if (!extracting) {
+      setWaited(0);
+      return;
+    }
+    const t = setInterval(() => setWaited((w) => w + 1), 1000);
+    return () => clearInterval(t);
+  }, [extracting]);
+
+  // A new package starts from typical numbers for its session and tier. A number the photographer has
+  // already typed is left alone, and editing an existing package never changes its numbers.
+  const followTypical = (session: ServiceType, tier: string | null) => {
+    if (editingPkgId) return;
+    const next = retarget(
+      {
+        durationHours: manualDurationHours,
+        includedPhotos: manualIncludedPhotos,
+        includedVideos: manualIncludedVideos,
+        deliveryDays: manualDeliveryDays,
+      },
+      lastPreset.current,
+      { session, tier },
+    );
+    setManualDurationHours(next.durationHours);
+    setManualIncludedPhotos(next.includedPhotos);
+    setManualIncludedVideos(next.includedVideos);
+    setManualDeliveryDays(next.deliveryDays);
+    lastPreset.current = { session, tier };
+  };
+
+  const handleRunAiExtraction = async (files: File[] = uploadedFiles) => {
     setErrorMsg(null);
-    if (uploadedFiles.length === 0) {
+    if (files.length === 0) {
       setErrorMsg('Please select at least one brochure image or PDF.');
       return;
     }
     setExtracting(true);
     try {
       const res = await extractPackagesWithAi({
-        files: uploadedFiles,
+        files,
         defaultServiceType: defaultSession,
       });
 
@@ -1797,7 +1838,12 @@ export default function PhotographerPackagesManager({
                       accept=".pdf,image/*"
                       onChange={(e) => {
                         const files = Array.from(e.target.files || []);
-                        if (files.length > 0) setUploadedFiles((prev) => [...prev, ...files]);
+                        e.target.value = '';
+                        if (files.length === 0) return;
+                        const next = [...uploadedFiles, ...files];
+                        setUploadedFiles(next);
+                        // Choosing the file is the whole job: reading starts at once.
+                        if (!extracting) void handleRunAiExtraction(next);
                       }}
                       style={{ display: 'none' }}
                     />
@@ -1866,7 +1912,7 @@ export default function PhotographerPackagesManager({
                   <button
                     type="button"
                     disabled={extracting}
-                    onClick={handleRunAiExtraction}
+                    onClick={() => void handleRunAiExtraction()}
                     style={{
                       padding: '12px 18px',
                       borderRadius: 12,
@@ -1878,7 +1924,7 @@ export default function PhotographerPackagesManager({
                       cursor: extracting ? 'wait' : 'pointer',
                     }}
                   >
-                    {extracting ? 'Scanning & Organizing Packages...' : 'Scan & Organize Packages'}
+                    {extracting ? `${readingStage(waited)}...` : errorMsg ? 'Try again' : 'Scan & Organize Packages'}
                   </button>
                 </div>
               )}
@@ -1922,6 +1968,23 @@ export default function PhotographerPackagesManager({
                             {draft.price ? `${draft.price.toLocaleString()} ${draft.currencyCode}` : 'Price needed'}
                           </div>
                         </div>
+
+                        {assumedNote(draft.assumedFields) && (
+                          <div
+                            role="alert"
+                            style={{
+                              padding: '8px 10px',
+                              borderRadius: 10,
+                              border: '1px solid var(--g-warning, #D97706)',
+                              background: 'rgba(217,119,6,0.10)',
+                              color: colors.textPrimary,
+                              fontSize: '0.76rem',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {assumedNote(draft.assumedFields)}
+                          </div>
+                        )}
 
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                           <div style={{ display: 'flex', gap: 6 }}>
@@ -2174,6 +2237,7 @@ export default function PhotographerPackagesManager({
                       onClick={() => {
                         setManualServiceType(st);
                         setManualPriceUnit(st === 'STUDIO' ? 'per session' : 'per event');
+                        followTypical(st, useCustomTitle ? null : manualTier);
                       }}
                       style={{
                         padding: '7px 14px',
@@ -2205,6 +2269,7 @@ export default function PhotographerPackagesManager({
                           onClick={() => {
                             setUseCustomTitle(false);
                             setManualTier(tier);
+                            followTypical(manualServiceType, tier);
                           }}
                           style={{
                             padding: '6px 12px',
@@ -2223,7 +2288,10 @@ export default function PhotographerPackagesManager({
                     })}
                     <button
                       type="button"
-                      onClick={() => setUseCustomTitle(true)}
+                      onClick={() => {
+                        setUseCustomTitle(true);
+                        followTypical(manualServiceType, null);
+                      }}
                       style={{
                         padding: '6px 12px',
                         borderRadius: 999,
@@ -2493,6 +2561,66 @@ export default function PhotographerPackagesManager({
                   color: colors.textPrimary,
                 }}
               />
+            </div>
+            {assumedNote(editingDraft.assumedFields) && (
+              <div
+                role="alert"
+                style={{
+                  padding: '8px 10px',
+                  borderRadius: 10,
+                  border: '1px solid var(--g-warning, #D97706)',
+                  background: 'rgba(217,119,6,0.10)',
+                  color: colors.textPrimary,
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                }}
+              >
+                {assumedNote(editingDraft.assumedFields)}
+              </div>
+            )}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+              {(
+                [
+                  ['durationHours', 'Hours'],
+                  ['includedPhotos', 'Photos'],
+                  ['includedVideos', 'Videos'],
+                  ['deliveryDays', 'Delivery days'],
+                ] as const
+              ).map(([key, label]) => {
+                const flagged = (editingDraft.assumedFields ?? []).includes(key);
+                return (
+                  <div key={key}>
+                    <label
+                      htmlFor={`draft-${key}`}
+                      style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}
+                    >
+                      {label}
+                      {flagged ? ' (check)' : ''}
+                    </label>
+                    <input
+                      id={`draft-${key}`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      value={editingDraft[key]}
+                      onChange={(e) =>
+                        setEditingDraft({
+                          ...editingDraft,
+                          ...withoutAssumed(editingDraft, { [key]: Math.max(0, Number(e.target.value) || 0) }),
+                        })
+                      }
+                      style={{
+                        width: '100%',
+                        padding: '8px 10px',
+                        borderRadius: 8,
+                        border: `1px solid ${flagged ? 'var(--g-warning, #D97706)' : colors.borderPrimary}`,
+                        background: colors.bgCard,
+                        color: colors.textPrimary,
+                      }}
+                    />
+                  </div>
+                );
+              })}
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <input

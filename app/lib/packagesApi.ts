@@ -203,6 +203,8 @@ export type ExtractedAiPackageDraft = {
   originalDescription: string;
   enhancedDescription: string;
   ingredients: string[];
+  /** Numbers the reader did not find in the document and filled in with a typical value. */
+  assumedFields?: string[];
 };
 
 export type AiPackageExtractionResponse = {
@@ -1328,6 +1330,9 @@ function mapExtractedDraft(r: Raw, idx: number): ExtractedAiPackageDraft {
       str(r.description) ??
       `${originalTitle}: ${ingredients.join(', ')}.`,
     ingredients: ingredients.length > 0 ? ingredients : [originalTitle],
+    assumedFields: Array.isArray(r.assumedFields)
+      ? r.assumedFields.filter((x): x is string => typeof x === 'string')
+      : [],
   };
 }
 
@@ -1336,7 +1341,8 @@ export async function extractPackagesWithAi(input: {
   rawText?: string;
   defaultServiceType?: ServiceType;
 }): Promise<AiPackageExtractionResponse> {
-  const existingPackages = await listPackages().catch(() => [] as Package[]);
+  // Started now and awaited only once a reading succeeds, so the upload does not wait behind it.
+  const existingPromise = listPackages().catch(() => [] as Package[]);
   const rawTextTrimmed = (input.rawText || '').trim();
   const docPolicies = extractPoliciesFromBrochureText(rawTextTrimmed);
 
@@ -1371,6 +1377,7 @@ export async function extractPackagesWithAi(input: {
         ? (data.extractedPackages as Raw[])
         : [];
       if (rawExtracted.length > 0) {
+        const existingPackages = await existingPromise;
         const extractedPackages = applyPackageTierNamingPolicy(rawExtracted.map(mapExtractedDraft));
         const studioCount = extractedPackages.filter((p) => p.serviceType === 'STUDIO').length;
         const outdoorCount = extractedPackages.filter((p) => p.serviceType === 'OUTDOOR').length;
@@ -1438,6 +1445,7 @@ export async function extractPackagesWithAi(input: {
         ? (data.extractedPackages as Raw[])
         : [];
       if (rawExtracted.length > 0) {
+        const existingPackages = await existingPromise;
         const extractedPackages = applyPackageTierNamingPolicy(rawExtracted.map(mapExtractedDraft));
         const studioCount = extractedPackages.filter((p) => p.serviceType === 'STUDIO').length;
         const outdoorCount = extractedPackages.filter((p) => p.serviceType === 'OUTDOOR').length;
@@ -1476,6 +1484,9 @@ export async function extractPackagesWithAi(input: {
           extractedOtherPolicies,
           detectedDroneInMenu,
         };
+      }
+      if (body?.message) {
+        lastErrorMessage = String(body.message);
       }
     }
   } catch (err: any) {
