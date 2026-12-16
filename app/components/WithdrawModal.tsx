@@ -11,6 +11,7 @@ import KycVerificationModal from './KycVerificationModal';
 import OtpInput from './OtpInput';
 import { formatCountdown, serverWait } from '../lib/otp';
 import { symbolPrefix } from '@/lib/currencyRates';
+import { receiveAfterDonation } from '@/lib/withdrawalDonation';
 
 interface WithdrawAccount {
   id: string;
@@ -603,10 +604,18 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                       </span>
                     </div>
                   )}
+                  {donationUsdValue > 0 && (
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
+                      <span style={{ fontSize: '0.85rem', color: colors.textSecondary }}>Donation</span>
+                      <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--g-warning, #D97706)' }}>
+                        -{fmtFromUsd(donationUsdValue)}
+                      </span>
+                    </div>
+                  )}
                   <div style={{ borderTop: `1px solid ${actualTheme === 'dark' ? 'rgba(255,255,255,0.1)' : '#E5E7EB'}`, paddingTop: '0.5rem', marginTop: '0.25rem', display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ fontSize: '0.9rem', fontWeight: 600, color: colors.textPrimary }}>You receive</span>
                     <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--g-success, #059669)' }}>
-                      {fmtFromUsd(feePreview.netAmount)}
+                      {fmtFromUsd(receiveAfterDonation(feePreview.netAmount, donationUsdValue))}
                     </span>
                   </div>
                 </div>
