@@ -1367,7 +1367,6 @@ export function useClientEvents() {
         eventOrganizer: capitalizeWords(editOrganizer),
         eventTags: editTags.length > 0 ? editTags.join(',') : editCategory,
         price: editNumericPrice ? Number(editNumericPrice) : 0,
-        priceCurrency: editPriceCurrency || 'RWF',
         allowWishInvites: editWishInvites === true,
         // Empty means no limit and sends nothing. Only clearing a limit that was set sends 0, the one way to remove it.
         maxGuests: maxGuestsPayload(editMaxGuests) ?? ((editEvent.maxGuests ?? 0) > 0 ? 0 : undefined),
@@ -1666,7 +1665,6 @@ export function useClientEvents() {
           allowWishInvites: createWishInvites === true,
           eventTags: tagsStr,
           price: numericPrice ? Number(numericPrice) : 0,
-          priceCurrency: createPriceCurrency || 'RWF',
           // Empty means no limit: nothing is sent.
           maxGuests: maxGuestsPayload(createMaxGuests),
           notes: '',

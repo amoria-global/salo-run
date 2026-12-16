@@ -1340,7 +1340,6 @@ export function useCoordinatorEvents() {
         eventOrganizer: capitalizeWords(editOrganizer),
         eventTags: editTags.join(','),
         price: editNumericPrice ? Number(editNumericPrice) : 0,
-        priceCurrency: editPriceCurrency || 'RWF',
         allowWishInvites: editWishInvites === true,
         streamFee: editNumericPrice ? Number(editNumericPrice) : 0,
         streamFeeCurrencyId: (() => {
@@ -1619,7 +1618,6 @@ export function useCoordinatorEvents() {
           allowWishInvites: createWishInvites === true,
           eventTags: tagsStr,
           price: numericPrice ? Number(numericPrice) : 0,
-          priceCurrency: createPriceCurrency || 'RWF',
           streamFee: numericPrice ? Number(numericPrice) : 0,
           streamFeeCurrencyId: (() => {
             const match = currencyOptions.find(c => c.value === (createPriceCurrency || 'RWF'));
