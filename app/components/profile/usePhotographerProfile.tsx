@@ -18,6 +18,7 @@ import { getPlatformConfig } from "@/lib/platformConfig";
 import { usernameProblem } from "@/lib/publicName";
 import { normalizeExperienceDraft, normalizeOverviewDraft, normalizePortfolioDraft } from "@/lib/profileDraft";
 import { nowMs } from "../../lib/clock";
+import { parseSuggestions, setFor, workingAreaOptions, type SuggestionsPayload } from '@/lib/photographer/suggestions';
 
 // Types
 // Configure localforage for profile form data
@@ -880,6 +881,40 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     fetchSpecialties();
     return () => { cancelled = true; };
   }, []);
+
+  // Suggested wording per specialty, and the city list, for the pick-instead-of-type fields. Both are conveniences:
+  // if either fails the fields are plain typing, so nothing is reported.
+  const [suggestionsPayload, setSuggestionsPayload] = useState<SuggestionsPayload | null>(null);
+  const [cityNames, setCityNames] = useState<string[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    const apiUrl = getApiUrl();
+    fetch(`${apiUrl}/api/remote/photographer-categories/suggestions`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => { if (!cancelled && j) setSuggestionsPayload(parseSuggestions(j)); })
+      .catch(() => { /* typing still works */ });
+    fetch(`${apiUrl}/api/remote/public/hybrid/options`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => {
+        const list = j?.data?.cities as { name: string }[] | undefined;
+        if (!cancelled && Array.isArray(list)) setCityNames(list.map(c => c.name));
+      })
+      .catch(() => { /* typing still works */ });
+    return () => { cancelled = true; };
+  }, []);
+
+  // Wording for this photographer's specialties, in the order they were picked, and the places they can say they work.
+  const suggestionSet = useMemo(() => {
+    const names = overviewData.specialties
+      .map(id => availableSpecialties.find(c => c.id === id)?.name)
+      .filter((n): n is string => !!n);
+    return setFor(suggestionsPayload, names);
+  }, [suggestionsPayload, overviewData.specialties, availableSpecialties]);
+  const experienceCompanies = suggestionsPayload?.experienceCompanies ?? [];
+  const workingAreaChoices = useMemo(
+    () => (cityNames.length ? [...cityNames.map(c => `${c} and nearby areas`), ...workingAreaOptions('')] : []),
+    [cityNames],
+  );
 
   // Fetch currencies on mount
   useEffect(() => {
@@ -2208,6 +2243,10 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     getFeaturesForPackage,
     availableSpecialties,
     setAvailableSpecialties,
+    suggestionSet,
+    experienceCompanies,
+    workingAreaChoices,
+    cityNames,
     daysOfWeek,
     timeOptions,
     currentYear,

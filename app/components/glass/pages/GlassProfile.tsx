@@ -30,6 +30,7 @@ import { fmtDay } from '../format';
 import { Avatar, Card, Chip, ConfirmDialog, EmptyState, GlassModal, PageHeader } from '../ui';
 import type { PhotographerProfileController } from '@/app/components/profile/usePhotographerProfile';
 import { guardImageInput } from '../../../lib/imageQuality';
+import { PickOrType, SuggestionChips } from '@/app/components/profile/SuggestControls';
 
 type Ctl = PhotographerProfileController;
 type Tab = 'overview' | 'portfolio' | 'experience' | 'packages';
@@ -242,8 +243,9 @@ function OverviewTab({ c, resetKey }: { c: Ctl; resetKey: number }) {
             </select>
           </Field>
           <Field label="Working city" htmlFor="gpf-city" help="The city you mostly work in. Your map area is set in Service area below.">
-            <input id="gpf-city" className="gpf-input" value={c.basicInfo.address} disabled={off} placeholder={t('e.g. Kigali, Rwanda')}
-              onChange={(e) => c.setBasicInfo((p) => ({ ...p, address: e.target.value }))} />
+            <PickOrType id="gpf-city" className="gpf-input" value={c.basicInfo.address} disabled={off} options={c.workingAreaChoices}
+              placeholder={t('Choose where you work')} typePlaceholder={t('e.g. Kigali, Rwanda')}
+              onChange={(v) => c.setBasicInfo((p) => ({ ...p, address: v }))} />
           </Field>
         </div>
       </section>
@@ -328,7 +330,8 @@ function PortfolioTab({ c }: { c: Ctl }) {
               </button>
               <div className="gpf-project-body">
                 <Field label="Project title" htmlFor={`gpf-pt-${p.id}`}>
-                  <input id={`gpf-pt-${p.id}`} className="gpf-input" value={p.title} placeholder={t('e.g. Wedding at Serena')} onChange={(e) => c.updateProject(p.id, 'title', e.target.value)} />
+                  <PickOrType id={`gpf-pt-${p.id}`} className="gpf-input" value={p.title} options={c.suggestionSet.projectTitles}
+                    placeholder={t('Choose a project')} typePlaceholder={t('e.g. Wedding at Serena')} onChange={(v) => c.updateProject(p.id, 'title', v)} />
                 </Field>
                 <div className="gpf-row2">
                   <Field label="Year" htmlFor={`gpf-py-${p.id}`}>
@@ -338,6 +341,8 @@ function PortfolioTab({ c }: { c: Ctl }) {
                   </Field>
                   <Field label="Description" htmlFor={`gpf-pd-${p.id}`}>
                     <input id={`gpf-pd-${p.id}`} className="gpf-input" value={p.description} placeholder={t('Short description')} onChange={(e) => c.updateProject(p.id, 'description', e.target.value)} />
+                    <SuggestionChips suggestions={c.suggestionSet.projectDescriptions} value={p.description} onChange={(v) => c.updateProject(p.id, 'description', v)}
+                      className="g-btn g-btn-ghost" activeClassName="g-btn g-btn-primary" />
                   </Field>
                 </div>
                 <div className="gpf-actions-end">
@@ -392,9 +397,12 @@ function ExperienceTab({ c }: { c: Ctl }) {
                 <button type="button" className="g-icon-btn gpf-danger-icon" aria-label={t('Remove experience')} onClick={() => c.removeExperience(x.id)}><Trash2 size={16} aria-hidden /></button>
               </div>
               <div className="gpf-grid">
-                <Field label="Position or title *" htmlFor={`gpf-ep-${x.id}`}><input id={`gpf-ep-${x.id}`} className="gpf-input" value={x.position} placeholder={t('e.g. Lead wedding photographer')} onChange={(e) => c.updateExperience(x.id, 'position', e.target.value)} /></Field>
-                <Field label="Company or organisation *" htmlFor={`gpf-ec-${x.id}`}><input id={`gpf-ec-${x.id}`} className="gpf-input" value={x.company} placeholder={t('e.g. Elite Studios')} onChange={(e) => c.updateExperience(x.id, 'company', e.target.value)} /></Field>
-                <Field label="Location" htmlFor={`gpf-el-${x.id}`}><input id={`gpf-el-${x.id}`} className="gpf-input" value={x.location} placeholder={t('e.g. Kigali, Rwanda')} onChange={(e) => c.updateExperience(x.id, 'location', e.target.value)} /></Field>
+                <Field label="Position or title *" htmlFor={`gpf-ep-${x.id}`}><PickOrType id={`gpf-ep-${x.id}`} className="gpf-input" value={x.position} options={c.suggestionSet.experienceRoles}
+                  placeholder={t('Choose your role')} typePlaceholder={t('e.g. Lead wedding photographer')} onChange={(v) => c.updateExperience(x.id, 'position', v)} /></Field>
+                <Field label="Company or organisation *" htmlFor={`gpf-ec-${x.id}`}><PickOrType id={`gpf-ec-${x.id}`} className="gpf-input" value={x.company} options={c.experienceCompanies}
+                  placeholder={t('Choose where you worked')} typePlaceholder={t('e.g. Elite Studios')} onChange={(v) => c.updateExperience(x.id, 'company', v)} /></Field>
+                <Field label="Location" htmlFor={`gpf-el-${x.id}`}><PickOrType id={`gpf-el-${x.id}`} className="gpf-input" value={x.location} options={c.cityNames}
+                  placeholder={t('Choose a city')} typePlaceholder={t('e.g. Kigali, Rwanda')} onChange={(v) => c.updateExperience(x.id, 'location', v)} /></Field>
                 <Field label="Duration">
                   <span className="gpf-times">
                     <label className="sr-only" htmlFor={`gpf-es-${x.id}`}>{t('Start year')}</label>
@@ -407,6 +415,8 @@ function ExperienceTab({ c }: { c: Ctl }) {
               </div>
               <Field label="Description" htmlFor={`gpf-ed-${x.id}`} help="Over 50 characters counts towards your profile score." counter={`${x.description.length}`}>
                 <textarea id={`gpf-ed-${x.id}`} className="gpf-input gpf-textarea" rows={3} value={x.description} placeholder={t('Your responsibilities, achievements and key projects')} onChange={(e) => c.updateExperience(x.id, 'description', e.target.value)} />
+                <SuggestionChips suggestions={c.suggestionSet.experienceDescriptions} value={x.description} onChange={(v) => c.updateExperience(x.id, 'description', v)}
+                  className="g-btn g-btn-ghost" activeClassName="g-btn g-btn-primary" />
               </Field>
               {c.isEditEnabled && (
                 <div className="gpf-actions-end">

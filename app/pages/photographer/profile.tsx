@@ -23,6 +23,7 @@ import { useUiGlass } from '../../lib/useUiGlass';
 import GlassProfile from '../../components/glass/pages/GlassProfile';
 import { useDashboardAuth, dashboardAuthFetch } from '../../providers/AuthProvider';
 import { usePermissions } from '@/app/lib/usePermissions';
+import { PickOrType, SuggestionChips } from '../../components/profile/SuggestControls';
 import { getApiUrl, normalizeImageUrl, autoCapitalize, capitalizeWords } from '@/lib/api';
 import { getPlatformConfig } from '@/lib/platformConfig';
 import { normalizeExperienceDraft, normalizeOverviewDraft, normalizePortfolioDraft } from '@/lib/profileDraft';
@@ -121,6 +122,10 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
     currentYear,
     yearOptions,
     yearOptionsWithPresent,
+    suggestionSet,
+    experienceCompanies,
+    workingAreaChoices,
+    cityNames,
     defaultAvailability,
     basicInfo,
     setBasicInfo,
@@ -1803,14 +1808,16 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                         </select>
                       </div>
                       <div>
-                        <label style={labelStyle}>Location / Working Area</label>
-                        <input
-                          type="text"
+                        <label htmlFor="pf-address" style={labelStyle}>Location / Working Area</label>
+                        <PickOrType
+                          id="pf-address"
                           value={basicInfo.address}
-                          onChange={(e) => setBasicInfo(prev => ({ ...prev, address: e.target.value }))}
-                          placeholder="e.g., Kigali, Rwanda"
+                          onChange={(v) => setBasicInfo(prev => ({ ...prev, address: v }))}
+                          options={workingAreaChoices}
+                          placeholder="Choose where you work"
+                          typePlaceholder="e.g., Kigali, Rwanda"
                           disabled={!isEditEnabled}
-                          style={inputStyle}
+                          style={selectStyle}
                         />
                       </div>
                     </div>
@@ -2171,12 +2178,14 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                           {/* Project Details */}
                           <div style={{ padding: '0.7rem 0.85rem 0.75rem', display: 'flex', flexDirection: 'column', gap: 6 }}>
                             <div>
-                              <label style={{ ...labelStyle, fontSize: '0.62rem', marginBottom: 3 }}>Project Title</label>
-                              <input
-                                type="text"
+                              <label htmlFor={`pf-pt-${project.id}`} style={{ ...labelStyle, fontSize: '0.62rem', marginBottom: 3 }}>Project Title</label>
+                              <PickOrType
+                                id={`pf-pt-${project.id}`}
                                 value={project.title}
-                                onChange={(e) => updateProject(project.id, 'title', e.target.value)}
-                                placeholder="e.g. Wedding at Serena"
+                                onChange={(v) => updateProject(project.id, 'title', v)}
+                                options={suggestionSet.projectTitles}
+                                placeholder="Choose a project"
+                                typePlaceholder="e.g. Wedding at Serena"
                                 style={{
                                   ...inputStyle,
                                   fontSize: '0.84rem',
@@ -2206,8 +2215,9 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                                 </select>
                               </div>
                               <div style={{ flex: 1, minWidth: 0 }}>
-                                <label style={{ ...labelStyle, fontSize: '0.62rem', marginBottom: 3 }}>Description</label>
+                                <label htmlFor={`pf-pd-${project.id}`} style={{ ...labelStyle, fontSize: '0.62rem', marginBottom: 3 }}>Description</label>
                                 <input
+                                  id={`pf-pd-${project.id}`}
                                   type="text"
                                   value={project.description}
                                   onChange={(e) => updateProject(project.id, 'description', e.target.value)}
@@ -2217,6 +2227,13 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                                     fontSize: '0.78rem',
                                     padding: '0.42rem 0.6rem',
                                   }}
+                                />
+                                <SuggestionChips
+                                  suggestions={suggestionSet.projectDescriptions}
+                                  value={project.description}
+                                  onChange={(v) => updateProject(project.id, 'description', v)}
+                                  style={{ border: `1px solid ${colors.borderPrimary}`, background: 'transparent', color: colors.textSecondary }}
+                                  activeStyle={{ border: '1px solid #083A85', color: '#083A85' }}
                                 />
                               </div>
                             </div>
@@ -2482,33 +2499,39 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                           </button>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginBottom: '1rem', paddingRight: '2.5rem' }}>
                             <div>
-                              <label style={labelStyle}>Position/Title *</label>
-                              <input
-                                type="text"
+                              <label htmlFor={`pf-ep-${exp.id}`} style={labelStyle}>Position/Title *</label>
+                              <PickOrType
+                                id={`pf-ep-${exp.id}`}
                                 value={exp.position}
-                                onChange={(e) => updateExperience(exp.id, 'position', e.target.value)}
-                                placeholder="e.g., Lead Wedding Photographer"
-                                style={inputStyle}
+                                onChange={(v) => updateExperience(exp.id, 'position', v)}
+                                options={suggestionSet.experienceRoles}
+                                placeholder="Choose your role"
+                                typePlaceholder="e.g., Lead Wedding Photographer"
+                                style={selectStyle}
                               />
                             </div>
                             <div>
-                              <label style={labelStyle}>Company/Organization *</label>
-                              <input
-                                type="text"
+                              <label htmlFor={`pf-ec-${exp.id}`} style={labelStyle}>Company/Organization *</label>
+                              <PickOrType
+                                id={`pf-ec-${exp.id}`}
                                 value={exp.company}
-                                onChange={(e) => updateExperience(exp.id, 'company', e.target.value)}
-                                placeholder="e.g., Elite Studios"
-                                style={inputStyle}
+                                onChange={(v) => updateExperience(exp.id, 'company', v)}
+                                options={experienceCompanies}
+                                placeholder="Choose where you worked"
+                                typePlaceholder="e.g., Elite Studios"
+                                style={selectStyle}
                               />
                             </div>
                             <div>
-                              <label style={labelStyle}>Location</label>
-                              <input
-                                type="text"
+                              <label htmlFor={`pf-el-${exp.id}`} style={labelStyle}>Location</label>
+                              <PickOrType
+                                id={`pf-el-${exp.id}`}
                                 value={exp.location}
-                                onChange={(e) => updateExperience(exp.id, 'location', e.target.value)}
-                                placeholder="e.g., Kigali, Rwanda"
-                                style={inputStyle}
+                                onChange={(v) => updateExperience(exp.id, 'location', v)}
+                                options={cityNames}
+                                placeholder="Choose a city"
+                                typePlaceholder="e.g., Kigali, Rwanda"
+                                style={selectStyle}
                               />
                             </div>
                             <div>
@@ -2540,13 +2563,21 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                           </div>
 
                           <div>
-                            <label style={labelStyle}>Description</label>
+                            <label htmlFor={`pf-ed-${exp.id}`} style={labelStyle}>Description</label>
                             <textarea
+                              id={`pf-ed-${exp.id}`}
                               value={exp.description}
                               onChange={(e) => updateExperience(exp.id, 'description', e.target.value)}
                               placeholder="Describe your responsibilities, achievements, and key projects..."
                               rows={3}
                               style={{ ...inputStyle, resize: 'vertical' }}
+                            />
+                            <SuggestionChips
+                              suggestions={suggestionSet.experienceDescriptions}
+                              value={exp.description}
+                              onChange={(v) => updateExperience(exp.id, 'description', v)}
+                              style={{ border: `1px solid ${colors.borderPrimary}`, background: 'transparent', color: colors.textSecondary }}
+                              activeStyle={{ border: '1px solid #083A85', color: '#083A85' }}
                             />
                           </div>
 
