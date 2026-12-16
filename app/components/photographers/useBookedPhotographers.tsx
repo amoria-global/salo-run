@@ -64,6 +64,8 @@ export interface BookedPhotographer {
   completedBookings: number;
   verified: boolean;
   startingPrice: number;
+  /** Currency of startingPrice; empty when the photographer has no priced package. */
+  startingCurrency: string;
   responseTime: string;
   isFavorite: boolean;
   isAvailable: boolean;
@@ -241,6 +243,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
           completedBookings: p.completedBookings || 0,
           verified: p.isVerified || p.profileReviewStatus === 'ACCEPTED' || false,
           startingPrice: p.startingPrice || 0,
+          startingCurrency: p.startingCurrency || '',
           responseTime: p.responseTime || 'N/A',
           isFavorite: p.isFavorite || p.isBookmarked || p.bookmarked || bookmarkedIds.has(p.id) || false,
           isAvailable: p.isAvailable || false,

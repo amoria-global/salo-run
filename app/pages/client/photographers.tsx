@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '../../components/sidebar';
 import Topbar from '../../components/topbar';
 import { useTheme } from '../../context/ThemeContext';
+import { formatMoney } from '@/app/lib/offerPresentation';
 import { useCurrency } from '@/app/context/CurrencyContext';
 import { useDashboardAuth, dashboardAuthFetch } from '../../providers/AuthProvider';
 import { HeartIcon as DonateHeartIcon } from '../../components/UnlockModal';
@@ -210,6 +211,7 @@ interface BookedPhotographer {
   completedBookings: number;
   verified: boolean;
   startingPrice: number;
+  startingCurrency?: string;
   responseTime: string;
   isFavorite: boolean;
   isAvailable: boolean;
@@ -2049,7 +2051,7 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
                 onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 22px -6px rgba(242,12,143,0.42)'; }}
               >
                 <i className="bi bi-arrow-repeat" style={{ fontSize: 14 }} />
-                Rebook · {formatPrice(selectedPhotographer.startingPrice)}
+                Rebook{selectedPhotographer.startingPrice > 0 ? ` · from ${selectedPhotographer.startingCurrency ? formatMoney(selectedPhotographer.startingPrice, selectedPhotographer.startingCurrency) : formatPrice(selectedPhotographer.startingPrice)}` : ' · Price on request'}
               </button>
             </div>
           </div>
