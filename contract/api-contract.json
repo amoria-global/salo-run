@@ -5857,6 +5857,10 @@
     "path" : "/api/remote/photographer-categories",
     "controller" : "PhotographerCategoryRemoteController#getPhotographerCategories"
   }, {
+    "method" : "GET",
+    "path" : "/api/remote/photographer-categories/suggestions",
+    "controller" : "PhotographerCategoryRemoteController#getSuggestions"
+  }, {
     "method" : "POST",
     "path" : "/api/remote/photographer-reviews",
     "controller" : "PhotographerReviewController#submitReview"
