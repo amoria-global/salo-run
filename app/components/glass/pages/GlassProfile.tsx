@@ -117,7 +117,7 @@ function CompletionRing({ value }: { value: number }) {
   );
 }
 
-function MissingList({ c, onJump }: { c: Ctl; onJump: (s: 'basic' | 'overview' | 'portfolio' | 'experience') => void }) {
+function MissingList({ c, onJump }: { c: Ctl; onJump: (s: 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages') => void }) {
   const { t } = useLanguage();
   const basicMissing = [!c.basicInfo.fullName && 'Full name', !c.basicInfo.phoneNumber && 'Phone number', !c.basicInfo.address && 'Working city', !c.profileImage && 'Profile photo'].filter(Boolean) as string[];
   const hasExp = c.experienceData.experiences.length >= 1;
@@ -128,6 +128,7 @@ function MissingList({ c, onJump }: { c: Ctl; onJump: (s: 'basic' | 'overview' |
     { label: 'At least 1 spoken language selected', ok: c.overviewData.spokenLanguages.length >= 1, detail: t('No languages picked yet'), section: 'overview' as const },
     { label: 'At least 1 portfolio project', ok: c.portfolioData.projects.length >= 1, detail: `${t('Currently')} ${c.portfolioData.projects.length}`, section: 'portfolio' as const },
     { label: 'At least 1 work experience with a description (50+ characters)', ok: hasExp && hasLong, detail: !hasExp ? t('No entries yet') : t('Add a description over 50 characters to one of your entries'), section: 'experience' as const },
+    { label: 'At least 1 package with your prices', ok: c.hasActivePackage, detail: t('No packages yet. Upload a price list or build one in a minute'), section: 'packages' as const },
   ];
   return (
     <ul className="gpf-missing">
@@ -481,7 +482,7 @@ export default function GlassProfile({ ctl: c }: { ctl: Ctl }) {
   const canSave = c.isEditEnabled && !c.isSavingAll && (!c.isAccountAccepted || dirty);
   const chip = statusChip(c);
   const showOverlay = c.profileCompletion < 100 && !c.missingFieldsOverlayDismissed;
-  const jump = (s: 'basic' | 'overview' | 'portfolio' | 'experience') => { c.setMissingFieldsOverlayDismissed(true); c.jumpToSection(s); };
+  const jump = (s: 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages') => { c.setMissingFieldsOverlayDismissed(true); c.jumpToSection(s); };
   const tab = c.activeTab as Tab;
   const status = c.user?.profileReviewStatus?.toLowerCase();
   const saveButton = (full?: boolean) => (

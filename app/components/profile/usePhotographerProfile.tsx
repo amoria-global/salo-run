@@ -1148,6 +1148,9 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
           // instead of leaking into the new indoor section by mistake.
           serviceType: (p.serviceType === 'STUDIO' ? 'STUDIO' : 'OUTDOOR') as 'OUTDOOR' | 'STUDIO',
         })));
+      } else if (Array.isArray(user.packages)) {
+        // The last package was removed: the score and banner must see an empty list, not the stale one.
+        setPackages([]);
       }
 
       // Set images
@@ -1161,6 +1164,9 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     fetchPendingChanges();
   }, [fetchPendingChanges]);
 
+  // Same rule as the server: one active package is enough. user.packages is re-read after every package change.
+  const hasActivePackage = packages.some(p => p.isActive !== false);
+
   // Calculate profile completion percentage
   const profileCompletion = useMemo(() => {
     // Completion checks only weight fields still present on the profile.
@@ -1168,9 +1174,9 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     // Training were dropped from the photographer profile; counting them
     // here would lock everyone below 100% with nothing to fill.
     const fields = {
-      // Basic Info (25%)
+      // Basic Info (20%)
       basicInfo: {
-        weight: 25,
+        weight: 20,
         filled: [
           basicInfo.fullName,
           basicInfo.phoneNumber,
@@ -1179,20 +1185,20 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
         ].filter(Boolean).length,
         total: 4
       },
-      // Overview. specialties + at least one spoken language (25%
+      // Overview. specialties + at least one spoken language (15%
       // bucket split across two required fields so the completion
       // percentage doesn't jump from 0 → 100 on the section).
       overview: {
-        weight: 25,
+        weight: 15,
         filled: [
           overviewData.specialties.length >= 2,
           overviewData.spokenLanguages.length >= 1,
         ].filter(Boolean).length,
         total: 2
       },
-      // Portfolio. at least one featured project (30%)
+      // Portfolio. at least one featured project (25%)
       portfolio: {
-        weight: 30,
+        weight: 25,
         filled: [
           portfolioData.projects.length >= 1,
         ].filter(Boolean).length,
@@ -1206,6 +1212,13 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
           experienceData.experiences.some(e => e.description.length > 50),
         ].filter(Boolean).length,
         total: 2
+      },
+      // Packages. at least one active package (20%). Mirrors the server's
+      // PhotographerCompletionService, so the ring and the 100% gate agree.
+      packages: {
+        weight: 20,
+        filled: hasActivePackage ? 1 : 0,
+        total: 1
       }
     };
 
@@ -1215,7 +1228,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     });
 
     return Math.round(totalPercentage);
-  }, [basicInfo, overviewData, portfolioData, experienceData, profileImage]);
+  }, [basicInfo, overviewData, portfolioData, experienceData, profileImage, hasActivePackage]);
 
   /**
    * The first section that still has a gap, in the order the banner lists
@@ -1224,7 +1237,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
    * is missing.
    */
   const firstMissingTarget = useMemo<
-    null | { section: 'basic' | 'overview' | 'portfolio' | 'experience'; label: string }
+    null | { section: 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages'; label: string }
   >(() => {
     if (!basicInfo.fullName || !basicInfo.phoneNumber || !basicInfo.address || !profileImage) {
       return { section: 'basic', label: 'basic info' };
@@ -1243,15 +1256,18 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     if (!hasExp || !hasLongDesc) {
       return { section: 'experience', label: 'work experience' };
     }
+    if (!hasActivePackage) {
+      return { section: 'packages', label: 'packages' };
+    }
     return null;
-  }, [basicInfo, overviewData, portfolioData, experienceData, profileImage]);
+  }, [basicInfo, overviewData, portfolioData, experienceData, profileImage, hasActivePackage]);
 
   /**
    * Maps a banner section to the user action that surfaces it. Basic info is
    * always-visible at the top of the page (not in a tab), so jumping there
    * means scrolling to the top; the others are tabs.
    */
-  const jumpToSection = useCallback((section: 'basic' | 'overview' | 'portfolio' | 'experience') => {
+  const jumpToSection = useCallback((section: 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages') => {
     // NOTE: we deliberately do NOT dismiss the missing-fields overlay here.
     // jumpToSection is also called programmatically from the redirect
     // handler (after the platformAlert "Got it" modal closes), and
@@ -2333,6 +2349,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     handleUsernameChange,
     saveProfileDraft,
     profileCompletion,
+    hasActivePackage,
     firstMissingTarget,
     jumpToSection,
     getCompletionColor,

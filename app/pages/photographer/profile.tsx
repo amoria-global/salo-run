@@ -208,6 +208,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
     saveProfileDraft,
     profileCompletion,
     firstMissingTarget,
+    hasActivePackage,
     jumpToSection,
     getCompletionColor,
     renderPendingBadge,
@@ -570,13 +571,14 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
             const hasLongDesc = experienceData.experiences.some(e => e.description.length > 50);
             const experienceOk = hasExp && hasLongDesc;
 
-            type BannerSection = 'basic' | 'overview' | 'portfolio' | 'experience';
+            type BannerSection = 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages';
             const items: { label: string; ok: boolean; detail: string | null; section: BannerSection }[] = [
               { label: 'Basic info (name, phone, working city, profile photo)', ok: basicMissing.length === 0, detail: basicMissing.length ? 'Missing: ' + basicMissing.join(', ') : null, section: 'basic' },
               { label: 'At least 2 specialties selected', ok: specialtiesOk, detail: specialtiesOk ? null : `Currently ${overviewData.specialties.length}`, section: 'overview' },
               { label: 'At least 1 spoken language selected', ok: languagesOk, detail: languagesOk ? null : 'No languages picked yet', section: 'overview' },
               { label: 'At least 1 portfolio project', ok: portfolioOk, detail: portfolioOk ? null : `Currently ${portfolioData.projects.length}`, section: 'portfolio' },
               { label: 'At least 1 work experience with a description (50+ chars)', ok: experienceOk, detail: !hasExp ? 'No entries yet' : (!hasLongDesc ? 'Add a description over 50 characters to one of your entries' : null), section: 'experience' },
+              { label: 'At least 1 package with your prices', ok: hasActivePackage, detail: hasActivePackage ? null : 'No packages yet. Upload a price list or build one in a minute', section: 'packages' },
             ];
 
             const completedCount = items.filter(i => i.ok).length;
