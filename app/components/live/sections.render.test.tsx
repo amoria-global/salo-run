@@ -114,6 +114,25 @@ describe('SendWishes', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  it('offers up to 90 seconds and tells the sender, above Send, that a video may appear on the host\'s social media', () => {
+    render(<SendWishes eventId="e1" account={{ name: 'A', email: 'a@b.co' }} getFingerprint={async () => 'd'} />);
+    expect(host.textContent).toContain('Up to 90 seconds');
+    act(() => btn('Record / upload')!.click());
+    const note = document.querySelector('[data-testid="video-consent"]') as HTMLElement;
+    expect(note.textContent).toContain('other footage from this event');
+    expect(note.textContent).toContain("host's social media");
+    expect(note.textContent).toContain("one of the event's memories");
+    // the notice sits before the send button, so it is read before the clip goes
+    const send = btn('Send wish')!;
+    expect(note.compareDocumentPosition(send) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows no video notice on a text wish', () => {
+    render(<SendWishes eventId="e1" account={{ name: 'A', email: 'a@b.co' }} getFingerprint={async () => 'd'} />);
+    act(() => btn('Write a wish')!.click());
+    expect(document.querySelector('[data-testid="video-consent"]')).toBeNull();
+  });
+
   it('says wishes are closed once the event has ended', () => {
     render(<SendWishes eventId="e1" closed account={null} getFingerprint={async () => 'd'} />);
     expect(host.textContent).toContain('Wishes are closed for this event.');

@@ -33,7 +33,10 @@ export type LiveTab = 'live' | 'wishes';
 export type EventAccess = 'free' | 'ticket';
 
 export const MAX_WISH_TEXT = 500;
-export const MAX_WISH_VIDEO_SECONDS = 60;
+export const MAX_WISH_VIDEO_SECONDS = 90;
+/** Shown right above the send button of a video wish: the viewer is told where the clip may end up. */
+export const WISH_VIDEO_CONSENT =
+  "Your video may be used, or shown together with other footage from this event, on the host's social media pages as one of the event's memories shared with them.";
 
 export const PRIVACY_NOTE_TEXT =
   'You choose before sending. Public wishes appear in the feed once the host approves them. Private wishes are seen only by the host.';

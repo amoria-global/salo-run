@@ -24,14 +24,15 @@ describe('composer rules (same as the mobile app)', () => {
     expect(canSend(validateDraft({ ...base, name: 'Aline' }, null))).toBe(true);
   });
 
-  it('caps text at 500 characters and a video at 60 seconds, and the caption is optional', () => {
+  it('caps text at 500 characters and a video at 90 seconds, and the caption is optional', () => {
     expect(validateDraft({ ...base, message: 'x'.repeat(501) }, null).message).toContain('500');
     expect(canSend(validateDraft({ ...base, message: 'x'.repeat(500) }, null))).toBe(true);
     const v: ComposerDraft = { ...base, kind: 'video', message: '', hasVideo: true, durationSeconds: 42 };
     expect(canSend(validateDraft(v, null))).toBe(true);
     expect(validateDraft({ ...v, hasVideo: false }, null).video).toBeDefined();
-    expect(validateDraft({ ...v, durationSeconds: 61 }, null).video).toContain('60');
-    expect(canSend(validateDraft({ ...v, durationSeconds: 60 }, null))).toBe(true);
+    expect(validateDraft({ ...v, durationSeconds: 91 }, null).video).toContain('90');
+    expect(canSend(validateDraft({ ...v, durationSeconds: 61 }, null))).toBe(true);
+    expect(canSend(validateDraft({ ...v, durationSeconds: 90 }, null))).toBe(true);
   });
 
   it('words the counters, the notice and the refusals', () => {

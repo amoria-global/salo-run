@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendTextWish, sendVideoWish } from '@/lib/live/api';
 import { canSend, formatClock, remainingChars, sentNotice, validateDraft, type ComposerDraft, type Identity } from '@/lib/live/composer';
-import { MAX_WISH_TEXT, MAX_WISH_VIDEO_SECONDS, type WishVisibility } from '@/lib/live/types';
+import { MAX_WISH_TEXT, MAX_WISH_VIDEO_SECONDS, WISH_VIDEO_CONSENT, type WishVisibility } from '@/lib/live/types';
 import { Icon } from './icons';
 
 const IDENTITY_KEY = 'eventWishIdentity';
@@ -28,7 +28,7 @@ function saveName(name: string) {
 /**
  * The wish composer for a text or a video wish, as a dialog. A signed-in person is sent as their account (`account`);
  * a guest is asked for a name once and remembered. Visibility has no default and Send waits for the choice.
- * A video is recorded (up to 60 seconds) or uploaded, and previewed before it is sent. Same rules as the mobile composer.
+ * A video is recorded (up to 90 seconds) or uploaded, and previewed before it is sent. Same rules as the mobile composer.
  */
 export function WishComposer({
   eventId,
@@ -274,6 +274,11 @@ export function WishComposer({
             {error ? (
               <p className="lv-err" role="alert">
                 {error}
+              </p>
+            ) : null}
+            {kind === 'video' ? (
+              <p className="lv-sub lv-consent" role="note" data-testid="video-consent">
+                {WISH_VIDEO_CONSENT} By sending it you agree.
               </p>
             ) : null}
             <button type="button" className="lv-btn lv-btn--primary" onClick={send} disabled={busy || recording || (tried && !canSend(errors))}>
