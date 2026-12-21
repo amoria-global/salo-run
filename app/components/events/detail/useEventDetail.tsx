@@ -117,6 +117,9 @@ export interface EventData {
   status: string;
   /** The owner has published the event, which is what makes its link open for guests. */
   isPublished: boolean;
+  /** PENDING, APPROVED or REJECTED: whether staff let this published event's card onto the public events page. */
+  listingStatus?: string | null;
+  listingReviewNote?: string | null;
   date: string;
   time: string;
   endTime: string;
@@ -412,6 +415,8 @@ export function useEventDetail(userRole: EventDetailPageProps['userRole']) {
         createdAt: data.createdAt || '',
         eventVisibility: data.eventVisibility || data.visibility || 'PUBLIC',
         isPublished: data.isPublished === true,
+        listingStatus: data.listingStatus ?? null,
+        listingReviewNote: data.listingReviewNote ?? null,
         hasLiveStream: Boolean(data.hasLiveStream),
         bookingProgress: Array.isArray(data.bookingProgress) ? data.bookingProgress : [],
       };

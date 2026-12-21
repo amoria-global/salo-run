@@ -87,6 +87,9 @@ export interface AssignedEvent {
   hasLiveStream: boolean;
   streamStatus?: string;
   isPublished: boolean;
+  /** PENDING, APPROVED or REJECTED: whether staff let this published event's card onto the public events page. */
+  listingStatus?: string | null;
+  listingReviewNote?: string | null;
   guestCount: number;
   maxGuests: number;
   bookingId: string;
@@ -623,6 +626,8 @@ export function usePhotographerEvents() {
               hasLiveStream: e.hasLiveStream || hasActiveStream(e.streamStatus) || false,
               streamStatus: e.streamStatus || '',
               isPublished: e.isPublished === true || e.eventStatus === 'PUBLISHED' || e.isEventPublished === true || false,
+              listingStatus: e.listingStatus ?? null,
+              listingReviewNote: e.listingReviewNote ?? null,
               guestCount: e.guestCount || 0,
               maxGuests: e.maxGuests || 0,
               bookingId: e.bookingId || e.id,
@@ -949,7 +954,7 @@ export function usePhotographerEvents() {
         setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: data.message || 'Failed to publish again. Please try again.' } }));
       } else {
         setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], isPublished: true } }));
-        setEvents(prev => prev.map(e => e.id === eventId ? { ...e, isPublished: true } : e));
+        setEvents(prev => prev.map(e => e.id === eventId ? { ...e, isPublished: true, listingStatus: e.listingStatus === 'APPROVED' ? 'APPROVED' : 'PENDING', listingReviewNote: null } : e));
       }
     } catch {
       setStreamConfigs(prev => ({ ...prev, [eventId]: { ...prev[eventId], error: 'Failed to publish again. Please try again.' } }));

@@ -248,6 +248,9 @@ export interface Event {
   priceCurrency?: string;
   hasLiveStream: boolean;
   isPublished: boolean;
+  /** PENDING, APPROVED or REJECTED: whether staff let this published event's card onto the public events page. */
+  listingStatus?: string | null;
+  listingReviewNote?: string | null;
   /** PUBLIC (a photographer streams it) or PRIVATE (its owner streams it). */
   eventVisibility?: string;
   /** Whether viewers may invite others to send wishes. Undefined on a server that predates the setting (treated as on). */
@@ -928,6 +931,8 @@ export function useClientEvents() {
             priceCurrency: (evt.streamFeeCurrencyAbbreviation as string) || (evt.priceCurrency as string) || 'RWF',
             hasLiveStream: (evt.hasLiveStream as boolean) ?? false,
             isPublished: evt.isPublished === true,
+            listingStatus: evt.listingStatus ?? null,
+            listingReviewNote: evt.listingReviewNote ?? null,
             eventVisibility: typeof evt.eventVisibility === 'string' ? evt.eventVisibility : undefined,
             attendanceMode: typeof evt.attendanceMode === 'string' ? evt.attendanceMode : undefined,
             allowWishInvites: typeof evt.allowWishInvites === 'boolean' ? evt.allowWishInvites : undefined,
@@ -1045,7 +1050,7 @@ export function useClientEvents() {
       }
 
       setEvents(prev => prev.map(evt =>
-        evt.id === eventId ? { ...evt, status: 'PUBLISHED' as EventStatus, isPublished: true } : evt
+        evt.id === eventId ? { ...evt, status: 'PUBLISHED' as EventStatus, isPublished: true, listingStatus: evt.listingStatus === 'APPROVED' ? 'APPROVED' : 'PENDING', listingReviewNote: null } : evt
       ));
       if (activeTab === 'upcoming') setActiveTab('all');
       setQrEvent({ id: eventId, title: events.find(e => e.id === eventId)?.title ?? 'Your event', justPublished: true });

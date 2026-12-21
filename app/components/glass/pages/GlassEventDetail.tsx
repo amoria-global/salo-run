@@ -16,6 +16,7 @@ import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { isOpenHybrid } from '@/app/lib/hybridStatus';
 import { formatEventDate, formatTime, getPaymentStatusLabel, getStatusLabel, type EventDetailController } from '@/app/components/events/detail/useEventDetail';
 import { Money } from '../Money';
+import { ListingNote } from '../ListingNotice';
 import { Avatar, Card, Chip, EmptyState, ErrorState, RowsSkeleton } from '../ui';
 
 type Ctl = EventDetailController;
@@ -289,6 +290,8 @@ export default function GlassEventDetail({ ctl: c, modals }: { ctl: Ctl; modals:
               </ol>
             </Card>
           ) : null}
+
+          <ListingNote e={e} />
 
           <div className="ged-grid">
             <div className="ged-col">

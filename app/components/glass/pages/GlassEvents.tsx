@@ -21,6 +21,7 @@ import { CREATE_LABEL } from '@/app/lib/getStarted';
 import { Card, Chip, EmptyState, OverflowMenu, PageHeader, Segmented } from '../ui';
 import PhotobooksShelf from '@/app/components/photobooks/PhotobooksShelf';
 import type { PhotographerEventsController, Album } from '@/app/components/events/photographer/usePhotographerEvents';
+import { ListingChip } from '../ListingNotice';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
 
 type Ctl = PhotographerEventsController;
@@ -76,6 +77,7 @@ function EventsSection({ c }: { c: Ctl }) {
                 </>
               ) : (
                 <>
+                  <ListingChip e={event} />
                   <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => openHostWishes({ eventId: event.id, title: event.title })}><MessageCircleHeart size={15} aria-hidden /> {t('Wishes')}</button>
                   {event.isPublished && accepted && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => c.setQrEvent({ id: event.id, title: event.title })}><QrCode size={15} aria-hidden /> {t('QR code')}</button>}
                   {event.hasLiveStream && (event.status === 'upcoming' || event.status === 'ongoing') && (

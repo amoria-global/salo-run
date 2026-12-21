@@ -14,6 +14,7 @@ import { openHostWishes } from '@/app/components/live/hostWishesStore';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { canOwnerGoLive } from '@/lib/events/ownerGoLive';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, modeOf } from '@/app/components/hybrid/hybridUi';
+import { ListingChip, ListingNote } from '../ListingNotice';
 import { Card, Chip, EmptyState, ErrorState, OverflowMenu, PageHeader, RowsSkeleton, Segmented } from '../ui';
 
 type Role = 'client' | 'event-coordinator';
@@ -76,6 +77,7 @@ function EventCard({ c, e, role }: { c: Ctl; e: Ev; role: Role }) {
         <span className="gev-cover-chips">
           <Chip tone={toneOf(e.status)}>{t(friendlyEventStatus(e.status as string))}</Chip>
           {e.eventType ? <Chip tone="neutral">{t(e.eventType)}</Chip> : null}
+          <ListingChip e={e} />
         </span>
       </button>
       <div className="gev-album-body">
@@ -90,6 +92,7 @@ function EventCard({ c, e, role }: { c: Ctl; e: Ev; role: Role }) {
           <li><Users size={14} aria-hidden /> {e.guestCount}/{e.maxGuests}</li>
           {e.hasPhotographer ? <li><Camera size={14} aria-hidden /> <span className="g-ellipsis">{e.photographerName}</span></li> : null}
         </ul>
+        <ListingNote e={e} />
         <div className="gev-actions">
           {canOwnerGoLive(e) && <button type="button" className="g-btn g-btn-primary gev-act" onClick={() => c.setGoLiveEvent(e)} aria-label={`${t('Go live')}: ${e.title}`}><Radio size={15} aria-hidden /> {t('Go live')}</button>}
           {rejected && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => c.setRebookEvent(e)}><RotateCw size={15} aria-hidden /> {t('Rebook')}</button>}

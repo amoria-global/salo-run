@@ -168,6 +168,11 @@ export default function EventQrWizard({
             <p style={{ fontSize: 14, color: '#475569', margin: '4px 0 0' }}>
               {eventTitle}
             </p>
+            {justPublished && (
+              <p style={{ fontSize: 13, color: '#475569', margin: '6px 0 0' }}>
+                Your link and QR code work now. Our team checks new events before they show on the public events page, and we will tell you when yours is approved.
+              </p>
+            )}
           </div>
           <button
             type="button"

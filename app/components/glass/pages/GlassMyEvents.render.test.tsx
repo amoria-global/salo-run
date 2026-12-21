@@ -81,3 +81,32 @@ describe('GlassMyEvents', () => {
     expect(document.body.textContent).toContain('No events yet');
   });
 });
+
+describe('GlassMyEvents events page approval', () => {
+  it('shows Under review for a published event staff have not approved, with the link still usable', async () => {
+    const c = ctl([{ ...base, status: 'PUBLISHED', isPublished: true, listingStatus: 'PENDING' }]);
+    await render(c, 'client');
+    expect(document.body.textContent).toContain('Under review');
+    expect(document.body.textContent).toContain('Its link, QR code and wishes already work');
+    expect(button(/QR code/)).toBeTruthy();
+  });
+
+  it('shows On events page once approved, and no review note', async () => {
+    await render(ctl([{ ...base, status: 'PUBLISHED', isPublished: true, listingStatus: 'APPROVED' }]), 'client');
+    expect(document.body.textContent).toContain('On events page');
+    expect(document.body.textContent).not.toContain('Our team is checking');
+  });
+
+  it('shows the decline reason to the owner and says the link and QR code still work', async () => {
+    await render(ctl([{ ...base, status: 'PUBLISHED', isPublished: true, listingStatus: 'REJECTED', listingReviewNote: 'Blurry cover photo' }]), 'event-coordinator');
+    expect(document.body.textContent).toContain('Not on events page');
+    expect(document.body.textContent).toContain('Blurry cover photo');
+    expect(document.body.textContent).toContain('still work');
+  });
+
+  it('an unpublished event, or an older response without the field, shows no approval state', async () => {
+    await render(ctl([{ ...base, listingStatus: 'PENDING' }, { ...base, id: 'e2', status: 'PUBLISHED', isPublished: true }]), 'client');
+    expect(document.body.textContent).not.toContain('Under review');
+    expect(document.body.textContent).not.toContain('On events page');
+  });
+});
