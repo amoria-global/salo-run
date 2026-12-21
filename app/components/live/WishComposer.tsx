@@ -55,6 +55,7 @@ export function WishComposer({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const recRef = useRef<{ rec: MediaRecorder; stream: MediaStream; timer: number } | null>(null);
   const lastFocus = useRef<Element | null>(null);
@@ -82,7 +83,7 @@ export function WishComposer({
   );
   useEffect(() => () => void (clip && URL.revokeObjectURL(clip.url)), [clip]);
 
-  const draft: ComposerDraft = { kind, name, message, visibility, durationSeconds: clip?.seconds ?? null, hasVideo: !!clip };
+  const draft: ComposerDraft = { kind, name, message, visibility, durationSeconds: clip?.seconds ?? null, hasVideo: !!clip, consent };
   const errors = validateDraft(draft, account);
   const shown = (k: keyof typeof errors) => (tried ? errors[k] : undefined);
 
@@ -147,7 +148,7 @@ export function WishComposer({
     try {
       const fingerprint = await getFingerprint();
       if (kind === 'text') await sendTextWish(eventId, { ...who, message: message.trim(), visibility, fingerprint });
-      else await sendVideoWish(eventId, { ...who, message, visibility, durationSeconds: clip?.seconds ?? undefined, video: clip!.blob, fingerprint });
+      else await sendVideoWish(eventId, { ...who, message, visibility, durationSeconds: clip?.seconds ?? undefined, video: clip!.blob, fingerprint, consent });
       if (!account) saveName(who.name);
       setSent(sentNotice(visibility));
       onSent?.();
@@ -277,9 +278,19 @@ export function WishComposer({
               </p>
             ) : null}
             {kind === 'video' ? (
-              <p className="lv-sub lv-consent" role="note" data-testid="video-consent">
-                {WISH_VIDEO_CONSENT} By sending it you agree.
-              </p>
+              <div className="lv-consent" data-testid="video-consent">
+                <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    aria-describedby={tried && errors.consent ? 'lv-consent-err' : undefined}
+                    style={{ marginTop: 3, width: 18, height: 18, flex: '0 0 auto' }}
+                  />
+                  <span className="lv-sub">{WISH_VIDEO_CONSENT}</span>
+                </label>
+                {tried && errors.consent ? <p id="lv-consent-err" className="lv-err" role="alert">{errors.consent}</p> : null}
+              </div>
             ) : null}
             <button type="button" className="lv-btn lv-btn--primary" onClick={send} disabled={busy || recording || (tried && !canSend(errors))}>
               {busy ? 'Sending…' : 'Send wish'}

@@ -32,6 +32,7 @@ export function mapWish(r: Raw): Wish {
     visibility: String(r.visibility ?? '').toLowerCase() === 'public' ? 'public' : 'private',
     status: status === 'approved' || status === 'hidden' ? (status as WishStatus) : 'pending',
     createdAt: text(r.createdAt),
+    consentAt: text(r.consentAt),
     mine: r.mine === true,
   };
 }
@@ -81,7 +82,7 @@ export async function sendTextWish(
 
 export async function sendVideoWish(
   eventId: string,
-  data: { name: string; message?: string; visibility: WishVisibility; durationSeconds?: number; video: Blob; fingerprint: string },
+  data: { name: string; message?: string; visibility: WishVisibility; durationSeconds?: number; video: Blob; fingerprint: string; consent?: boolean },
   f: Fetcher = fetch,
 ): Promise<void> {
   const form = new FormData();
@@ -91,6 +92,8 @@ export async function sendVideoWish(
   form.append('visibility', data.visibility);
   if (data.durationSeconds && data.durationSeconds > 0) form.append('duration', String(Math.ceil(data.durationSeconds)));
   if (data.message?.trim()) form.append('message', data.message.trim());
+  // the backend stores the time and the notice the sender agreed to; it refuses a value other than true
+  if (data.consent === true) form.append('consent', 'true');
   const res = await f(`${apiBase()}/api/remote/public/events/${eid(eventId)}/wishes/video`, { method: 'POST', body: form });
   const body = (await res.json().catch(() => ({}))) as Raw;
   if (!res.ok || body.action !== 1) throw new Error(wishErrorMessage(text(body.message), 'video'));
