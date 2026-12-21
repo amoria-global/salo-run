@@ -7,7 +7,7 @@ import { Icon } from './icons';
 import { WishComposer } from './WishComposer';
 
 /**
- * Section 5: send a video wish (record or upload, up to 60 seconds) or a text wish. Each opens the composer, where the
+ * Section 5: send a video wish (record or upload, up to 90 seconds) or a text wish. Each opens the composer, where the
  * sender picks public or private before sending. Same props on mobile.
  */
 export function SendWishes({
