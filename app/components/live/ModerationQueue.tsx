@@ -76,6 +76,13 @@ export function ModerationQueue({
                 <span className="lv-wish-name">{w.authorName}</span>
                 <span className="lv-status">{statusText(w)}</span>
               </div>
+              {w.type === 'video' ? (
+                <p className="lv-sub" data-testid="consent-state" style={{ margin: '2px 0 8px' }}>
+                  {w.consentAt
+                    ? 'Sender agreed it may be shared on your social media pages.'
+                    : 'No agreement recorded for social media use. Ask the sender before you share it.'}
+                </p>
+              ) : null}
               {w.cardUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.cardUrl} alt={`Wish card from ${w.authorName}: ${w.message}`} loading="lazy" style={{ width: '100%', borderRadius: 12, display: 'block' }} />
