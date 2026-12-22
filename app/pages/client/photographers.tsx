@@ -23,6 +23,7 @@ import { useUiGlass } from '@/app/lib/useUiGlass';
 import GlassPhotographers from '@/app/components/glass/pages/GlassPhotographers';
 import { symbolPrefix } from '@/lib/currencyRates';
 import { bookingDueUsd, bookingIsOwed } from '@/lib/bookingMoney';
+import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
 
 // Icons
 const SearchIcon = () => (
@@ -2833,11 +2834,12 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
             const telecom = getTelecomProvider(selectedPaymentMethod);
             const methodType = getPaymentMethodType(selectedPaymentMethod);
             const phone = selectedPaymentMethod === 'card' ? '' : (paymentPhone?.digits ?? '');
-            const result = await initiateBookingPayment(String(declId), phone, telecom, methodType, undefined, undefined, currencyId, undefined, payCountry || undefined);
+            const result = await initiateBookingPayment(String(declId), phone, telecom, methodType, selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined, undefined, currencyId, undefined, payCountry || undefined);
             if (!result.success || !result.data) {
               setXentriPayError(result.error || 'Failed to initiate payment'); setXentriPayStep(result.ambiguous ? 'unconfirmed' : 'failed'); setIsProcessingPayment(false); return;
             }
-            if (selectedPaymentMethod === 'card' && result.data.paymentUrl) window.open(result.data.paymentUrl, '_blank');
+            if (selectedPaymentMethod === 'card' && result.data.paymentUrl
+              && goToCardPage({ refid: result.data.refid, paymentUrl: result.data.paymentUrl, kind: 'booking' })) return;
             const stopPolling = pollPaymentStatus(result.data.refid, {
               onSuccess: () => { setXentriPayStep('success'); setIsProcessingPayment(false); },
               onFailure: () => { setXentriPayStep('failed'); setXentriPayError('Payment was not completed. Please try again.'); setIsProcessingPayment(false); },

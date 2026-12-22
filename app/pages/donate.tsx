@@ -21,6 +21,7 @@ import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
 import InternationalPhoneInput, { type PhoneValue } from '../components/phone/InternationalPhoneInput';
 import { useLanguage } from '../context/LanguageContext';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
 
 const FALLBACK_TIERS = [1000, 2000, 5000, 10000];
 
@@ -187,12 +188,14 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
         phone: phone?.digits || undefined,
         telecomProvider: telecom || undefined,
         paymentMethod: method,
-        redirectUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+        redirectUrl: methodType === 'CARD' ? cardReturnUrl() : undefined,
         country: payCountry || undefined,
       });
       // A start we cannot confirm is not a failure: the prompt may already be on the phone, so no Pay button comes back.
       if (res.ambiguous) { setStep('unconfirmed'); return; }
       if (!res.success || !res.data) throw new Error(res.error || tl('Failed to initiate payment'));
+      if (res.data.paymentUrl && paymentMethod === 'card'
+        && goToCardPage({ refid: res.data.refid, paymentUrl: res.data.paymentUrl, kind: 'donation' })) return;
       if (res.data.paymentUrl) setPaymentUrl(res.data.paymentUrl);
       setStep('polling');
       // Start polling
@@ -202,10 +205,6 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
         // Running out of time is not a failure: the payment may still have gone through (docs/PAYMENTS.md rule 2).
         onError: () => setStep('unconfirmed'),
       }, 5000, 60, method === 'CARD' ? 180_000 : 0);
-      // Open card URL
-      if (res.data.paymentUrl && paymentMethod === 'card') {
-        window.open(res.data.paymentUrl, '_blank');
-      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
@@ -514,7 +513,7 @@ export default function DonatePage({ userRole = 'client' }: DonatePageProps) {
           <h3 style={{ fontSize: '16px', fontWeight: 600, color: colors.textPrimary, marginBottom: '8px' }}>{tl('Processing Payment')}</h3>
           <p style={{ fontSize: '13px', color: colors.textSecondary, lineHeight: 1.5 }}>
             {paymentMethod === 'card'
-              ? tl('Complete the payment in the new tab. This page will update automatically.')
+              ? tl('Complete the payment on the card page. This page will update automatically.')
               : tl('Please check your phone and approve the payment prompt. This page will update automatically.')}
           </p>
           {paymentUrl && paymentMethod === 'card' && (

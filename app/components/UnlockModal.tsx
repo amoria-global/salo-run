@@ -11,6 +11,7 @@ import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
 import InternationalPhoneInput, { type PhoneValue } from './phone/InternationalPhoneInput';
 import { usePaymentOptions } from '@/lib/payments/usePaymentOptions';
 import { PaymentMethodPicker, type PaymentMethodSelection } from './payments/PaymentMethodPicker';
+import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
 
 // Heart Icon for donate section
 export const HeartIcon = () => (
@@ -260,7 +261,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
           phone,
           telecom,
           methodType,
-          undefined,
+          selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined,
           donationValue > 0 ? donationValue : undefined,
           country
         );
@@ -270,7 +271,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
           phone,
           telecom,
           methodType,
-          undefined,
+          selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined,
           donationValue > 0 ? donationValue : undefined,
           currencyId,
           undefined,
@@ -286,10 +287,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
 
       setXentriPayRefid(result.data.refid);
 
-      // For card payments, open the payment URL
-      if (selectedPaymentMethod === 'card' && result.data.paymentUrl) {
-        window.open(result.data.paymentUrl, '_blank');
-      }
+      if (selectedPaymentMethod === 'card' && result.data.paymentUrl
+        && goToCardPage({ refid: result.data.refid, paymentUrl: result.data.paymentUrl, kind: 'booking' })) return;
 
       // Start polling for status
       const stopPolling = pollPaymentStatus(result.data.refid, {

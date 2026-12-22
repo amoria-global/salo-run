@@ -22,6 +22,7 @@ import { WorkspaceProvider } from "./providers/WorkspaceProvider";
 import PasswordChangeGate from "./components/PasswordChangeGate";
 import PlatformAlert from "./components/PlatformAlert";
 import ErrorHost from "./components/errors/ErrorHost";
+import CardPaymentReturn from "./components/payments/CardPaymentReturn";
 import HostWishesHost from "./components/live/HostWishesHost";
 import AppInstallWizard from "./components/AppInstallWizard";
 
@@ -82,6 +83,8 @@ export default function RootLayout({
                     <PlatformAlert />
                     {/* Toasts and decision dialogs raised by showError() from any page. */}
                     <ErrorHost />
+                    {/* Back from the card page: says what became of the payment. */}
+                    <CardPaymentReturn />
                     {/* The host's Event wishes page, opened from any event card. */}
                     <HostWishesHost />
                     {/* Get-the-app wizard for a collaboration invite opened on a phone. */}
