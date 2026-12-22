@@ -911,7 +911,7 @@ const ClientGalleryBody = ({ ctl }: { ctl: ClientGalleryController }) => {
                         <EyeIcon />
                         {album.isLocked ? 'Restore' : 'Browse'}
                       </button>
-                      {!photobook && (
+                      {!photobook && album.shareCode && (
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -1163,7 +1163,7 @@ const ClientGalleryBody = ({ ctl }: { ctl: ClientGalleryController }) => {
                       <i className="bi bi-eye-fill" style={{ fontSize: 11 }} />
                       {album.isLocked ? 'Restore' : 'Browse'}
                     </button>
-                    {!photobook && (
+                    {!photobook && album.shareCode && (
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -1535,7 +1535,7 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                     <i className="bi bi-grid-3x3-gap-fill" style={{ fontSize: 13 }} />
                     Browse photos
                   </button>
-                  {!photobook && (
+                  {!photobook && selectedAlbum.shareCode && (
                     <button
                       onClick={() => {
                         setShowViewModal(false);
@@ -2115,7 +2115,7 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                         <DownloadIcon />
                         Download ({selectedImages.length})
                       </button>
-                      <button
+                      {multiSelectAlbum.shareCode && (<button
                         onClick={() => {
                           setShareAlbum(multiSelectAlbum);
                           setShowShareModal(true);
@@ -2139,7 +2139,7 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                       >
                         <ShareIcon />
                         Share ({selectedImages.length})
-                      </button>
+                      </button>)}
                       <button
                         onClick={handleBulkDelete}
                         style={{
@@ -3443,7 +3443,7 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                         lockedAt: null,
                         archiveFee: null,
                         archiveCurrency: null,
-                        eventId: null,
+                        eventId: null, shareCode: null,
                       });
                       setCurrentImageIndex(index);
                       setShowImageViewer(true);

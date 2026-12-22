@@ -3,7 +3,7 @@
  * All cross-app URLs should use these helpers instead of hardcoding domains.
  */
 
-/** The landing/public-facing app URL (connekt.app in production) */
+/** The landing/public-facing app URL (connekyt.com in production) */
 export function getLandingUrl(): string {
   const url = process.env.NEXT_PUBLIC_LANDING_URL;
   if (!url) {
