@@ -1,5 +1,4 @@
 'use client';
-
 // app/pages/client/gallery.tsx's state, effects and handlers, moved verbatim so the classic page and the Compact Glass page share one
 // source of truth (no behaviour change).
 
@@ -13,6 +12,7 @@ import Image from 'next/image';
 import { useTheme } from '@/app/context/ThemeContext';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
+import { getLandingUrl } from '@/lib/urls';
 import SortDropdown from '@/app/components/SortDropdown';
 
 // Photobook Interfaces
@@ -56,8 +56,14 @@ export interface Album {
   archiveFee: number | null;
   archiveCurrency: string | null;
   eventId: string | null;
+  /** The code that opens the album on the website. Without one there is nothing to share. */
+  shareCode: string | null;
 }
 
+
+/** The public page that opens an album with its code, or '' when it has none (the Share button is hidden then). */
+export const clientAlbumLink = (album: Pick<Album, 'shareCode'>): string =>
+  album.shareCode ? `${getLandingUrl()}/user/find-my-photos?code=${encodeURIComponent(album.shareCode)}` : '';
 
 export function useClientGallery() {
   const { colors, actualTheme } = useTheme();
@@ -158,6 +164,7 @@ export function useClientGallery() {
           archiveFee: typeof a.archiveFee === 'number' ? a.archiveFee : null,
           archiveCurrency: (a.archiveCurrency as string) || null,
           eventId: (a.eventId as string) || null,
+          shareCode: (a.shareCode as string) || null,
         };
       });
 
@@ -372,9 +379,7 @@ export function useClientGallery() {
     }
   };
 
-  const getShareLink = (album: Album) => {
-    return `https://connekt.com/gallery/${album.id}`;
-  };
+  const getShareLink = (album: Album) => clientAlbumLink(album);
 
   const handleCopyLink = (link: string) => {
     navigator.clipboard.writeText(link);

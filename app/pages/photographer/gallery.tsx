@@ -540,10 +540,6 @@ const Gallery = ({ userType = 'photographer' }: GalleryProps) => {
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const getShareLink = (photo: Album) => {
-    return `https://connekt.app/gallery/${photo.id}/${photo.title.toLowerCase().replace(/\s+/g, '-')}`;
-  };
-
   const handleUpload = () => {
     if (!selectedFiles || selectedFiles.length === 0) {
       setNotificationModal({ show: true, title: 'Required', message: 'Please select at least one file to upload.', type: 'warning' });

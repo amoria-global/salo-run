@@ -48,7 +48,7 @@ function AlbumCard({ c, a, list }: { c: Ctl; a: Album; list: boolean }) {
           <button type="button" className="g-btn g-btn-primary gev-act" onClick={() => { if (a.isLocked) c.setRestoreAlbum(a); else c.openMultiSelectView(a); }}>
             {a.isLocked ? <RotateCw size={15} aria-hidden /> : <Eye size={15} aria-hidden />} {a.isLocked ? t('Restore') : t('Browse')}
           </button>
-          {!c.photobook && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => { c.setShareAlbum(a); c.setShowShareModal(true); }}><Share2 size={15} aria-hidden /> {t('Share')}</button>}
+          {!c.photobook && a.shareCode && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => { c.setShareAlbum(a); c.setShowShareModal(true); }}><Share2 size={15} aria-hidden /> {t('Share')}</button>}
           <button type="button" className="g-icon-btn gpf-danger-icon" aria-label={`${t('Delete album')} ${a.title}`} onClick={() => c.openDeleteModal(a)}><Trash2 size={16} aria-hidden /></button>
         </div>
       </div>
