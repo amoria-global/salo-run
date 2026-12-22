@@ -2244,8 +2244,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
                               <button
                                 onClick={async () => {
                                   const success = await addProjectToAPI(project);
-                                  showToast(success ? 'success' : 'error',
-                                    success ? 'Project saved successfully' : 'Failed to save project');
+                                  if (success) showToast('success', 'Project saved successfully');
                                 }}
                                 disabled={savingProject === project.id || !project.title}
                                 style={{

@@ -1812,6 +1812,15 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
       return false;
     }
 
+    // A project is reviewed and shown by its picture, so one must be chosen. A picture already on the server (an address, not
+    // a freshly chosen file) cannot be sent again, so a saved project needs a new picture to be saved again.
+    if (!imageFile && !(project.image && project.image.startsWith('data:'))) {
+      showToast('error', project.image
+        ? 'This project is already saved. To change it, choose a new picture first.'
+        : 'Add a picture of this project before saving it.');
+      return false;
+    }
+
     setSavingProject(project.id);
 
     try {
@@ -1849,7 +1858,19 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
 
       if (!apiResponse.ok) {
         console.error('Failed to add project:', apiResponse.status);
+        showToast('error', 'Failed to save project');
         return false;
+      }
+
+      // The service answers HTTP 200 with action 0 when it refuses, so read the answer rather than trusting the status.
+      try {
+        const answer = await apiResponse.clone().json();
+        if (answer && answer.action === 0) {
+          showToast('error', typeof answer.message === 'string' && answer.message ? answer.message : 'Failed to save project');
+          return false;
+        }
+      } catch {
+        // not JSON: fall through to the existing handling
       }
 
       const isPending = await checkPendingResponse(apiResponse);
@@ -1863,6 +1884,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
       return true;
     } catch (error) {
       console.error('Error adding project:', error);
+      showToast('error', 'Failed to save project');
       return false;
     } finally {
       setSavingProject(null);
