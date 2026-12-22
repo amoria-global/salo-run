@@ -83,7 +83,7 @@ export default function PerformanceChart({ points, moneyHidden, moneyLabel = 'Ea
           <g key={f}>
             <line x1={PAD.l} x2={w - PAD.r} y1={PAD.t + ih * (1 - f)} y2={PAD.t + ih * (1 - f)} stroke="var(--g-stroke)" />
             {!moneyHidden && <text x={PAD.l - 8} y={PAD.t + ih * (1 - f) + 4} textAnchor="end" fontSize="11" fill="var(--g-text-muted)">{compact(maxE * f)}</text>}
-            <text x={w - PAD.r + 8} y={PAD.t + ih * (1 - f) + 4} fontSize="11" fill="var(--g-text-muted)">{Math.round(maxB * f)}</text>
+            <text x={w - PAD.r + 8} y={PAD.t + ih * (1 - f) + 4} fontSize="11" fill="var(--g-text-muted)">{Number.isInteger(maxB * f) ? maxB * f : ''}</text>
           </g>
         ))}
         {!moneyHidden && <text x={8} y={PAD.t - 4} fontSize="10" fill="var(--g-text-muted)">{code}</text>}

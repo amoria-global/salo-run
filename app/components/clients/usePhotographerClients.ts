@@ -416,7 +416,7 @@ export function usePhotographerClients() {
   // Calculate total pending amount
   const totalPendingAmount = clients.reduce((sum, c) => {
     return sum + c.bookings.reduce((bookingSum, b) => {
-      if (b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid' || b.paymentStatus === 'failed') {
+      if (b.paymentStatus === 'pending' || b.paymentStatus === 'partially_paid') {
         return bookingSum + (b.totalAmount - b.paidAmount);
       }
       return bookingSum;
