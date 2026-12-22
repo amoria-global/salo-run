@@ -13,6 +13,7 @@ import { useTheme } from '../context/ThemeContext';
 import Modal from './ui/Modal';
 import Button from './ui/Button';
 import { isOwedType } from '@/lib/owedPayments';
+import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
 
 interface PendingDeclaration {
   id: string;
@@ -120,10 +121,7 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
     try {
       const telecom = selectedMethod === 'card' ? '' : (selectedOperator?.id ?? selectedMethod.toUpperCase());
       const methodType = selectedMethod === 'card' ? 'CARD' : 'MOBILE_MONEY';
-      const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
-      const redirectUrl = selectedMethod === 'card'
-        ? (currentUrl.startsWith('http://') ? 'https://connekyt.com/user/client/payments' : currentUrl)
-        : undefined;
+      const redirectUrl = selectedMethod === 'card' ? cardReturnUrl() : undefined;
 
       const result = await initiateBookingPayment(
         firstPayment.id,
@@ -145,9 +143,8 @@ export default function PendingMilestonePaymentModal({ isOpen, onClose }: Pendin
         return;
       }
 
-      if (selectedMethod === 'card' && result.data.paymentUrl) {
-        window.open(result.data.paymentUrl, '_blank');
-      }
+      if (selectedMethod === 'card' && result.data.paymentUrl
+        && goToCardPage({ refid: result.data.refid, paymentUrl: result.data.paymentUrl, kind: 'booking' })) return;
 
       stopPollingRef.current = pollPaymentStatus(result.data.refid, {
         onSuccess: () => { setStep('success'); setSubmitting(false); },

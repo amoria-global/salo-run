@@ -27,6 +27,8 @@ import { useUiGlass } from '@/app/lib/useUiGlass';
 import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassClientPayments from '@/app/components/glass/pages/GlassClientPayments';
 import { isOwedType } from '@/lib/owedPayments';
+import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
+import { radioProps } from '@/lib/a11y/radio';
 
 // Icons
 const DownloadIcon = () => (
@@ -720,11 +722,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
       const telecom = getTelecomProvider(selectedPaymentMethod);
       const methodType = getPaymentMethodType(selectedPaymentMethod);
       const phone = paymentPhone?.digits ?? '';
-      // Use production URL for http (localhost), keep current URL for https (production)
-      const currentUrl = window.location.href;
-      const redirectUrl = selectedPaymentMethod === 'card'
-        ? (currentUrl.startsWith('http://') ? 'https://connekyt.com/user/client/payments' : currentUrl)
-        : undefined;
+      const redirectUrl = selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined;
 
       const escrowPct = (!payment.escrowPercentage && (selectedEscrowOption === 50 || selectedEscrowOption === 70)) ? selectedEscrowOption : undefined;
       const result = await initiateBookingPayment(payment.declarationId, phone, telecom, methodType, redirectUrl, donationValue > 0 ? donationValue : undefined, currencyId, escrowPct, payCountry || undefined);
@@ -735,9 +733,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
         return;
       }
 
-      if (selectedPaymentMethod === 'card' && result.data.paymentUrl) {
-        window.open(result.data.paymentUrl, '_blank');
-      }
+      if (selectedPaymentMethod === 'card' && result.data.paymentUrl
+        && goToCardPage({ refid: result.data.refid, paymentUrl: result.data.paymentUrl, kind: 'booking' })) return;
 
       const stopPolling = pollPaymentStatus(result.data.refid, {
         onSuccess: () => { setXentriPayStep('success'); setIsProcessing(false); },
@@ -782,11 +779,11 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
         <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
           <div style={{ width: '64px', height: '64px', margin: '0 auto 1.5rem', border: '4px solid rgba(8, 58, 133, 0.2)', borderTopColor: '#083A85', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           <h4 style={{ fontSize: '1.1rem', fontWeight: '600', color: colors.textPrimary, margin: '0 0 0.5rem' }}>
-            {selectedPaymentMethod === 'card' ? 'Complete payment in your browser' : 'Check your phone'}
+            {selectedPaymentMethod === 'card' ? 'Opening the card page' : 'Check your phone'}
           </h4>
           <p style={{ fontSize: '0.9rem', color: colors.textSecondary, margin: '0 0 1rem', lineHeight: '1.5' }}>
             {selectedPaymentMethod === 'card'
-              ? 'A payment page has been opened. Complete the payment there and we\'ll confirm it here.'
+              ? 'Enter your card details there. You come back here afterwards and we confirm the payment.'
               : 'A USSD prompt has been sent to your phone. Please approve the payment on your device.'}
           </p>
           <p style={{ fontSize: '0.8rem', color: colors.textSecondary }}>Waiting for the gateway to confirm your payment. this can take up to a minute.</p>
@@ -875,15 +872,15 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
             How would you like to pay for <strong style={{ color: colors.textPrimary }}>{payment.eventName}</strong>?
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
-            {options.map((opt) => {
+          <div role="radiogroup" aria-label="How much to pay now" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
+            {options.map((opt, i) => {
               const isSelected = selectedEscrowOption === opt.pct;
               const isDisabled = opt.pct === 100 && !isEventCompleted;
 
               return (
                 <div
                   key={opt.pct}
-                  onClick={() => !isDisabled && handleSelectEscrowOption(opt.pct)}
+                  {...radioProps({ checked: isSelected, disabled: isDisabled, onSelect: () => handleSelectEscrowOption(opt.pct), first: selectedEscrowOption === null && i === 0 })}
                   style={{
                     position: 'relative',
                     display: 'flex', alignItems: 'flex-start', gap: '0.75rem',
