@@ -6,7 +6,7 @@
  * (features/wishes/useWishFeed.ts).
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { hideOwnWish, listHostWishes, listWishes, moderateWish, type Fetcher } from '@/lib/live/api';
+import { hideOwnWish, listHostChatVideos, listHostWishes, listWishes, moderateWish, type Fetcher } from '@/lib/live/api';
 import type { FeedState, Wish } from '@/lib/live/types';
 
 const PAGE = 20;
@@ -121,4 +121,35 @@ export function useHostWishes(eventId: string | undefined, fetcher: Fetcher) {
   );
 
   return { wishes, state, busyId, reload: load, approve: (w: Wish) => decide(w, 'approved'), hide: (w: Wish) => decide(w, 'hidden') };
+}
+
+/** The host's list of video messages from the live chat, with who agreed to social media use. Read only. */
+export function useHostChatVideos(eventId: string | undefined, fetcher: Fetcher) {
+  const [videos, setVideos] = useState<Wish[]>([]);
+  const [state, setState] = useState<FeedState>('loading');
+  const live = useRef(true);
+  const f = useRef(fetcher);
+  useLayoutEffect(() => { f.current = fetcher; }, [fetcher]);
+  useEffect(() => {
+    live.current = true;
+    return () => void (live.current = false);
+  }, []);
+
+  const load = useCallback(async () => {
+    if (!eventId) return;
+    try {
+      const list = await listHostChatVideos(eventId, f.current);
+      if (!live.current) return;
+      setVideos(list);
+      setState('ready');
+    } catch {
+      if (live.current) setState((s) => (s === 'ready' ? s : 'error'));
+    }
+  }, [eventId]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  return { videos, state, reload: load };
 }

@@ -105,6 +105,16 @@ export async function listHostWishes(eventId: string, f: Fetcher): Promise<Wish[
   return (Array.isArray(body.data) ? (body.data as Raw[]) : []).map(mapWish).filter((w) => w.id);
 }
 
+/**
+ * Host: the video messages viewers sent in the live chat (not wishes), newest first, each with when the sender agreed it may
+ * appear on the host's social media pages (`consentAt`, missing for one sent before the agreement existed).
+ */
+export async function listHostChatVideos(eventId: string, f: Fetcher): Promise<Wish[]> {
+  const res = await f(`${apiBase()}/api/remote/photographer/events/${eid(eventId)}/chat-videos`);
+  const body = await envelope(res, 'Could not load the video messages.');
+  return (Array.isArray(body.data) ? (body.data as Raw[]) : []).map(mapWish).filter((w) => w.id && w.videoUrl);
+}
+
 export async function moderateWish(eventId: string, wishId: string, status: 'approved' | 'hidden', f: Fetcher): Promise<Wish> {
   const res = await f(`${apiBase()}/api/remote/photographer/events/${eid(eventId)}/wishes/${eid(wishId)}/moderation`, {
     method: 'PUT',
