@@ -25,6 +25,7 @@ import type { PaymentOperator } from '@/lib/payments/types';
 import { getApiUrl } from '@/lib/api';
 import SatisfactionSurveyModal from '@/app/components/SatisfactionSurveyModal';
 import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
+import { isOwedType } from '@/lib/owedPayments';
 
 export type PaymentStatus = 'paid' | 'pending' | 'failed' | 'refunded' | 'partially_paid';
 
@@ -35,12 +36,15 @@ export const mapCoordinatorStatus = (apiStatus?: string): PaymentStatus => {
     case 'COMPLETED': case 'PAID': return 'paid';
     case 'PARTIAL': case 'PARTIALLY_PAID': return 'partially_paid';
     case 'FAILED': return 'failed';
-    case 'REFUNDED': return 'refunded';
+    case 'REFUNDED': case 'REVERSED': return 'refunded';
+    case 'CANCELLED': return 'failed';
     default: return 'pending';
   }
 };
 
 export interface Payment {
+  /** A bill the coordinator owes, not an abandoned ticket, gift or face search. */
+  owed?: boolean;
   id: number;
   declarationId?: string;
   eventId?: string;
@@ -123,7 +127,7 @@ export function useCoordinatorPayments() {
     setIsLoadingPayments(true);
     try {
       const apiUrl = getApiUrl();
-      const response = await dashboardAuthFetch(`${apiUrl}/api/remote/coordinator/payments`);
+      const response = await dashboardAuthFetch(`${apiUrl}/api/remote/coordinator/payments?page=0&size=200`);
       const result = response.ok ? await response.json() : null;
       // HTTP 200 with action 0 is a failure; say so instead of showing $0.
       if (!result || result.action !== 1) {
@@ -147,6 +151,7 @@ export function useCoordinatorPayments() {
             amountNum: p.amountInUsd ?? p.amount ?? p.amountNum ?? 0,
             paidAmount: p.paidAmountInUsd ?? p.paidAmount ?? 0,
             status: mapCoordinatorStatus(p.status),
+            owed: isOwedType(p.paymentType),
             invoiceNumber: p.invoiceNumber || `INV-${p.id || idx + 1}`,
             escrowStatus: p.escrowStatus || 'NONE',
             escrowPercentage: p.escrowPercentage || null,
@@ -288,11 +293,11 @@ Amount: ${formatPrice(payment.amountNum)}
     const since = Date.now() - days * 86400000;
     const byDay = new Map<number, number>();
     apiPayments.forEach(p => {
-      if (!p.date) return;
+      if (!p.date || (p.status !== 'paid' && p.status !== 'partially_paid')) return; // spending is money paid
       const t = new Date(p.date).getTime();
       if (isNaN(t) || t < since) return;
       const day = new Date(t); day.setHours(0, 0, 0, 0);
-      byDay.set(day.getTime(), (byDay.get(day.getTime()) || 0) + p.amountNum);
+      byDay.set(day.getTime(), (byDay.get(day.getTime()) || 0) + p.paidAmount);
     });
     return [...byDay.entries()].sort((a, b) => a[0] - b[0])
       .map(([t, value]) => ({ date: new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), value }));
@@ -301,9 +306,9 @@ Amount: ${formatPrice(payment.amountNum)}
   const payments: Payment[] = apiPayments;
 
   // Calculate totals
-  const totalPaid = payments.filter(p => p.status === 'paid').reduce((sum, p) => sum + p.amountNum, 0);
-  const totalPending = payments.filter(p => p.status === 'pending' || p.status === 'partially_paid').reduce((sum, p) => sum + (p.amountNum - p.paidAmount), 0);
-  const totalFailed = payments.filter(p => p.status === 'failed').reduce((sum, p) => sum + p.amountNum, 0);
+  const totalPaid = payments.filter(p => p.status === 'paid' || p.status === 'partially_paid').reduce((sum, p) => sum + p.paidAmount, 0);
+  const totalPending = payments.filter(p => p.owed && (p.status === 'pending' || p.status === 'partially_paid')).reduce((sum, p) => sum + (p.amountNum - p.paidAmount), 0);
+  const totalFailed = payments.filter(p => p.owed && p.status === 'failed').reduce((sum, p) => sum + p.amountNum, 0);
 
   const totalStreamFees = totalStreamingRevenue;
 

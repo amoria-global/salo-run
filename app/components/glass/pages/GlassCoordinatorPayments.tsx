@@ -64,7 +64,7 @@ export default function GlassCoordinatorPayments({ ctl: c, modals, chart }: { ct
       ) : null}
 
       <div className="gc-sums">
-        <Stat label="Total spending" value={c.formatPrice(c.totalPaid + c.totalPending + c.totalFailed)} />
+        <Stat label="Total" value={c.formatPrice(c.totalPaid + c.totalPending)} />
         <Stat label="Paid" value={c.formatPrice(c.totalPaid)} />
         <Stat label="Pending" value={c.formatPrice(c.totalPending)} />
         <Stat label="Failed" value={c.formatPrice(c.totalFailed)} />

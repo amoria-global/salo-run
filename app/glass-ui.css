@@ -142,9 +142,10 @@ html.ui-glass .gc-page { display: flex; flex-direction: column; gap: 16px; }
 html.ui-glass .gc-head-actions { display: flex; gap: 10px; align-items: center; }
 html.ui-glass .gc-layout .gp-seg-btn { padding: 7px 12px; min-width: 40px; justify-content: center; }
 html.ui-glass .gc-sums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-html.ui-glass .gc-sum { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+html.ui-glass .gc-sum { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; container-type: inline-size; }
 html.ui-glass .gc-sum-label { color: var(--g-text-soft); font-size: 0.8125rem; font-weight: 600; }
-html.ui-glass .gc-sum-value { font-size: 1.5rem; color: var(--g-text); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* An amount is never cut with an ellipsis: it takes smaller type in a narrow card, then wraps. */
+html.ui-glass .gc-sum-value { font-size: clamp(0.95rem, 11.5cqi, 1.5rem); color: var(--g-text); line-height: 1.2; overflow-wrap: anywhere; }
 html.ui-glass .gc-sum-sub { color: var(--g-text-soft); font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.ui-glass .gc-toolbar { align-items: center; }
 html.ui-glass .gc-tools { display: flex; gap: 8px; flex: 1 1 320px; justify-content: flex-end; min-width: 0; }
@@ -220,7 +221,7 @@ html.ui-glass .gc-req-actions { display: flex; gap: 8px; }
   html.ui-glass .gc-grid { grid-template-columns: 1fr; }
   html.ui-glass .gc-tools { flex-basis: 100%; }
   html.ui-glass .gc-search { flex: 1 1 auto; }
-  html.ui-glass .gc-sum-value { font-size: 1.25rem; }
+  html.ui-glass .gc-sum-value { font-size: clamp(0.95rem, 11.5cqi, 1.25rem); }
   html.ui-glass .gc-req { flex-direction: column; }
   html.ui-glass .gc-req-side { align-items: stretch; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
   html.ui-glass .gc-req-actions { width: 100%; }

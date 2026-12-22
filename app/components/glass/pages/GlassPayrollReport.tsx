@@ -29,7 +29,7 @@ export default function GlassPayrollReport({ ctl: c }: { ctl: PayrollReportContr
       ) : (
         <div id="printable-report" ref={reportRef} className="gpay-page">
           <div className="gc-sums">
-            {([['Total earnings', d.total], ['Paid', d.paid], ['Pending', d.pending], ['Initial', d.initial]] as const).map(([label, v]) => (
+            {([['Total', d.total], ['Paid', d.paid], ['Pending', d.pending], ['Not completed', d.initial]] as const).map(([label, v]) => (
               <Card key={label} className="gc-sum"><span className="gc-sum-label">{t(label)}</span><strong className="g-num gc-sum-value">{c.formatPrice(v)}</strong></Card>
             ))}
           </div>
@@ -47,7 +47,7 @@ export default function GlassPayrollReport({ ctl: c }: { ctl: PayrollReportContr
                       <td data-label={t('Description')}>{tx.description}</td>
                       <td data-label={t('Type')}>{t(tx.type)}</td>
                       <td data-label={t('Amount')} className="is-num g-num">{c.formatPrice(tx.amount)}</td>
-                      <td data-label={t('Status')}><Chip tone={tone(tx.status)}>{t(tx.status)}</Chip></td>
+                      <td data-label={t('Status')}><Chip tone={tone(tx.status)}>{t(tx.status === 'Initial' ? 'Not completed' : tx.status)}</Chip></td>
                     </tr>
                   ))}
                 </tbody>

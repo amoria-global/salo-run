@@ -15,6 +15,7 @@ import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { fetchPlatformConfig, type PlatformConfig, DEFAULT_CONFIG } from '@/lib/platformConfig';
 import { usePhotographerTransactions, type PhotographerTransactionsController } from '@/app/components/transactions/usePhotographerTransactions';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassTransactions from '@/app/components/glass/pages/GlassTransactions';
 
 // Icons
@@ -590,7 +591,7 @@ const EarningsChart: React.FC<EarningsChartProps> = ({ data, height = 140, chart
   }
 
   const maxValue = Math.max(...safeData.map(d => d.value));
-  const minValue = Math.min(...safeData.map(d => d.value));
+  const minValue = 0; // money is drawn from zero, or the smallest amount looks like nothing
   const range = maxValue - minValue || 1;
   const paddingTop = 20;
   const paddingBottom = 30;
@@ -598,13 +599,12 @@ const EarningsChart: React.FC<EarningsChartProps> = ({ data, height = 140, chart
   const paddingRight = 10;
   const chartHeight = height - paddingTop - paddingBottom;
   const chartWidth = 500;
-  const barWidth = 35;
   const divisor = safeData.length > 1 ? safeData.length - 1 : 1;
-  const barGap = (chartWidth - paddingLeft - paddingRight - (safeData.length * barWidth)) / divisor;
+  const { barWidth, barX: barXAt } = barLayout(safeData.length, chartWidth, paddingLeft, paddingRight);
 
   const points = safeData.map((item, index) => {
     const x = chartType === 'bar'
-      ? paddingLeft + index * (barWidth + barGap) + barWidth / 2
+      ? barXAt(index) + barWidth / 2
       : paddingLeft + (index / divisor) * (chartWidth - paddingLeft - paddingRight);
     const y = paddingTop + chartHeight - ((item.value - minValue) / range) * chartHeight;
     return { x, y, ...item };
@@ -638,7 +638,7 @@ const EarningsChart: React.FC<EarningsChartProps> = ({ data, height = 140, chart
             </defs>
             {points.map((point, index) => {
               const barHeight = chartHeight - (point.y - paddingTop);
-              const barX = paddingLeft + index * (barWidth + barGap);
+              const barX = barXAt(index);
               return (
                 <g key={index}>
                   <rect
@@ -815,27 +815,11 @@ const EarningsChart: React.FC<EarningsChartProps> = ({ data, height = 140, chart
         )}
 
         {/* X-axis labels */}
-        <div style={{
-          position: 'absolute',
-          bottom: '0px',
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'space-between',
-          padding: '0 5px'
-        }}>
-          {safeData.map((item, index) => (
-            <span key={index} style={{
-              fontSize: '0.75rem',
-              color: 'var(--g-text-muted, #9CA3AF)',
-              fontWeight: '500',
-              minWidth: '45px',
-              textAlign: 'center'
-            }}>
-              {item.date}
-            </span>
-          ))}
-        </div>
+        {labelIndexes(points.length).map((index) => (
+          <span key={index} style={{ ...labelStyle(points[index].x, chartWidth), fontSize: '0.75rem', color: 'var(--g-text-muted, #9CA3AF)', fontWeight: '500' }}>
+            {points[index].date}
+          </span>
+        ))}
       </div>
     </div>
   );

@@ -24,6 +24,7 @@ import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
 import { useClientPayments, type ClientPaymentsController } from '@/app/components/payments/useClientPayments';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassClientPayments from '@/app/components/glass/pages/GlassClientPayments';
 import { isOwedType } from '@/lib/owedPayments';
 
@@ -1452,7 +1453,7 @@ const SpendingChart: React.FC<SpendingChartProps> = ({ data, height = 140, chart
   }
 
   const maxValue = Math.max(...data.map(d => d.value));
-  const minValue = Math.min(...data.map(d => d.value));
+  const minValue = 0; // money is drawn from zero, or the smallest amount looks like nothing
   const range = maxValue - minValue || 1;
   const paddingTop = 20;
   const paddingBottom = 30;
@@ -1460,12 +1461,11 @@ const SpendingChart: React.FC<SpendingChartProps> = ({ data, height = 140, chart
   const paddingRight = 10;
   const chartHeight = height - paddingTop - paddingBottom;
   const chartWidth = 500;
-  const barWidth = 35;
-  const barGap = (chartWidth - paddingLeft - paddingRight - (data.length * barWidth)) / (data.length - 1);
+  const { barWidth, barX: barXAt } = barLayout(data.length, chartWidth, paddingLeft, paddingRight);
 
   const points = data.map((item, index) => {
     const x = chartType === 'bar'
-      ? paddingLeft + index * (barWidth + barGap) + barWidth / 2
+      ? barXAt(index) + barWidth / 2
       : paddingLeft + (data.length > 1 ? (index / (data.length - 1)) : 0.5) * (chartWidth - paddingLeft - paddingRight);
     const y = paddingTop + chartHeight - ((item.value - minValue) / range) * chartHeight;
     return { x, y, ...item };
@@ -1497,7 +1497,7 @@ const SpendingChart: React.FC<SpendingChartProps> = ({ data, height = 140, chart
             </defs>
             {points.map((point, index) => {
               const barHeight = chartHeight - (point.y - paddingTop);
-              const barX = paddingLeft + index * (barWidth + barGap);
+              const barX = barXAt(index);
               return (
                 <g key={index}>
                   <rect
@@ -1674,27 +1674,11 @@ const SpendingChart: React.FC<SpendingChartProps> = ({ data, height = 140, chart
         )}
 
         {/* X-axis labels */}
-        <div style={{
-          position: 'absolute',
-          bottom: '0px',
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'space-between',
-          padding: '0 5px'
-        }}>
-          {data.map((item, index) => (
-            <span key={index} style={{
-              fontSize: '0.75rem',
-              color: 'var(--g-text-muted, #9CA3AF)',
-              fontWeight: '500',
-              minWidth: '45px',
-              textAlign: 'center'
-            }}>
-              {item.date}
-            </span>
-          ))}
-        </div>
+        {labelIndexes(points.length).map((index) => (
+          <span key={index} style={{ ...labelStyle(points[index].x, chartWidth), fontSize: '0.75rem', color: 'var(--g-text-muted, #9CA3AF)', fontWeight: '500' }}>
+            {points[index].date}
+          </span>
+        ))}
       </div>
     </div>
   );

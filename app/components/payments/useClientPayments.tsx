@@ -165,7 +165,8 @@ Amount: ${formatPrice(payment.amountNum)}
       case 'PENDING': return 'pending';
       case 'PARTIAL': return 'partially_paid';
       case 'FAILED': return 'failed';
-      case 'REFUNDED': return 'refunded';
+      case 'REFUNDED': case 'REVERSED': return 'refunded';
+      case 'CANCELLED': return 'failed';
       default: return 'pending';
     }
   };
@@ -303,6 +304,7 @@ Amount: ${formatPrice(payment.amountNum)}
       const result = await response.json();
       const data = result.action === 1 ? result.data : null;
       if (data) {
+        setTotalFailed(Number(data.failed) || 0);
         setReportData({
           period: 'All time',
           totalPaid: Number(data.totalPaid) || 0,

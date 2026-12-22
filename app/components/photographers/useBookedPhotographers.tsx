@@ -4,6 +4,7 @@
 // source of truth (no behaviour change).
 
 import { bookingIsOwed, totalOwedUsd } from '@/lib/bookingMoney';
+import { isOwedType } from '@/lib/owedPayments';
 import { mapCoordinatorStatus } from '../payments/useCoordinatorPayments';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -482,13 +483,13 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
       try {
         const apiUrl = getApiUrl();
         if (userRole === 'event-coordinator') {
-          const res = await dashboardAuthFetch(`${apiUrl}/api/remote/coordinator/payments`);
+          const res = await dashboardAuthFetch(`${apiUrl}/api/remote/coordinator/payments?page=0&size=200`);
           const result = res.ok ? await res.json() : null;
           if (!result || result.action !== 1) throw new Error('payments');
           const rows = result?.data?.content || result?.data || [];
           const usd = (Array.isArray(rows) ? rows : []).reduce((sum: number, p: any) => {
             const st = mapCoordinatorStatus(p.status);
-            if (st !== 'pending' && st !== 'partially_paid') return sum;
+            if ((st !== 'pending' && st !== 'partially_paid') || !isOwedType(p.paymentType)) return sum;
             return sum + (Number(p.amountInUsd ?? p.amount ?? 0) - Number(p.paidAmountInUsd ?? p.paidAmount ?? 0));
           }, 0);
           if (!cancelled) setPendingPaid({ usd, failed: false });
