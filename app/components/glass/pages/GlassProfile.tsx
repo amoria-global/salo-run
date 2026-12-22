@@ -349,7 +349,7 @@ function PortfolioTab({ c }: { c: Ctl }) {
                 <div className="gpf-actions-end">
                   <button type="button" className="g-icon-btn gpf-danger-icon" aria-label={t('Remove project')} onClick={() => c.removeProject(p.id)}><Trash2 size={16} aria-hidden /></button>
                   <button type="button" className="g-btn g-btn-primary" disabled={c.savingProject === p.id || !p.title}
-                    onClick={async () => { const ok = await c.addProjectToAPI(p); c.showToast(ok ? 'success' : 'error', ok ? 'Project saved successfully' : 'Failed to save project'); }}>
+                    onClick={async () => { const ok = await c.addProjectToAPI(p); if (ok) c.showToast('success', 'Project saved successfully'); }}>
                     {c.savingProject === p.id ? t('Saving…') : <><Check size={15} aria-hidden /> {t('Save project')}</>}
                   </button>
                 </div>
