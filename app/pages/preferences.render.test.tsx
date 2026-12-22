@@ -10,7 +10,6 @@ const Stub = vi.hoisted(() => (name: string) => ({ default: () => React.createEl
 vi.mock('../providers/AuthProvider', () => ({ dashboardAuthFetch: (...a: unknown[]) => mockFetch(...a), useDashboardAuth: () => auth }));
 vi.mock('@/app/providers/AuthProvider', () => ({ dashboardAuthFetch: (...a: unknown[]) => mockFetch(...a), useDashboardAuth: () => auth }));
 vi.mock('@/lib/api', () => ({ getApiUrl: () => 'https://api.test' }));
-vi.mock('@/lib/xentripay', () => ({ validateAccountDetails: vi.fn(async () => ({ valid: true, registeredName: 'JOSEPH M' })) }));
 vi.mock('../context/ThemeContext', () => ({ useTheme: () => themeCtl }));
 vi.mock('@/app/context/ThemeContext', () => ({ useTheme: () => themeCtl }));
 vi.mock('../context/LanguageContext', () => ({ useLanguage: () => lang }));
@@ -71,6 +70,36 @@ describe('Preferences (Compact Glass)', () => {
     expect(calls('PUT', '/photographer/preferences/theme')).toHaveLength(1);
     await click(Array.from(document.querySelectorAll('.gpr-lang')).find((b) => /Français/.test(b.textContent || '')));
     expect(calls('PUT', '/photographer/preferences/language')).toHaveLength(1);
+  });
+
+  const type = async (label: RegExp, value: string) => {
+    const field = Array.from(document.querySelectorAll('label.gpf-field')).find((l) => label.test(l.textContent || ''))?.querySelector('input') as HTMLInputElement;
+    expect(field).toBeTruthy();
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, value);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  };
+
+  it('adding a payout account asks for the holder name, looks nothing up, and shows why a save was refused', async () => {
+    await mount();
+    await click(button(/^Payment accounts$/));
+    await click(button(/^Add payment account$/i) ?? button(/Add/));
+    await click(Array.from(document.querySelectorAll('[role=radio]')).find((b) => /Bank Transfer/.test(b.textContent || '')));
+    await type(/Account number/, '000999');
+    const save = () => Array.from(document.querySelectorAll('.g-btn-primary')).filter((b) => /Add payment account/i.test(b.textContent || '')).pop();
+    await click(save());
+    expect(text()).toContain('Please enter the account holder name.');
+    expect(calls('POST', '/withdrawal-methods')).toHaveLength(0);
+
+    await type(/Account holder name/, 'Joseph M');
+    mockFetch.mockImplementation(async (url: string, init?: RequestInit) =>
+      init?.method === 'POST' ? res({ action: 0, message: 'That account is already saved.' }, false) : res({ action: 1, data: [] }));
+    await click(save());
+    expect(calls('POST', '/withdrawal-methods')).toHaveLength(1);
+    expect(calls('POST', 'validate-account')).toHaveLength(0);
+    expect(text()).toContain('That account is already saved.');
+    expect(document.querySelector('[role=radio]')).not.toBeNull();
   });
 
   it('notification switches reflect saved values and save on toggle; role rows differ', async () => {

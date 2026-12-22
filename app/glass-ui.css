@@ -529,8 +529,6 @@ html.ui-glass .gpr-delete-error { margin: 0; color: var(--g-error); font-size: 0
 html.ui-glass .gpr-delete .gp-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
 html.ui-glass .gpr-types { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 html.ui-glass .gpr-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
-html.ui-glass .gpr-mismatch { flex-direction: column; }
-html.ui-glass .gpr-mismatch-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 767.98px) {
   html.ui-glass .gpr-options { grid-template-columns: minmax(0, 1fr); }
   html.ui-glass .gpr-card { padding: 16px; }

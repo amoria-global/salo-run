@@ -11,7 +11,6 @@ import { useTheme, ThemeMode } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { dashboardAuthFetch, useDashboardAuth } from '../providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
-import { validateAccountDetails } from '@/lib/xentripay';
 import InternationalPhoneInput, { type PhoneValue } from '../components/phone/InternationalPhoneInput';
 import { parsePhone } from '@/lib/phone/phoneKit';
 import TwoFactorMethods from '../components/TwoFactorMethods';
@@ -59,20 +58,8 @@ const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; use
     setBankProviders,
     mobileProviders,
     setMobileProviders,
-    isValidating,
-    setIsValidating,
-    validatedName,
-    setValidatedName,
     validationError,
     setValidationError,
-    showNameMismatch,
-    setShowNameMismatch,
-    xentriPayName,
-    setXentriPayName,
-    enteredNameForMismatch,
-    setEnteredNameForMismatch,
-    pendingSaveData,
-    setPendingSaveData,
     paymentMethods,
     setPaymentMethods,
     isSavingPreference,
@@ -106,8 +93,6 @@ const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; use
     handleDeletePayment,
     resetForm,
     saveWithdrawalMethod,
-    handleConfirmMismatchName,
-    handleCancelMismatch,
     handleAddPayment,
     getPaymentIcon,
     getPaymentImage,
@@ -1688,71 +1673,11 @@ const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; use
               </div>
             )}
 
-            {/* Name Mismatch Confirmation */}
-            {showNameMismatch && (
-              <div style={{
-                marginTop: '1rem',
-                padding: '1rem',
-                borderRadius: '0.5rem',
-                backgroundColor: actualTheme === 'dark' ? '#2D2006' : '#FEF3C7',
-                border: `1px solid ${actualTheme === 'dark' ? '#92400E' : '#F59E0B'}`,
-              }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: '1px' }}>
-                    <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  <div>
-                    <p style={{ margin: 0, fontSize: '0.85rem', fontWeight: '600', color: actualTheme === 'dark' ? '#FBBF24' : '#92400E' }}>
-                      Name mismatch
-                    </p>
-                    <p style={{ margin: '0.375rem 0 0', fontSize: '0.825rem', color: actualTheme === 'dark' ? '#FDE68A' : '#78350F', lineHeight: '1.4' }}>
-                      You entered <strong>{enteredNameForMismatch}</strong>, but this account is registered as <strong>{xentriPayName}</strong>.
-                    </p>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button
-                    onClick={handleCancelMismatch}
-                    style={{
-                      flex: 1,
-                      padding: '0.5rem',
-                      border: `1px solid ${actualTheme === 'dark' ? '#92400E' : '#D97706'}`,
-                      borderRadius: '0.375rem',
-                      backgroundColor: 'transparent',
-                      color: actualTheme === 'dark' ? '#FBBF24' : '#92400E',
-                      fontSize: '0.8rem',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    Go Back
-                  </button>
-                  <button
-                    onClick={handleConfirmMismatchName}
-                    style={{
-                      flex: 1,
-                      padding: '0.5rem',
-                      border: 'none',
-                      borderRadius: '0.375rem',
-                      backgroundColor: actualTheme === 'dark' ? '#92400E' : '#D97706',
-                      color: 'white',
-                      fontSize: '0.8rem',
-                      fontWeight: '600',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    Use &quot;{xentriPayName}&quot;
-                  </button>
-                </div>
-              </div>
-            )}
-
             {/* Action Buttons */}
-            {!showNameMismatch && (
             <div className="mobile-modal-footer" style={{ display: 'flex', gap: '0.65rem', marginTop: '1.5rem', alignItems: 'center' }}>
               <button
                 onClick={() => { setShowAddPaymentModal(false); resetForm(); }}
-                disabled={isValidating || isSavingPreference}
+                disabled={isSavingPreference}
                 style={{
                   flex: 1,
                   padding: '0.75rem 1rem',
@@ -1763,49 +1688,46 @@ const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; use
                   fontSize: '0.9rem',
                   fontWeight: 700,
                   letterSpacing: '-0.005em',
-                  cursor: isValidating || isSavingPreference ? 'not-allowed' : 'pointer',
-                  opacity: isValidating || isSavingPreference ? 0.5 : 1,
+                  cursor: isSavingPreference ? 'not-allowed' : 'pointer',
+                  opacity: isSavingPreference ? 0.5 : 1,
                   transition: 'border-color 0.15s',
                 }}
-                onMouseEnter={(e) => { if (!isValidating && !isSavingPreference) e.currentTarget.style.borderColor = 'rgba(8,58,133,0.30)'; }}
+                onMouseEnter={(e) => { if (!isSavingPreference) e.currentTarget.style.borderColor = 'rgba(8,58,133,0.30)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = colors.borderPrimary; }}
               >
                 Cancel
               </button>
               <button
                 onClick={handleAddPayment}
-                disabled={isValidating || isSavingPreference}
+                disabled={isSavingPreference}
                 style={{
                   flex: 1.4,
                   padding: '0.75rem 1rem',
                   border: 'none',
                   borderRadius: 11,
-                  background: isValidating || isSavingPreference
+                  background: isSavingPreference
                     ? (actualTheme === 'dark' ? '#4B5563' : '#9CA3AF')
                     : 'linear-gradient(135deg, #083A85 0%, #F20C8F 130%)',
                   color: 'white',
                   fontSize: '0.92rem',
                   fontWeight: 700,
                   letterSpacing: '-0.005em',
-                  cursor: isValidating || isSavingPreference ? 'not-allowed' : 'pointer',
-                  opacity: isValidating || isSavingPreference ? 0.7 : 1,
+                  cursor: isSavingPreference ? 'not-allowed' : 'pointer',
+                  opacity: isSavingPreference ? 0.7 : 1,
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-                  boxShadow: isValidating || isSavingPreference ? 'none' : '0 8px 18px rgba(8,58,133,0.30)',
+                  boxShadow: isSavingPreference ? 'none' : '0 8px 18px rgba(8,58,133,0.30)',
                   transition: 'transform 0.15s, box-shadow 0.15s',
                 }}
-                onMouseEnter={(e) => { if (!isValidating && !isSavingPreference) { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(242,12,143,0.35)'; } }}
-                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = isValidating || isSavingPreference ? 'none' : '0 8px 18px rgba(8,58,133,0.30)'; }}
+                onMouseEnter={(e) => { if (!isSavingPreference) { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(242,12,143,0.35)'; } }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = isSavingPreference ? 'none' : '0 8px 18px rgba(8,58,133,0.30)'; }}
               >
-                {isValidating ? (
-                  <><i className="bi bi-arrow-clockwise" style={{ fontSize: 13, animation: 'spin 0.9s linear infinite' }} /> Validating...</>
-                ) : isSavingPreference ? (
+                {isSavingPreference ? (
                   <><i className="bi bi-arrow-clockwise" style={{ fontSize: 13, animation: 'spin 0.9s linear infinite' }} /> Saving...</>
                 ) : (
                   <><i className="bi bi-plus-circle-fill" style={{ fontSize: 13 }} /> Add Payment Account</>
                 )}
               </button>
             </div>
-            )}
             </div>
           </div>
         </div>

@@ -191,12 +191,12 @@ function AddAccount({ c }: { c: Ctl }) {
     ] : []),
     { key: 'bank', label: 'Bank Transfer', body: 'Withdraw to a Rwandan bank account', img: '', on: c.paymentType === 'bank', pick: () => c.setPaymentType('bank') },
   ];
-  const busy = c.isValidating || c.isSavingPreference;
+  const busy = c.isSavingPreference;
   return (
-    <GlassModal title="Add payment account" onClose={close} width={520} footer={c.showNameMismatch ? undefined : (
+    <GlassModal title="Add payment account" onClose={close} width={520} footer={(
       <>
         <button type="button" className="g-btn g-btn-ghost" disabled={busy} onClick={close}>{t('Cancel')}</button>
-        <button type="button" className="g-btn g-btn-primary" disabled={busy} onClick={c.handleAddPayment}>{c.isValidating ? t('Validating…') : c.isSavingPreference ? t('Saving…') : <><Plus size={16} aria-hidden /> {t('Add payment account')}</>}</button>
+        <button type="button" className="g-btn g-btn-primary" disabled={busy} onClick={c.handleAddPayment}>{c.isSavingPreference ? t('Saving…') : <><Plus size={16} aria-hidden /> {t('Add payment account')}</>}</button>
       </>
     )}>
       <div className="gpr-types" role="radiogroup" aria-label={t('Account type')}>
@@ -237,18 +237,6 @@ function AddAccount({ c }: { c: Ctl }) {
         </div>
       )}
       {c.validationError && <p role="alert" className="gpf-banner gpf-banner-error">{t(c.validationError)}</p>}
-      {c.showNameMismatch && (
-        <div className="gpf-banner gpf-banner-warn gpr-mismatch" role="alert">
-          <span>
-            <strong>{t('Name mismatch')}</strong><br />
-            {t('You entered')} <strong>{c.enteredNameForMismatch}</strong>{t(', but this account is registered as')} <strong>{c.xentriPayName}</strong>.
-          </span>
-          <span className="gpr-mismatch-actions">
-            <button type="button" className="g-btn g-btn-ghost" onClick={c.handleCancelMismatch}>{t('Go back')}</button>
-            <button type="button" className="g-btn g-btn-primary" onClick={c.handleConfirmMismatchName}>{t('Use')} &quot;{c.xentriPayName}&quot;</button>
-          </span>
-        </div>
-      )}
     </GlassModal>
   );
 }

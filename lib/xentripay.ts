@@ -27,11 +27,6 @@ export interface XentriPayStatusResponse {
   paidAmount?: number;
 }
 
-export interface XentriPayAccountValidation {
-  accountName: string;
-  valid: boolean;
-}
-
 // ==================== Helpers ====================
 
 /**
@@ -646,69 +641,6 @@ export async function isSurveyCompleted(
 
 // ==================== Withdrawal (Payout) APIs ====================
 
-/**
- * Validate withdrawal account with XentriPay
- */
-export async function validateWithdrawalAccount(
-  withdrawalMethodId: string
-): Promise<{ success: boolean; data?: XentriPayAccountValidation; error?: string }> {
-  try {
-    const response = await dashboardAuthFetch(
-      `${getApiUrl()}/api/remote/withdrawals/xentripay/validate-account`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ withdrawalMethodId }),
-      }
-    );
-
-    const result = await response.json();
-
-    if (result.action === 1 && result.data) {
-      return {
-        success: true,
-        data: {
-          accountName: result.data.accountName,
-          valid: result.data.valid,
-        },
-      };
-    }
-
-    return { success: false, error: startFailureMessage(result, 'Failed to validate account. Please try again.') };
-  } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : 'Network error' };
-  }
-}
-
-/**
- * Validate account details before adding a withdrawal method
- * Calls XentriPay validate-name API with raw account number + provider ID
- */
-export async function validateAccountDetails(
-  accountNumber: string,
-  bankId: string
-): Promise<{ valid: boolean; registeredName?: string; error?: string }> {
-  try {
-    const params = new URLSearchParams({ accountNumber, bankId });
-    const response = await dashboardAuthFetch(
-      `${getApiUrl()}/api/remote/withdrawals/xentripay/validate-account-details?${params.toString()}`,
-      { method: 'POST' }
-    );
-
-    const result = await response.json();
-
-    if (result.action === 1 && result.data) {
-      return {
-        valid: true,
-        registeredName: result.data.registeredName,
-      };
-    }
-
-    return { valid: false, error: startFailureMessage(result, 'Account validation failed. Please check the account number.') };
-  } catch (error) {
-    return { valid: false, error: error instanceof Error ? error.message : 'Network error during validation' };
-  }
-}
 
 /*
  * There is deliberately no client call to /withdrawals/xentripay/process. A

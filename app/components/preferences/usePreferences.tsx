@@ -8,7 +8,6 @@ import { useTheme, type ThemeMode } from "@/app/context/ThemeContext";
 import { useLanguage } from "@/app/context/LanguageContext";
 import { dashboardAuthFetch, useDashboardAuth } from "@/app/providers/AuthProvider";
 import { getApiUrl } from "@/lib/api";
-import { validateAccountDetails } from "@/lib/xentripay";
 import { type PhoneValue } from "@/app/components/phone/InternationalPhoneInput";
 import { parsePhone } from "@/lib/phone/phoneKit";
 
@@ -144,6 +143,9 @@ export const TabParamHandler = ({
   return null;
 };
 
+/** The server's own reason for not saving an account, safe to show. */
+class SaveRefused extends Error {}
+
 export function usePreferences(userType: 'photographer' | 'client' | 'event-coordinator' = 'photographer') {
   const { theme, setTheme, actualTheme, colors } = useTheme();
   const { language, setLanguage, languages } = useLanguage();
@@ -177,15 +179,7 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
   const [mobileProviders, setMobileProviders] = useState<{ id: string; name: string }[]>([]);
 
   // Account validation states
-  const [isValidating, setIsValidating] = useState(false);
-  const [validatedName, setValidatedName] = useState('');
   const [validationError, setValidationError] = useState('');
-  const [showNameMismatch, setShowNameMismatch] = useState(false);
-  const [xentriPayName, setXentriPayName] = useState('');
-  const [enteredNameForMismatch, setEnteredNameForMismatch] = useState('');
-  const [pendingSaveData, setPendingSaveData] = useState<{
-    methodType: string; accountName: string; accountNumber: string; bankName: string;
-  } | null>(null);
 
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
 
@@ -381,12 +375,7 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
     setBankAccountName('');
     setSelectedBank('');
     setPaymentType('mtn');
-    setValidatedName('');
     setValidationError('');
-    setShowNameMismatch(false);
-    setXentriPayName('');
-    setEnteredNameForMismatch('');
-    setPendingSaveData(null);
   };
 
   const saveWithdrawalMethod = async (methodType: string, accountName: string, accountNumber: string, bankName: string) => {
@@ -394,8 +383,7 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
     const isDefault = paymentMethods.length === 0;
     // ISO-2 country of the phone the user entered (from the international
     // phone input). The backend stores this on the withdrawal_method row
-    // so payout routing can pick PawaPay for non-RW numbers and XentriPay
-    // only for Rwanda.
+    // so the payout is sent in the right currency.
     const country = mobilePhone?.iso2 ?? 'RW';
     const params = new URLSearchParams({
       methodType,
@@ -426,63 +414,36 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
         accountName: m.accountName,
       };
       setPaymentMethods([...paymentMethods, newMethod]);
+      return;
     }
-  };
-
-  const handleConfirmMismatchName = async () => {
-    if (!pendingSaveData) return;
-    setIsSavingPreference(true);
-    setShowNameMismatch(false);
-    try {
-      await saveWithdrawalMethod(pendingSaveData.methodType, pendingSaveData.accountName, pendingSaveData.accountNumber, pendingSaveData.bankName);
-    } catch (err) {
-      console.error('Failed to save withdrawal method:', err);
-      setValidationError('Something went wrong. Please try again.');
-    }
-    setShowAddPaymentModal(false);
-    setIsSavingPreference(false);
-    setPendingSaveData(null);
-    resetForm();
-  };
-
-  const handleCancelMismatch = () => {
-    setShowNameMismatch(false);
-    setPendingSaveData(null);
-    setIsSavingPreference(false);
+    // Say why, and keep what was typed: the dialog used to close as if the account had been added.
+    throw new SaveRefused(result?.message || 'We could not save this account. Check the details and try again.');
   };
 
   const handleAddPayment = async () => {
     setIsSavingPreference(true);
     setValidationError('');
-    setShowNameMismatch(false);
     try {
       let methodType: string;
       let accountName: string;
       let accountNumber: string;
       let bankName: string;
-      let bankId: string;
 
       if (paymentType === 'bank') {
         methodType = 'BANK_TRANSFER';
         accountName = bankAccountName;
         accountNumber = bankAccountNumber;
         bankName = selectedBank;
-        const provider = bankProviders.find(b => b.name === selectedBank);
-        bankId = provider?.id || '';
       } else if (paymentType === 'mtn') {
         methodType = 'MOBILE_MONEY';
-        accountName = accountHolderName || 'MTN Mobile Money';
+        accountName = accountHolderName;
         accountNumber = mobilePhone?.digits ?? '';
         bankName = 'MTN Mobile Money';
-        const provider = mobileProviders.find(p => p.name.toLowerCase().includes('mtn'));
-        bankId = provider?.id || '63510';
       } else {
         methodType = 'MOBILE_MONEY';
-        accountName = accountHolderName || 'Airtel Money';
+        accountName = accountHolderName;
         accountNumber = mobilePhone?.digits ?? '';
         bankName = 'Airtel Rwanda';
-        const provider = mobileProviders.find(p => p.name.toLowerCase().includes('airtel'));
-        bankId = provider?.id || '63514';
       }
 
       if (!accountNumber) {
@@ -497,60 +458,17 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
         return;
       }
 
-      // Determine if this is mobile money (needs validation) or bank (skip validation)
-      const isMobileMoney = methodType === 'MOBILE_MONEY';
-
-      let nameToSave: string;
-
-      if (!isMobileMoney) {
-        // Bank transfer - skip validation, use entered name
-        console.log('Skipping validation for bank transfer');
-        nameToSave = accountName || bankAccountName || '';
-
-        if (!nameToSave.trim()) {
-          setValidationError('Please enter the account holder name.');
-          setIsSavingPreference(false);
-          return;
-        }
-      } else {
-        // Mobile money - validate with XentriPay
-        console.log('Validating mobile money account');
-        setIsValidating(true);
-        const validation = await validateAccountDetails(accountNumber, bankId);
-        setIsValidating(false);
-
-        if (!validation.valid) {
-          setValidationError(validation.error || 'Account validation failed. Please check the account number.');
-          setIsSavingPreference(false);
-          return;
-        }
-
-        const registeredName = validation.registeredName || '';
-
-        // Compare entered name with XentriPay registered name
-        const enteredNorm = accountName.trim().toLowerCase();
-        const xentriNorm = registeredName.trim().toLowerCase();
-
-        if (!registeredName) {
-          nameToSave = accountName;
-        } else if (!accountName.trim() || enteredNorm === xentriNorm) {
-          nameToSave = registeredName;
-        } else {
-          // Names don't match. show confirmation dialog
-          setXentriPayName(registeredName);
-          setEnteredNameForMismatch(accountName);
-          setShowNameMismatch(true);
-          setPendingSaveData({ methodType, accountName: registeredName, accountNumber, bankName });
-          setIsSavingPreference(false);
-          return;
-        }
+      // Nobody can look the name up for them, so the holder's name is asked for. Staff check a changed account with its owner.
+      if (!accountName.trim()) {
+        setValidationError('Please enter the account holder name.');
+        setIsSavingPreference(false);
+        return;
       }
-
-      setValidatedName(nameToSave);
-      await saveWithdrawalMethod(methodType, nameToSave, accountNumber, bankName);
+      await saveWithdrawalMethod(methodType, accountName.trim(), accountNumber, bankName);
     } catch (err) {
-      console.error('Failed to add withdrawal method:', err);
-      setValidationError('Something went wrong. Please try again.');
+      setValidationError(err instanceof SaveRefused ? err.message : 'Something went wrong. Please try again.');
+      setIsSavingPreference(false);
+      return;
     }
     setShowAddPaymentModal(false);
     setIsSavingPreference(false);
@@ -613,20 +531,8 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
     setBankProviders,
     mobileProviders,
     setMobileProviders,
-    isValidating,
-    setIsValidating,
-    validatedName,
-    setValidatedName,
     validationError,
     setValidationError,
-    showNameMismatch,
-    setShowNameMismatch,
-    xentriPayName,
-    setXentriPayName,
-    enteredNameForMismatch,
-    setEnteredNameForMismatch,
-    pendingSaveData,
-    setPendingSaveData,
     paymentMethods,
     setPaymentMethods,
     isSavingPreference,
@@ -660,8 +566,6 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
     handleDeletePayment,
     resetForm,
     saveWithdrawalMethod,
-    handleConfirmMismatchName,
-    handleCancelMismatch,
     handleAddPayment,
     getPaymentIcon,
     getPaymentImage,
