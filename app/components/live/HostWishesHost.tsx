@@ -11,7 +11,7 @@ import { dashboardAuthFetch } from '../../providers/AuthProvider';
 import { useTheme } from '../../context/ThemeContext';
 import { HostWishInvitesRow } from '../wishes/HostWishInvitesRow';
 import { WishClipsPanel } from '../wishes/WishClipsPanel';
-import { EventHeader, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostWishes } from './index';
+import { ChatVideoList, EventHeader, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostChatVideos, useHostWishes } from './index';
 import { closeHostWishes, getHostWishes, subscribeHostWishes, type HostWishesTarget } from './hostWishesStore';
 import { wishLink } from '@/lib/live/qr';
 import type { Wish } from '@/lib/live/types';
@@ -20,6 +20,7 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
   const { eventId, title } = target;
   const fetcher = dashboardAuthFetch as (url: string, init?: RequestInit) => Promise<Response>;
   const hostWishes = useHostWishes(eventId, fetcher);
+  const chatVideos = useHostChatVideos(eventId, fetcher);
   const [playing, setPlaying] = useState<Wish | null>(null);
   const [error, setError] = useState<string | null>(null);
   const waiting = useMemo(() => hostWishes.wishes.filter((w) => w.visibility === 'public' && w.status === 'pending').length, [hostWishes.wishes]);
@@ -52,6 +53,7 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
               onRetry={hostWishes.reload}
               onPlay={setPlaying}
             />
+            <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
             {error ? <p className="lv-err" role="alert">{error}</p> : null}
             {waiting === 0 && hostWishes.state === 'ready' && hostWishes.wishes.length === 0 ? (
               <p className="lv-sub" style={{ marginTop: 8 }}>No wishes yet. Share the wish link so guests can send theirs.</p>

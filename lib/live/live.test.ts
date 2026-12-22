@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { canSend, formatClock, remainingChars, sentNotice, validateDraft, wishErrorMessage, type ComposerDraft } from './composer';
-import { hideOwnWish, listHostWishes, listWishes, mapWish, moderateWish, sendTextWish, sendVideoWish } from './api';
+import { hideOwnWish, listHostChatVideos, listHostWishes, listWishes, mapWish, moderateWish, sendTextWish, sendVideoWish } from './api';
 import { wishLink } from './qr';
 
 const json = (body: unknown, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () => body }) as Response;
@@ -123,6 +123,25 @@ describe('wish API', () => {
     expect((await moderateWish('e1', 'w1', 'approved', mod)).status).toBe('approved');
     expect(mod.mock.calls[0][0]).toContain('/photographer/events/e1/wishes/w1/moderation');
     expect(JSON.parse(mod.mock.calls[0][1].body as string)).toEqual({ status: 'APPROVED' });
+  });
+});
+
+describe('host list of live chat videos', () => {
+  it('reads the host chat-videos route, keeps who agreed, and drops rows with no video', async () => {
+    const f = vi.fn().mockResolvedValue(json({ action: 1, data: [
+      { id: 'c1', type: 'VIDEO', authorName: 'Uwase', videoUrl: 'https://x/a.mp4', duration: '42', consentAt: '2026-12-22T10:00:00' },
+      { id: 'c2', type: 'VIDEO', authorName: 'Guest', videoUrl: 'https://x/b.mp4' },
+      { id: 'c3', type: 'TEXT', authorName: 'No video' },
+    ] }));
+    const list = await listHostChatVideos('e 1', f);
+    expect(f.mock.calls[0][0]).toContain('/api/remote/photographer/events/e%201/chat-videos');
+    expect(list.map((v) => v.id)).toEqual(['c1', 'c2']);
+    expect(list[0]).toMatchObject({ authorName: 'Uwase', durationSeconds: 42, consentAt: '2026-12-22T10:00:00' });
+    expect(list[1].consentAt).toBeUndefined();
+  });
+
+  it('turns a failed reply into an error the page can show', async () => {
+    await expect(listHostChatVideos('e1', vi.fn().mockResolvedValue(json({ action: 0, message: 'Only the host can see the video messages for this event' }, false)))).rejects.toThrow('Only the host');
   });
 });
 

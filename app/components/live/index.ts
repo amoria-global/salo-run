@@ -15,5 +15,6 @@ export { InviteOthers } from './InviteOthers';
 export { PrivacyNote } from './PrivacyNote';
 export { WishesFeed, WishVideoDialog } from './WishesFeed';
 export { ModerationQueue } from './ModerationQueue';
+export { ChatVideoList } from './ChatVideoList';
 export { LiveSectionsStyles } from './LiveSectionsStyles';
-export { useWishFeed, useHostWishes } from './useWishes';
+export { useWishFeed, useHostWishes, useHostChatVideos } from './useWishes';

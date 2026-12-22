@@ -1,7 +1,7 @@
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EventTabs, ModerationQueue, SendWishes, WishesFeed } from './index';
+import { ChatVideoList, EventTabs, ModerationQueue, SendWishes, WishesFeed } from './index';
 import type { Wish } from '@/lib/live/types';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -107,6 +107,41 @@ describe('ModerationQueue', () => {
     expect(host.querySelector('[aria-label="Loading wishes"]')).not.toBeNull();
     render(<ModerationQueue {...props} state="error" wishes={[]} />);
     expect(btn('Try again')).toBeDefined();
+  });
+});
+
+describe('ChatVideoList', () => {
+  const props = { onRetry: vi.fn(), onPlay: vi.fn() };
+  const video = (o: Partial<Wish> = {}): Wish => wish({ type: 'video', videoUrl: 'https://x/a.mp4', durationSeconds: 42, ...o });
+
+  it('tells the host who agreed to social media use and who did not, and counts them', () => {
+    render(<ChatVideoList {...props} state="ready" videos={[
+      video({ id: 'a', authorName: 'Uwase', consentAt: '2026-12-22T10:00:00' }),
+      video({ id: 'b', authorName: 'Guest' }),
+    ]} />);
+    const states = [...document.querySelectorAll('[data-testid="consent-state"]')].map((n) => n.textContent);
+    expect(states[0]).toContain('agreed');
+    expect(states[1]).toContain('No agreement recorded');
+    expect(host.textContent).toContain('1 of 2 agreed to social media use');
+    expect(host.textContent).toContain('0:42');
+  });
+
+  it('plays a video from its row and has no approve or hide', () => {
+    render(<ChatVideoList {...props} state="ready" videos={[video({ id: 'a' })]} />);
+    act(() => btn('Watch')!.click());
+    expect(props.onPlay).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+    expect(btn('Approve')).toBeUndefined();
+    expect(btn('Hide')).toBeUndefined();
+  });
+
+  it('shows empty, loading and error states', () => {
+    render(<ChatVideoList {...props} state="ready" videos={[]} />);
+    expect(host.textContent).toContain('No video messages in the chat yet');
+    render(<ChatVideoList {...props} state="loading" videos={[]} />);
+    expect(host.querySelector('[aria-label="Loading video messages"]')).not.toBeNull();
+    render(<ChatVideoList {...props} state="error" videos={[]} />);
+    act(() => btn('Try again')!.click());
+    expect(props.onRetry).toHaveBeenCalled();
   });
 });
 

@@ -12,7 +12,7 @@ import { dashboardAuthFetch } from '../../providers/AuthProvider';
 import StreamPreview from '../StreamPreview';
 import LiveChatPreviewDrawer from '../LiveChatPreviewDrawer';
 import { HostWishInvitesRow } from '../wishes/HostWishInvitesRow';
-import { EventHeader, EventInfo, EventTabs, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostWishes } from './index';
+import { ChatVideoList, EventHeader, EventInfo, EventTabs, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostChatVideos, useHostWishes } from './index';
 import { Icon } from './icons';
 import type { LiveTab, Wish } from '@/lib/live/types';
 
@@ -26,6 +26,7 @@ export default function HostLivePage(props: Props) {
   const [playing, setPlaying] = useState<Wish | null>(null);
   const fetcher = dashboardAuthFetch as (url: string, init?: RequestInit) => Promise<Response>;
   const hostWishes = useHostWishes(eventId, fetcher);
+  const chatVideos = useHostChatVideos(eventId, fetcher);
   const pending = useMemo(() => hostWishes.wishes.filter((w) => w.visibility === 'public' && w.status === 'pending').length, [hostWishes.wishes]);
   const [wishError, setWishError] = useState<string | null>(null);
 
@@ -71,6 +72,7 @@ export default function HostLivePage(props: Props) {
 
           <div className="lv-panel" id={`lv-panel-${tab}`} role="tabpanel" aria-labelledby={`lv-tab-${tab}`}>
             {tab === 'live' ? (
+              <>
               <section className="lv-card" aria-label="Live chat">
                 <div>
                   <h3>Live chat</h3>
@@ -82,6 +84,8 @@ export default function HostLivePage(props: Props) {
                   </button>
                 </div>
               </section>
+              <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
+              </>
             ) : (
               <ModerationQueue
                 state={hostWishes.state}
