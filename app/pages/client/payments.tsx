@@ -28,6 +28,7 @@ import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassClientPayments from '@/app/components/glass/pages/GlassClientPayments';
 import { isOwedType } from '@/lib/owedPayments';
 import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
+import { radioProps } from '@/lib/a11y/radio';
 
 // Icons
 const DownloadIcon = () => (
@@ -871,15 +872,15 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
             How would you like to pay for <strong style={{ color: colors.textPrimary }}>{payment.eventName}</strong>?
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
-            {options.map((opt) => {
+          <div role="radiogroup" aria-label="How much to pay now" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
+            {options.map((opt, i) => {
               const isSelected = selectedEscrowOption === opt.pct;
               const isDisabled = opt.pct === 100 && !isEventCompleted;
 
               return (
                 <div
                   key={opt.pct}
-                  onClick={() => !isDisabled && handleSelectEscrowOption(opt.pct)}
+                  {...radioProps({ checked: isSelected, disabled: isDisabled, onSelect: () => handleSelectEscrowOption(opt.pct), first: selectedEscrowOption === null && i === 0 })}
                   style={{
                     position: 'relative',
                     display: 'flex', alignItems: 'flex-start', gap: '0.75rem',

@@ -402,3 +402,6 @@ html:not(.ui-glass) .btn:not([data-ck-shape="card"]):not(.ck-keep-radius *),
 html:not(.ui-glass) .ck-btn:not([data-ck-shape="card"]):not(.ck-keep-radius *) {
   border-radius: 9999px !important;
 }
+
+/* Cards that work as radio buttons show where the keyboard is. */
+[data-radio-card]:focus-visible { outline: 3px solid #F20C8F; outline-offset: 2px; }

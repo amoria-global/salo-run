@@ -12,6 +12,7 @@ import OtpInput from './OtpInput';
 import { formatCountdown, serverWait } from '../lib/otp';
 import { symbolPrefix } from '@/lib/currencyRates';
 import { receiveAfterDonation } from '@/lib/withdrawalDonation';
+import { radioProps } from '@/lib/a11y/radio';
 
 interface WithdrawAccount {
   id: string;
@@ -978,7 +979,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
               {/* Account Selection */}
               <div className="mobile-account-section" style={{ marginBottom: '1.5rem' }}>
                 <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.75rem' }}>Payment Account</label>
-                <div className="mobile-account-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
+                <div className="mobile-account-list" role={accounts.length > 0 ? 'radiogroup' : undefined} aria-label="Payment account" style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
                   {accountsLoading ? (
                     <p style={{ fontSize: '0.85rem', color: colors.textSecondary, margin: 0, textAlign: 'center', padding: '1rem 0' }}>Loading accounts...</p>
                   ) : accounts.length === 0 ? (
@@ -1003,8 +1004,8 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                       </button>
                     </div>
                   ) : null}
-                  {accounts.map(account => (
-                    <div key={account.id} onClick={() => setSelectedAccount(account.id)} className="mobile-account-item"
+                  {accounts.map((account, i) => (
+                    <div key={account.id} {...radioProps({ checked: selectedAccount === account.id, onSelect: () => setSelectedAccount(account.id), first: i === 0 && !accounts.some(a => a.id === selectedAccount) })} className="mobile-account-item"
                       style={{
                         display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem',
                         border: selectedAccount === account.id ? '2px solid #083A85' : `2px solid ${colors.borderPrimary}`,
