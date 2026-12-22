@@ -453,7 +453,7 @@ export function useClientEvents() {
     const fetchPlatformPhotographers = async () => {
       try {
         const apiUrl = getApiUrl();
-        const response = await fetch(`${apiUrl}/api/remote/public/photographers/list?page=0&size=50&sortColumn=createdAt&sortDirection=desc`, {
+        const response = await fetch(`${apiUrl}/api/remote/public/photographers/cards?page=0&size=50&sort=newest`, {
           method: 'GET',
           headers: { 'Content-Type': 'application/json' },
         });
@@ -462,9 +462,9 @@ export function useClientEvents() {
         if (data.action === 1 && data.data?.content) {
           const mapped = data.data.content.map((p: Record<string, unknown>) => ({
             id: (p.id as string) || '',
-            name: `${(p.firstName as string) || ''} ${(p.lastName as string) || ''}`.trim() || 'Photographer',
-            image: normalizeImg((p.profilePicture as string) || null),
-            speciality: Array.isArray(p.specialties) ? p.specialties.map((s: any) => typeof s === 'string' ? s : s.name).join(', ') : (p.customerType as string) || 'Photography',
+            name: (p.name as string) || 'Photographer',
+            image: normalizeImg((p.avatar as string) || null),
+            speciality: Array.isArray(p.specialties) && p.specialties.length ? p.specialties.join(', ') : 'Photography',
             rating: (p.rating as number) || 0,
             eventsWorked: 0,
           }));

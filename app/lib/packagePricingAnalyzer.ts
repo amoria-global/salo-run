@@ -486,28 +486,16 @@ export async function fetchAllPlatformPackagesForPricing(
   try {
     const apiUrl = getApiUrl();
     const res = await fetch(
-      `${apiUrl}/api/remote/public/photographers/list?page=0&size=100&sortBy=createdAt&sortDir=desc`,
+      `${apiUrl}/api/remote/public/photographers/cards/packages`,
       { method: 'GET', headers: { Accept: 'application/json' } },
     );
     if (res.ok) {
       const json = await res.json();
-      const photographers = Array.isArray(json?.data?.content)
-        ? json.data.content
-        : Array.isArray(json?.content)
-          ? json.content
-          : [];
-      for (const p of photographers) {
-        const pName =
-          [p?.firstName, p?.lastName].filter(Boolean).join(' ').trim() ||
-          p?.businessName ||
-          'Verified Photographer';
-        const pkgs = Array.isArray(p?.packages) ? p.packages : [];
-        for (const rawPkg of pkgs) {
-          const parsed = parseRawPackage(rawPkg, pName, clientCurrency, currencies);
-          if (parsed && !seenIds.has(parsed.id)) {
-            seenIds.add(parsed.id);
-            collected.push(parsed);
-          }
+      for (const rawPkg of Array.isArray(json?.data) ? json.data : []) {
+        const parsed = parseRawPackage(rawPkg, rawPkg?.photographerName || 'Photographer', clientCurrency, currencies);
+        if (parsed && !seenIds.has(parsed.id)) {
+          seenIds.add(parsed.id);
+          collected.push(parsed);
         }
       }
     }
