@@ -651,30 +651,6 @@ const ClientGalleryBody = ({ ctl }: { ctl: ClientGalleryController }) => {
                         Browse
                       </button>
                       <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setNotificationModal({ show: true, title: 'Coming Soon', message: 'Share functionality coming soon!', type: 'info' });
-                        }}
-                        style={{
-                          flex: 1,
-                          padding: '0.5rem',
-                          borderRadius: '0.375rem',
-                          border: '2px solid #9CA3AF',
-                          backgroundColor: colors.bgTertiary,
-                          color: colors.textPrimary,
-                          fontSize: '0.8rem',
-                          fontWeight: '600',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '0.25rem'
-                        }}
-                      >
-                        <ShareIcon />
-                        Share
-                      </button>
-                      <button
                         onClick={async (e) => {
                           e.stopPropagation();
                           // Download all images
@@ -1701,7 +1677,6 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                   { name: 'Twitter', icon: <TwitterIcon />, color: '#1DA1F2', getUrl: (link: string, title: string) => `https://twitter.com/intent/tweet?url=${encodeURIComponent(link)}&text=${encodeURIComponent(title)}` },
                   { name: 'Email', icon: <EmailIcon />, color: '#EA4335', getUrl: (link: string, title: string) => `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this album: ${link}`)}` },
                   { name: 'Copy Link', icon: <LinkIcon />, color: 'var(--g-link, #083A85)', getUrl: () => '' },
-                  { name: 'QR Code', icon: <QRCodeIcon />, color: '#F20C8F', getUrl: () => '' }
                 ].map((option) => {
                   const isCopyActive = option.name === 'Copy Link' && copiedLink;
                   return (
@@ -1711,8 +1686,6 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
                       const shareLink = getShareLink(shareAlbum);
                       if (option.name === 'Copy Link') {
                         handleCopyLink(shareLink);
-                      } else if (option.name === 'QR Code') {
-                        setNotificationModal({ show: true, title: 'Coming Soon', message: 'QR Code feature coming soon!', type: 'info' });
                       } else {
                         const url = option.getUrl(shareLink, shareAlbum.title);
                         window.open(url, '_blank', 'noopener,noreferrer');
@@ -3290,29 +3263,6 @@ export const ClientGalleryModals = ({ ctl }: { ctl: ClientGalleryController }) =
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              {/* Share Button */}
-              <button
-                onClick={() => {
-                  setShowPhotobookModal(false);
-                  setNotificationModal({ show: true, title: 'Coming Soon', message: 'Share functionality coming soon!', type: 'info' });
-                }}
-                style={{
-                  padding: '0.5rem 1rem',
-                  borderRadius: '0.5rem',
-                  border: 'none',
-                  backgroundColor: '#16A34A',
-                  color: 'white',
-                  fontSize: '0.875rem',
-                  fontWeight: '500',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
-                }}
-              >
-                <ShareIcon />
-                Share
-              </button>
 
               {/* Download Button */}
               <button

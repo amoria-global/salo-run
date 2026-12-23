@@ -165,6 +165,10 @@ export function roundForCurrency(amount: number, currency: CurrencyCode): number
   }
 }
 
+/** Shown instead of a studio name for the rows below, which are our own price guide and nobody's real package. */
+export const PRICE_GUIDE = 'Price guide';
+
+/** Used only while no real package is loaded, so an estimate can still be shown. Never mixed with real packages. */
 const BASELINE_PLATFORM_PACKAGES: Omit<
   AnalyzedPhotographerPackage,
   'convertedPrice' | 'clientCurrency'
@@ -172,7 +176,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-outdoor-diamond-1',
     packageName: 'Diamond',
-    photographerName: 'Legacy Studio',
+    photographerName: PRICE_GUIDE,
     price: 1500000,
     currency: 'RWF',
     serviceType: 'OUTDOOR',
@@ -199,7 +203,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-outdoor-gold-2',
     packageName: 'Gold',
-    photographerName: 'Legacy Studio',
+    photographerName: PRICE_GUIDE,
     price: 700000,
     currency: 'RWF',
     serviceType: 'OUTDOOR',
@@ -223,7 +227,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-outdoor-silver-3',
     packageName: 'Silver',
-    photographerName: 'Kigali Frames Collective',
+    photographerName: PRICE_GUIDE,
     price: 450,
     currency: 'USD',
     serviceType: 'OUTDOOR',
@@ -250,7 +254,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-outdoor-premium-4',
     packageName: 'Premium',
-    photographerName: 'Amoria Visuals',
+    photographerName: PRICE_GUIDE,
     price: 350000,
     currency: 'RWF',
     serviceType: 'OUTDOOR',
@@ -275,7 +279,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-outdoor-basic-5',
     packageName: 'Basic',
-    photographerName: 'Vision Studio RW',
+    photographerName: PRICE_GUIDE,
     price: 220,
     currency: 'USD',
     serviceType: 'OUTDOOR',
@@ -297,7 +301,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-indoor-diamond-1',
     packageName: 'Diamond',
-    photographerName: 'Legacy Studio',
+    photographerName: PRICE_GUIDE,
     price: 300000,
     currency: 'RWF',
     serviceType: 'STUDIO',
@@ -320,7 +324,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-indoor-gold-2',
     packageName: 'Gold',
-    photographerName: 'Legacy Studio',
+    photographerName: PRICE_GUIDE,
     price: 220000,
     currency: 'RWF',
     serviceType: 'STUDIO',
@@ -342,7 +346,7 @@ const BASELINE_PLATFORM_PACKAGES: Omit<
   {
     id: 'pkg-indoor-silver-3',
     packageName: 'Silver',
-    photographerName: 'Kigali Portrait House',
+    photographerName: PRICE_GUIDE,
     price: 130,
     currency: 'USD',
     serviceType: 'STUDIO',
@@ -502,6 +506,8 @@ export async function fetchAllPlatformPackagesForPricing(
   } catch {
     // Fallback to baseline packages below if network call fails
   }
+
+  if (collected.length > 0) return collected;
 
   for (const base of BASELINE_PLATFORM_PACKAGES) {
     if (!seenIds.has(base.id)) {
@@ -964,7 +970,7 @@ export function analyzePackagesForDraft(
 
   return {
     clientCurrency,
-    totalPackagesSearched: normalizedPackages.length,
+    totalPackagesSearched: normalizedPackages.filter((p) => p.photographerName !== PRICE_GUIDE).length,
     sessionPackagesSearched: candidatePool.length,
     foreignCurrencyPackagesConverted,
     selectedItemsAnalysis,

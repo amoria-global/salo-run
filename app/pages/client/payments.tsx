@@ -1320,7 +1320,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment }) =
             ) : 'No thanks, skip donation'}
           </button>
           <div style={{ marginTop: '0.55rem', textAlign: 'center' }}>
-            <a href={`${process.env.NEXT_PUBLIC_LANDING_URL as string}/user/donations`} onClick={(e) => { e.preventDefault(); router.push('/user/donations'); }} style={{
+            <a href={`${process.env.NEXT_PUBLIC_LANDING_URL as string}/user/donations`} target="_blank" rel="noopener noreferrer" style={{
               fontSize: '0.78rem', color: '#F20C8F', textDecoration: 'none', fontWeight: 700,
               display: 'inline-flex', alignItems: 'center', gap: 5,
             }}>

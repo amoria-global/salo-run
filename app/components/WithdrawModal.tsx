@@ -90,6 +90,10 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
 
   const [accounts, setAccounts] = useState<WithdrawAccount[]>([]);
   const [accountsLoading, setAccountsLoading] = useState(false);
+  /** Loading failed, which is not the same as having nothing saved. `reload` asks again. */
+  const [accountsFailed, setAccountsFailed] = useState(false);
+  const [balanceFailed, setBalanceFailed] = useState(false);
+  const [reload, setReload] = useState(0);
   const [selectedAccount, setSelectedAccount] = useState('');
   const [sources, setSources] = useState<WithdrawSource[]>([]);
   const [selectedSource, setSelectedSource] = useState<WithdrawSource | null>(null);
@@ -149,11 +153,13 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
     setDonationSkipped(false); setShowCustomInput(false); setAccountsLoading(true);
     setVerificationId(''); setVerificationMethod(''); setOtpCode('');
     setVerificationError(''); setResendCooldown(0); setIsResending(false); setFeePreview(null);
+    setAccountsFailed(false); setBalanceFailed(false);
     const apiUrl = getApiUrl();
 
     dashboardAuthFetch(`${apiUrl}/api/remote/${apiNamespace}/withdrawal-methods`)
       .then(res => res.json())
       .then(result => {
+        if (result?.action !== 1) throw new Error('accounts not loaded');
         const methods = result?.data || [];
         const loaded: WithdrawAccount[] = methods.map((m: any) => {
           const methodType = (m.methodType || '').toUpperCase();
@@ -171,7 +177,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
         const def = methods.find((m: any) => m.isDefault);
         setSelectedAccount(def ? def.id : loaded.length > 0 ? loaded[0].id : '');
       })
-      .catch(() => setAccounts([]))
+      .catch(() => { setAccounts([]); setAccountsFailed(true); })
       .finally(() => setAccountsLoading(false));
 
     dashboardAuthFetch(`${apiUrl}/api/remote/${apiNamespace}/withdrawable-sources`)
@@ -180,10 +186,10 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
         if (result.action === 1 && Array.isArray(result.data)) {
           setSources(result.data);
           if (result.data.length > 0) setSelectedSource(result.data[0]);
-        }
+        } else throw new Error('balance not loaded');
       })
-      .catch(() => setSources([]));
-  }, [isOpen, apiNamespace]);
+      .catch(() => { setSources([]); setBalanceFailed(true); });
+  }, [isOpen, apiNamespace, reload]);
 
   // Resend cooldown timer
   useEffect(() => {
@@ -843,8 +849,13 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                     letterSpacing: '-0.025em', lineHeight: 1.05,
                     textShadow: '0 4px 30px rgba(0,0,0,0.18)',
                   }}>
-                    {fmtFromRwf(totalBalanceRwf)}
+                    {balanceFailed ? 'Not loaded' : fmtFromRwf(totalBalanceRwf)}
                   </div>
+                  {balanceFailed ? (
+                    <button type="button" onClick={() => setReload((n) => n + 1)} style={{ marginTop: 6, padding: '6px 14px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.6)', background: 'transparent', color: '#fff', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer' }}>
+                      Try again
+                    </button>
+                  ) : null}
                 </div>
               </div>
 
@@ -982,6 +993,12 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                 <div className="mobile-account-list" role={accounts.length > 0 ? 'radiogroup' : undefined} aria-label="Payment account" style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
                   {accountsLoading ? (
                     <p style={{ fontSize: '0.85rem', color: colors.textSecondary, margin: 0, textAlign: 'center', padding: '1rem 0' }}>Loading accounts...</p>
+                  ) : accountsFailed ? (
+                    <div role="alert" style={{ textAlign: 'center', padding: '1.5rem 1rem' }}>
+                      <h3 style={{ fontSize: '1.05rem', fontWeight: 600, color: colors.textPrimary, margin: '0 0 0.4rem' }}>We could not load your accounts</h3>
+                      <p style={{ fontSize: '0.875rem', color: colors.textSecondary, margin: '0 0 1rem', lineHeight: 1.5 }}>Your saved accounts are safe. Check your connection and try again.</p>
+                      <button type="button" className="ck-btn ck-btn-primary" onClick={() => setReload((n) => n + 1)}>Try again</button>
+                    </div>
                   ) : accounts.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
                       <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💳</div>
@@ -1189,7 +1206,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                 </button>
 
                 <div style={{ marginTop: '0.65rem', textAlign: 'left' }}>
-                  <a href="#" onClick={e => e.preventDefault()}
+                  <a href={`${process.env.NEXT_PUBLIC_LANDING_URL as string}/user/donations`} target="_blank" rel="noopener noreferrer"
                     style={{ fontSize: '0.78rem', color: '#F20C8F', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                     Learn more about our donation program <i className="bi bi-arrow-right" style={{ fontSize: 11 }} />
                   </a>

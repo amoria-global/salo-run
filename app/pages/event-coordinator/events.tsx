@@ -2766,7 +2766,6 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                 { name: 'Twitter', icon: <TwitterIcon />, color: '#1DA1F2', getUrl: (link: string, title: string) => `https://twitter.com/intent/tweet?url=${encodeURIComponent(link)}&text=${encodeURIComponent(`Join ${title} event stream`)}` },
                 { name: 'Email', icon: <EmailIcon />, color: '#EA4335', getUrl: (link: string, title: string) => `mailto:?subject=${encodeURIComponent(`Join ${title} Event Stream`)}&body=${encodeURIComponent(`You're invited to join the ${title} event stream: ${link}`)}` },
                 { name: 'Copy Link', icon: <LinkIcon />, color: 'var(--g-link, #083A85)', getUrl: () => '' },
-                { name: 'QR Code', icon: <QRCodeIcon />, color: '#F20C8F', getUrl: () => '' }
               ].map((option) => {
                 const isCopyActive = option.name === 'Copy Link' && copiedLink;
                 return (
@@ -2775,8 +2774,6 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
                   onClick={() => {
                     if (option.name === 'Copy Link') {
                       handleCopyLink(shareEvent.shareLink);
-                    } else if (option.name === 'QR Code') {
-                      platformAlert('QR Code feature coming soon!');
                     } else {
                       const url = option.getUrl(shareEvent.shareLink, shareEvent.title);
                       window.open(url, '_blank', 'noopener,noreferrer');
