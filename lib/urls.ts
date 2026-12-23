@@ -33,12 +33,6 @@ export function getLoginUrl(params?: { returnUrl?: string; sessionExpired?: bool
   return url.toString();
 }
 
-/** Build an event share link on the landing app */
-export function getEventShareLink(eventId: string, hostId?: string): string {
-  const base = `${getLandingUrl()}/user/event/${eventId}`;
-  return hostId ? `${base}?hostId=${hostId}` : base;
-}
-
 /**
  * Link encoded in an event's QR code. The landing app 301s the legacy
  * view-event path to the canonical slug page and keeps `src=qr`, which turns

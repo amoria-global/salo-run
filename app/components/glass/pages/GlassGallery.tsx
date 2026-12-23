@@ -82,7 +82,6 @@ function PhotobookCard({ c }: { c: Ctl }) {
         ) : (
           <div className="gev-actions">
             <button type="button" className="g-btn g-btn-primary gev-act" onClick={() => c.setShowPhotobookModal(true)}><Eye size={15} aria-hidden /> {t('Browse')}</button>
-            <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => c.setNotificationModal({ show: true, title: 'Coming Soon', message: 'Share functionality coming soon!', type: 'info' })}><Share2 size={15} aria-hidden /> {t('Share')}</button>
             <button type="button" className="g-btn g-btn-ghost gev-act" onClick={downloadAll}><Download size={15} aria-hidden /> {t('Download')}</button>
           </div>
         )}

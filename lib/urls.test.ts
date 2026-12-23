@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { getLandingUrl, getAppUrl, getLoginUrl, getEventShareLink, getGalleryShareLink, getEventQrLink } from './urls';
+import { getLandingUrl, getAppUrl, getLoginUrl, getGalleryShareLink, getEventQrLink } from './urls';
 
 /**
  * The first test in this repo (CONN-TEST-2).
@@ -77,11 +77,6 @@ describe('getLoginUrl', () => {
 });
 
 describe('share links', () => {
-  it('builds an event link, with and without a host', () => {
-    expect(getEventShareLink('e1')).toBe('https://connekyt.com/user/event/e1');
-    expect(getEventShareLink('e1', 'h9')).toBe('https://connekyt.com/user/event/e1?hostId=h9');
-  });
-
   it('builds a gallery link', () => {
     expect(getGalleryShareLink('a7')).toBe('https://connekyt.com/gallery/a7');
   });
