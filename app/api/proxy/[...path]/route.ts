@@ -64,7 +64,14 @@ function corsHeadersFor(origin: string | null): Record<string, string> {
 }
 
 function isPathAllowed(path: string): boolean {
-  if (path.includes('..') || path.includes('\\') || path.includes('\0')) return false;
+  // Encoded dots too: `new URL` further down would resolve them.
+  let plain: string;
+  try {
+    plain = decodeURIComponent(path);
+  } catch {
+    return false;
+  }
+  if ([path, plain].some((p) => p.includes('..') || p.includes('\\') || p.includes('\0'))) return false;
   return ALLOWED_PATH_PREFIXES.some(prefix => path.startsWith(prefix));
 }
 
@@ -161,7 +168,8 @@ async function proxyRequest(
 
     if (contentType.startsWith('image/') || contentType.startsWith('application/octet-stream')) {
       responseHeaders.set('Content-Type', contentType);
-      responseHeaders.set('Cache-Control', 'public, max-age=86400');
+      // Chat pictures and paid originals are for one person. The backend says which; without a word from it, nothing is shared.
+      responseHeaders.set('Cache-Control', response.headers.get('cache-control') || 'private, max-age=300');
       const buffer = await response.arrayBuffer();
       return new NextResponse(buffer, {
         status: response.status,
