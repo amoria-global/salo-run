@@ -590,3 +590,17 @@ html.ui-glass div[style*="position: fixed"][style*="inset: 0"] button[style*="ba
 }
 @media (max-width: 359.98px) { html.ui-glass .g-topbar .g-mob-theme { display: none !important; } }
 
+
+/* Where the keyboard is. About a hundred fields switch their outline off inline and put nothing in its place, so this has to win.
+   :focus-visible is for the keyboard only: a mouse click or a tap shows nothing new, except in text fields, where it belongs. */
+html.ui-glass :is(input, select, textarea, button, a, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--g-link, #083A85) !important;
+  outline-offset: 2px !important;
+}
+
+/* The brand pink is 3.9 to 1 on white, too faint for text. The theme has a darker pink made for text; use it wherever pink is written
+   inline. Pink backgrounds, borders and icons keep the brand colour. */
+html.ui-glass :is(a, p, span, small, strong, b, label, button, h1, h2, h3, h4, li, td, th, dt, dd):is(
+  [style^="color: rgb(242, 12, 143)"], [style*="; color: rgb(242, 12, 143)"],
+  [style^="color:#F20C8F"], [style*=";color:#F20C8F"], [style*="; color:#F20C8F"]
+) { color: var(--g-accent-text) !important; }
