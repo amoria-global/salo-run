@@ -33,7 +33,7 @@ const FILTERS: { key: FilterKey; label: CopyKey }[] = [
 function dateText(iso: string | undefined, lang: string): string | undefined {
   if (!iso) return undefined;
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? undefined : d.toLocaleDateString(lang === 'rw' ? 'en-GB' : lang, { day: 'numeric', month: 'short', year: 'numeric' });
+  return Number.isNaN(d.getTime()) ? undefined : d.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 /** Cover mosaic: one big photo and two small ones, or a "No photos" tile. */

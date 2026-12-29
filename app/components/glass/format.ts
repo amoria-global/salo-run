@@ -6,7 +6,7 @@
  * ("2026-05-25") is a calendar day and is never shifted.
  */
 
-const LOCALES: Record<string, string> = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES', rw: 'rw-RW', sw: 'sw-TZ' };
+const LOCALES: Record<string, string> = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 export const localeFor = (lang?: string) => LOCALES[lang || 'en'] || 'en-GB';
 /** 12-hour times like the app ("4:50 PM") in English; the other languages use their own clock. */
 const timeLocale = (lang?: string) => (!lang || lang === 'en' ? 'en-US' : localeFor(lang));
