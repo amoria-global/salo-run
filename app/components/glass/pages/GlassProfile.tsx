@@ -12,7 +12,7 @@
  * a compact card, tabs that scroll sideways and a full-width Save.
  *
  * Kept from the classic page on purpose: About/Bio and Equipment stay removed (product decision); the missing-fields
- * overlay blocks the form until the user picks a section ("Jump there"); team members without profile.edit get the
+ * list is a closed card on the page (it stood in front of it before, on every visit); team members without profile.edit get the
  * whole form disabled through a fieldset; availability keeps its own Save.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -25,6 +25,8 @@ import PhotographerPackagesManager from '@/app/components/packages/PhotographerP
 import GeoPricingManager from '@/app/components/GeoPricingManager';
 import InternationalPhoneInput from '@/app/components/phone/InternationalPhoneInput';
 import ApprovalPendingModal from '@/app/components/ApprovalPendingModal';
+import JourneyCard from '@/app/components/JourneyCard';
+import { mustFinish } from '@/app/lib/journey';
 import KycVerificationModal from '@/app/components/KycVerificationModal';
 import { fmtDay } from '../format';
 import { Avatar, Card, Chip, ConfirmDialog, EmptyState, GlassModal, PageHeader } from '../ui';
@@ -55,7 +57,7 @@ function statusChip(c: Ctl): { tone: 'success' | 'error' | 'pending' | 'info'; l
   if (!s) return null;
   if (s === 'accepted') return { tone: 'success', label: 'Account active' };
   if (s === 'rejected') return { tone: 'error', label: 'Changes needed' };
-  if (c.profileCompletion < 85) return { tone: 'pending', label: 'Profile incomplete' };
+  if (mustFinish(c.user)) return { tone: 'pending', label: 'Profile incomplete' };
   return { tone: 'info', label: 'Under review' };
 }
 
@@ -481,10 +483,8 @@ export default function GlassProfile({ ctl: c }: { ctl: Ctl }) {
   // is already in the form when editing starts).
   const canSave = c.isEditEnabled && !c.isSavingAll && (!c.isAccountAccepted || dirty);
   const chip = statusChip(c);
-  const showOverlay = c.profileCompletion < 100 && !c.missingFieldsOverlayDismissed;
   const jump = (s: 'basic' | 'overview' | 'portfolio' | 'experience' | 'packages') => { c.setMissingFieldsOverlayDismissed(true); c.jumpToSection(s); };
   const tab = c.activeTab as Tab;
-  const status = c.user?.profileReviewStatus?.toLowerCase();
   const saveButton = (full?: boolean) => (
     <button type="button" className={`g-btn g-btn-primary gpf-save${full ? ' gpf-save-full' : ''}`} disabled={!canSave} onClick={c.handleSaveAllChanges}>
       <Check size={16} aria-hidden /> {c.isSavingAll ? t('Saving…') : t(saveLabel)}
@@ -501,15 +501,7 @@ export default function GlassProfile({ ctl: c }: { ctl: Ctl }) {
 
       {c.showDraftRestoredNotice && <p role="status" className="gpf-banner gpf-banner-ok"><CircleCheck size={16} aria-hidden /> {t('Your previous changes have been restored.')}</p>}
 
-      {status && status !== 'accepted' && (
-        status === 'rejected' ? (
-          <div className="gpf-banner gpf-banner-error" role="status"><CircleAlert size={18} aria-hidden /><span><strong>{t('Your profile needs changes before it can be approved')}</strong><br />{t('Our team reviewed your profile and found areas that need attention. Update the sections and save to resubmit.')}</span></div>
-        ) : c.profileCompletion < 85 ? (
-          <div className="gpf-banner gpf-banner-warn" role="status"><CircleAlert size={18} aria-hidden /><span><strong>{t('Complete your profile to get started')}</strong><br />{t('Once your profile reaches 85%, it is submitted for review automatically.')}</span></div>
-        ) : (
-          <div className="gpf-banner gpf-banner-info" role="status"><Hourglass size={18} aria-hidden /><span><strong>{t('Your profile is under review')}</strong><br />{t('You will be notified once your account is approved and you can start receiving bookings.')}</span></div>
-        )
-      )}
+      <JourneyCard user={c.user} />
       {c.isAccountAccepted && c.pendingChanges.length > 0 && (
         <div className="gpf-banner gpf-banner-warn" role="status"><Hourglass size={18} aria-hidden /><span><strong>{c.pendingChanges.length} {t(c.pendingChanges.length === 1 ? 'profile change pending approval' : 'profile changes pending approval')}</strong><br />{t('You changed sensitive fields. Our team reviews them and applies them once approved. Look for the Pending approval tag.')}</span></div>
       )}
@@ -575,13 +567,7 @@ export default function GlassProfile({ ctl: c }: { ctl: Ctl }) {
         </div>
       )}
 
-      {showOverlay && (
-        <GlassModal title="Finish your profile" onClose={() => c.setMissingFieldsOverlayDismissed(true)} width={560}>
-          <p className="gp-sub" style={{ marginTop: 0 }}>{`${t('Your profile is at')} ${c.profileCompletion}%. ${t('Finish these sections to use the rest of the dashboard.')}`}</p>
-          <MissingList c={c} onJump={jump} />
-        </GlassModal>
-      )}
-      {!showOverlay && c.profileCompletion < 100 && (
+      {c.profileCompletion < 100 && (
         <details className="g-panel gpf-missing-card">
           <summary>{t('What is still missing')}</summary>
           <MissingList c={c} onJump={jump} />
@@ -600,7 +586,7 @@ export default function GlassProfile({ ctl: c }: { ctl: Ctl }) {
         ))}
       </div>
 
-      <ApprovalPendingModal isOpen={c.showApprovalModal} profileCompletion={c.profileCompletion} />
+      <ApprovalPendingModal isOpen={c.showApprovalModal} waiting={!mustFinish(c.user)} onClose={() => c.setShowApprovalModal(false)} />
       <KycVerificationModal isOpen={c.showKycModal} onClose={() => c.setShowKycModal(false)} onSuccess={() => { c.setShowKycModal(false); c.refreshUserProfile(); }} colors={c.colors} actualTheme={c.actualTheme} />
       {c.packageToRemove && (
         <ConfirmDialog title="Remove this package?" confirmLabel="Remove"

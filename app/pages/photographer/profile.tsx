@@ -15,6 +15,8 @@ import { eastAfricanCountries } from '../../components/CountrySelect';
 import InternationalPhoneInput, { type PhoneValue } from '../../components/phone/InternationalPhoneInput';
 import { parsePhone } from '@/lib/phone/phoneKit';
 import ApprovalPendingModal from '../../components/ApprovalPendingModal';
+import JourneyCard from '../../components/JourneyCard';
+import { mustFinish } from '../../lib/journey';
 import EventConfirmModal from '../../components/EventConfirmModal';
 import KycBadge from '../../components/KycBadge';
 import KycVerificationModal from '../../components/KycVerificationModal';
@@ -947,110 +949,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
             </div>
           )}
 
-          {/* Account Status Banner */}
-          {user?.profileReviewStatus && user.profileReviewStatus.toLowerCase() !== 'accepted' && (() => {
-            const status = user.profileReviewStatus.toLowerCase();
-            const isIncomplete = profileCompletion < 85;
-            const isRejected = status === 'rejected';
-
-            if (isRejected) {
-              return (
-                <div style={{
-                  background: 'linear-gradient(135deg, #d41919 0%, #a81212 100%)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  padding: '1.5rem',
-                  marginBottom: '1.5rem',
-                  color: 'white',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                    <div style={{
-                      width: '48px', height: '48px', borderRadius: '50%',
-                      backgroundColor: 'rgba(255,255,255,0.2)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-                    }}>
-                      <i className="bi bi-x-circle-fill" style={{ fontSize: '24px', color: 'white' }}></i>
-                    </div>
-                    <div>
-                      <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: '700', color: 'white' }}>
-                        Your profile needs changes before it can be approved
-                      </h4>
-                      <p style={{ margin: 0, fontSize: '1rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.7' }}>
-                        Our team has reviewed your profile and found some areas that need attention. Please review the feedback, update the required sections, and save your profile again to resubmit for review.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-
-            if (isIncomplete) {
-              return (
-                <div style={{
-                  background: 'linear-gradient(135deg, #e68a00 0%, #cc7a00 100%)',
-                  border: 'none',
-                  borderRadius: '0.75rem',
-                  padding: '1.5rem',
-                  marginBottom: '1.5rem',
-                  color: 'white',
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                    <div style={{
-                      width: '48px', height: '48px', borderRadius: '50%',
-                      backgroundColor: 'rgba(255,255,255,0.2)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-                    }}>
-                      <i className="bi bi-pencil-square" style={{ fontSize: '24px', color: 'white' }}></i>
-                    </div>
-                    <div>
-                      <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: '700', color: 'white' }}>
-                        Complete your profile to get started
-                      </h4>
-                      <p style={{ margin: '0 0 0.5rem', fontSize: '1rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.7' }}>
-                        Your profile is currently at <strong style={{ color: 'white' }}>{profileCompletion}%</strong>. To submit your profile for approval, you need to fill out at least <strong style={{ color: 'white' }}>85%</strong> of your profile information. This includes your bio, specialties, skills, experience, and portfolio details.
-                      </p>
-                      <p style={{ margin: 0, fontSize: '0.95rem', color: 'rgba(255,255,255,0.8)', lineHeight: '1.6', fontStyle: 'italic' }}>
-                        Once your profile reaches 85%, it will be automatically submitted for review by our team.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-
-            // Profile is >= 90% but still pending. under review
-            return (
-              <div style={{
-                background: 'linear-gradient(135deg, #0066cc 0%, #004d99 100%)',
-                border: 'none',
-                borderRadius: '0.75rem',
-                padding: '1.5rem',
-                marginBottom: '1.5rem',
-                color: 'white',
-              }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <div style={{
-                    width: '48px', height: '48px', borderRadius: '50%',
-                    backgroundColor: 'rgba(255,255,255,0.2)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-                  }}>
-                    <i className="bi bi-hourglass-split" style={{ fontSize: '24px', color: 'white' }}></i>
-                  </div>
-                  <div>
-                    <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: '700', color: 'white' }}>
-                      Your profile is under review
-                    </h4>
-                    <p style={{ margin: '0 0 0.5rem', fontSize: '1rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.7' }}>
-                      Thank you for completing your profile! Our team is currently reviewing your information to verify your credentials and ensure quality standards. This process typically takes a few hours.
-                    </p>
-                    <p style={{ margin: 0, fontSize: '0.95rem', color: 'rgba(255,255,255,0.8)', lineHeight: '1.6', fontStyle: 'italic' }}>
-                      You will be notified once your account is approved and you can start receiving bookings from clients.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
+          <JourneyCard user={user} />
 
           {/* Pending Profile Changes Banner */}
           {isAccountAccepted && pendingChanges.length > 0 && (
@@ -3850,7 +3749,7 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
       </div>
 
       {/* Show approval pending modal after profile save */}
-      <ApprovalPendingModal isOpen={showApprovalModal} profileCompletion={profileCompletion} />
+      <ApprovalPendingModal isOpen={showApprovalModal} waiting={!mustFinish(user)} onClose={() => setShowApprovalModal(false)} />
 
       {/* KYC Verification Modal */}
       <KycVerificationModal

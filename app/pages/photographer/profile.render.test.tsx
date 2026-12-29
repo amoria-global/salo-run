@@ -130,12 +130,14 @@ describe('Edit profile (Compact Glass)', () => {
     expect(document.querySelector('[data-stub=packages]')).toBeTruthy();
   });
 
-  it('an incomplete profile opens the missing-fields dialog; Jump there closes it and opens the section', async () => {
+  it('an incomplete profile says what is missing in the card, without a dialog in front; Jump there opens the section', async () => {
     auth.user = { ...complete, projects: [], profileReviewStatus: 'PENDING' };
     await mount();
-    expect(document.querySelector('[role=dialog]')?.textContent).toContain('Finish your profile');
-    await click(button(/^Jump there$/));
     expect(document.querySelector('[role=dialog]')).toBeNull();
+    expect(document.querySelector('.jy')?.getAttribute('data-stage')).toBe('UNFINISHED');
+    expect(document.querySelector('.jy')?.textContent).toContain('One photo of your work');
+    expect(document.querySelector('.jy a')?.getAttribute('href')).toMatch(/\/user\/studio$/);
+    await click(button(/^Jump there$/));
     expect(document.querySelector('[role=tab][aria-selected=true]')?.textContent).toContain('Portfolio');
     // an account not yet approved can always submit while editing
     await click(document.querySelector('[role=switch]'));
@@ -143,14 +145,23 @@ describe('Edit profile (Compact Glass)', () => {
     expect((document.querySelector('.gpf-desktop-only .gpf-save') as HTMLButtonElement).disabled).toBe(false);
   });
 
-  it('a profile with no package is incomplete; the dialog lists packages and Jump there opens that tab', async () => {
-    auth.user = { ...complete, packages: [], profileReviewStatus: 'PENDING' };
+  it('a missing price list keeps nobody from the team; the list still offers it as something to add', async () => {
+    auth.user = { ...complete, projects: [{ id: 'p1', title: 'A wedding', projectImage: 'https://x/y.jpg' }], packages: [], profileReviewStatus: 'PENDING' };
     await mount();
-    const dialog = document.querySelector('[role=dialog]')?.textContent ?? '';
-    expect(dialog).toContain('Finish your profile');
-    expect(dialog).toContain('At least 1 package with your prices');
+    expect(document.querySelector('.jy')?.getAttribute('data-stage')).toBe('WAITING');
+    expect(document.querySelector('.gpf-missing-card')?.textContent).toContain('At least 1 package with your prices');
     await click(button(/^Jump there$/));
     expect(document.querySelector('[role=tab][aria-selected=true]')?.textContent).toContain('Delivery packages');
+  });
+
+  it('shows what the team asked for, and nothing at all to a public photographer', async () => {
+    auth.user = { ...complete, profileReviewStatus: 'REJECTED', reviewComment: 'A clearer photo of you' };
+    await mount();
+    expect(document.querySelector('.jy blockquote')?.textContent).toContain('A clearer photo of you');
+    await act(async () => { root.unmount(); }); root = createRoot(host);
+    auth.user = { ...complete, profileReviewStatus: 'ACCEPTED' };
+    await mount();
+    expect(document.querySelector('.jy')).toBeNull();
   });
 
   it('team members without profile.edit see a view-only notice and a disabled form', async () => {
