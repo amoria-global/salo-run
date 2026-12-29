@@ -5,7 +5,7 @@
  */
 import copy from '@/contract/referral-copy.json';
 
-export type CopyLang = 'en' | 'sw' | 'rw' | 'fr' | 'es';
+export type CopyLang = 'en' | 'fr' | 'es';
 export type CopyKey = Exclude<keyof typeof copy.en, never>;
 
 const tables = copy as unknown as Record<string, Record<string, string>>;
@@ -17,5 +17,5 @@ export function referralText(lang: string, key: CopyKey, vars?: Record<string, s
 }
 
 export function copyLanguages(): CopyLang[] {
-  return ['en', 'sw', 'rw', 'fr', 'es'];
+  return ['en', 'fr', 'es'];
 }

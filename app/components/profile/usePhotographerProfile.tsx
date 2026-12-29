@@ -189,7 +189,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   // the user must engage with it. Once they pick a section to fix, it
   // collapses to the normal top-of-page banner so they can actually
   // see and edit the form fields they're jumping to.
-  const [missingFieldsOverlayDismissed, setMissingFieldsOverlayDismissed] = useState(false);
+  const [missingFieldsOverlayDismissed, setMissingFieldsOverlayDismissed] = useState(true); // the list is on the page, it no longer stands in front of it
 
   // Toast notifications state
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -1305,10 +1305,8 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
 
   /**
    * Bounce-arrival handler. When PhotographerLayout redirects an incomplete
-   * photographer here, it appends ?completionRequired=1. We surface a
-   * one-shot toast that explains why they landed here, auto-switch to the
-   * first incomplete tab so they don't have to hunt for it, and strip the
-   * query param so a refresh doesn't re-fire the toast.
+   * photographer here, it appends ?completionRequired=1. A one-shot message explains why they landed here (JourneyCard names
+   * what is missing), and the query param is stripped so a refresh doesn't say it again.
    */
   useEffect(() => {
     if (bounceHandledRef.current) return;
@@ -1320,19 +1318,11 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
 
     bounceHandledRef.current = true;
 
-    const target = firstMissingTarget;
-    if (target) {
-      platformAlert(
-        `You need to reach 100% profile completion before you can use the rest of the dashboard. ` +
-        `Start with your ${target.label}. the section is open below.`,
-        { tone: 'warning', title: 'Finish your profile to continue' }
-      );
-      jumpToSection(target.section);
-    }
+    platformAlert('Our team needs a few more things before it can look at your profile. The card at the top of this page says what.', { tone: 'info', title: 'Finish your profile first' });
 
     // Clear the param so a refresh / back-nav doesn't re-fire the toast.
     router.replace('/user/photographer/profile');
-  }, [searchParams, user, firstMissingTarget, jumpToSection, router]);
+  }, [searchParams, user, router]);
 
   // Get completion color
   const getCompletionColor = (percentage: number) => {

@@ -1,5 +1,6 @@
 'use client';
 
+import { mustFinish } from '@/app/lib/journey';
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useDashboardAuth } from '@/app/providers/AuthProvider';
@@ -15,9 +16,9 @@ import UsernamePrompt from '@/app/components/UsernamePrompt';
 /**
  * Photographer-area layout. Wraps every /user/photographer/** route.
  *
- * Gate: a photographer whose profile is below 100% completion can't browse
- * other dashboard pages. they're punted back to /user/photographer/profile
- * the instant the layout knows their completion percentage. The profile
+ * Gate: a photographer who has not finished yet (journeyOf says UNFINISHED) can't browse other dashboard pages and is brought to
+ * /user/photographer/profile. It used to be everybody below 100%, which nobody without a price list could reach, so accepted
+ * photographers could not open their bookings or their wallet either. The profile
  * page itself is exempt so the redirect doesn't loop. Once the photographer
  * fills in the missing sections, the server recomputes the percentage on
  * each save and the gate falls away naturally.
@@ -67,11 +68,8 @@ export default function PhotographerLayout({ children }: { children: React.React
     if (permsLoading) return;
     if (!isOwner) return;
 
-    // Missing field means stale session, so let it through. AuthProvider's
-    // own fetch will populate it shortly.
-    const pct = typeof user.completionPercentage === 'number' ? user.completionPercentage : null;
-    if (pct === null) return;
-    if (pct >= 100) return;
+    // An unknown status means a stale session, so let it through. AuthProvider's own fetch will fill it in shortly.
+    if (!mustFinish(user)) return;
 
     // Already on the profile page. let it render its banner.
     if (pathname && pathname.startsWith(PROFILE_PATH)) return;

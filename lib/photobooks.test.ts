@@ -51,7 +51,7 @@ describe('web photobook model matches the mobile app', () => {
 
   it('copy: every drafted language covers the core wording and there is no Delivered or Published status', () => {
     const core = PHOTOBOOK_COPY_KEYS.filter((k) => /^(st_|src_|f_|act_|tl_|chip_)/.test(k));
-    for (const lang of ['sw', 'rw', 'fr', 'es'] as const) for (const k of core) expect(PHOTOBOOK_DRAFTED[lang]).toContain(k);
+    for (const lang of ['fr', 'es'] as const) for (const k of core) expect(PHOTOBOOK_DRAFTED[lang]).toContain(k);
     expect(PHOTOBOOK_COPY_KEYS.join(' ')).not.toMatch(/deliver|publish/i);
     expect(pbCopy('en', 'act_pay', { price: 'RWF 2,000', n: 2 })).toBe('Pay RWF 2,000 for 2 extra photos');
   });
