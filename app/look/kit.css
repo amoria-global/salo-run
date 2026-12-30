@@ -37,3 +37,4 @@
 .kt-form { margin-top: 4px; } .kt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } @media (max-width: 419px) { .kt-two { grid-template-columns: 1fr; } }
 .ln .kt-note .ln-text { color: #083A85; } /* the note is yellow in both themes */
 .rc-left { display: flex; align-items: center; gap: 20px; } .ln .rc-left h2 { font-size: 20px; } .rc-left strong { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; } .stub-ring b[data-plain]::after { content: none; } .rc-left .stub-ring { flex: none; }
+html.ui-look .ckph-chev { font-size: 14px; color: var(--soft, inherit) !important; }
