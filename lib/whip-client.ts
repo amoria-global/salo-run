@@ -68,6 +68,11 @@ export class WHIPClient {
     );
   }
 
+  /** Another camera or microphone in place of the one being sent, without connecting again. */
+  async swap(track: MediaStreamTrack): Promise<void> {
+    await this.pc?.getSenders().find((s) => s.track?.kind === track.kind)?.replaceTrack(track);
+  }
+
   /**
    * Stop publishing and clean up.
    */

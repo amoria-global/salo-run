@@ -15,12 +15,15 @@ import { HostWishInvitesRow } from '../wishes/HostWishInvitesRow';
 import { ChatVideoList, EventHeader, EventInfo, EventTabs, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostChatVideos, useHostWishes } from './index';
 import { Icon } from './icons';
 import type { LiveTab, Wish } from '@/lib/live/types';
+import { useLook } from '@/app/look/LookContext';
+import Room from '@/app/look/live/Room';
 
 type StreamPreviewProps = React.ComponentProps<typeof StreamPreview>;
 type Props = Omit<StreamPreviewProps, 'embedded' | 'isOpen' | 'eventId'> & { eventId: string; /** The saved Wish invites setting; undefined on a server that predates it. */ wishInvites?: boolean };
 
 export default function HostLivePage(props: Props) {
   const { eventId, eventTitle, onClose, connectionStatus, viewerCount = 0, theme, inviteToken } = props;
+  const look = useLook();
   const [tab, setTab] = useState<LiveTab>('live');
   const [chatOpen, setChatOpen] = useState(false);
   const [playing, setPlaying] = useState<Wish | null>(null);
@@ -45,6 +48,21 @@ export default function HostLivePage(props: Props) {
     setWishError(null);
     run().catch((e: unknown) => setWishError(e instanceof Error ? e.message : 'Could not update this wish.'));
   };
+
+  if (look) return (
+    <>
+      <LiveSectionsStyles />
+      <Room {...props} waiting={pending} onChat={() => setChatOpen(true)} invite={<InviteOthers eventId={eventId} title={eventTitle} prominent />}
+        wishes={<>
+          <HostWishInvitesRow eventId={eventId} initial={props.wishInvites} fetcher={fetcher} />
+          <ModerationQueue state={hostWishes.state} wishes={hostWishes.wishes} busyId={hostWishes.busyId} onApprove={(w) => decide(() => hostWishes.approve(w))} onHide={(w) => decide(() => hostWishes.hide(w))} onRetry={hostWishes.reload} onPlay={setPlaying} />
+          {wishError ? <p className="lv-err" role="alert">{wishError}</p> : null}
+          <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
+        </>} />
+      <WishVideoDialog wish={playing} onClose={() => setPlaying(null)} />
+      <LiveChatPreviewDrawer eventId={chatOpen ? eventId : null} eventTitle={eventTitle} isOpen={chatOpen} onClose={() => setChatOpen(false)} />
+    </>
+  );
 
   return (
     <div

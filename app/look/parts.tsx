@@ -40,7 +40,7 @@ export function useHour(): number | null {
 }
 
 /** Names begin with a capital letter, whatever was typed. */
-export const named = (s?: string | null) => (s ?? '').trim().replace(/(^|[\s'(-])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());
+export const named = (s?: string | null) => (s ?? '').trim().replace(/(^|[\s(-]|['’](?=\p{L}{2}))(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());
 
 /** In the money it was priced in, with its three letters, so a price is never taken for another money. */
 export const priced = (n: number | null, code: string | null, lang: string) => (n == null || !code ? '' : `${code} ${new Intl.NumberFormat(lang, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)}`);

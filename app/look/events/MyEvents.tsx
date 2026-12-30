@@ -14,6 +14,7 @@ import { canOwnerGoLive } from '@/lib/events/ownerGoLive';
 import { Choice, Dots, Find, Nothing, Top, type Deed } from '../kit';
 import { Missing, Shape, Sign, named } from '../parts';
 import { daysUntil } from '../home/waiting';
+import { useAsked } from '../make/Small';
 import { useEventWords } from './words';
 import './events.css';
 
@@ -28,6 +29,7 @@ export default function MyEvents({ ctl: c, modals, role }: { ctl: Ctl; modals: R
   const w = useEventWords(), params = useSearchParams(), begun = useRef(false), [today] = useState(iso);
   // "Edit" on the page of one event leads here with its number; the form opens at once, instead of leaving the person in front of the list.
   useEffect(() => { const id = params?.get('edit'), e = id && !begun.current ? c.events.find((x: Ev) => x.id === id) : null; if (e) { begun.current = true; c.openEditModal(e); } }, [params, c]);
+  useAsked('post', '1', () => c.openPostWizard(null)); useAsked('mode', 'select', () => c.setShowBookingModeSelector(true));
   const make = <button type="button" className="ln-btn ln-btn-pink" onClick={() => c.setShowBookingModeSelector(true)}>{w.make}</button>, list = [...c.filteredEvents].sort((a: Ev, b: Ev) => Number((a.date ?? '') < today) - Number((b.date ?? '') < today) || ((a.date ?? '') < today ? (b.date ?? '').localeCompare(a.date ?? '') : (a.date ?? '').localeCompare(b.date ?? '')));
   return (
     <>

@@ -48,7 +48,7 @@ describe('changing an album', () => {
   it('goes on with the photos that are left when one could not be uploaded', async () => {
     URL.createObjectURL = () => `blob:${Math.random()}`; URL.revokeObjectURL = () => {};
     const done = vi.fn(); await show(<SellForm album={album({})} kinds={[]} currencies={[{ id: 'm1', code: 'RWF' }]} onChanged={() => {}} onClose={done} />);
-    const input = [...document.querySelectorAll<HTMLInputElement>('input[type=file]')].pop()!, drop = document.querySelector('.sell-drop')!; expect(input.multiple).toBe(true);
+    const input = document.querySelector<HTMLInputElement>('input[type=file]')!, drop = input.closest('.mk-lay')!; expect(input.multiple).toBe(true);
     const files = ['1', '2'].map((n) => new File(['x'], `${n}.jpg`, { type: 'image/jpeg' })), e = new Event('drop', { bubbles: true, cancelable: true }); Object.assign(e, { dataTransfer: { files } });
     await act(async () => { drop.dispatchEvent(e); await new Promise((r) => setTimeout(r, 30)); });
     const sent: string[] = []; let broken = true;

@@ -19,6 +19,7 @@ import { Sign, named } from '../parts';
 import { useFrame } from '../Frame';
 import Pile from '../photos/Pile';
 import { useEventWords } from './words';
+import { useAsked } from '../make/Small';
 import './events.css';
 
 type Ctl = PhotographerEventsController;
@@ -34,6 +35,7 @@ export default function StudioEvents({ ctl: c, modals }: { ctl: Ctl; modals: Rea
     c.setActiveTab('events'); router.replace(`/user/photographer/${side}${rest.size ? `?${rest}` : ''}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [moved]);
+  useAsked('sell', '1', c.handleSellPhotos);
   if (moved) return null;
   return (
     <>

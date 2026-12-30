@@ -771,6 +771,15 @@ export default function HybridEventWizardModal({
     </button>
   );
 
+  /** Where the photos are taken decides what is suggested first. */
+  const beginSession = (where: EventSessionType) => {
+    const firm = draft.clientType === 'ORGANIZATION';
+    updateDraft(where === 'INDOOR'
+      ? { sessionType: 'INDOOR', eventTypeKey: firm ? 'Corporate Headshots' : 'Studio Portrait', startTime: '10:00', endTime: '12:00', editedPhotos: 50, shortVideosQty: 1, longVideosQty: 0, photoBooksQty: 0, wallPortraitsQty: 1 }
+      : { sessionType: 'OUTDOOR', eventTypeKey: firm ? 'Conference' : 'Wedding', startTime: '06:00', endTime: '22:00', editedPhotos: 300, shortVideosQty: 2, longVideosQty: 1, photoBooksQty: 1, wallPortraitsQty: 2 });
+    setStep(1);
+  };
+
   // ───────── Step = 'session': Choose Indoor vs Outdoor ─────────
   const renderSessionChoice = () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -783,22 +792,7 @@ export default function HybridEventWizardModal({
         <button
           type="button"
           data-ck-shape="card"
-          onClick={() => {
-            const firstPreset =
-              draft.clientType === 'ORGANIZATION' ? 'Corporate Headshots' : 'Studio Portrait';
-            updateDraft({
-              sessionType: 'INDOOR',
-              eventTypeKey: firstPreset,
-              startTime: '10:00',
-              endTime: '12:00',
-              editedPhotos: 50,
-              shortVideosQty: 1,
-              longVideosQty: 0,
-              photoBooksQty: 0,
-              wallPortraitsQty: 1,
-            });
-            setStep(1);
-          }}
+          onClick={() => beginSession('INDOOR')}
           className="hy-focus"
           style={{
             display: 'flex',
@@ -856,21 +850,7 @@ export default function HybridEventWizardModal({
         <button
           type="button"
           data-ck-shape="card"
-          onClick={() => {
-            const firstPreset = draft.clientType === 'ORGANIZATION' ? 'Conference' : 'Wedding';
-            updateDraft({
-              sessionType: 'OUTDOOR',
-              eventTypeKey: firstPreset,
-              startTime: '06:00',
-              endTime: '22:00',
-              editedPhotos: 300,
-              shortVideosQty: 2,
-              longVideosQty: 1,
-              photoBooksQty: 1,
-              wallPortraitsQty: 2,
-            });
-            setStep(1);
-          }}
+          onClick={() => beginSession('OUTDOOR')}
           className="hy-focus"
           style={{
             display: 'flex',
@@ -2369,7 +2349,8 @@ export default function HybridEventWizardModal({
     const inside = step === 'session' ? renderSessionChoice() : step === 1 ? renderStep1() : step === 2 ? renderStep2() : step === 3 ? renderStep3() : step === 4 ? renderStep4() : step === 5 ? renderStep5() : null;
     return (
       <Plan step={step} body={bodyScrollRef} saving={savingDraft} sending={submitting} working={analyzingPackagesPreloader ? preloaderStageIndex : null} money={clientCurrency} error={errorMsg || optionsError} asked={result?.invited ?? 0}
-        onBack={goBack} onNext={goNext} onPublish={publish} onDone={finish} onClose={onClose}
+        onBack={goBack} onNext={goNext} onPublish={publish} onDone={finish} onClose={onClose} onSession={beginSession}
+        poster={{ src: `/made/plan/${draft.sessionType === 'INDOOR' ? 'studio' : 'event'}.webp`, title: draft.eventTypeKey, day: draft.date, time: [draft.startTime, draft.endTime].filter(Boolean).join(' - '), place: [draft.venue, draft.city].filter(Boolean).join(', ') }}
         resume={resumePromptDraft && {
           what: resumePromptDraft.draft.eventTypeKey || 'Event', where: resumePromptDraft.draft.city || 'Kigali', step: Number(resumePromptDraft.step) || 1, dropping: discardingDraft,
           yes: () => { createdEventIdRef.current = resumePromptDraft.id; setDraft(resumePromptDraft.draft); setStep(resumePromptDraft.step); setResumePromptDraft(null); },

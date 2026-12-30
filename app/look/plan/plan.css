@@ -23,3 +23,4 @@
 @media (max-width: 599px) { .an-list { grid-template-columns: 1fr; } .an-firsts span { font-size: 15px; } .an .dg-acts .ln-btn { flex: 1 1 auto; } }
 
 .an-row[data-shut] { cursor: default; background: none; border-style: dashed; } .an-row[data-shut] :is(b, strong) { font-weight: 400; color: var(--soft); }
+.pl-body button { min-width: 44px; min-height: 44px; }

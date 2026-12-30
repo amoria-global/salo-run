@@ -14,7 +14,7 @@ afterEach(() => { act(() => root.unmount()); document.body.innerHTML = ''; vi.cl
 
 it('says where somebody is, and goes on', () => {
   show(<Plan {...base} step={2}><p>inside</p></Plan>);
-  expect(document.querySelector('[role=status]')!.textContent).toBe('Step 2 of 5: Photos and prints'); expect(document.body.textContent).toContain('inside');
+  expect(document.querySelector('[role=status]')!.textContent).toBe('Step 2 of 5, Photos and prints'); expect(document.body.textContent).toContain('inside');
   act(() => button('Go on')!.click()); expect(base.onNext).toHaveBeenCalledOnce(); expect(button('Send it to photographers')).toBeUndefined();
 });
 it('sends only at the end, and not twice', () => {

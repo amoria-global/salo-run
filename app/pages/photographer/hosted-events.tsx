@@ -25,6 +25,7 @@ import { formatEventDay } from '@/lib/events/eventStatus';
 import { useHostedRow } from '../../components/useHostedRow';
 import { useUiGlass } from '../../lib/useUiGlass';
 import { useLook } from '@/app/look/LookContext';
+import { useAsked } from '@/app/look/make/Small';
 import LookHostForm from '@/app/look/live/HostForm';
 import LookMine from '@/app/look/live/Mine';
 import GlassHostedEvents from '../../components/glass/pages/GlassHostedEvents';
@@ -42,6 +43,7 @@ const TABS: { key: HostedBucket; label: string }[] = [
 export default function HostedEventsPage({ profilePath = '/user/photographer/profile' }: { profilePath?: string } = {}) {
   const { colors } = useTheme();
   const glass = useUiGlass(), look = useLook();
+  useAsked('new', '1', () => setShowForm(true));
   const apiUrl = getApiUrl();
   const fetcher = dashboardAuthFetch as (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -366,10 +368,10 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
 
   if (look) {
     return (
-      <LookHostForm title={title} setTitle={setTitle} cover={cover} pickCover={guardImageInput((e) => { setCover(e.target.files?.[0] ?? null); setErrors((x) => ({ ...x, cover: undefined })); }, 'cover')}
+      <LookHostForm title={title} setTitle={setTitle} cover={cover} pickCover={(file) => { setCover(file); setErrors((x) => ({ ...x, cover: undefined })); }}
         date={date} min={todayYmd()} setDate={setDate} time={startTime} setTime={setStartTime} paid={paid} setPaid={setPaid} mayPaid={elig.canHostPaid} price={price} setPrice={setPrice}
         keep={livePreview && { host: livePreview.hostPercent, platform: livePreview.platformPercent, each: livePreview.hostEarnsPerTicket }} place={location} setPlace={setLocation} about={description} setAbout={setDescription}
-        wishes={<WishInvitesField value={wishInvites} disabled={busy} error={errors.wishInvites} onChange={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }} />}
+        wish={wishInvites} setWish={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }}
         places={<LocationRulesField geo={geo} currencies={currencyChoices} disabled={busy} id="host-geo-rules" />}
         errors={errors} busy={busy} failure={failure} saved={saved} profile={profilePath} submit={(live) => void submit(live)} close={onClose} />
     );

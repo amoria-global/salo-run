@@ -22,6 +22,9 @@ import { barOf, isHere, moreOf, type Role } from './rooms';
 import { KIT_WORDS } from './kit';
 import { WITHDRAW_WORDS } from './money/Withdraw';
 import { LIVE_WORDS } from './live/words';
+import { SMALL_WORDS } from './make/Small';
+import { MAKE_WORDS } from './make/words';
+import { ROOM_WORDS } from './live/roomWords';
 import { MONEY_WORDS } from './money/words';
 import { PEOPLE_WORDS } from './people/words';
 import { PAY } from './pay/payCopy';
@@ -134,7 +137,7 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('designs', DESIGN_WORDS); sameShape('the contract', DEAL_WORDS); sameShape('cancelling and complaining', CASE_WORDS); sameShape('give', GIVE_WORDS); sameShape('plan', PLAN_WORDS); sameShape('answers', ANSWER_WORDS); sameShape('search', SEARCH_WORDS); sameShape('sell', SELL_WORDS); sameShape('password', PASSWORD_WORDS); sameShape('kept', KEPT_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('designs', DESIGN_WORDS); sameShape('the contract', DEAL_WORDS); sameShape('cancelling and complaining', CASE_WORDS); sameShape('give', GIVE_WORDS); sameShape('plan', PLAN_WORDS); sameShape('answers', ANSWER_WORDS); sameShape('search', SEARCH_WORDS); sameShape('sell', SELL_WORDS); sameShape('password', PASSWORD_WORDS); sameShape('kept', KEPT_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('making', MAKE_WORDS); sameShape('the small windows', SMALL_WORDS); sameShape('the live room', ROOM_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);
 
 it('ticks off exactly what the server asks of a password', () => {
   const server = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@!#$%^&*=+]).{8,}$/;

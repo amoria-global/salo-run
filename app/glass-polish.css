@@ -88,11 +88,11 @@ html.ui-glass [role="dialog"][aria-modal="true"][style*="fixed"] > div:first-chi
   background: linear-gradient(180deg, transparent, var(--g-glass-solid) 28%); border-top: 1px solid var(--g-stroke);
   justify-content: flex-end; align-items: center;
 }
-html.ui-glass [role="dialog"][aria-modal="true"]:not(.ln, .dg-box) button:not([class]) {
+html.ui-glass [role="dialog"][aria-modal="true"]:not(.ln, .dg-box, .mk-box) button:not([class]) {
   min-height: 38px; padding: 0 16px; border: 1px solid var(--g-stroke); background: var(--g-tint); color: var(--g-text); font-weight: 700;
 }
-html.ui-glass [role="dialog"][aria-modal="true"]:not(.ln, .dg-box) button:not([class]):hover:not(:disabled) { background: var(--g-well); }
-html.ui-glass [role="dialog"][aria-modal="true"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
+html.ui-glass [role="dialog"][aria-modal="true"]:not(.ln, .dg-box, .mk-box) button:not([class]):hover:not(:disabled) { background: var(--g-well); }
+html.ui-glass [role="dialog"][aria-modal="true"]:not(.mk-box, .rm) :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
   border-radius: 12px; background: var(--g-well); min-height: 40px; font-size: 1rem;
 }
 html.ui-glass [role="dialog"][aria-modal="true"] input[type="file"] { max-width: 100%; font-size: 0.875rem; }

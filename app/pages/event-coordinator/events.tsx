@@ -45,6 +45,9 @@ import CandidatesShortlistModal from '../../components/hybrid/CandidatesShortlis
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '../../components/hybrid/hybridUi';
 import { useCoordinatorEvents, type CoordinatorEventsController } from '@/app/components/events/coordinator/useCoordinatorEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import EventForm from '@/app/look/make/EventForm';
+import { ShareEvent } from '@/app/look/make/Small';
+import { LookModal } from '@/app/look/team/kit';
 import { useLook } from '@/app/look/LookContext';
 import dynamicView from 'next/dynamic';
 import GlassCoordinatorEvents from '@/app/components/glass/pages/GlassCoordinatorEvents';
@@ -343,8 +346,9 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidth = '500px' }) => {
-  const { colors } = useTheme();
+  const { colors } = useTheme(), look = useLook();
   if (!isOpen) return null;
+  if (look) return <LookModal onClose={onClose} title={title} size={parseInt(maxWidth, 10) > 520 ? 'lg' : 'sm'}>{children}</LookModal>;
 
   return (
     <div style={{
@@ -1130,6 +1134,7 @@ const MyEventsPageBody = ({ ctl }: { ctl: CoordinatorEventsController }) => {
 
 /** Every dialog of the page, unchanged; rendered by both the classic and the Compact Glass page. */
 export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }) => {
+  const look = useLook();
   const {
     formatPrice,
     colors,
@@ -1583,7 +1588,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
       )}
 
       {/* Create Event Modal */}
-      <Modal isOpen={showCreateModal} onClose={() => { resetCreateForm(false); setShowCreateModal(false); }} title="Create New Event" maxWidth="700px">
+      {look && showCreateModal ? <EventForm ctl={ctl} role="event-coordinator" mode="create" /> : null}
+      <Modal isOpen={!look && showCreateModal} onClose={() => { resetCreateForm(false); setShowCreateModal(false); }} title="Create New Event" maxWidth="700px">
         <div>
           {/* Draft Restored Notice */}
           {showDraftRestoredNotice && (
@@ -2711,7 +2717,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
         <OwnerGoLive eventId={goLiveEvent.id} eventTitle={goLiveEvent.title} allowWishInvites={goLiveEvent.allowWishInvites} onClose={() => setGoLiveEvent(null)} />
       ) : null}
 
-      <Modal isOpen={showShareModal} onClose={() => setShowShareModal(false)} title="Share event stream">
+      {look && showShareModal && shareEvent ? <ShareEvent event={shareEvent} onClose={() => setShowShareModal(false)} /> : null}
+      <Modal isOpen={!look && showShareModal} onClose={() => setShowShareModal(false)} title="Share event stream">
         {shareEvent && (
           <div>
             <div style={{
@@ -3103,7 +3110,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
         name={geoEvent?.title}
       />
 
-      <Modal isOpen={showEditModal} onClose={() => { setShowEditModal(false); setEditEvent(null); }} title="Edit Event" maxWidth="700px">
+      {look && showEditModal && editEvent ? <EventForm ctl={ctl} role="event-coordinator" mode="edit" /> : null}
+      <Modal isOpen={!look && showEditModal} onClose={() => { setShowEditModal(false); setEditEvent(null); }} title="Edit Event" maxWidth="700px">
         {editEvent && (
           <div>
             {/* Section: Event Image */}

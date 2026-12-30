@@ -18,3 +18,6 @@ All are free for commercial use. They were resized first and then saved as WebP 
 | frames/black.webp | Poly Haven, dark_wood, made black and cut to a frame | CC0 |
 | frames/leather.webp | Poly Haven, brown_leather | CC0 |
 | frames/plaster.webp | Made here from noise | ours |
+| plan/studio.webp | The website, public/join/portrait | Pexels licence |
+| plan/event.webp | The website, public/booking/wedding (Pexels 29723870) | Pexels licence |
+| plan/work.webp | Pexels 20419257 | Pexels licence |

@@ -15822,5 +15822,341 @@
   "Frame of the wall portraits": [
     "Cadre des portraits",
     "Marco de los retratos"
+  ],
+  "Keep published": [
+    "Le laisser visible",
+    "Dejarlo visible"
+  ],
+  "This event will be removed from the public platform and will no longer be visible to users or photographers.": [
+    "Cet événement sera retiré de la plateforme publique et ne sera plus visible pour personne.",
+    "Este evento se quitará de la plataforma pública y ya no lo verá nadie."
+  ],
+  "This event will become visible to all users on the public platform. Photographers will be able to see and accept bookings for it.": [
+    "Cet événement sera visible pour tous sur la plateforme publique. Les photographes pourront le voir et accepter de le photographier.",
+    "Este evento será visible para todos en la plataforma pública. Los fotógrafos podrán verlo y aceptar fotografiarlo."
+  ],
+  "Please edit the event and assign a photographer before publishing.": [
+    "Modifiez l’événement et choisissez un photographe avant de le publier.",
+    "Cambia el evento y elige un fotógrafo antes de publicarlo."
+  ],
+  "Please edit the event and upload a banner photo before publishing. This image will be the first thing guests see on the public platform.": [
+    "Modifiez l’événement et ajoutez une image avant de le publier. C’est la première chose que verront vos invités.",
+    "Cambia el evento y añade una imagen antes de publicarlo. Es lo primero que verán tus invitados."
+  ],
+  "This action cannot be undone. All guests will be notified and any booked photographer will be released.": [
+    "C’est définitif. Tous les invités seront prévenus et le photographe réservé sera libéré.",
+    "No se puede deshacer. Se avisará a todos los invitados y el fotógrafo reservado quedará libre."
+  ],
+  "The event will be put on hold. The photographer will be notified. You can resume it at any time.": [
+    "L’événement sera mis en attente et le photographe prévenu. Vous pouvez le reprendre à tout moment.",
+    "El evento quedará en espera y se avisará al fotógrafo. Puedes retomarlo cuando quieras."
+  ],
+  "Assign photographer": [
+    "Choisir un photographe",
+    "Elegir fotógrafo"
+  ],
+  "Please contact the assigned photographer to end the event stream. Once the stream ends you'll be able to unpublish.": [
+    "Contactez le photographe pour terminer le direct. Une fois le direct terminé, vous pourrez retirer l’événement.",
+    "Contacta con el fotógrafo para terminar la emisión. Cuando termine, podrás quitar el evento."
+  ],
+  "Please wait for the photographer to accept, or assign a different photographer.": [
+    "Attendez que le photographe accepte, ou choisissez quelqu’un d’autre.",
+    "Espera a que el fotógrafo acepte o elige a otra persona."
+  ],
+  "The photographer has rejected this booking. Rebook an alternative photographer, we’ll reuse all your original event details.": [
+    "Le photographe a refusé cette réservation. Réservez quelqu’un d’autre, nous gardons tous les détails de votre événement.",
+    "El fotógrafo rechazó esta reserva. Reserva a otra persona, guardamos todos los detalles de tu evento."
+  ],
+  "Invitation Sent": [
+    "Invitation envoyée",
+    "Invitación enviada"
+  ],
+  "The photographer will receive an email invitation to join the platform.": [
+    "Le photographe recevra une invitation par email.",
+    "El fotógrafo recibirá una invitación por email."
+  ],
+  "Once they accept, you can assign them to your events.": [
+    "Dès que la personne accepte, vous pouvez la choisir pour vos événements.",
+    "En cuanto acepte, podrás elegirla para tus eventos."
+  ],
+  "Failed to send invitation. Please try again.": [
+    "L’invitation n’est pas partie. Réessayez.",
+    "La invitación no salió. Inténtalo de nuevo."
+  ],
+  "Continue to survey": [
+    "Continuer vers les questions",
+    "Seguir a las preguntas"
+  ],
+  "The photographer has marked": [
+    "Le photographe a indiqué que",
+    "El fotógrafo indicó que"
+  ],
+  "as complete. Was everything submitted satisfactorily?": [
+    "est terminé. Tout vous convient-il ?",
+    "está terminado. ¿Está todo a tu gusto?"
+  ],
+  "Describe what needs to be changed...": [
+    "Décrivez ce qu’il faut changer",
+    "Describe qué hay que cambiar"
+  ],
+  "Any additional feedback...": [
+    "Autre chose à nous dire",
+    "Algo más que quieras decir"
+  ],
+  "Comment": [
+    "Commentaire",
+    "Comentario"
+  ],
+  "Action needed": [
+    "À vous de jouer",
+    "Te toca a ti"
+  ],
+  "Stream in progress": [
+    "Direct en cours",
+    "Emisión en curso"
+  ],
+  "Matching stopped. Choose a photographer for this event yourself.": [
+    "La recherche est arrêtée. Choisissez vous-même un photographe pour cet événement.",
+    "La búsqueda se detuvo. Elige tú el fotógrafo para este evento."
+  ],
+  "Matching stopped. Edit the event to choose a photographer yourself.": [
+    "La recherche est arrêtée. Modifiez l’événement pour choisir vous-même un photographe.",
+    "La búsqueda se detuvo. Cambia el evento para elegir tú el fotógrafo."
+  ],
+  "Access Code (share it with your clients)": [
+    "Code d’accès (à donner à vos clients)",
+    "Código de acceso (para dar a tus clientes)"
+  ],
+  "Album Created & Invitation Sent": [
+    "Album créé, invitation envoyée",
+    "Álbum creado, invitación enviada"
+  ],
+  "Album already created and sent for this event.": [
+    "L’album de cet événement est déjà créé et envoyé.",
+    "El álbum de este evento ya está creado y enviado."
+  ],
+  "Album already created for this event. Delete it first to create a new one.": [
+    "Cet événement a déjà un album. Supprimez-le d’abord pour en créer un autre.",
+    "Este evento ya tiene un álbum. Bórralo primero para crear otro."
+  ],
+  "Anyone with the link below can view and download these photos. No code or email needed.": [
+    "Tous ceux qui ont ce lien peuvent voir et télécharger ces photos, sans code ni email.",
+    "Quien tenga este enlace puede ver y descargar estas fotos, sin código ni email."
+  ],
+  "By accepting, you confirm your availability for this event. The client will be notified and a payment will be initiated.": [
+    "En acceptant, vous confirmez que vous êtes libre pour cet événement. Le client est prévenu et peut payer.",
+    "Al aceptar, confirmas que estás libre para este evento. Se avisa al cliente y puede pagar."
+  ],
+  "The client will be notified and can assign another photographer. Please provide a reason (optional):": [
+    "Le client est prévenu et peut choisir quelqu’un d’autre. Vous pouvez dire pourquoi :",
+    "Se avisa al cliente y puede elegir a otra persona. Puedes decir por qué:"
+  ],
+  "Select a reason (optional)": [
+    "Choisir une raison",
+    "Elegir un motivo"
+  ],
+  "Confirm Accept": [
+    "Oui, j’accepte",
+    "Sí, acepto"
+  ],
+  "Confirm Decline": [
+    "Oui, je refuse",
+    "Sí, rechazo"
+  ],
+  "Confirm acceptance": [
+    "Accepter la réservation",
+    "Aceptar la reserva"
+  ],
+  "Confirm decline": [
+    "Refuser la réservation",
+    "Rechazar la reserva"
+  ],
+  "Confirm Complete": [
+    "Oui, c’est terminé",
+    "Sí, está terminado"
+  ],
+  "Copy Album Link": [
+    "Copier le lien de l’album",
+    "Copiar el enlace del álbum"
+  ],
+  "Could not publish to Find-My-Photos": [
+    "Impossible de publier sur Trouver mes photos",
+    "No se pudo publicar en Encontrar mis fotos"
+  ],
+  "Published to Face AI": [
+    "Publié sur Trouver mes photos",
+    "Publicado en Encontrar mis fotos"
+  ],
+  "Preparing your photos. This can take a minute for a large album.": [
+    "Nous préparons vos photos. Un grand album peut prendre une minute.",
+    "Estamos preparando tus fotos. Un álbum grande puede tardar un minuto."
+  ],
+  "Retry publishing": [
+    "Publier à nouveau",
+    "Publicar otra vez"
+  ],
+  "The album was not published. Please try again.": [
+    "L’album n’a pas été publié. Réessayez.",
+    "El álbum no se publicó. Inténtalo de nuevo."
+  ],
+  "Re-export these photos at 700×700 or larger and add them to this album.": [
+    "Exportez ces photos en 700 sur 700 ou plus, puis ajoutez-les à cet album.",
+    "Exporta estas fotos en 700 por 700 o más y añádelas a este álbum."
+  ],
+  "Failed to generate invite code. Close and try again.": [
+    "Le code n’a pas pu être créé. Fermez et réessayez.",
+    "No se pudo crear el código. Cierra e inténtalo de nuevo."
+  ],
+  "Failed to send invitation": [
+    "L’invitation n’est pas partie",
+    "La invitación no salió"
+  ],
+  "Upload to Find-My-Photos": [
+    "Mettre sur Trouver mes photos",
+    "Poner en Encontrar mis fotos"
+  ],
+  "Upload this album to": [
+    "Mettre cet album sur",
+    "Poner este álbum en"
+  ],
+  "so event attendees can use face recognition to find their photos. Share the invite code below to help them filter results.": [
+    "pour que les invités se retrouvent par leur visage. Donnez-leur le code ci-dessous pour aller plus vite.",
+    "para que los invitados se encuentren por su cara. Dales el código de abajo para ir más rápido."
+  ],
+  "Optionally set a price per photo. Leave empty for free downloads.": [
+    "Vous pouvez fixer un prix par photo. Laissez vide et c’est gratuit.",
+    "Puedes poner un precio por foto. Déjalo vacío y es gratis."
+  ],
+  "Set the price users will pay to download each photo on Find-My-Photos.": [
+    "Le prix que l’on paie pour chaque photo sur Trouver mes photos.",
+    "El precio que se paga por cada foto en Encontrar mis fotos."
+  ],
+  "Price per image": [
+    "Prix par photo",
+    "Precio por foto"
+  ],
+  "Price Per Image": [
+    "Prix par photo",
+    "Precio por foto"
+  ],
+  "Free if empty": [
+    "Gratuit si vide",
+    "Gratis si está vacío"
+  ],
+  "Warning: This album is published to Find-My-Photos. Dismissing it will unpublish it and images will no longer appear there.": [
+    "Attention : cet album est visible sur Trouver mes photos. En le retirant, ses photos n’y seront plus.",
+    "Atención: este álbum está en Encontrar mis fotos. Si lo quitas, sus fotos ya no aparecerán allí."
+  ],
+  "Delivered": [
+    "Livré",
+    "Entregado"
+  ],
+  "Send Now": [
+    "Envoyer",
+    "Enviar"
+  ],
+  "Booked client": [
+    "A réservé",
+    "Cliente"
+  ],
+  "Send back to client": [
+    "Renvoyer au client",
+    "Devolver al cliente"
+  ],
+  "Approved, shown in the feed": [
+    "Accepté, visible par tous",
+    "Aceptado, visible para todos"
+  ],
+  "Hidden": [
+    "Caché",
+    "Oculto"
+  ],
+  "No agreement recorded for social media use. Ask the sender before you share it.": [
+    "Pas d’accord enregistré pour les réseaux sociaux. Demandez à la personne avant de partager.",
+    "No hay permiso guardado para redes sociales. Pregunta a la persona antes de compartirlo."
+  ],
+  "Preparing the video for every device…": [
+    "Nous préparons la vidéo pour tous les appareils…",
+    "Preparamos el vídeo para todos los dispositivos…"
+  ],
+  "Private, only you see it": [
+    "Privé, vous seul le voyez",
+    "Privado, solo lo ves tú"
+  ],
+  "Sender agreed it may be shared on your social media pages.": [
+    "La personne accepte que vous le partagiez sur vos réseaux sociaux.",
+    "La persona acepta que lo compartas en tus redes sociales."
+  ],
+  "Waiting for your decision": [
+    "Attend votre décision",
+    "Espera tu decisión"
+  ],
+  "Watch": [
+    "Regarder",
+    "Ver"
+  ],
+  "Could not load the video messages.": [
+    "Impossible de charger les messages vidéo.",
+    "No se pudieron cargar los mensajes en vídeo."
+  ],
+  "Could not copy. Select and copy the link from the address bar of that page.": [
+    "Impossible de copier. Copiez le lien depuis la barre d’adresse de cette page.",
+    "No se pudo copiar. Copia el enlace desde la barra de direcciones de esa página."
+  ],
+  "Could not save the QR. Please try again.": [
+    "Le code QR n’a pas pu être enregistré. Réessayez.",
+    "No se pudo guardar el código QR. Inténtalo de nuevo."
+  ],
+  "QR saved as a PNG.": [
+    "Code QR enregistré.",
+    "Código QR guardado."
+  ],
+  "Share the link or the QR code.": [
+    "Partagez le lien ou le code QR.",
+    "Comparte el enlace o el código QR."
+  ],
+  "Could not change wish invites. Please try again.": [
+    "Le réglage des vœux n’a pas changé. Réessayez.",
+    "No se pudo cambiar el ajuste de deseos. Inténtalo de nuevo."
+  ],
+  "Explore on my own": [
+    "Je regarde moi-même",
+    "Lo miro yo"
+  ],
+  "Get started with Events": [
+    "Commencer avec les événements",
+    "Empezar con los eventos"
+  ],
+  "What would you like to do first?": [
+    "Que voulez-vous faire d’abord ?",
+    "¿Qué quieres hacer primero?"
+  ],
+  "You can always create from the blue": [
+    "Vous pouvez toujours créer avec le bouton bleu",
+    "Siempre puedes crear con el botón azul"
+  ],
+  "button at the top of this page.": [
+    "en haut de cette page.",
+    "arriba en esta página."
+  ],
+  "The changes to this album could not be saved. Please try again.": [
+    "Les changements de cet album n’ont pas été enregistrés. Réessayez.",
+    "Los cambios de este álbum no se guardaron. Inténtalo de nuevo."
+  ],
+  "COVERAGE & PRINT PRODUCTS": [
+    "PHOTOS ET TIRAGES",
+    "FOTOS Y COPIAS"
+  ],
+  "Dismiss error": [
+    "Fermer",
+    "Cerrar"
+  ],
+  "Scanning active photographer packages across Indoor & Outdoor sessions...": [
+    "Nous parcourons les formules des photographes…",
+    "Miramos los paquetes de los fotógrafos…"
+  ],
+  "Give your event a title": [
+    "Donnez un nom à votre événement",
+    "Ponle un nombre a tu evento"
   ]
 }
