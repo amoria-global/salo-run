@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
 import jsQR from 'jsqr';
-import { BADGE_SHARE, buildBrandedQr, brandedQrSvg, PLAIN } from './brandedQr';
+import { BADGE_SHARE, buildBrandedQr, brandedQrSvg, helpers, PLAIN } from './brandedQr';
 import { lookOf, readLook } from './look';
 
 const payloads = [
@@ -66,6 +66,20 @@ describe('branded QR keeps its function', () => {
       }
     });
   }
+
+  // Found on 2026-12-30 with a real host's design: the event page's code in dots was read in 64 % of the looks, because the small helper squares were dots too.
+  it('reads dots at every size, sharp and out of focus', async () => {
+    for (const p of [payloads[1], payloads[2]]) for (const px of [240, 320, 400, 560, 720, 900]) for (const blur of [0, 1]) {
+      const small = await sharp(Buffer.from(brandedQrSvg(p, { look: { ...PLAIN, custom: true, shape: 'DOTS' } })), { density: 300 }).resize(px, px).flatten({ background: '#ffffff' }).png().toBuffer();
+      const { data, info } = await (blur ? sharp(small).blur(blur) : sharp(small)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      expect(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data, `${px} px, blur ${blur}`).toBe(p);
+    }
+  }, 60_000);
+  it('knows where the helper squares are', () => {
+    expect(helpers(21)).toEqual([]);
+    expect(helpers(25)).toEqual([[18, 18]]);
+    expect(helpers(53)).toEqual([[6, 26], [26, 6], [26, 26], [26, 46], [46, 26], [46, 46]]);
+  });
 });
 
 describe('the look the server gives', () => {
