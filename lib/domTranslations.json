@@ -15766,5 +15766,61 @@
   "A solid option worth a look": [
     "Un bon choix à regarder",
     "Una buena opción para mirar"
+  ],
+  "How many edited photos": [
+    "Combien de photos retouchées",
+    "Cuántas fotos editadas"
+  ],
+  "How many short videos": [
+    "Combien de vidéos courtes",
+    "Cuántos vídeos cortos"
+  ],
+  "Length of the short videos": [
+    "Durée des vidéos courtes",
+    "Duración de los vídeos cortos"
+  ],
+  "How many long videos": [
+    "Combien de vidéos longues",
+    "Cuántos vídeos largos"
+  ],
+  "Length of the long videos": [
+    "Durée des vidéos longues",
+    "Duración de los vídeos largos"
+  ],
+  "How many photo books": [
+    "Combien de livres photo",
+    "Cuántos fotolibros"
+  ],
+  "Size of the photo book": [
+    "Format du livre photo",
+    "Tamaño del fotolibro"
+  ],
+  "Photos in the photo book": [
+    "Photos dans le livre",
+    "Fotos en el fotolibro"
+  ],
+  "How many photo albums": [
+    "Combien d’albums photo",
+    "Cuántos álbumes de fotos"
+  ],
+  "Size of the photo album": [
+    "Format de l’album photo",
+    "Tamaño del álbum"
+  ],
+  "Prints in the photo album": [
+    "Tirages dans l’album",
+    "Copias en el álbum"
+  ],
+  "How many wall portraits": [
+    "Combien de portraits muraux",
+    "Cuántos retratos de pared"
+  ],
+  "Size of the wall portraits": [
+    "Format des portraits",
+    "Tamaño de los retratos"
+  ],
+  "Frame of the wall portraits": [
+    "Cadre des portraits",
+    "Marco de los retratos"
   ]
 }

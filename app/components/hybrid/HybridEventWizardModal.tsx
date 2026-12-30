@@ -1169,7 +1169,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Date
               </label>
-              <input
+              <input aria-label="Date"
                 type="date"
                 min={isoDate(new Date())}
                 value={draft.date}
@@ -1181,7 +1181,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Starts
               </label>
-              <select value={draft.startTime} onChange={(e) => updateDraft({ startTime: e.target.value })} style={field}>
+              <select aria-label="Starts" value={draft.startTime} onChange={(e) => updateDraft({ startTime: e.target.value })} style={field}>
                 {slots.map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
@@ -1191,7 +1191,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Ends
               </label>
-              <select value={draft.endTime} onChange={(e) => updateDraft({ endTime: e.target.value })} style={field}>
+              <select aria-label="Ends" value={draft.endTime} onChange={(e) => updateDraft({ endTime: e.target.value })} style={field}>
                 {slots.map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
@@ -1210,7 +1210,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 City
               </label>
-              <select
+              <select aria-label="City"
                 value={draft.city}
                 onChange={(e) => updateDraft({ city: e.target.value })}
                 style={field}
@@ -1224,7 +1224,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Venue or address
               </label>
-              <input
+              <input aria-label="Venue or address"
                 type="text"
                 value={draft.venue}
                 onFocus={() => setVenueFocused(true)}
@@ -1377,7 +1377,7 @@ export default function HybridEventWizardModal({
                     {String(n)}
                   </PillButton>
                 ))}
-                <select
+                <select aria-label="How many edited photos"
                   value={isCustomPhotos ? draft.editedPhotos : ''}
                   onChange={(e) => {
                     const v = Number(e.target.value);
@@ -1406,7 +1406,7 @@ export default function HybridEventWizardModal({
                       {String(n)}
                     </PillButton>
                   ))}
-                  <select
+                  <select aria-label="How many short videos"
                     value={isCustomShortVid ? draft.shortVideosQty : ''}
                     onChange={(e) => {
                       const v = Number(e.target.value);
@@ -1420,7 +1420,7 @@ export default function HybridEventWizardModal({
                     ))}
                   </select>
                   {draft.shortVideosQty > 0 && (
-                    <select
+                    <select aria-label="Length of the short videos"
                       value={draft.shortVideosDuration}
                       onChange={(e) => updateDraft({ shortVideosDuration: e.target.value })}
                       style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1446,7 +1446,7 @@ export default function HybridEventWizardModal({
                       {String(n)}
                     </PillButton>
                   ))}
-                  <select
+                  <select aria-label="How many long videos"
                     value={isCustomLongVid && draft.longVideosQty > 0 ? draft.longVideosQty : ''}
                     onChange={(e) => {
                       const v = Number(e.target.value);
@@ -1460,7 +1460,7 @@ export default function HybridEventWizardModal({
                     ))}
                   </select>
                   {draft.longVideosQty > 0 && (
-                    <select
+                    <select aria-label="Length of the long videos"
                       value={draft.longVideosDuration}
                       onChange={(e) => updateDraft({ longVideosDuration: e.target.value })}
                       style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1544,7 +1544,7 @@ export default function HybridEventWizardModal({
                   {String(n)}
                 </PillButton>
               ))}
-              <select
+              <select aria-label="How many photo books"
                 value={isCustomBookQty ? draft.photoBooksQty : ''}
                 onChange={(e) => {
                   const v = Number(e.target.value);
@@ -1562,7 +1562,7 @@ export default function HybridEventWizardModal({
                 <>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     <PaperFormat sizeLabel={draft.photoBookSize} />
-                    <select
+                    <select aria-label="Size of the photo book"
                       value={draft.photoBookSize}
                       onChange={(e) => updateDraft({ photoBookSize: e.target.value })}
                       style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1572,7 +1572,7 @@ export default function HybridEventWizardModal({
                       ))}
                     </select>
                   </div>
-                  <select
+                  <select aria-label="Photos in the photo book"
                     value={draft.photoBookPhotos}
                     onChange={(e) => updateDraft({ photoBookPhotos: Number(e.target.value) })}
                     style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1600,7 +1600,7 @@ export default function HybridEventWizardModal({
                   {String(n)}
                 </PillButton>
               ))}
-              <select
+              <select aria-label="How many photo albums"
                 value={isCustomAlbumQty ? draft.photoAlbumsQty : ''}
                 onChange={(e) => {
                   const v = Number(e.target.value);
@@ -1616,7 +1616,7 @@ export default function HybridEventWizardModal({
 
               {draft.photoAlbumsQty > 0 && (
                 <>
-                  <select
+                  <select aria-label="Size of the photo album"
                     value={draft.photoAlbumSize}
                     onChange={(e) => updateDraft({ photoAlbumSize: e.target.value })}
                     style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1625,7 +1625,7 @@ export default function HybridEventWizardModal({
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
-                  <select
+                  <select aria-label="Prints in the photo album"
                     value={draft.photoAlbumPrints}
                     onChange={(e) => updateDraft({ photoAlbumPrints: e.target.value })}
                     style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1650,7 +1650,7 @@ export default function HybridEventWizardModal({
                   {String(n)}
                 </PillButton>
               ))}
-              <select
+              <select aria-label="How many wall portraits"
                 value={isCustomPortraitQty ? draft.wallPortraitsQty : ''}
                 onChange={(e) => {
                   const v = Number(e.target.value);
@@ -1668,7 +1668,7 @@ export default function HybridEventWizardModal({
                 <>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     <PaperFormat sizeLabel={draft.wallPortraitSize} />
-                    <select
+                    <select aria-label="Size of the wall portraits"
                       value={draft.wallPortraitSize}
                       onChange={(e) => updateDraft({ wallPortraitSize: e.target.value })}
                       style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1678,7 +1678,7 @@ export default function HybridEventWizardModal({
                       ))}
                     </select>
                   </div>
-                  <select
+                  <select aria-label="Frame of the wall portraits"
                     value={draft.wallPortraitFrame}
                     onChange={(e) => updateDraft({ wallPortraitFrame: e.target.value })}
                     style={{ ...field, width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }}
@@ -1719,7 +1719,7 @@ export default function HybridEventWizardModal({
                   <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                     Editing style
                   </label>
-                  <select value={draft.editingStyle} onChange={(e) => updateDraft({ editingStyle: e.target.value })} style={field}>
+                  <select aria-label="Editing style" value={draft.editingStyle} onChange={(e) => updateDraft({ editingStyle: e.target.value })} style={field}>
                     {EDITING_STYLES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
@@ -1727,7 +1727,7 @@ export default function HybridEventWizardModal({
                   <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                     Usage rights
                   </label>
-                  <select value={draft.usageRights} onChange={(e) => updateDraft({ usageRights: e.target.value })} style={field}>
+                  <select aria-label="Usage rights" value={draft.usageRights} onChange={(e) => updateDraft({ usageRights: e.target.value })} style={field}>
                     {USAGE_RIGHTS.map((u) => <option key={u} value={u}>{u}</option>)}
                   </select>
                 </div>
@@ -1761,7 +1761,7 @@ export default function HybridEventWizardModal({
                   {d}
                 </PillButton>
               ))}
-              <select
+              <select aria-label="Digital delivery"
                 value={isCustomDeadline ? draft.digitalDeadline : ''}
                 onChange={(e) => {
                   if (e.target.value) updateDraft({ digitalDeadline: e.target.value });
@@ -1789,7 +1789,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Print production time
               </label>
-              <select
+              <select aria-label="Print production time"
                 value={draft.printProductionTime}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -1809,7 +1809,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Collection / delivery
               </label>
-              <select
+              <select aria-label="Collection / delivery"
                 value={draft.printCollectionMethod}
                 onChange={(e) => updateDraft({ printCollectionMethod: e.target.value })}
                 style={field}
@@ -1839,7 +1839,7 @@ export default function HybridEventWizardModal({
                   </PillButton>
                 ))}
               </div>
-              <input
+              <input aria-label="Proposed production & handover date"
                 type="date"
                 min={draft.date || isoDate(new Date())}
                 value={draft.printProposedDate}
@@ -1854,7 +1854,7 @@ export default function HybridEventWizardModal({
               <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                 Home / office delivery address
               </label>
-              <input
+              <input aria-label="Home / office delivery address"
                 type="text"
                 value={draft.printDeliveryAddress}
                 onFocus={() => setDeliveryAddrFocused(true)}
@@ -1964,7 +1964,7 @@ export default function HybridEventWizardModal({
                 <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                   Minimum offer (RWF)
                 </label>
-                <input
+                <input aria-label="Minimum offer (RWF)"
                   type="text"
                   inputMode="numeric"
                   value={draft.minBudgetInput}
@@ -1977,7 +1977,7 @@ export default function HybridEventWizardModal({
                 <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: colors.textSecondary, marginBottom: 4 }}>
                   Maximum offer (RWF)
                 </label>
-                <input
+                <input aria-label="Maximum offer (RWF)"
                   type="text"
                   inputMode="numeric"
                   value={draft.maxBudgetInput}
