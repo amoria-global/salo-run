@@ -519,10 +519,6 @@
     "Votre Email",
     "Tu Email"
   ],
-  "example@gmail.com": [
-    "exemple@gmail.com",
-    "ejemplo@gmail.com"
-  ],
   "Enter Email Address associated with your account": [
     "Entrez l'adresse email associée à votre compte",
     "Ingresa la dirección de email asociada con tu cuenta"
@@ -2632,7 +2628,7 @@
     "Aprobar"
   ],
   "Reject": [
-    "Rejeter",
+    "Refuser",
     "Rechazar"
   ],
   "Withdraw": [
@@ -3056,8 +3052,8 @@
     "Compartir álbum"
   ],
   "Select All": [
-    "Tout sélectionner",
-    "Seleccionar todo"
+    "Tout choisir",
+    "Elegir todo"
   ],
   "Deselect All": [
     "Tout désélectionner",
@@ -3368,8 +3364,8 @@
     "@ yourstudio"
   ],
   "@yourstudio or instagram.com/yourstudio": [
-    "@ yourstudio ou instagram. com / yourstudio",
-    "@ yourstudio o instagram. com / yourstudio"
+    "@votrestudio ou instagram.com/votrestudio",
+    "@tuestudio o instagram.com/tuestudio"
   ],
   "A 6-digit code will be generated automatically": [
     "Un code à 6 chiffres est créé automatiquement",
@@ -3504,7 +3500,7 @@
     "Añade fotos para destacar tu perfil"
   ],
   "Add to album": [
-    "Ajouter à l'album",
+    "Ajouter à l’album",
     "Añadir al álbum"
   ],
   "Adjust Criteria": [
@@ -4180,12 +4176,12 @@
     "Cerrar Espectador"
   ],
   "Collaborating": [
-    "Collaborating",
-    "Collaborating"
+    "Vous participez",
+    "Participas"
   ],
   "Collaborators": [
-    "Collaborators",
-    "Collaborators"
+    "Collaborateurs",
+    "Colaboradores"
   ],
   "Collapse sidebar": [
     "Réduire la barre latérale",
@@ -4396,8 +4392,8 @@
     "No se pudieron cargar los eventos"
   ],
   "Couldn't load photographers": [
-    "Couldn' t load photographes",
-    "Couldn' t load fotógrafos"
+    "Les photographes n’ont pas pu être chargés",
+    "No se pudieron cargar los fotógrafos"
   ],
   "Country": [
     "Pays",
@@ -4820,8 +4816,8 @@
     "Correo electrónico delivered"
   ],
   "Email invitation": [
-    "E-mail invitation",
-    "Correo electrónico invitation"
+    "Envoyer l’invitation",
+    "Enviar la invitación"
   ],
   "Emoji reactions": [
     "Emoji reactions",
@@ -5284,8 +5280,8 @@
     "Flight · AC2026"
   ],
   "For example: help me with weddings this season": [
-    "Par exemple : aidez-moi pour des mariages cette saison",
-    "Por ejemplo: ayúdame con bodas esta temporada"
+    "Par exemple : aidez-moi pour les mariages cette saison",
+    "Por ejemplo: ayúdame con las bodas esta temporada"
   ],
   "Frame price": [
     "Frame prix",
@@ -5448,8 +5444,8 @@
     "Go Hasta Colaborar"
   ],
   "Go to Events": [
-    "Go Au Événements",
-    "Go Hasta Eventos"
+    "Vers Événements",
+    "Ir a Eventos"
   ],
   "Go to previous step": [
     "Go Au PRÉCÉDENT step",
@@ -5700,8 +5696,8 @@
     "Invite link"
   ],
   "Invite photographer": [
-    "Invite photographe",
-    "Invite fotógrafo"
+    "Inviter un photographe",
+    "Invitar a un fotógrafo"
   ],
   "Invited": [
     "Invited",
@@ -5740,8 +5736,8 @@
     "John Doe"
   ],
   "Join album": [
-    "Rejoindre l'album",
-    "Unirse al álbum"
+    "Rejoindre l’album",
+    "Unirme al álbum"
   ],
   "Join the platform": [
     "Rejoindre la plateforme",
@@ -6748,8 +6744,8 @@
     "Pago Timeline"
   ],
   "Payment didn't go through": [
-    "Paiement didn' t go through",
-    "Pago didn' t go through"
+    "Le paiement n’a pas abouti",
+    "El pago no se completó"
   ],
   "Payment method": [
     "Mode de paiement",
@@ -7068,8 +7064,8 @@
     "Perfil sections"
   ],
   "Progress": [
-    "Progress",
-    "Progress"
+    "Avancement",
+    "Avance"
   ],
   "Project Title": [
     "Project Title",
@@ -7144,8 +7140,8 @@
     "RWF"
   ],
   "Rate doesn't match expectations": [
-    "Noter doesn' t match expectations",
-    "Calificar doesn' t match expectations"
+    "Le prix ne convient pas",
+    "El precio no encaja"
   ],
   "Ratings": [
     "Ratings",
@@ -7472,8 +7468,8 @@
     "STEP"
   ],
   "Sarah & Alex's Wedding": [
-    "Sarah & Alex' s Mariage",
-    "Sarah & Alex' s Boda"
+    "Mariage de Sarah et Alex",
+    "Boda de Sarah y Alex"
   ],
   "Sarah Karuhanga": [
     "Sarah Karuhanga",
@@ -8688,16 +8684,16 @@
     "¿Cuál fue el encargo? ¿Dónde fue? ¿Qué lo hizo memorable?"
   ],
   "What's important to you?": [
-    "What' s important Au Vous?",
-    "What' s important Hasta Tú?"
+    "Qu’est-ce qui compte pour vous ?",
+    "¿Qué es importante para ti?"
   ],
   "Where are you based?": [
     "Où êtes-vous installé ?",
     "¿Dónde trabajas?"
   ],
   "Who's watching": [
-    "Who' s watching?",
-    "Who' s watching?"
+    "Qui regarde",
+    "Quién mira"
   ],
   "Why you were matched": [
     "Pourquoi on vous la propose",
@@ -8836,24 +8832,24 @@
     "Vas a quitar"
   ],
   "You're about to send": [
-    "Vous' re À Propos Au Envoyer",
-    "Tú' re Acerca de Hasta Enviar"
+    "Vous allez envoyer",
+    "Vas a enviar"
   ],
   "You're all set": [
-    "Vous' re Tout set!",
-    "Tú' re Todo set!"
+    "Tout est prêt",
+    "Todo listo"
   ],
   "You're in": [
     "C’est bon, vous y êtes",
     "Ya estás dentro"
   ],
   "You're signed in": [
-    "Vous' re signed in",
-    "Tú' re signed in"
+    "Vous êtes connecté",
+    "Has iniciado sesión"
   ],
   "You're verified": [
-    "Vous' re vérifié",
-    "Tú' re verificado"
+    "Vous êtes vérifié",
+    "Estás verificado"
   ],
   "Your Dashboard": [
     "Votre tableau de bord",
@@ -9027,10 +9023,6 @@
     "developer console",
     "developer console"
   ],
-  "dpo@connekyt.com": [
-    "dpo @ Connekyt. com",
-    "dpo @ Connekyt. com"
-  ],
   "e.g. Bella & Eric": [
     "e. g. Bella & Eric",
     "e. g. Bella & Eric"
@@ -9183,25 +9175,9 @@
     "dans",
     "en"
   ],
-  "info@amoriaglobal.com": [
-    "info @ amoriaglobal. com",
-    "info @ amoriaglobal. com"
-  ],
   "is complete": [
     "est terminé",
     "está completo"
-  ],
-  "jane@example.com": [
-    "jane @ example. com",
-    "jane @ example. com"
-  ],
-  "john.doe@example.com": [
-    "john. doe @ example. com",
-    "john. doe @ example. com"
-  ],
-  "legal@amoriaglobal.com": [
-    "legal @ amoriaglobal. com",
-    "legal @ amoriaglobal. com"
   ],
   "made": [
     "fait",
@@ -9214,10 +9190,6 @@
   "min": [
     "min",
     "min"
-  ],
-  "name@example.com": [
-    "nom @ example. com",
-    "nombre @ example. com"
   ],
   "new cover": [
     "nouveau cover",
@@ -9263,17 +9235,9 @@
     "Personnes",
     "Personas"
   ],
-  "photographer@email.com": [
-    "photographe @ e-mail. com",
-    "fotógrafo @ correo electrónico. com"
-  ],
-  "photographer@example.com": [
-    "photographe@exemple.com",
-    "fotografo@ejemplo.com"
-  ],
   "photos": [
-    "Photos",
-    "Fotos"
+    "photos",
+    "fotos"
   ],
   "plan name": [
     "plan nom",
@@ -9287,10 +9251,6 @@
     "Politique de confidentialité",
     "Política de privacidad"
   ],
-  "privacy@connekyt.com": [
-    "privacy @ Connekyt. com",
-    "privacy @ Connekyt. com"
-  ],
   "profile.edit": [
     "profil. modifier",
     "perfil. editar"
@@ -9298,10 +9258,6 @@
   "real families": [
     "real families",
     "real families"
-  ],
-  "recipient@example.com": [
-    "recipient @ example. com",
-    "recipient @ example. com"
   ],
   "recover by email": [
     "recover par e-mail",
@@ -9311,21 +9267,9 @@
     "s jour. ✨",
     "s día. ✨"
   ],
-  "safety@connekyt.com": [
-    "safety @ Connekyt. com",
-    "safety @ Connekyt. com"
-  ],
   "sec": [
     "s",
     "s"
-  ],
-  "security@connekyt.com": [
-    "SÉCURITÉ @ Connekyt. com",
-    "SEGURIDAD @ Connekyt. com"
-  ],
-  "support@connekyt.com": [
-    "Support @ Connekyt. com",
-    "Soporte @ Connekyt. com"
   ],
   "tab": [
     "tab.",
@@ -9372,8 +9316,8 @@
     "vision"
   ],
   "waiting": [
-    "waiting",
-    "waiting"
+    "en attente",
+    "en espera"
   ],
   "wallet": [
     "Portefeuille",
@@ -9399,29 +9343,13 @@
     "without a banner image.",
     "without a banner image."
   ],
-  "www.connekyt.com": [
-    "www. Connekyt. com",
-    "www. Connekyt. com"
-  ],
-  "www.ncsa.gov.rw": [
-    "www. ncsa. gov. rw",
-    "www. ncsa. gov. rw"
-  ],
   "you don't have the": [
     "vous n’avez pas",
     "no tienes"
   ],
-  "you@example.com": [
-    "vous@exemple.com",
-    "tu@ejemplo.com"
-  ],
   "your generosity": [
     "votre générosité",
     "su generosidad"
-  ],
-  "your.email@example.com": [
-    "votre.email@exemple.com",
-    "tu.correo@ejemplo.com"
   ],
   "· Best match": [
     "· Best match",
@@ -12040,8 +11968,8 @@
     "Subiendo"
   ],
   "Joined": [
-    "Inscrit depuis",
-    "Se unió en"
+    "Rejoints",
+    "Compartidos"
   ],
   "Business details": [
     "Informations professionnelles",
@@ -12534,5 +12462,209 @@
   "This album is no longer available": [
     "Cet album n’est plus disponible",
     "Este álbum ya no está disponible"
+  ],
+  "Work together": [
+    "Travailler ensemble",
+    "Trabajar juntos"
+  ],
+  "Choose how you want to work with other people.": [
+    "Choisissez comment travailler avec d’autres personnes.",
+    "Elige cómo quieres trabajar con otras personas."
+  ],
+  "How do you want to work with other people?": [
+    "Comment voulez-vous travailler avec d’autres ?",
+    "¿Cómo quieres trabajar con otras personas?"
+  ],
+  "Whole workspace": [
+    "Tout votre espace",
+    "Todo tu espacio"
+  ],
+  "Workspace access": [
+    "Accès à votre espace",
+    "Acceso a tu espacio"
+  ],
+  "Let someone who helps run your business work in your workspace.": [
+    "Laissez quelqu’un qui vous aide travailler dans votre espace.",
+    "Deja que quien te ayuda trabaje en tu espacio."
+  ],
+  "They need no Connekyt account, only an email": [
+    "Pas besoin de compte Connekyt, un e-mail suffit",
+    "No necesita cuenta de Connekyt, basta un correo"
+  ],
+  "They handle bookings, clients and events with you": [
+    "Réservations, clients et événements à deux",
+    "Reservas, clientes y eventos contigo"
+  ],
+  "Money, wallet and settings stay with you": [
+    "L’argent, le portefeuille et les réglages restent à vous",
+    "El dinero, la billetera y los ajustes son solo tuyos"
+  ],
+  "One album": [
+    "Un album",
+    "Un álbum"
+  ],
+  "Album collaboration": [
+    "Un album à plusieurs",
+    "Un álbum entre varios"
+  ],
+  "Share a single album so others can add photos.": [
+    "Partagez un seul album pour que d’autres y ajoutent des photos.",
+    "Comparte un solo álbum para que otros añadan fotos."
+  ],
+  "You invite them with a link": [
+    "Vous invitez avec un lien",
+    "Invitas con un enlace"
+  ],
+  "They add photos, you choose what goes in": [
+    "On ajoute des photos, vous choisissez lesquelles restent",
+    "Añaden fotos y tú eliges cuáles entran"
+  ],
+  "They never see your bookings, clients or money": [
+    "Vos réservations, clients et revenus restent invisibles",
+    "Nunca ven tus reservas, clientes ni dinero"
+  ],
+  "What they can and cannot do": [
+    "Ce qui est permis et ce qui ne l’est pas",
+    "Lo que puede y no puede hacer"
+  ],
+  "A workspace collaborator can handle bookings, events, opportunities, albums, clients, your calendar, live streams, messages and analytics. They never see your wallet, balance, withdrawals, transactions, payouts or payment methods, your account and security settings, and they cannot invite or remove other collaborators or delete the workspace. Analytics show counts without money figures. Everything they change is recorded under their name.": [
+    "Permis : réservations, événements, demandes, albums, clients, calendrier, directs, messages et statistiques. Jamais visibles : portefeuille, solde, retraits, transactions, moyens de paiement, réglages du compte et de sécurité. Impossible aussi d’inviter ou de retirer quelqu’un, ou de supprimer l’espace. Les statistiques sont sans montants. Chaque changement est noté avec son nom.",
+    "Puede llevar reservas, eventos, peticiones, álbumes, clientes, calendario, emisiones, mensajes y estadísticas. Nunca ve tu billetera, saldo, retiros, transacciones, formas de pago ni los ajustes de cuenta y seguridad. Tampoco puede invitar o quitar a otros ni borrar el espacio. Las estadísticas no muestran dinero. Cada cambio queda anotado con su nombre."
+  ],
+  "Invite a collaborator": [
+    "Inviter quelqu’un",
+    "Invitar a alguien"
+  ],
+  "Someone who helps run your business, such as a supporter or a friend. They do not need a Connekyt account: we email them a link to set a password, and after that they sign in on the normal login page.": [
+    "Quelqu’un qui vous aide, par exemple un ami. Pas besoin de compte Connekyt : un lien arrive par e-mail pour choisir un mot de passe, puis la connexion se fait sur la page habituelle.",
+    "Alguien que te ayuda, por ejemplo un amigo. No necesita cuenta de Connekyt: le enviamos un enlace para elegir contraseña y después entra por la página normal."
+  ],
+  "Add a note (optional)": [
+    "Ajouter un mot (facultatif)",
+    "Añadir una nota (opcional)"
+  ],
+  "Enter an email above. We email them a link to set a password and open your workspace. They do not need a Connekyt account.": [
+    "Écrivez un e-mail ci-dessus. Nous envoyons un lien pour choisir un mot de passe et ouvrir votre espace. Pas besoin de compte Connekyt.",
+    "Escribe un correo arriba. Le enviamos un enlace para elegir contraseña y abrir tu espacio. No necesita cuenta de Connekyt."
+  ],
+  "Only need help with one album?": [
+    "Besoin d’aide pour un seul album ?",
+    "¿Solo necesitas ayuda con un álbum?"
+  ],
+  "Use Album collaboration": [
+    "Choisir un album à plusieurs",
+    "Usar un álbum entre varios"
+  ],
+  "My albums": [
+    "Mes albums",
+    "Mis álbumes"
+  ],
+  "Want someone to work in your whole business?": [
+    "Quelqu’un doit travailler dans tout votre espace ?",
+    "¿Quieres que alguien trabaje en todo tu espacio?"
+  ],
+  "Use Workspace access": [
+    "Donner accès à l’espace",
+    "Dar acceso al espacio"
+  ],
+  "Search your albums": [
+    "Chercher dans vos albums",
+    "Buscar en tus álbumes"
+  ],
+  "Search albums or owners": [
+    "Chercher un album ou son propriétaire",
+    "Buscar álbumes o dueños"
+  ],
+  "collaborator": [
+    "collaborateur",
+    "colaborador"
+  ],
+  "collaborators": [
+    "collaborateurs",
+    "colaboradores"
+  ],
+  "photos to review": [
+    "photos à regarder",
+    "fotos por revisar"
+  ],
+  "photo to review": [
+    "photo à regarder",
+    "foto por revisar"
+  ],
+  "albums joined": [
+    "albums rejoints",
+    "álbumes compartidos"
+  ],
+  "album joined": [
+    "album rejoint",
+    "álbum compartido"
+  ],
+  "Collaboration progress": [
+    "Avancement à plusieurs",
+    "Avance entre varios"
+  ],
+  "Submitted": [
+    "Envoyées",
+    "Enviadas"
+  ],
+  "Added to album": [
+    "Dans l’album",
+    "En el álbum"
+  ],
+  "Waiting for you": [
+    "Vous attendent",
+    "Te esperan"
+  ],
+  "Waiting for review": [
+    "En attente",
+    "En espera"
+  ],
+  "Joined albums": [
+    "Albums rejoints",
+    "Álbumes compartidos"
+  ],
+  "Owns this album and reviews what you submit": [
+    "Cet album lui appartient, et vos photos passent par son regard",
+    "Es de esta persona, que mira lo que envías"
+  ],
+  "Leave album": [
+    "Quitter l’album",
+    "Salir del álbum"
+  ],
+  "Full quality. JPEG, PNG or WebP, up to 20 MB each, at least Full HD. Photos are only sent to": [
+    "Pleine qualité. JPEG, PNG ou WebP, 20 Mo maximum, Full HD au minimum. Vos photos ne partent chez",
+    "Calidad completa. JPEG, PNG o WebP, 20 MB como máximo, Full HD como mínimo. Las fotos solo se envían a"
+  ],
+  "when you press Submit.": [
+    "que quand vous appuyez sur Envoyer.",
+    "cuando pulsas Enviar."
+  ],
+  "invited you to collaborate on this album": [
+    "vous invite à participer à cet album",
+    "te invita a participar en este álbum"
+  ],
+  "reviews each one and decides what is added.": [
+    "regarde chaque photo et décide lesquelles sont ajoutées.",
+    "mira cada foto y decide cuáles se añaden."
+  ],
+  "You have no albums yet": [
+    "Vous n’avez pas encore d’album",
+    "Aún no tienes álbumes"
+  ],
+  "Create an album from Events. Then come back here to invite photographers to it.": [
+    "Créez un album depuis Événements, puis revenez ici pour inviter des photographes.",
+    "Crea un álbum desde Eventos y vuelve aquí para invitar a fotógrafos."
+  ],
+  "You have not joined any albums": [
+    "Vous n’avez rejoint aucun album",
+    "No te has unido a ningún álbum"
+  ],
+  "When a photographer sends you an invite link, open it or paste it here to start submitting photos.": [
+    "Quand un photographe vous envoie un lien, ouvrez-le ou collez-le ici pour envoyer vos photos.",
+    "Cuando un fotógrafo te envíe un enlace, ábrelo o pégalo aquí para enviar tus fotos."
+  ],
+  "No album matches that search": [
+    "Aucun album de ce nom",
+    "Ningún álbum así"
   ]
 }

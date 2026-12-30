@@ -20,6 +20,8 @@ import type { PaymentOperator } from '@/lib/payments/types';
 import SortDropdown from '../../components/SortDropdown';
 import { StarIcon, useBookedPhotographers, type BookedPhotographersController } from '@/app/components/photographers/useBookedPhotographers';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookCrew from '@/app/look/people/Crew';
 import GlassPhotographers from '@/app/components/glass/pages/GlassPhotographers';
 import { symbolPrefix } from '@/lib/currencyRates';
 import { bookingDueUsd, bookingIsOwed } from '@/lib/bookingMoney';
@@ -3858,7 +3860,8 @@ export const BookedPhotographersPageModals = ({ ctl }: { ctl: BookedPhotographer
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const BookedPhotographersPage = ({ userRole = 'client' }: PhotographersPageProps) => {
   const ctl = useBookedPhotographers({ userRole });
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookCrew ctl={ctl} />;
   if (glass) return <GlassPhotographers ctl={ctl} modals={<BookedPhotographersPageModals ctl={ctl} />} />;
   return <><BookedPhotographersPageBody ctl={ctl} /><BookedPhotographersPageModals ctl={ctl} /></>;
 };

@@ -12,10 +12,11 @@
 .dg[data-side] { padding: 0; } .dg[data-side] .dg-box { display: flex; flex-direction: column; max-width: 430px; min-height: 100%; margin: 0 0 0 auto; border-radius: 0; animation-name: dg-side; }
 .dg[data-top] { align-items: flex-start; padding-top: clamp(24px, 9vh, 90px); } .dg[data-top] .dg-box { max-width: 760px; margin: 0 auto auto; padding: 0; animation-name: dg-top; }
 .ln .fld { display: grid; gap: 6px; margin-top: 16px; font-weight: 700; }
-.ln .fld input { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 17px; font-weight: 400; color: var(--ink); background: var(--page); border: 1.5px solid var(--edge); border-radius: 10px; outline: 0; transition: border-color .16s, box-shadow .16s; }
+.ln .fld :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 17px; font-weight: 400; color: var(--ink); background: var(--page); border: 1.5px solid var(--edge); border-radius: 10px; outline: 0; transition: border-color .16s, box-shadow .16s; }
 .ln .fld input::placeholder { color: var(--mute); opacity: 1; }
-.ln .fld input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 26%, transparent); }
+.ln .fld :is(input, select, textarea):focus { border-color: var(--navy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 26%, transparent); }
 .ln .fld input[aria-invalid="true"] { border-color: var(--red); }
+.ln .fld textarea { line-height: 1.4; resize: vertical; }
 .ln .fld small { font-size: 15px; font-weight: 400; color: var(--soft); }
 .ln .wrong { margin-top: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--red) 13%, var(--card)); border-left: 3px solid var(--red); }
 

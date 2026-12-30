@@ -1,6 +1,8 @@
 "use client";
 
 import React from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { LookHeader } from '@/app/look/team/kit';
 
 interface PageHeaderProps {
   eyebrow?: string;
@@ -12,7 +14,7 @@ interface PageHeaderProps {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
   eyebrow, title, subtitle, actions, belowActions,
-}) => (
+}) => useLook() ? <LookHeader title={title} subtitle={subtitle} actions={actions} belowActions={belowActions} /> : (
   <header className="ck-page-header">
     <div style={{ minWidth: 0 }}>
       {eyebrow && (

@@ -121,6 +121,8 @@ export function usePhotographerClients() {
   const [bookingsLoading, setBookingsLoading] = useState(false);
   const [bookingsFilter, setBookingsFilter] = useState<BookingsFilter>('all');
   const [processingBookingId, setProcessingBookingId] = useState<string | null>(null);
+  /** Why the last answer to a request did not go through. Both ways used to stay silent. */
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   // Fetch bookings from API
   const fetchBookings = useCallback(async () => {
@@ -148,6 +150,7 @@ export function usePhotographerClients() {
   const acceptBooking = async (bookingId: string) => {
     if (!user) return;
     setProcessingBookingId(bookingId);
+    setBookingError(null);
     try {
       const response = await dashboardAuthFetch(
         `${getApiUrl()}/api/remote/photographer/bookings/${bookingId}/accept`,
@@ -156,8 +159,9 @@ export function usePhotographerClients() {
       const result = await response.json();
       if (result.action === 1) {
         await fetchBookings();
-      }
+      } else setBookingError(result.message || 'That did not work. Please try again.');
     } catch (error) {
+      setBookingError('That did not work. Please try again.');
       console.error('Failed to accept booking:', error);
     } finally {
       setProcessingBookingId(null);
@@ -168,6 +172,7 @@ export function usePhotographerClients() {
   const rejectBooking = async (bookingId: string) => {
     if (!user) return;
     setProcessingBookingId(bookingId);
+    setBookingError(null);
     try {
       const response = await dashboardAuthFetch(
         `${getApiUrl()}/api/remote/photographer/bookings/${bookingId}/reject`,
@@ -177,8 +182,9 @@ export function usePhotographerClients() {
       const result = await response.json();
       if (result.action === 1) {
         await fetchBookings();
-      }
+      } else setBookingError(result.message || 'That did not work. Please try again.');
     } catch (error) {
+      setBookingError('That did not work. Please try again.');
       console.error('Failed to reject booking:', error);
     } finally {
       setProcessingBookingId(null);
@@ -527,6 +533,7 @@ export function usePhotographerClients() {
     eventTypes,
     toggleFavorite,
     deleteClient,
+    bookingError,
     formatDate,
     getPaymentStatusColor,
     clientsWithPendingPayments,

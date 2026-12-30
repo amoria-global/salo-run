@@ -16,6 +16,7 @@ import { useCurrency } from '@/app/context/CurrencyContext';
 import { useDashboardAuth, dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { HeartIcon as DonateHeartIcon } from '@/app/components/UnlockModal';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
+import { useLook } from '@/app/look/LookContext';
 import { initiateBookingPayment, pollPaymentStatus, getTelecomProvider, getPaymentMethodType } from '@/lib/xentripay';
 import { PaymentMethodPicker, type PaymentMethodSelection } from '@/app/components/payments/PaymentMethodPicker';
 import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
@@ -100,6 +101,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   const { colors, actualTheme } = useTheme();
   const { formatPrice, currencyId } = useCurrency();
   const { user } = useDashboardAuth();
+  const look = useLook();
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchQuery, setSearchQuery] = useState('');
@@ -779,6 +781,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
   // Auto-submit rebook when package is selected and all required fields are filled
   useEffect(() => {
+    if (look) return; // The new window has a button for it: nothing is sent because a package was touched.
     if (rebookPackageId && !isSubmittingRebook && (
       selectedRebookEventId || (rebookEventType && rebookDate && rebookTime && rebookLocation)
     )) {

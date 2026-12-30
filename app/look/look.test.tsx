@@ -13,8 +13,11 @@ import { KIT_WORDS } from './kit';
 import { WITHDRAW_WORDS } from './money/Withdraw';
 import { LIVE_WORDS } from './live/words';
 import { MONEY_WORDS } from './money/words';
+import { PEOPLE_WORDS } from './people/words';
 import { PAY } from './pay/payCopy';
 import { PHOTO_WORDS } from './photos/words';
+import { DOOR_WORDS } from './team/NoWay';
+import { STEP_WORDS } from './team/Steps';
 import { TALK_WORDS } from './talk/words';
 import { FRAME_WORDS } from './words';
 
@@ -119,4 +122,4 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('a closed door', DOOR_WORDS);

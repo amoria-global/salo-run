@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect } from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { LookModal } from '@/app/look/team/kit';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -20,8 +22,9 @@ export const Modal: React.FC<ModalProps> = ({
   isOpen, onClose, title, description, size = 'md',
   hideClose = false, lockBackdrop = false, footer, children,
 }) => {
+  const look = useLook(); // the window of the look minds Escape, the focus and the page behind it by itself
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || look) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !lockBackdrop) onClose(); };
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
@@ -30,9 +33,10 @@ export const Modal: React.FC<ModalProps> = ({
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [isOpen, lockBackdrop, onClose]);
+  }, [isOpen, look, lockBackdrop, onClose]);
 
   if (!isOpen) return null;
+  if (look) return <LookModal onClose={onClose} title={title} description={description} size={size} lockBackdrop={lockBackdrop} footer={footer}>{children}</LookModal>;
   const sizeClass = size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : size === 'xl' ? 'xl' : '';
 
   return (

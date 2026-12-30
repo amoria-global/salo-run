@@ -6,6 +6,8 @@ import Sidebar from '../../components/sidebar';
 import Topbar from '../../components/topbar';
 import { useTheme } from '../../context/ThemeContext';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookCalls from '@/app/look/people/Calls';
 import GlassOpportunities from '../../components/glass/pages/GlassOpportunities';
 import PhotographerOpportunitiesView from '../../components/hybrid/PhotographerOpportunitiesView';
 import { MODE_META } from '../../components/hybrid/hybridUi';
@@ -15,8 +17,9 @@ export default function PhotographerOpportunitiesPage() {
   const { colors } = useTheme();
   const params = useSearchParams();
   const focus = params?.get('candidate');
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
   // Compact Glass has its own presentation of the same behaviour (useOpportunities is shared); the classic page is below.
+  if (look) return <LookCalls focus={focus} />;
   if (glass) return <GlassOpportunities focusCandidateId={focus} />;
 
   return (

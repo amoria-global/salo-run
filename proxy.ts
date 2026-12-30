@@ -259,7 +259,9 @@ const emailOf = (request: NextRequest) => emailFromToken(request.cookies.get('am
 
 /** The look of the website (app/look/look.ts), for the same accounts the allowlist names. */
 function hasLook(request: NextRequest): boolean {
-  return isRoomPath(request.nextUrl.pathname) && glassEnabledFor(parseMode(process.env.UI_LOOK), parseAllowlist(process.env.UI_GLASS_ALLOWLIST), emailOf(request));
+  const { pathname } = request.nextUrl;
+  // The closed door belongs to the same house, though it stands outside the three dashboards.
+  return (isRoomPath(pathname) || pathname === '/user/not-authorized') && glassEnabledFor(parseMode(process.env.UI_LOOK), parseAllowlist(process.env.UI_GLASS_ALLOWLIST), emailOf(request));
 }
 
 /** Lets the request through and tells the root layout which look it is for. A visitor cannot send the header themselves: it is always rewritten. */

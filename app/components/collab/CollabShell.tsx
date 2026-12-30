@@ -3,6 +3,9 @@
 import React from 'react';
 import Sidebar from '../sidebar';
 import Topbar from '../topbar';
+import { useLook } from '@/app/look/LookContext';
+import '@/app/look/kit.css';
+import '@/app/look/team/team.css';
 
 /**
  * Standard dashboard frame (sidebar + topbar + scrolling main) for the
@@ -10,6 +13,7 @@ import Topbar from '../topbar';
  * the sidebar navigation stays available on every collaborate screen.
  */
 export default function CollabShell({ children }: { children: React.ReactNode }) {
+  if (useLook()) return <main className="ln kt tm"><div className="ln-in">{children}</div></main>;
   return (
     <div className="collab-shell">
       <style>{`

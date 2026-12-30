@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { usePermissions } from '@/app/lib/usePermissions';
+import { useLook } from '@/app/look/LookContext';
+import NoWay from '@/app/look/team/NoWay';
 import { useWorkspace } from '@/app/providers/WorkspaceProvider';
 
 /**
@@ -22,6 +24,7 @@ export default function NotAuthorizedPage() {
   const { active, switchTo } = useWorkspace();
   // Sent here from a shared workspace: money, account and notification pages are not part of it.
   const sharedWorkspace = required.includes('workspace');
+  if (useLook()) return <NoWay shared={sharedWorkspace} ownerName={active?.owner.name} isOwner={isOwner} role={roleName} toMine={() => switchTo(null)} />;
 
   return (
     <main style={{

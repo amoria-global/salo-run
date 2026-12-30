@@ -1,12 +1,14 @@
 "use client";
 
 import React from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { LookSearch } from '@/app/look/team/kit';
 
 interface SearchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
   onClear?: () => void;
 }
 
-export const Search: React.FC<SearchProps> = ({ onClear, value, placeholder = 'Search…', ...rest }) => (
+export const Search: React.FC<SearchProps> = ({ onClear, value, placeholder = 'Search…', ...rest }) => useLook() ? <LookSearch onClear={onClear} value={value} placeholder={placeholder} {...rest} /> : (
   <div className="ck-search">
     <i className="bi bi-search" />
     <input type="search" value={value} placeholder={placeholder} {...rest} />

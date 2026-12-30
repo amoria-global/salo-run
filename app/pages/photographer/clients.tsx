@@ -8,6 +8,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCurrency } from '@/app/context/CurrencyContext';
 import SortDropdown from '../../components/SortDropdown';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookClients from '@/app/look/people/Clients';
 import GlassClients from '../../components/glass/pages/GlassClients';
 import { usePhotographerClients, type ClientsController, type FilterType, type PageTab, type BookingsFilter } from '../../components/clients/usePhotographerClients';
 
@@ -2401,6 +2403,7 @@ function ClassicClients({ ctl }: { ctl: ClientsController }) {
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 export default function Clients() {
   const ctl = usePhotographerClients();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookClients ctl={ctl} />;
   return glass ? <GlassClients ctl={ctl} /> : <ClassicClients ctl={ctl} />;
 }
