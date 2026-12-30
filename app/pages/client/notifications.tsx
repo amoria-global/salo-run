@@ -12,6 +12,8 @@ import { useDashboardAuth, dashboardAuthFetch } from '../../providers/AuthProvid
 import { getApiUrl } from '@/lib/api';
 
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { CustomerNews } from '@/app/look/talk/News';
 import GlassClientNotifications from '../../components/glass/pages/GlassClientNotifications';
 import { useClientNotifications, type Notification, type NotificationType } from '../../components/notifications/useClientNotifications';
 
@@ -891,7 +893,8 @@ const ClientNotifications = ({ userRole = 'client' }: NotificationsPageProps) =>
 
 /** Compact Glass has its own presentation of the same behaviour (useClientNotifications is shared). */
 const ClientNotificationsPage = (props: NotificationsPageProps) => {
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <CustomerNews role={props.userRole ?? 'client'} />;
   return glass ? <GlassClientNotifications userRole={props.userRole} /> : <ClientNotifications {...props} />;
 };
 

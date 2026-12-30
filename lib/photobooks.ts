@@ -230,6 +230,9 @@ export async function getBook(id: string, role: 'client' | 'photographer' | 'eve
   return mapPb((b.data ?? {}) as Raw);
 }
 export const sendBook = (id: string, role: 'client' | 'photographer' | 'event-coordinator') => call(`/${ownerPrefix(role)}/photobook/${id}/send`, { method: 'POST' });
+/** The look of a book, for everybody who opens it. Only its owner may; nothing else about the book changes. */
+export const keepLook = (book: Pick<Pb, 'id' | 'name'>, role: 'client' | 'photographer' | 'event-coordinator', layout: string) =>
+  call(`/${ownerPrefix(role)}/photobook/${book.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: book.name, layout }) });
 export const acceptBook = (id: string, role: 'client' | 'photographer' | 'event-coordinator') => call(`/${ownerPrefix(role)}/photobook/${id}/accept`, { method: 'POST' });
 export const requestChanges = (id: string, role: 'client' | 'photographer' | 'event-coordinator', note: string) =>
   call(`/${ownerPrefix(role)}/photobook/${id}/request-changes`, json({ note: note.trim() }));

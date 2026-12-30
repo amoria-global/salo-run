@@ -13,6 +13,8 @@ import { formatCountdown, serverWait } from '../lib/otp';
 import { symbolPrefix } from '@/lib/currencyRates';
 import { receiveAfterDonation } from '@/lib/withdrawalDonation';
 import { radioProps } from '@/lib/a11y/radio';
+import { useLook } from '@/app/look/LookContext';
+import LookWithdraw from '@/app/look/money/Withdraw';
 
 interface WithdrawAccount {
   id: string;
@@ -28,7 +30,10 @@ interface WithdrawSource {
   label: string;
   availableBalance: number;
   isGiftWithdrawal: boolean;
+  /** The same money in the francs it came in as. Only under the money rules of 2027. */
+  availableRwf?: number | null;
 }
+export interface WaitingTicket { eventId: string; event: string; amount: number; from: string | null; cancelled: boolean }
 
 interface WithdrawModalProps {
   isOpen: boolean;
@@ -55,12 +60,17 @@ const MobileMoneyIcon = () => (
 );
 
 export default function WithdrawModal({ isOpen, onClose, role, colors, actualTheme }: WithdrawModalProps) {
+  const look = useLook();
   const { currencies, currency: globalCurrency, isRateLive } = useCurrency();
   // The amount submitted is typed in the display currency and divided by its
   // rate, and balances are shown through the RWF rate, so both rates must come
   // from the backend. A hardcoded fallback here once changed the amount that was
   // submitted. With no live rate the form is replaced by a notice (see below).
-  const rwfRate = isRateLive('RWF') ? (currencies.find(c => c.code === 'RWF')?.rate ?? 0) : 0;
+  const [selectedSource, setSelectedSource] = useState<WithdrawSource | null>(null);
+  const [waiting, setWaiting] = useState<WaitingTicket[]>([]);
+  const liveRwf = isRateLive('RWF') ? (currencies.find(c => c.code === 'RWF')?.rate ?? 0) : 0;
+  // Francs are paid out as they came in, so this part of the wallet has a rate of its own. The server works out the payout the same way.
+  const rwfRate = selectedSource?.availableRwf && selectedSource.availableBalance > 0 ? selectedSource.availableRwf / selectedSource.availableBalance : liveRwf;
 
   // Display currency for the entire modal. every visible amount + the input
   // prefix + quick-amount presets re-render in this currency. Defaults to
@@ -72,18 +82,19 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
   useEffect(() => { setDisplayCurrency(globalCurrency); }, [globalCurrency]);
   const displayInfo = currencies.find(c => c.code === displayCurrency)
     || currencies.find(c => c.code === 'RWF')!;
-  const displayRate = displayInfo.rateLive ? displayInfo.rate : 0;
+  const displayRate = displayInfo.code === 'RWF' ? rwfRate : displayInfo.rateLive ? displayInfo.rate : 0;
   const ratesReady = rwfRate > 0 && displayRate > 0;
   // Convert helpers: RWF/USD amounts -> the user's chosen display currency.
   const rwfToDisplay = (rwf: number) => (rwf / rwfRate) * displayRate;
   const usdToDisplay = (usd: number) => usd * displayRate;
   // Format an RWF amount as it should appear in the modal's chosen display
   // currency, with the right symbol + decimal precision.
-  const fmtFromRwf = (rwf: number) => `${symbolPrefix(displayInfo.symbol)}${rwfToDisplay(rwf).toLocaleString('en-US', {
+  const prefix = look ? `${displayInfo.code} ` : symbolPrefix(displayInfo.symbol);
+  const fmtFromRwf = (rwf: number) => `${prefix}${rwfToDisplay(rwf).toLocaleString('en-US', {
     minimumFractionDigits: displayInfo.decimals,
     maximumFractionDigits: displayInfo.decimals,
   })}`;
-  const fmtFromUsd = (usd: number) => `${symbolPrefix(displayInfo.symbol)}${usdToDisplay(usd).toLocaleString('en-US', {
+  const fmtFromUsd = (usd: number) => `${prefix}${usdToDisplay(usd).toLocaleString('en-US', {
     minimumFractionDigits: displayInfo.decimals,
     maximumFractionDigits: displayInfo.decimals,
   })}`;
@@ -96,7 +107,6 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
   const [reload, setReload] = useState(0);
   const [selectedAccount, setSelectedAccount] = useState('');
   const [sources, setSources] = useState<WithdrawSource[]>([]);
-  const [selectedSource, setSelectedSource] = useState<WithdrawSource | null>(null);
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [donationAmount, setDonationAmount] = useState('');
   const [customDonation, setCustomDonation] = useState('');
@@ -185,6 +195,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
       .then(result => {
         if (result.action === 1 && Array.isArray(result.data)) {
           setSources(result.data);
+          setWaiting(Array.isArray(result.waiting) ? result.waiting : []);
           if (result.data.length > 0) setSelectedSource(result.data[0]);
         } else throw new Error('balance not loaded');
       })
@@ -209,7 +220,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
   // (the legacy canonical for this modal's math) once and to display
   // currency when rendering.
   const sourceBalanceRwf = Math.floor((selectedSource?.availableBalance || 0) * rwfRate);
-  const totalBalanceRwf = Math.floor(sources.reduce((sum, s) => sum + s.availableBalance, 0) * rwfRate);
+  const totalBalanceRwf = Math.floor(sources.reduce((sum, s) => sum + (s.availableRwf ?? s.availableBalance * liveRwf), 0));
 
   // The user types `withdrawAmount` in the chosen displayCurrency. We derive
   // an RWF equivalent (for balance comparisons / errors against the legacy
@@ -380,7 +391,44 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
     setIsResending(false);
   };
 
+  /** The sum already typed keeps its value: 10 in RWF becomes what 10 RWF are in the new money, not 10 of it. */
+  const showIn = (code: typeof displayCurrency) => {
+    const oldRate = displayInfo.rateLive ? displayInfo.rate : 0;
+    const newInfo = currencies.find(c => c.code === code) || displayInfo;
+    const newRate = newInfo.rateLive ? newInfo.rate : 0;
+    if (withdrawAmount && oldRate > 0 && newRate > 0) {
+      const inNew = (parsedDisplayAmount / oldRate) * newRate;
+      setWithdrawAmount(inNew ? inNew.toFixed(newInfo.decimals) : '');
+    }
+    setDisplayCurrency(code);
+  };
+  /** A part of the chosen source, rounded down so that all of it never reads as more than there is. */
+  const partOf = (frac: number) => {
+    const pow = Math.pow(10, displayInfo.decimals);
+    return (Math.floor(rwfToDisplay(sourceBalanceRwf * frac) * pow) / pow).toFixed(displayInfo.decimals);
+  };
+
   if (!isOpen) return null;
+
+  const kycWindow = (
+    <KycVerificationModal isOpen={showKycModal} onClose={() => setShowKycModal(false)} colors={colors} actualTheme={actualTheme}
+      onSuccess={() => { setShowKycModal(false); setIsKycRequired(false); setTimeout(() => { handleWithdraw(); }, 500); }} />
+  );
+
+  if (look) {
+    return (
+      <LookWithdraw step={step} twoFactorOn={twoFactorOn} ratesReady={ratesReady} error={error} kycRequired={isKycRequired} close={onClose} retry={() => setStep('form')} reload={() => setReload((n) => n + 1)} openKyc={() => setShowKycModal(true)} kyc={kycWindow}
+        total={fmtFromRwf(totalBalanceRwf)} balanceFailed={balanceFailed} money={{ code: displayCurrency, list: currencies.map(c => c.code), set: (c) => showIn(c as typeof displayCurrency) }}
+        amount={withdrawAmount} setAmount={setWithdrawAmount} share={partOf} empty={sourceBalanceRwf <= 0} amountError={amountError}
+        waiting={waiting.map(x => ({ id: x.eventId, event: x.event, sum: fmtFromRwf(x.amount * liveRwf), from: x.from, cancelled: x.cancelled }))}
+        sources={sources.map(s => ({ source: s.source, label: s.label, shown: s.availableRwf != null && displayCurrency === 'RWF' ? fmtFromRwf(s.availableRwf) : fmtFromUsd(s.availableBalance), off: s.availableBalance <= 0 }))} source={selectedSource?.source} setSource={(x) => setSelectedSource(sources.find(s => s.source === x) ?? null)}
+        accounts={accounts} account={selectedAccount} setAccount={setSelectedAccount} accountsLoading={accountsLoading} accountsFailed={accountsFailed} prefs={prefsPath} security={twoFactorSetupPath}
+        gifts={[500, 1000, 2500, 5000].map(n => ({ value: rwfToDisplay(n).toFixed(displayInfo.decimals), shown: fmtFromRwf(n) }))} gift={donationAmount} setGift={(v) => { if (v) handleSelectDonation(v); else handleSkipDonation(); }} ownGift={customDonation} setOwnGift={(v) => { if (v) { handleSelectDonation('custom'); setCustomDonation(v); } else handleSkipDonation(); }}
+        ready={!!(ratesReady && isWithdrawValid && selectedAccount && accounts.length > 0)} busy={isWithdrawing} go={() => void handleWithdraw()}
+        slip={feePreview && { amount: fmtFromRwf(parsedRwfAmount), fee: feePreview.totalFee > 0 ? fmtFromUsd(feePreview.totalFee) : null, feeNote: `${feePreview.feePercentage}%${feePreview.additionalCharge > 0 ? ` + ${fmtFromUsd(feePreview.additionalCharge)}` : ''}`, gift: donationUsdValue > 0 ? fmtFromUsd(donationUsdValue) : null, get: fmtFromUsd(receiveAfterDonation(feePreview.netAmount, donationUsdValue)) }}
+        sentTo={maskedDestination} asksCode={requiresOtp} code={otpCode} setCode={setOtpCode} verify={(c) => void handleVerify(c)} verifying={isVerifying} locked={lockedFor} shake={otpShake} codeError={verificationError} triesLeft={remainingAttempts} back={() => setStep('form')} resend={() => void handleResendOtp()} resendIn={resendCooldown} resending={isResending} />
+    );
+  }
 
   const getVerificationTitle = () => 'Email Verification';
 
@@ -871,25 +919,7 @@ export default function WithdrawModal({ isOpen, onClose, role, colors, actualThe
                     { label: 'Available balance', amount: totalBalanceRwf },
                     { label: 'Amount entered', amount: parsedRwfAmount },
                   ]}
-                  onCurrencyChange={(code) => {
-                    // When user picks a new display currency, the modal
-                    // re-renders every visible amount in that currency
-                    // (balance card, input prefix, quick presets, fee
-                    // preview). The user's typed input semantics flip too:
-                    // if they had "10" while on RWF, switching to USD now
-                    // means the RWF rate equivalent (10 RWF divided by the live rate).
-                    // Convert the input string so the underlying RWF amount
-                    // stays the same instead of changing meaning.
-                    const oldRate = displayInfo.rateLive ? displayInfo.rate : 0;
-                    const newInfo = currencies.find(c => c.code === code) || displayInfo;
-                    const newRate = newInfo.rateLive ? newInfo.rate : 0;
-                    if (withdrawAmount && oldRate > 0 && newRate > 0) {
-                      const inUsd = parsedDisplayAmount / oldRate;
-                      const inNew = inUsd * newRate;
-                      setWithdrawAmount(inNew ? inNew.toFixed(newInfo.decimals) : '');
-                    }
-                    setDisplayCurrency(code);
-                  }}
+                  onCurrencyChange={showIn}
                 />
               </div>
 

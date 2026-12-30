@@ -46,6 +46,8 @@ export interface Notification {
   title: string;
   message: string;
   timestamp: string;
+  /** The moment as the server sent it, to be written in the reader's own language. */
+  when?: string;
   read: boolean;
   avatar?: string;
   amount?: number;
@@ -63,6 +65,8 @@ export function usePhotographerNotifications(options: { escapeHandledByView?: bo
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState<'all' | NotificationType>('all');
   const [loading, setLoading] = useState(true);
+  /** The list could not be read; that is not the same as having no news. */
+  const [loadFailed, setLoadFailed] = useState(false);
   // Modal: clicking a row opens it; closing the modal auto-marks as read.
   const [selectedNotif, setSelectedNotif] = useState<Notification | null>(null);
 
@@ -71,6 +75,7 @@ export function usePhotographerNotifications(options: { escapeHandledByView?: bo
     try {
       const apiUrl = getApiUrl();
       const notifRes = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/notifications?page=0&size=50`);
+      setLoadFailed(!notifRes.ok);
 
       if (notifRes && notifRes.ok) {
         const data = await notifRes.json();
@@ -88,6 +93,7 @@ export function usePhotographerNotifications(options: { escapeHandledByView?: bo
             title: n.title,
             message: n.message,
             timestamp: n.createdAt ? formatRelativeTime(n.createdAt) : '',
+            when: n.createdAt || undefined,
             read: n.isRead ?? n.read ?? false,
             avatar: n.avatar || undefined,
             amount: n.amount || undefined,
@@ -97,6 +103,7 @@ export function usePhotographerNotifications(options: { escapeHandledByView?: bo
         }
       }
     } catch (err) {
+      setLoadFailed(true);
       console.error('Failed to fetch notifications:', err);
     } finally {
       setLoading(false);
@@ -262,7 +269,7 @@ export function usePhotographerNotifications(options: { escapeHandledByView?: bo
   ];
 
   return {
-    notifications, activeFilter, setActiveFilter, loading, selectedNotif, setSelectedNotif, fetchNotifications, unreadCount,
+    notifications, activeFilter, setActiveFilter, loading, loadFailed, again: fetchNotifications, selectedNotif, setSelectedNotif, fetchNotifications, unreadCount,
     markAsRead, openNotifModal, closeNotifModal, getNotificationDest, markAllAsRead, deleteNotification, deleteAllRead,
     deleteAllNotifications, deleteAllNotificationsConfirmed, filteredNotifications, filterOptions,
   };

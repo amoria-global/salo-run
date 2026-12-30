@@ -158,7 +158,7 @@ export function candidateChargingSummary(
       const amt = c.proposedPrice ?? offerAmt;
       return {
         amount: amt ?? null,
-        currency: normalizeCurrency(c.matchedPackageCurrency || defaultCurrency),
+        currency: normalizeCurrency(defaultCurrency), // the client's offer, in the client's money
         label: 'Offer price · Package policy',
         isSuggestedPackage: false,
       };

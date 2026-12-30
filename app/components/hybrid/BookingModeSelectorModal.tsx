@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { useTheme } from '@/app/context/ThemeContext';
+import { useLook } from '@/app/look/LookContext';
+import { Ways } from '@/app/look/plan/Plan';
 import { HybridStyles, MODE_META } from './hybridUi';
 
 interface BookingModeSelectorModalProps {
@@ -22,8 +24,9 @@ export default function BookingModeSelectorModal({
   onSelectDirect,
   onSelectHybrid,
 }: BookingModeSelectorModalProps) {
-  const { colors } = useTheme();
+  const { colors } = useTheme(), look = useLook();
   if (!isOpen) return null;
+  if (look) return <Ways onFind={onSelectDirect} onAsk={onSelectHybrid} onClose={onClose} />;
 
   return (
     <div

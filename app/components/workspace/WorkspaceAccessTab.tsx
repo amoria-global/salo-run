@@ -481,7 +481,7 @@ function ConfirmModal({ confirm, onClose, onConfirm, busy }: { confirm: Confirm;
 
 function ListSkeleton() {
   return (
-    <div className="space-y-3" aria-busy="true" aria-label="Loading invitations">
+    <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading invitations">
       {Array.from({ length: 3 }).map((_, i) => (
         <Card key={i} padding={16}>
           <div className="flex items-center gap-3">

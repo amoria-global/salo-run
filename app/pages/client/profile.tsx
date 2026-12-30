@@ -16,6 +16,8 @@ import KycBadge from '../../components/KycBadge';
 import KycVerificationModal from '../../components/KycVerificationModal';
 import { useClientProfile, type ClientProfileController } from '@/app/components/profile/useClientProfile';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookMe from '@/app/look/you/Me';
 import GlassClientProfile from '@/app/components/glass/pages/GlassClientProfile';
 import { guardImageInput } from '../../lib/imageQuality';
 
@@ -966,7 +968,8 @@ export const ProfilePageModals = ({ ctl }: { ctl: ClientProfileController }) => 
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const ProfilePage = () => {
   const ctl = useClientProfile();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookMe ctl={ctl} role="client" modals={<ProfilePageModals ctl={ctl} />} />;
   if (glass) return <GlassClientProfile ctl={ctl} modals={<ProfilePageModals ctl={ctl} />} />;
   return <><ProfilePageBody ctl={ctl} /><ProfilePageModals ctl={ctl} /></>;
 };

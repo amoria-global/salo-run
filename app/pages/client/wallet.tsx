@@ -11,6 +11,8 @@ import { useDashboardAuth } from '../../providers/AuthProvider';
 import { Can } from '@/app/lib/usePermissions';
 import { useMyWallet } from '@/app/components/wallet/useMyWallet';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { WalletPage as LookWallet } from '@/app/look/money/Work';
 import GlassWallet from '@/app/components/glass/pages/GlassWallet';
 
 export default function ClientWalletPage() {
@@ -19,7 +21,8 @@ export default function ClientWalletPage() {
   // The load is shared with the Compact Glass wallet (useMyWallet, moved verbatim).
   const { wallet, loading, error, reload } = useMyWallet();
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookWallet role="client" wallet={wallet} loading={loading} error={error} reload={reload} />;
   if (glass) {
     return <GlassWallet role="client" wallet={wallet} loading={loading} error={error} reload={reload}
       panelTitle="My spending" subtitle={`${user?.firstName ? `${user.firstName}, your` : 'Your'} payments, tips, and refund history.`} />;

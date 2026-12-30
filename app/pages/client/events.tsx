@@ -43,6 +43,11 @@ import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '../../components/hybrid/hybridUi';
 import { useClientEvents, type ClientEventsController } from '@/app/components/events/client/useClientEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import EventForm from '@/app/look/make/EventForm';
+import { ShareEvent } from '@/app/look/make/Small';
+import { LookModal } from '@/app/look/team/kit';
+import { useLook } from '@/app/look/LookContext';
+import dynamicView from 'next/dynamic';
 import GlassClientEvents from '@/app/components/glass/pages/GlassClientEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -321,8 +326,9 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidth = '500px' }) => {
-  const { colors } = useTheme();
+  const { colors } = useTheme(), look = useLook();
   if (!isOpen) return null;
+  if (look) return <LookModal onClose={onClose} title={title} size={parseInt(maxWidth, 10) > 520 ? 'lg' : 'sm'}>{children}</LookModal>;
 
   return (
     <div style={{
@@ -1167,6 +1173,7 @@ const MyEventsPageBody = ({ ctl }: { ctl: ClientEventsController }) => {
 
 /** Every dialog of the page, unchanged; rendered by both the classic and the Compact Glass page. */
 export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => {
+  const look = useLook();
   const {
     formatPrice,
     currencies,
@@ -1611,7 +1618,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
       )}
 
       {/* Create Event Modal */}
-      <Modal isOpen={showCreateModal} onClose={() => { resetCreateForm(false); setShowCreateModal(false); }} title="Create New Event" maxWidth="700px">
+      {look && showCreateModal ? <EventForm ctl={ctl} role="client" mode="create" /> : null}
+      <Modal isOpen={!look && showCreateModal} onClose={() => { resetCreateForm(false); setShowCreateModal(false); }} title="Create New Event" maxWidth="700px">
         <div>
           {/* Draft Restored Notice */}
           {showDraftRestoredNotice && (
@@ -2743,7 +2751,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
         <OwnerGoLive eventId={goLiveEvent.id} eventTitle={goLiveEvent.title} allowWishInvites={goLiveEvent.allowWishInvites} category={goLiveEvent.category} onClose={() => setGoLiveEvent(null)} />
       ) : null}
 
-      <Modal isOpen={showShareModal} onClose={() => setShowShareModal(false)} title="Share event stream">
+      {look && showShareModal && shareEvent ? <ShareEvent event={shareEvent} onClose={() => setShowShareModal(false)} /> : null}
+      <Modal isOpen={!look && showShareModal} onClose={() => setShowShareModal(false)} title="Share event stream">
         {shareEvent && (
           <div>
             <div style={{
@@ -3127,7 +3136,8 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
       )}
 
       {/* Edit Event Modal */}
-      <Modal isOpen={showEditModal} onClose={() => { setShowEditModal(false); setEditEvent(null); }} title="Edit Event" maxWidth="700px">
+      {look && showEditModal && editEvent ? <EventForm ctl={ctl} role="client" mode="edit" /> : null}
+      <Modal isOpen={!look && showEditModal} onClose={() => { setShowEditModal(false); setEditEvent(null); }} title="Edit Event" maxWidth="700px">
         {editEvent && (
           <div>
             {/* Section: Event Image */}
@@ -3637,10 +3647,12 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
   );
 };
 
+const LookEvents = dynamicView(() => import('@/app/look/events/MyEvents'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const MyEventsPage = () => {
   const ctl = useClientEvents();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookEvents ctl={ctl} role="client" modals={<MyEventsPageModals ctl={ctl} />} />;
   if (glass) return <GlassClientEvents ctl={ctl} modals={<MyEventsPageModals ctl={ctl} />} />;
   return <><MyEventsPageBody ctl={ctl} /><MyEventsPageModals ctl={ctl} /></>;
 };

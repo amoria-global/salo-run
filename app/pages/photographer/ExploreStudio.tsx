@@ -3,6 +3,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
+import { useLook } from '@/app/look/LookContext';
+import Items from '@/app/look/sell/Items';
 import { guardImageInput, screenFiles } from '../../lib/imageQuality';
 
 /**
@@ -15,7 +17,7 @@ import { guardImageInput, screenFiles } from '../../lib/imageQuality';
  * approves it before it is public.
  */
 
-interface Item {
+export interface Item {
   id: string;
   mediaType: 'PHOTO' | 'VIDEO';
   status: 'LIVE' | 'PROCESSING' | 'PENDING_REVIEW' | 'REJECTED' | 'UNPUBLISHED' | 'FAILED';
@@ -30,7 +32,7 @@ interface Item {
   sales: number;
   tags: string[];
 }
-interface Upload { key: string; name: string; kind: 'photo' | 'clip'; pct: number; state: 'uploading' | 'done' | 'error'; message?: string }
+export interface Upload { key: string; name: string; kind: 'photo' | 'clip'; pct: number; state: 'uploading' | 'done' | 'error'; message?: string }
 
 const MAX_CLIP_BYTES = 1024 * 1024 * 1024;
 const MAX_CLIP_SECONDS = 120;
@@ -64,7 +66,7 @@ const STATUS: Record<Item['status'], { label: string; tone: string }> = {
 export default function ExploreStudio({ albumId, albumTitle, currency, onClose }: {
   albumId: string; albumTitle: string; currency: string; onClose: () => void;
 }) {
-  const apiUrl = useMemo(() => getApiUrl(), []);
+  const apiUrl = useMemo(() => getApiUrl(), []), look = useLook();
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -97,10 +99,11 @@ export default function ExploreStudio({ albumId, albumTitle, currency, onClose }
     return () => clearInterval(h);
   }, [items, load]);
   useEffect(() => {
+    if (look) return; // the window of the look minds Escape by itself
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose, look]);
 
   const setUpload = (key: string, patch: Partial<Upload>) =>
     setUploads(prev => prev.map(u => (u.key === key ? { ...u, ...patch } : u)));
@@ -215,6 +218,8 @@ export default function ExploreStudio({ albumId, albumTitle, currency, onClose }
       setSavingId(null);
     }
   };
+
+  if (look) return <Items currency={currency} items={items} loading={loading} error={error} uploads={uploads} savingId={savingId} draftOf={draftOf} edit={edit} save={save} addFiles={addFiles} onClose={onClose} />;
 
   const glass: React.CSSProperties = { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 16 };
   const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', minHeight: 40, borderRadius: 10, padding: '0 10px', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.18)', color: '#fff', font: 'inherit', fontSize: 13 };

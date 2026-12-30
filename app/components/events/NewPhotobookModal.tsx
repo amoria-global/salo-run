@@ -20,6 +20,9 @@ import {
   type PickerAlbum, type PickerPhoto, type SourceKey,
 } from '@/lib/photobooks';
 import { Chip } from '../glass/ui';
+import { useLook } from '@/app/look/LookContext';
+import { isDesign } from '@/app/look/designs/designs';
+import BookForm from '@/app/look/make/BookForm';
 
 type Step = 'albums' | 'photos' | 'details';
 type Picked = { id: string; thumb?: string; albumId: string; ownerId?: string };
@@ -29,7 +32,7 @@ const CHIPS: { key: ChipKey; label: CopyKey }[] = [
   { key: 'purchased', label: 'chip_purchased' }, { key: 'content', label: 'chip_content' }, { key: 'mine', label: 'chip_mine' },
 ];
 
-export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
+export default function NewPhotobookModal({ onClose, onCreated, albumId }: { onClose: () => void; onCreated: (id: string) => void; /** Begins in this album, when the person comes from one. */ albumId?: string }) {
   const { language } = useLanguage();
   const t = useCallback((k: CopyKey, p?: Record<string, string | number>) => pbCopy(language, k, p), [language]);
 
@@ -43,7 +46,8 @@ export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () 
   const [picked, setPicked] = useState<Picked[]>([]);
   const [terms, setTerms] = useState<{ eventId: string; free: number; price: number; title?: string } | null>(null);
   const [name, setName] = useState('');
-  const [layout, setLayout] = useState<'grid' | 'gallery-wall'>('grid');
+  const drawn = useLook();
+  const [layout, setLayout] = useState<string>('grid');
   const [coverId, setCoverId] = useState<string | null>(null);
   const [linkEvent, setLinkEvent] = useState(true);
   const [busy, setBusy] = useState<'create' | 'send' | null>(null);
@@ -91,6 +95,13 @@ export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () 
     lastIndex.current = -1;
     void loadPhotos(a.id);
   };
+
+  const begun = useRef(false);
+  useEffect(() => {
+    const from = albumId && !begun.current ? albums?.find((a) => a.id === albumId) : undefined;
+    if (from) { begun.current = true; openAlbum(from); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [albums, albumId]);
 
   const list = current ? photos[current.id] ?? [] : [];
   const isOn = (id: string) => picked.some((x) => x.id === id);
@@ -156,6 +167,15 @@ export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () 
         <button type="button" className="g-btn g-btn-primary" disabled={picked.length === 0} onClick={() => setStep('details')}>{t('next')}</button>
       )}
     </div>
+  );
+
+  if (drawn) return (
+    <BookForm albums={albums} failed={albumsError} filters={CHIPS.filter((c) => c.key === 'all' || (albums ?? []).some((a) => a.sourceType === c.key)).map((c) => ({ key: c.key, label: t(c.label) }))} filter={chip} setFilter={(k) => setChip(k as ChipKey)} shown={visible} current={current} open={openAlbum}
+      shut={(a) => !!lockedOwner && !!a.ownerId && a.ownerId !== lockedOwner} photos={list} loading={loadingPhotos} picked={picked} press={click} all={allOn} pressAll={selectAll} count={t('n_selected', { n: picked.length })}
+      terms={activeTerms ? `${t('free_up_to', { n: activeTerms.free })}${extras > 0 ? `, ${t('extras_over', { n: extras, price: activeTerms.price })}` : ''}` : ''} binding={step === 'details'} bind={(on) => setStep(on ? 'details' : 'photos')}
+      name={name} setName={setName} design={isDesign(layout) ? layout : 'own'} setDesign={(d) => setLayout(d === 'own' ? 'grid' : d)} coverId={coverId} setCover={setCoverId} event={eventId ? activeTerms?.title ?? byId.get(picked[0]?.albumId ?? '')?.eventTitle ?? '' : null} linked={linkEvent} setLinked={setLinkEvent}
+      busy={busy} error={error} save={(send) => void submit(send)} close={onClose}
+      say={{ none: t('albums_empty_title'), noneLine: t('albums_empty_body'), noPhotos: t('no_photos'), onlyMine: t('lock_note'), selectAll: t('select_all'), clearAll: t('clear_all'), one: t('one_photographer'), create: t('create'), creating: t('creating'), send: t('create_send'), sending: t('sending'), like: t('name_placeholder'), source: (a) => t(`src_${a.sourceType}` as CopyKey) }} />
   );
 
   // Portalled to the body: inside the page it sat under the sidebar's stacking context and was clipped.

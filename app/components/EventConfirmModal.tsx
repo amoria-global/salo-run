@@ -1,6 +1,8 @@
 "use client";
 
 import React from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { Confirm } from '@/app/look/make/Small';
 
 /**
  * Shared confirm/warning modal used across the events pages
@@ -98,6 +100,8 @@ const EventConfirmModal: React.FC<EventConfirmModalProps> = ({
   primary,
   fullWidthClose = false,
 }) => {
+  const look = useLook();
+  if (look) return <Confirm title={title} intro={intro} detail={detail} tone={tone} closeLabel={closeLabel} primary={primary} onClose={onClose} />;
   const t = TONE_MAP[tone];
   const primaryTone = primary?.tone ? TONE_MAP[primary.tone] : t;
 

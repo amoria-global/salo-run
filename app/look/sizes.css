@@ -1,0 +1,26 @@
+/*
+ * One set of sizes for every heading and button on the home page, the navbar and the footer.
+ * A button looks as big as these say. On a touch screen an invisible area makes each one at least 44 px to a finger,
+ * and the gaps between buttons are wide enough that two of those areas never overlap.
+ */
+:root {
+  /* Headings grow in a straight line from a 390 px phone to a 1440 px desktop. */
+  --ck-h1: clamp(42px, calc(34.4px + 2.2vw), 68px);
+  --ck-h2: clamp(32px, calc(27.4px + 1.43vw), 50px);
+  --ck-h3: clamp(21px, calc(20.2px + .33vw), 26px);
+  --ck-main-h: 40px; --ck-main-t: 16px; --ck-main-p: 19px;
+  --ck-btn-h: 36px; --ck-btn-t: 15px; --ck-btn-p: 15px;
+  --ck-pill-h: 34px; --ck-pill-t: 14px; --ck-pill-p: 13px;
+  --ck-icon: 36px;
+  --ck-card: 14px;
+}
+@media (any-pointer: coarse) {
+  :is(.ln-btn, .ln-chip, .ln-seg button, .ln-tabs button, .ln-flick, .ln-slide button, .wm-tools button, .wm-go button, .wm-chips button, .ph button,
+    .nv-login, .nv-signup, .nv-tool, .nv-me, .lc-btn, .lc-go a, .lc-go button, .nv-sheet-lang button, .ft-news button, .ft-social a) { position: relative; }
+  :is(.ln-btn, .ln-chip, .ln-seg button, .ln-tabs button, .ln-flick, .wm-go button, .wm-chips button, .ph button,
+    .nv-login, .nv-signup, .nv-tool, .lc-btn, .lc-go a, .nv-sheet-lang button, .ft-news button)::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .ph button::after { height: 48px; }
+  /* Its neighbours are close, so its area grows up and down only. */
+  .nv-theme::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  :is(.ln-pause, .ln-slide button, .wm-tools button, .lc-go button, .nv-me, .ft-social a, .btt)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+}

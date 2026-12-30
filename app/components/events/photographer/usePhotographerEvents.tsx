@@ -185,7 +185,6 @@ export function usePhotographerEvents() {
       const params = new URLSearchParams(window.location.search);
       const qTab = params.get('tab');
       if (qTab === 'opportunities' || qTab === 'albums' || qTab === 'photobooks' || qTab === 'events' || qTab === 'content') {
-        window.history.replaceState({}, '', window.location.pathname);
         return qTab;
       }
       // Otherwise restore from localStorage
@@ -194,6 +193,10 @@ export function usePhotographerEvents() {
     }
     return 'events';
   });
+  // Reading the address must not change it: while a page is being drawn that upset the router, and the tab asked for was lost.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('tab')) window.history.replaceState(window.history.state, '', window.location.pathname);
+  }, []);
   useEffect(() => {
     localStorage.setItem('connekt_events_tab', activeTab);
   }, [activeTab]);
@@ -1541,6 +1544,7 @@ export function usePhotographerEvents() {
     if (selectedFiles && selectedFiles.length > 0) {
       const uploadedUrls: string[] = [];
       const idMap: Record<string, string> = {};
+      let chosenCover = '';
       for (let i = 0; i < selectedFiles.length; i++) {
         setUploadProgress(`Uploading ${i + 1} of ${selectedFiles.length}...`);
         const result = await uploadImageToAlbum(backendAlbumId, selectedFiles[i]);
@@ -1548,14 +1552,26 @@ export function usePhotographerEvents() {
           const normalizedUrl = normalizeImg(result.url) || result.url;
           uploadedUrls.push(normalizedUrl);
           idMap[normalizedUrl] = result.id;
+          if (i === selectedCoverIndex) chosenCover = normalizedUrl;
         } else if (result && 'error' in result) {
           rejectedMessages.push(`${selectedFiles[i].name}: ${result.error}`);
         }
       }
       if (uploadedUrls.length > 0) {
         albumImages = uploadedUrls;
-        albumCover = uploadedUrls[Math.min(selectedCoverIndex, uploadedUrls.length - 1)];
+        albumCover = chosenCover || uploadedUrls[0];
         setMediaIdMap(prev => ({ ...prev, ...idMap }));
+        // The server takes the first photo as the cover. Another choice has to be told, or it is lost with the next visit.
+        if (albumCover !== uploadedUrls[0]) {
+          try {
+            const coverForm = new FormData();
+            coverForm.append('title', albumTitle);
+            if (albumDescription) coverForm.append('description', albumDescription);
+            coverForm.append('coverImageUrl', albumCover);
+            const coverRes = await dashboardAuthFetch(`${apiUrl}/api/remote/photographer/albums/${backendAlbumId}`, { method: 'PUT', body: coverForm });
+            if (!coverRes.ok) albumCover = uploadedUrls[0];
+          } catch { albumCover = uploadedUrls[0]; }
+        }
       }
     }
 
@@ -1692,9 +1708,12 @@ export function usePhotographerEvents() {
         method: 'PUT',
         body: formData,
       });
-      if (!res.ok) console.error('Failed to update album:', await res.text());
+      const saved = await res.json().catch(() => null);
+      if (!res.ok || saved?.action === 0) throw new Error(saved?.message || '');
     } catch (err) {
-      console.error('Failed to update album:', err);
+      // Put back what the server still has, and say so.
+      setAlbums(prev => prev.map(a => a.id === selectedAlbum.id ? { ...a, title: selectedAlbum.title, description: selectedAlbum.description, category: selectedAlbum.category, coverImage: selectedAlbum.coverImage } : a));
+      platformAlert((err instanceof Error && err.message) || 'The changes to this album could not be saved. Please try again.');
     }
   };
   const handleEditFileAdd = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1706,11 +1725,8 @@ export function usePhotographerEvents() {
         setEditImages(prev => [...prev, nUrl]);
         setMediaIdMap(prev => ({ ...prev, [nUrl]: result.id }));
       } else {
-        if (result && 'error' in result) platformAlert(result.error);
-        // Fallback to local preview if upload fails
-        const reader = new FileReader();
-        reader.onload = (ev) => { setEditImages(prev => [...prev, ev.target?.result as string]); };
-        reader.readAsDataURL(file);
+        // It did not arrive, so it is not shown in the album: a photo that only looks saved is gone after the next visit.
+        platformAlert(`${file.name}: ${result && 'error' in result ? result.error : 'this photo could not be uploaded. Please try again.'}`);
       }
     }
     e.target.value = '';

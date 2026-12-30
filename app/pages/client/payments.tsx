@@ -24,6 +24,8 @@ import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
 import { useClientPayments, type ClientPaymentsController } from '@/app/components/payments/useClientPayments';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { ClientPayments as LookPayments } from '@/app/look/money/Payments';
 import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassClientPayments from '@/app/components/glass/pages/GlassClientPayments';
 import { isOwedType } from '@/lib/owedPayments';
@@ -3273,7 +3275,8 @@ export const PaymentsPageModals = ({ ctl }: { ctl: ClientPaymentsController }) =
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PaymentsPage = () => {
   const ctl = useClientPayments();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookPayments ctl={ctl} modals={<PaymentsPageModals ctl={ctl} />} />;
   if (glass) return <GlassClientPayments ctl={ctl} modals={<PaymentsPageModals ctl={ctl} />} chart={<SpendingChart data={ctl.spendingData} height={150} chartType={ctl.chartType} />} />;
   return <><PaymentsPageBody ctl={ctl} /><PaymentsPageModals ctl={ctl} /></>;
 };

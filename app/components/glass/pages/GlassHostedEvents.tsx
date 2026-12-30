@@ -103,7 +103,7 @@ function GlassHostedRow({ event, deps }: { event: HostedEvent; deps: HostedRowDe
 export default function GlassHostedEvents({ elig, eligError, onRetryElig, events, listError, onRetryEvents, tab, setTab, shown, onHost, deps, modals }: {
   elig: HostingEligibility | null; eligError: string | null; onRetryElig: () => void;
   events: HostedEvent[] | null; listError: string | null; onRetryEvents: () => void;
-  tab: HostedBucket; setTab: (t: HostedBucket) => void; shown: HostedEvent[]; onHost: () => void; deps: HostedRowDeps; modals: ReactNode;
+  tab: HostedBucket; setTab: (t: HostedBucket) => void; shown: HostedEvent[]; onHost: () => void; deps: HostedRowDeps; modals: ReactNode; /** Read by the new look only. */ counts?: Record<HostedBucket, number>;
 }) {
   const { t } = useLanguage();
   if (eligError) return <div className="gp-page gp-page-narrow"><ErrorState message={eligError} onRetry={onRetryElig} /></div>;

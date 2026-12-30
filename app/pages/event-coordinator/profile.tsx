@@ -16,6 +16,9 @@ import KycBadge from '../../components/KycBadge';
 import KycVerificationModal from '../../components/KycVerificationModal';
 import { useCoordinatorProfile, type CoordinatorProfileController } from '@/app/components/profile/useCoordinatorProfile';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import type { ProfileCtl } from '@/app/components/glass/pages/GlassClientProfile';
+import LookMe from '@/app/look/you/Me';
 import GlassCoordinatorProfile from '@/app/components/glass/pages/GlassCoordinatorProfile';
 import { guardImageInput } from '../../lib/imageQuality';
 
@@ -1064,7 +1067,8 @@ export const ProfilePageModals = ({ ctl }: { ctl: CoordinatorProfileController }
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const ProfilePage = () => {
   const ctl = useCoordinatorProfile();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookMe ctl={ctl as unknown as ProfileCtl & { savedAt: number }} role="event-coordinator" business={ctl} modals={<ProfilePageModals ctl={ctl} />} />;
   if (glass) return <GlassCoordinatorProfile ctl={ctl} modals={<ProfilePageModals ctl={ctl} />} />;
   return <><ProfilePageBody ctl={ctl} /><ProfilePageModals ctl={ctl} /></>;
 };

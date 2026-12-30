@@ -9,6 +9,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCurrency } from '@/app/context/CurrencyContext';
 
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { PhotographerNews } from '@/app/look/talk/News';
 import GlassNotifications from '../../components/glass/pages/GlassNotifications';
 import { usePhotographerNotifications, type Notification, type NotificationType } from '../../components/notifications/usePhotographerNotifications';
 
@@ -834,7 +836,8 @@ const Notifications = () => {
 
 /** Compact Glass has its own presentation of the same behaviour (usePhotographerNotifications is shared). */
 const NotificationsPage = () => {
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <PhotographerNews />;
   return glass ? <GlassNotifications /> : <Notifications />;
 };
 

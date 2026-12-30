@@ -1,6 +1,8 @@
 "use client";
 
 import React from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { LookEmpty } from '@/app/look/team/kit';
 
 interface EmptyStateProps {
   icon?: React.ReactNode;
@@ -9,7 +11,7 @@ interface EmptyStateProps {
   action?: React.ReactNode;
 }
 
-export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description, action }) => (
+export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description, action }) => useLook() ? <LookEmpty title={title} description={description} action={action} /> : (
   <div className="ck-empty">
     {icon && <div className="ck-empty-icon">{icon}</div>}
     <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', fontWeight: 700, color: 'var(--ck-text)' }}>{title}</h3>

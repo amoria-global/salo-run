@@ -285,9 +285,12 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
       const result: ApiResponse = await response.json();
       if (!response.ok || result.action !== 1) {
         console.error(`Failed to save preference "${key}":`, result.message);
+        return false;
       }
+      return true;
     } catch (err) {
       console.error(`Error saving preference "${key}":`, err);
+      return false;
     }
   }, [userType, preferencesBasePath]);
 
@@ -335,31 +338,43 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
       ? '/api/remote/photographer/withdrawal-methods'
       : '/api/remote/customer/withdrawal-methods';
 
+  /** Why the last change to an account did not go through. It used to be shown as done whatever the server answered. */
+  const [accountError, setAccountError] = useState<string | null>(null);
+  const answered = async (res: Response) => {
+    const body = await res.json().catch(() => null);
+    if (!res.ok || body?.action === 0) throw new SaveRefused(body?.message || 'Something went wrong. Please try again.');
+  };
+  const said = (err: unknown) => (err instanceof SaveRefused ? err.message : 'Something went wrong. Please try again.');
+
   const handleSetDefault = async (id: string) => {
+    setAccountError(null);
     const method = paymentMethods.find(m => m.id === id);
     if (!method) return;
     try {
       const apiUrl = getApiUrl();
-      await dashboardAuthFetch(`${apiUrl}${withdrawalMethodBasePath}/${id}?methodType=${encodeURIComponent(method.methodType)}&accountName=${encodeURIComponent(method.accountName || method.name)}&accountNumber=${encodeURIComponent(method.details)}&bankName=${encodeURIComponent(method.bankName || '')}&isDefault=true`, {
+      await answered(await dashboardAuthFetch(`${apiUrl}${withdrawalMethodBasePath}/${id}?methodType=${encodeURIComponent(method.methodType)}&accountName=${encodeURIComponent(method.accountName || method.name)}&accountNumber=${encodeURIComponent(method.details)}&bankName=${encodeURIComponent(method.bankName || '')}&isDefault=true`, {
         method: 'PUT',
-      });
+      }));
       setPaymentMethods(methods =>
         methods.map(m => ({ ...m, isDefault: m.id === id }))
       );
     } catch (err) {
+      setAccountError(said(err));
       console.error('Failed to set default method:', err);
     }
   };
 
   const handleDeletePayment = async () => {
     if (selectedPayment) {
+      setAccountError(null);
       try {
         const apiUrl = getApiUrl();
-        await dashboardAuthFetch(`${apiUrl}${withdrawalMethodBasePath}/${selectedPayment.id}`, {
+        await answered(await dashboardAuthFetch(`${apiUrl}${withdrawalMethodBasePath}/${selectedPayment.id}`, {
           method: 'DELETE',
-        });
+        }));
         setPaymentMethods(methods => methods.filter(m => m.id !== selectedPayment.id));
       } catch (err) {
+        setAccountError(said(err));
         console.error('Failed to delete withdrawal method:', err);
       }
       setShowDeleteModal(false);
@@ -563,6 +578,7 @@ export function usePreferences(userType: 'photographer' | 'client' | 'event-coor
     themeOptions,
     withdrawalMethodBasePath,
     handleSetDefault,
+    accountError,
     handleDeletePayment,
     resetForm,
     saveWithdrawalMethod,

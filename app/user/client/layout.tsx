@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import PendingMilestonePaymentModal from '@/app/components/PendingMilestonePaymentModal';
 import RouteGuard from '@/app/components/RouteGuard';
+import { useLook } from '@/app/look/LookContext';
 import GlassShell from '@/app/components/glass/GlassShell';
 
 export default function ClientLayout({
@@ -10,6 +11,7 @@ export default function ClientLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const look = useLook();
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   // Show modal on page load (every navigation)
@@ -23,10 +25,11 @@ export default function ClientLayout({
   return (
     <RouteGuard>
       <GlassShell>{children}</GlassShell>
-      <PendingMilestonePaymentModal
+      {/* In the look of the website what is to be paid stands first on Home and in the bar of every page, instead of a window over it. */}
+      {!look && <PendingMilestonePaymentModal
         isOpen={showPaymentModal}
         onClose={() => setShowPaymentModal(false)}
-      />
+      />}
     </RouteGuard>
   );
 }

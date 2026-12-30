@@ -64,6 +64,10 @@ import { albumShareUrl } from '@/lib/albums/albumShare';
 import { SearchIcon, CloseIcon, CalendarIcon, ClockIcon, LocationIcon, UserIcon, PackageIcon, BroadcastIcon, PlayIcon, StopIcon, CopyIcon, EyeIcon, EyeOffIcon, HeartIcon, DownloadIcon, ShareIcon, SendIcon, ImageIcon, EditIcon, TrashIcon, GridIcon, ListIcon, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, CheckCircleIcon, WhatsAppIcon, FacebookIcon, TwitterIcon, EmailIcon, LinkIcon, QRCodeIcon, ServerIcon, PlusIcon, FaceRecognitionIcon, InviteCodeIcon, EventsViewIcon, AlbumsViewIcon, PhotobooksViewIcon } from '../../components/events/photographer/icons';
 import { usePhotographerEvents, type PhotographerEventsController, type AssignedEvent, type Album } from '../../components/events/photographer/usePhotographerEvents';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { ChangeAlbum, NewAlbum } from '@/app/look/make/AlbumForm';
+import { SendAlbum } from '@/app/look/make/Small';
+import dynamicView from 'next/dynamic';
 import GlassEvents from '../../components/glass/pages/GlassEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -1483,6 +1487,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
 
 /** Every modal of the Events page, unchanged; rendered by both the classic and the Compact Glass page. */
 export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => {
+  const look = useLook();
   const {
     colors,
     actualTheme,
@@ -2221,7 +2226,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
       ) : null}
 
       {/* Create Album Modal */}
-      {showCreateAlbumModal && (
+      {look && showCreateAlbumModal && <NewAlbum ctl={ctl} />}
+      {!look && showCreateAlbumModal && (
         <div style={modalOverlay} onClick={() => setShowCreateAlbumModal(false)}>
           <div style={modalContent('620px')} onClick={e => e.stopPropagation()}>
             <span aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg, #083A85 0%, #F20C8F 100%)', zIndex: 2 }} />
@@ -2903,7 +2909,9 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
       )}
 
       {/* Send Album Modal */}
-      {showSendModal && selectedAlbum && (
+      {look && showSendModal && selectedAlbum && <SendAlbum album={selectedAlbum} onSend={() => handleSendToClient(selectedAlbum)} onClose={() => setShowSendModal(false)}
+        access={selectedAlbum.isFreeAlbum ? <FreeAlbumAccessPanel album={selectedAlbum} onChanged={(c) => { setAlbums((prev) => prev.map((a) => (a.id === selectedAlbum.id ? { ...a, ...c } : a))); setSelectedAlbum({ ...selectedAlbum, ...c }); }} /> : undefined} />}
+      {!look && showSendModal && selectedAlbum && (
         <div style={modalOverlay} onClick={() => setShowSendModal(false)}>
           <div style={modalContent('480px')} onClick={e => e.stopPropagation()}>
             <span aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg, #083A85 0%, #F20C8F 100%)', zIndex: 2 }} />
@@ -3400,7 +3408,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
       )}
 
       {/* Edit Album Modal */}
-      {showAlbumEditModal && selectedAlbum && (
+      {look && showAlbumEditModal && selectedAlbum && <ChangeAlbum ctl={ctl} />}
+      {!look && showAlbumEditModal && selectedAlbum && (
         <div style={modalOverlay} onClick={() => setShowAlbumEditModal(false)}>
           <div style={modalContent('620px')} onClick={e => e.stopPropagation()}>
             <span aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg, #083A85 0%, #F20C8F 100%)', zIndex: 2 }} />
@@ -4105,10 +4114,12 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
 };
 
 
+const LookStudio = dynamicView(() => import('@/app/look/events/StudioEvents'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PhotographerEventsPage = () => {
   const ctl = usePhotographerEvents();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookStudio ctl={ctl} modals={<EventsModals ctl={ctl} />} />;
   if (glass) return <GlassEvents ctl={ctl} modals={<EventsModals ctl={ctl} />} />;
   return <><ClassicEventsBody ctl={ctl} /><EventsModals ctl={ctl} /></>;
 };

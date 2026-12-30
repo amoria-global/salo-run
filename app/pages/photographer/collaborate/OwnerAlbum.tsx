@@ -435,7 +435,7 @@ function RejectModal({ ids, busy, onClose, onConfirm }: {
 
 function HeaderSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading album">
+    <div role="status" aria-busy="true" aria-label="Loading album">
       <div className="mb-6 flex items-center gap-4">
         <Skeleton width={112} height={80} rounded={12} />
         <div className="flex-1 space-y-2"><Skeleton height={22} width="40%" /><Skeleton height={14} width="25%" /></div>

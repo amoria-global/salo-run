@@ -1,6 +1,8 @@
 "use client";
 
 import React from 'react';
+import { useLook } from '@/app/look/LookContext';
+import { LookTabs } from '@/app/look/team/kit';
 
 export interface TabItem {
   key: string;
@@ -15,7 +17,7 @@ interface TabsProps {
   onChange: (key: string) => void;
 }
 
-export const Tabs: React.FC<TabsProps> = ({ items, active, onChange }) => (
+export const Tabs: React.FC<TabsProps> = ({ items, active, onChange }) => useLook() ? <LookTabs items={items} active={active} onChange={onChange} /> : (
   <div className="ck-tabs" role="tablist">
     {items.map((it) => (
       <button

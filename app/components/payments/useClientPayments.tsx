@@ -33,6 +33,8 @@ export interface Payment {
   declarationId: string;
   eventId?: string;
   date: string;
+  /** The day as the server sent it, to be written in the reader's own language. */
+  when?: string;
   eventName: string;
   eventType: string;
   photographerName: string;
@@ -214,6 +216,7 @@ Amount: ${formatPrice(payment.amountNum)}
         declarationId: item.id,
         eventId: item.eventId,
         date: formatDate(item.createdAt),
+        when: item.createdAt,
         eventName: item.eventTitle || 'Untitled Event',
         eventType: item.paymentType || 'Booking',
         photographerName: item.photographerName || 'Unknown',
@@ -250,6 +253,8 @@ Amount: ${formatPrice(payment.amountNum)}
   // Balance totals from API
   const [totalPaid, setTotalPaid] = useState(0);
   const [totalPending, setTotalPending] = useState(0);
+  /** Until the totals are here nothing may be said about them: zero is not the same as unknown. */
+  const [balanceState, setBalanceState] = useState<'loading' | 'here' | 'missing'>('loading');
   const [totalFailed, setTotalFailed] = useState(0);
   const [streamingEarnings, setStreamingEarnings] = useState(0);
 
@@ -261,9 +266,10 @@ Amount: ${formatPrice(payment.amountNum)}
         `${apiUrl}/api/remote/customer/payments/balance`,
         { headers: { 'Content-Type': 'application/json' } }
       );
-      if (!response.ok) return;
+      if (!response.ok) { setBalanceState('missing'); return; }
       const result = await response.json();
       const data = result.action === 1 ? result.data : null; // HTTP 200 + action 0 is a failure
+      setBalanceState(data ? 'here' : 'missing');
       if (data) {
         setTotalPaid(Number(data.totalPaid) || 0);
         setTotalPending(Number(data.totalPending) || 0);
@@ -271,6 +277,7 @@ Amount: ${formatPrice(payment.amountNum)}
       }
     } catch (err) {
       console.error('Failed to fetch balance:', err);
+      setBalanceState('missing');
     }
   }, [user]);
 
@@ -571,6 +578,8 @@ Amount: ${formatPrice(payment.amountNum)}
     totalPaid,
     setTotalPaid,
     totalPending,
+    balanceState,
+    retryBalance: fetchBalance,
     setTotalPending,
     totalFailed,
     setTotalFailed,

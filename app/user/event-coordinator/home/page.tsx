@@ -1,10 +1,5 @@
-import EventCoordinatorHomePage from '@/app/pages/event-coordinator/home';
-import RoleHomeSwitch from '@/app/components/glass/home/RoleHomeSwitch';
+import HomeDoor from '@/app/look/home/HomeDoor';
 
 export default function Page() {
-  return (
-    <RoleHomeSwitch role="event-coordinator">
-      <EventCoordinatorHomePage />
-    </RoleHomeSwitch>
-  );
+  return <HomeDoor role="event-coordinator" />;
 }

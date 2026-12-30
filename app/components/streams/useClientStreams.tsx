@@ -86,6 +86,9 @@ export function useClientStreams({ userRole = 'client' }: StreamsPageProps) {
   const [isVideoLoading, setIsVideoLoading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<CompletedStream | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  /** The server refused or did not answer; until now the window just stood there. */
+  const [deleteFailed, setDeleteFailed] = useState(false);
+  useEffect(() => { setDeleteFailed(false); }, [deleteTarget]);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Fetch streams from API
@@ -263,26 +266,21 @@ export function useClientStreams({ userRole = 'client' }: StreamsPageProps) {
 
   const handleDeleteStream = async () => {
     if (!deleteTarget) return;
-    setIsDeleting(true);
+    setIsDeleting(true); setDeleteFailed(false);
+    const rolePrefix = userRole === 'event-coordinator' ? 'coordinator' : 'customer';
+    // An answer of 200 with action 0 is a refusal: the stream is still there.
+    const gone = async (id: string) => {
+      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/${rolePrefix}/streams/${id}`, { method: 'DELETE' });
+      return res.ok && (await res.json().catch(() => null))?.action !== 0;
+    };
     try {
-      const rolePrefix = userRole === 'event-coordinator' ? 'coordinator' : 'customer';
       // Try stream record id first, fallback to eventId
-      const streamId = deleteTarget.id;
-      const res = await dashboardAuthFetch(`${apiUrl}/api/remote/${rolePrefix}/streams/${streamId}`, { method: 'DELETE' });
-      if (res.ok) {
-        setStreams(prev => prev.filter(s => s.id !== deleteTarget.id));
+      const { id, eventId } = deleteTarget;
+      if (await gone(id) || (!!eventId && eventId !== id && await gone(eventId))) {
+        setStreams(prev => prev.filter(s => s.id !== id));
         setDeleteTarget(null);
-      } else {
-        // If failed with stream id, try with eventId
-        if (deleteTarget.eventId && deleteTarget.eventId !== streamId) {
-          const res2 = await dashboardAuthFetch(`${apiUrl}/api/remote/${rolePrefix}/streams/${deleteTarget.eventId}`, { method: 'DELETE' });
-          if (res2.ok) {
-            setStreams(prev => prev.filter(s => s.id !== deleteTarget.id));
-            setDeleteTarget(null);
-          }
-        }
-      }
-    } catch { /* ignore */ }
+      } else setDeleteFailed(true);
+    } catch { setDeleteFailed(true); }
     setIsDeleting(false);
   };
 
@@ -380,6 +378,7 @@ export function useClientStreams({ userRole = 'client' }: StreamsPageProps) {
     deleteTarget,
     setDeleteTarget,
     isDeleting,
+    deleteFailed,
     setIsDeleting,
     videoRef,
     fetchChatsForStream,

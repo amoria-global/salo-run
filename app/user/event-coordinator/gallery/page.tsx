@@ -1,5 +1,5 @@
-import GalleryPage from '@/app/pages/client/gallery';
+import PhotoDoor from '@/app/look/photos/PhotoDoor';
 
 export default function Page() {
-  return <GalleryPage />;
+  return <PhotoDoor role="event-coordinator" />;
 }

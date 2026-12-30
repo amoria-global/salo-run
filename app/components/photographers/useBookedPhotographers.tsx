@@ -16,6 +16,7 @@ import { useCurrency } from '@/app/context/CurrencyContext';
 import { useDashboardAuth, dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { HeartIcon as DonateHeartIcon } from '@/app/components/UnlockModal';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
+import { useLook } from '@/app/look/LookContext';
 import { initiateBookingPayment, pollPaymentStatus, getTelecomProvider, getPaymentMethodType } from '@/lib/xentripay';
 import { PaymentMethodPicker, type PaymentMethodSelection } from '@/app/components/payments/PaymentMethodPicker';
 import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
@@ -100,6 +101,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   const { colors, actualTheme } = useTheme();
   const { formatPrice, currencyId } = useCurrency();
   const { user } = useDashboardAuth();
+  const look = useLook();
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchQuery, setSearchQuery] = useState('');
@@ -144,6 +146,8 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   const [customTipAmount, setCustomTipAmount] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   // New states for tip flow
+  /** The event a tip may be given for, right after its review. */
+  const [tipEventId, setTipEventId] = useState<string | null>(null);
   const [showTipPromptModal, setShowTipPromptModal] = useState(false);
   const [showTipSelectionModal, setShowTipSelectionModal] = useState(false);
   const [showTipPaymentModal, setShowTipPaymentModal] = useState(false);
@@ -606,13 +610,17 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
       // Close review modal and reset
       setShowReviewModal(false);
+      const reviewed = selectedReviewEventId;
       setReviewRating(5);
       setReviewText('');
       setSelectedReviewEventId('');
       setReviewEvents([]);
       setReviewError(null);
 
-      // The tip step is off. Its "payment" screen never charged anything: it only
+      // The look has a tip step that is really paid (app/look/people/Tip.tsx).
+      if (look) { setTipEventId(reviewed); return; }
+
+      // In the older views the tip step is off. Its "payment" screen never charged anything: it only
       // called record-tip, which the backend used to accept and book as a paid tip
       // for the photographer, and now refuses. A tip must go through a real
       // gateway checkout before this prompt comes back.
@@ -779,6 +787,7 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
   // Auto-submit rebook when package is selected and all required fields are filled
   useEffect(() => {
+    if (look) return; // The new window has a button for it: nothing is sent because a package was touched.
     if (rebookPackageId && !isSubmittingRebook && (
       selectedRebookEventId || (rebookEventType && rebookDate && rebookTime && rebookLocation)
     )) {
@@ -852,6 +861,8 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
 
   return {
+    tipEventId,
+    setTipEventId,
     photographersLoaded,
     photographersError,
     retryPhotographers,

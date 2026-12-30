@@ -1,5 +1,5 @@
-import PhotobookDetailView from '@/app/components/photobooks/PhotobookDetailView';
+import BookDoor from '@/app/look/books/BookDoor';
 
 export default function Page() {
-  return <PhotobookDetailView role="event-coordinator" />;
+  return <BookDoor role="event-coordinator" one />;
 }

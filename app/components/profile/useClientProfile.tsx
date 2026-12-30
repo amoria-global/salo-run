@@ -4,6 +4,7 @@
 // source of truth (no behaviour change).
 
 import React, { useState, useRef, useEffect } from 'react';
+import { useLook } from '@/app/look/LookContext';
 import Sidebar from '@/app/components/sidebar';
 import { platformAlert } from '@/app/components/PlatformAlert';
 import Topbar from '@/app/components/topbar';
@@ -25,6 +26,9 @@ export function useClientProfile() {
   const { token, user } = useDashboardAuth();
   const [isEditEnabled, setIsEditEnabled] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  /** When the server last confirmed a save; a failed one leaves it alone. */
+  const [savedAt, setSavedAt] = useState(0);
+  const look = useLook();
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [showKycModal, setShowKycModal] = useState(false);
 
@@ -170,7 +174,8 @@ export function useClientProfile() {
         if (phoneValue?.dial && phoneValue.nsn) {
           updateProfile({ phoneCode: `+${phoneValue.dial}`, phoneNumber: phoneValue.nsn });
         }
-        platformAlert('Profile updated successfully!');
+        setSavedAt(Date.now());
+        if (!look) platformAlert('Profile updated successfully!'); // the look says it beside the button
       } else {
         throw new Error(result.message || 'Failed to update profile');
       }
@@ -197,7 +202,7 @@ export function useClientProfile() {
   const handleFullNameChange = (value: string) => {
     if (!isEditEnabled) return;
     // Allow only letters, spaces, and common name characters (hyphens, apostrophes)
-    if (value === '' || /^[a-zA-Z\s'-]*$/.test(value)) {
+    if (value === '' || /^[\p{L}\p{M}\s'’.-]*$/u.test(value)) {
       handleInputChange('fullName', value);
       setValidationErrors(prev => ({ ...prev, fullName: '' }));
     } else {
@@ -313,6 +318,7 @@ export function useClientProfile() {
     isEditEnabled,
     setIsEditEnabled,
     isSaving,
+    savedAt,
     setIsSaving,
     isUploadingImage,
     setIsUploadingImage,

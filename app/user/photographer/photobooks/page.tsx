@@ -1,5 +1,5 @@
-import PhotobooksPage from '@/app/components/photobooks/PhotobooksPage';
+import BookDoor from '@/app/look/books/BookDoor';
 
 export default function Page() {
-  return <PhotobooksPage role="photographer" />;
+  return <BookDoor role="photographer" />;
 }

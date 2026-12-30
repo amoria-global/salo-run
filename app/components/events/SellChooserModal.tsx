@@ -6,6 +6,8 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import Modal from '../ui/Modal';
+import { useLook } from '@/app/look/LookContext';
+import { WhatToSell } from '@/app/look/make/Small';
 import { SELL_CHOICES, SELL_CHOOSER_TITLE, SELL_LAST_CHOICE_KEY, parseSellChoice, type SellChoiceKey } from '../../../lib/albums/sellPhotos';
 
 export function readLastSellChoice(): SellChoiceKey | null {
@@ -17,7 +19,7 @@ export function rememberSellChoice(key: SellChoiceKey) {
 
 export default function SellChooserModal({ onPick, onClose }: { onPick: (key: SellChoiceKey) => void; onClose: () => void }) {
   const [last] = useState<SellChoiceKey | null>(() => (typeof window === 'undefined' ? null : readLastSellChoice()));
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null), look = useLook();
 
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
@@ -25,6 +27,7 @@ export default function SellChooserModal({ onPick, onClose }: { onPick: (key: Se
     return () => { before?.focus?.(); };
   }, []);
 
+  if (look) return <WhatToSell onPick={(key) => { rememberSellChoice(key); onPick(key); }} onClose={onClose} />;
   return (
     <Modal isOpen onClose={onClose} size="md" title={SELL_CHOOSER_TITLE}>
       <div ref={bodyRef} style={{ display: 'grid', gap: 10 }} data-testid="sell-chooser">

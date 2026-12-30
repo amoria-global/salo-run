@@ -974,6 +974,7 @@ export function useCoordinatorEvents() {
             streamInviteToken: (evt.streamInviteToken as string) || undefined,
             shareLink: `${process.env.NEXT_PUBLIC_LANDING_URL as string}/user/events/view-event?id=${evt.id}`,
             completionStatus: (evt.completionStatus as string) || undefined,
+            albumDelivered: evt.albumDelivered === true,
             createdAt: (evt.createdAt as string) || '',
           };
         });

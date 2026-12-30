@@ -1,0 +1,19 @@
+/*
+ * A bridge, not a look. Pages that are not redrawn yet stand in the new frame, and read their colours and type from these names, so they
+ * are given the website's values here. No rule of theirs is overridden. This file goes away with the last of them.
+ */
+html.ui-look {
+  --g-font-display: 'Pragati Narrow', sans-serif; --g-font-text: 'Pragati Narrow', sans-serif;
+  --g-primary: #083A85; --g-primary-light: #2a63c4; --g-primary-dark: #052047; --g-link: #083A85; --g-grad-raised: #083A85; --g-accent-strong: #C40A75;
+  --g-bg: #fff; --g-surface: #fff; --g-card: #fff; --g-muted: #ebedf0; --g-text: #14181f; --g-text-soft: #414b5a; --g-text-muted: #5a6677; --g-border: #bcc8d8; --g-border-soft: #d9e0ea; --g-stroke: #d9e0ea;
+  --g-glass-top: #fff; --g-glass-bottom: #fff; --g-glass-solid: #fff;
+}
+html.ui-look[data-theme="dark"] {
+  --g-primary: #2a63c4; --g-primary-light: #9cc2ff; --g-primary-dark: #2454a8; --g-link: #9cc2ff; --g-grad-raised: #2a63c4;
+  --g-bg: #0b111d; --g-surface: #162136; --g-card: #162136; --g-muted: #1c2942; --g-text: #eef3fb; --g-text-soft: #b4c0d4; --g-text-muted: #97a5bc; --g-border: #435576; --g-border-soft: #24324c; --g-stroke: #24324c;
+  --g-glass-top: #162136; --g-glass-bottom: #162136; --g-glass-solid: #121c2f;
+}
+.fr-old { min-height: 70vh; overflow-x: clip; background: var(--g-bg); }
+.fr-old .g-page-host { display: block; overflow: visible; }
+.fr-old .g-page-host > :last-child { height: auto !important; min-height: 0; }
+.fr-old .g-subtabs, .fr-old .g-banners { max-width: 1240px; margin-inline: auto; }

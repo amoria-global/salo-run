@@ -961,6 +961,7 @@ export function useClientEvents() {
               return code ? `${base}&hostId=${code}` : base;
             })(),
             completionStatus: (evt.completionStatus as string) || undefined,
+            albumDelivered: evt.albumDelivered === true,
             createdAt: (evt.createdAt as string) || '',
             latitude: (evt.latitude as number) ?? null,
             longitude: (evt.longitude as number) ?? null,

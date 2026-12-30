@@ -397,7 +397,8 @@ export function useTopbarState(userRole: TopbarRole = 'client') {
               eventType: p.paymentType || '', photographerName: p.photographerName || '',
               photographerImage: p.photographerImage || '', method: '',
               amount: formatPrice(p.amount || 0, p.currencyAbbreviation || undefined),
-              amountNum: p.amount || 0, paidAmount: p.paidAmount || 0,
+              // In dollars, as everywhere the window is opened: RWF 50,000 would otherwise read as USD 50,000.
+              amountNum: Number(p.amountInUsd ?? p.amount) || 0, paidAmount: Number(p.paidAmountInUsd ?? p.paidAmount) || 0,
               status: (p.status?.toLowerCase() || 'pending') as any,
               invoiceNumber: `INV-${String(p.id).substring(0, 8).toUpperCase()}`,
             });

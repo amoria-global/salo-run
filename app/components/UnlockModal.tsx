@@ -11,6 +11,8 @@ import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
 import InternationalPhoneInput, { type PhoneValue } from './phone/InternationalPhoneInput';
 import { usePaymentOptions } from '@/lib/payments/usePaymentOptions';
 import { PaymentMethodPicker, type PaymentMethodSelection } from './payments/PaymentMethodPicker';
+import { useLook } from '@/app/look/LookContext';
+import PayNow from '@/app/look/pay/PayNow';
 import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
 
 // Heart Icon for donate section
@@ -144,7 +146,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
   // IP on first load, overridable via the picker. usePaymentOptions
   // fetches the operator list for that country.
   const { country: payCountry, setCountry: setPayCountry } = usePaymentCountry();
-  const { options: payOptions } = usePaymentOptions(payCountry);
+  const { options: payOptions, loading: loadingOptions, supported: countrySupported } = usePaymentOptions(payCountry);
+  const look = useLook();
   const handlePickerSelect = (sel: PaymentMethodSelection) => {
     setSelectedPaymentMethod(sel.methodId);
     setSelectedOperatorProvider(sel.operator?.id ?? '');
@@ -216,7 +219,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
     onClose();
   };
 
-  const handlePayNow = async () => {
+  /** {@code give}: a donation on top, in US dollars. */
+  const handlePayNow = async (give = donationValue) => {
     const isArchive = payment?.eventType === 'Archive Unlock';
 
     if (!isArchive && !payment?.declarationId) {
@@ -262,7 +266,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
           telecom,
           methodType,
           selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined,
-          donationValue > 0 ? donationValue : undefined,
+          give > 0 ? give : undefined,
           country
         );
       } else {
@@ -272,7 +276,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
           telecom,
           methodType,
           selectedPaymentMethod === 'card' ? cardReturnUrl() : undefined,
-          donationValue > 0 ? donationValue : undefined,
+          give > 0 ? give : undefined,
           currencyId,
           undefined,
           country
@@ -295,7 +299,8 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
         onSuccess: () => {
           setXentriPayStep('success');
           setPaymentLoading(false);
-          onPaymentSuccess?.();
+          // The person sees that it arrived before the page behind the window is brought up to date and the window goes.
+          if (look) window.setTimeout(() => onPaymentSuccess?.(), 2600); else onPaymentSuccess?.();
         },
         onFailure: () => failPayment('declined', 'The provider reported this payment as failed. You were not charged.'),
         onError: () => failPayment('unknown', 'We could not confirm this payment in time.'),
@@ -316,6 +321,20 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
     setShowReceipt(false);
     setPaymentLoading(false);
   };
+
+  // The window of the website, with everything above unchanged behind it.
+  if (look) {
+    if (!isOpen) return null;
+    const archive = payment.eventType === 'Archive Unlock';
+    return (
+      <PayNow step={xentriPayStep} failure={xentriPayFailure} error={xentriPayError} loading={paymentLoading} refid={xentriPayRefid}
+        title={payment.eventName} subtitle={payment.photographerName || undefined} due={amountDue} held={!archive}
+        country={payCountry} onCountry={(iso2) => { setPayCountry(iso2); setSelectedPaymentMethod('card'); }} options={payOptions} loadingOptions={loadingOptions} supported={countrySupported}
+        method={selectedPaymentMethod} onMethod={handlePickerSelect} phone={paymentPhone} onPhone={(v) => { setPaymentPhone(v); setXentriPayError(''); }}
+        pay={(give) => { setDonationSkipped(give <= 0); setDonationAmount(give > 0 ? 'custom' : ''); setCustomDonation(give > 0 ? String(give) : ''); void handlePayNow(give); }} retry={handleRetryPayment}
+        close={xentriPayStep === 'failed' && xentriPayFailure === 'unknown' ? () => { handleClose(); window.location.reload(); } : handleClose} />
+    );
+  }
 
   // XentriPay Processing View
   if (xentriPayStep === 'processing') {
@@ -582,7 +601,7 @@ const PayNowModal: React.FC<PayNowModalProps> = ({ isOpen, onClose, payment, onP
               Cancel
             </button>
             <button
-              onClick={handlePayNow}
+              onClick={() => void handlePayNow()}
               disabled={paymentLoading}
               style={{
                 flex: 1,
