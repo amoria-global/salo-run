@@ -1,12 +1,14 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import type { LiveTab } from '@/lib/live/types';
 
 /** Section 4: Live and Wishes & Memories. Same props on mobile. */
 export function EventTabs({ value, onChange, wishCount }: { value: LiveTab; onChange: (tab: LiveTab) => void; wishCount?: number }) {
+  const say = useSay();
   const tabs: { key: LiveTab; label: string }[] = [
     { key: 'live', label: 'Live' },
-    { key: 'wishes', label: wishCount ? `Wishes & Memories · ${wishCount}` : 'Wishes & Memories' },
+    { key: 'wishes', label: wishCount ? `${say('Wishes & Memories')} · ${wishCount}` : say('Wishes & Memories') },
   ];
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') onChange(value === 'live' ? 'wishes' : 'live');

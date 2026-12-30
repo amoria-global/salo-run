@@ -21,7 +21,8 @@ type StreamState = {
 
 const POLL_MS = 5000;
 
-export default function OwnerGoLive({ eventId, eventTitle, allowWishInvites, onClose }: {
+export default function OwnerGoLive({ eventId, eventTitle, allowWishInvites, category, onClose }: {
+  category?: string | null;
   eventId: string;
   eventTitle: string;
   /** The saved Wish invites setting; undefined on a server that predates it. */
@@ -70,6 +71,7 @@ export default function OwnerGoLive({ eventId, eventTitle, allowWishInvites, onC
       eventTitle={eventTitle}
       eventId={eventId}
       wishInvites={allowWishInvites}
+      category={category}
       whipUrl={stream.whipUrl}
       whepUrl={stream.whepUrl}
       inviteToken={stream.inviteToken}

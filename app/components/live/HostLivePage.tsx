@@ -14,12 +14,20 @@ import LiveChatPreviewDrawer from '../LiveChatPreviewDrawer';
 import { HostWishInvitesRow } from '../wishes/HostWishInvitesRow';
 import { ChatVideoList, EventHeader, EventInfo, EventTabs, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostChatVideos, useHostWishes } from './index';
 import { Icon } from './icons';
+import { Naming, useSay } from '@/lib/wishes/Say';
+import { saveVideo } from '@/lib/wishes/saveVideo';
 import type { LiveTab, Wish } from '@/lib/live/types';
 
 type StreamPreviewProps = React.ComponentProps<typeof StreamPreview>;
-type Props = Omit<StreamPreviewProps, 'embedded' | 'isOpen' | 'eventId'> & { eventId: string; /** The saved Wish invites setting; undefined on a server that predates it. */ wishInvites?: boolean };
+type Props = Omit<StreamPreviewProps, 'embedded' | 'isOpen' | 'eventId'> & { eventId: string; /** The saved Wish invites setting; undefined on a server that predates it. */ wishInvites?: boolean; category?: string | null };
 
+/** A wedding has wishes, every other event has moments: everything on the page says it that way. */
 export default function HostLivePage(props: Props) {
+  return <Naming event={{ title: props.eventTitle, category: props.category }}><LivePage {...props} /></Naming>;
+}
+
+function LivePage(props: Props) {
+  const say = useSay();
   const { eventId, eventTitle, onClose, connectionStatus, viewerCount = 0, theme, inviteToken } = props;
   const [tab, setTab] = useState<LiveTab>('live');
   const [chatOpen, setChatOpen] = useState(false);
@@ -43,7 +51,7 @@ export default function HostLivePage(props: Props) {
   };
   const decide = (run: () => Promise<void>) => {
     setWishError(null);
-    run().catch((e: unknown) => setWishError(e instanceof Error ? e.message : 'Could not update this wish.'));
+    run().catch((e: unknown) => setWishError(e instanceof Error ? e.message : say('Could not update this wish.')));
   };
 
   return (
@@ -84,7 +92,7 @@ export default function HostLivePage(props: Props) {
                   </button>
                 </div>
               </section>
-              <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
+              <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)} />
               </>
             ) : (
               <ModerationQueue
@@ -94,18 +102,18 @@ export default function HostLivePage(props: Props) {
                 onApprove={(w) => decide(() => hostWishes.approve(w))}
                 onHide={(w) => decide(() => hostWishes.hide(w))}
                 onRetry={hostWishes.reload}
-                onPlay={setPlaying}
+                onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)}
               />
             )}
             {wishError ? (
               <p className="lv-err" role="alert">
-                {wishError}
+                {say(wishError ?? '')}
               </p>
             ) : null}
           </div>
         </div>
 
-        <aside className="lv-side" aria-label="Invitations and wishes">
+        <aside className="lv-side" aria-label={say('Invitations and wishes')}>
           <HostWishInvitesRow eventId={eventId} initial={props.wishInvites} fetcher={fetcher} />
           <InviteOthers eventId={eventId} title={eventTitle} prominent />
           {tab === 'live' ? (
@@ -118,7 +126,7 @@ export default function HostLivePage(props: Props) {
               onApprove={(w) => decide(() => hostWishes.approve(w))}
               onHide={(w) => decide(() => hostWishes.hide(w))}
               onRetry={hostWishes.reload}
-              onPlay={setPlaying}
+              onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)}
             />
           ) : null}
         </aside>

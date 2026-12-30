@@ -2,6 +2,7 @@
 
 import React, { useId } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import { asMoments, isWedding, type Named } from '@/lib/wishes/naming';
 import {
   WISH_INVITES_ERROR_ID,
   WISH_INVITES_FIELD_ID,
@@ -16,7 +17,9 @@ import {
  * group with aria-describedby. One component and one set of words for every role's create and edit form, the same as the
  * mobile app and the landing site.
  */
-export function WishInvitesField({ value, onChange, error, disabled, name }: {
+export function WishInvitesField({ value, onChange, error, disabled, name, event }: {
+  /** What is being made, as far as it is filled in. Until it is a wedding or something else, the word is wishes. */
+  event?: Named;
   value: boolean | null;
   onChange: (next: boolean) => void;
   error?: string | null;
@@ -24,6 +27,7 @@ export function WishInvitesField({ value, onChange, error, disabled, name }: {
   name?: string;
 }) {
   const { colors } = useTheme();
+  const say = (t: string) => (event?.category && !isWedding(event) ? asMoments(t) : t);
   const uid = useId();
   const group = name ?? `wish-invites-${uid}`;
   const RED = '#E61220';
@@ -50,10 +54,10 @@ export function WishInvitesField({ value, onChange, error, disabled, name }: {
     <fieldset id={WISH_INVITES_FIELD_ID} aria-required="true" aria-invalid={error ? true : undefined} aria-describedby={describedBy}
       style={{ margin: 0, minWidth: 0, padding: 14, borderRadius: 14, background: colors.bgCard, border: `1px solid ${error ? RED : colors.borderPrimary}` }}>
       <legend style={{ padding: '0 4px', fontWeight: 800, fontSize: '1rem', color: colors.textPrimary }}>
-        {WISH_INVITES_LABEL}<span aria-hidden="true" style={{ color: '#F20C8F' }}> *</span>
+        {say(WISH_INVITES_LABEL)}<span aria-hidden="true" style={{ color: '#F20C8F' }}> *</span>
       </legend>
       <div style={{ display: 'grid', gap: 10 }}>
-      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: colors.textSecondary }}>{WISH_INVITES_QUESTION}</p>
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45, color: colors.textSecondary }}>{say(WISH_INVITES_QUESTION)}</p>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, padding: 4, borderRadius: 12, background: colors.bgSecondary ?? 'rgba(0,0,0,0.12)', border: `1px solid ${error ? RED : colors.borderPrimary}` }}>
         {opt('Enable', true)}
         {opt('Disable', false)}
@@ -61,7 +65,7 @@ export function WishInvitesField({ value, onChange, error, disabled, name }: {
       {error ? (
         <p id={WISH_INVITES_ERROR_ID} role="alert" style={{ margin: 0, fontSize: 13, fontWeight: 700, color: RED }}>{'ⓘ'} {error}</p>
       ) : (
-        <p id={`${WISH_INVITES_FIELD_ID}-helper`} style={{ margin: 0, fontSize: 12.5, lineHeight: 1.45, color: colors.textSecondary }}>{WISH_INVITES_HELPER}</p>
+        <p id={`${WISH_INVITES_FIELD_ID}-helper`} style={{ margin: 0, fontSize: 12.5, lineHeight: 1.45, color: colors.textSecondary }}>{say(WISH_INVITES_HELPER)}</p>
       )}
       </div>
     </fieldset>

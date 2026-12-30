@@ -1,5 +1,6 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   anyRendering, downloadClip, loadClips, shuffleClips, sizeLabel, startClip,
@@ -18,6 +19,7 @@ const POLL_MS = 4000;
  * keeps checking until it is ready. Same behavior and wording as the app.
  */
 export function WishClipsPanel({ eventId, title, fetcher }: { eventId: string; title: string; fetcher: Fetcher }) {
+  const say = useSay();
   const [state, setState] = useState<ClipsState | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,7 +78,7 @@ export function WishClipsPanel({ eventId, title, fetcher }: { eventId: string; t
       const a = document.createElement('a');
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'event';
       a.href = href;
-      a.download = `${slug}-wish-clip-${clip}-${format}.mp4`;
+      a.download = `${slug}-${say('wish')}-clip-${clip}-${format}.mp4`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -95,9 +97,9 @@ export function WishClipsPanel({ eventId, title, fetcher }: { eventId: string; t
   return (
     <section className="lv-panel" aria-labelledby="wc-title" style={{ display: 'grid', gap: 12 }}>
       <div>
-        <h3 id="wc-title" style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>Wish clips</h3>
+        <h3 id="wc-title" style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>{say('Wish clips')}</h3>
         <p className="lv-sub" style={{ marginTop: 4 }}>
-          Two 90 second slideshows of your card wishes with music, each a different random pick. Download them in landscape or portrait.
+          {say('Two 90 second slideshows of your card wishes with music, each a different random pick. Download them in landscape or portrait.')}
         </p>
       </div>
 
@@ -109,9 +111,9 @@ export function WishClipsPanel({ eventId, title, fetcher }: { eventId: string; t
         </div>
       ) : null}
 
-      {state && !state.available ? <p className="lv-sub" role="status">Wish clips are not available right now. Please try again later.</p> : null}
+      {state && !state.available ? <p className="lv-sub" role="status">{say('Wish clips are not available right now. Please try again later.')}</p> : null}
       {none && state?.available ? (
-        <p className="lv-sub" role="status">No card wishes yet. Clips use approved public card wishes, so approve a few and come back.</p>
+        <p className="lv-sub" role="status">{say('No card wishes yet. Clips use approved public card wishes, so approve a few and come back.')}</p>
       ) : null}
 
       {state && state.available && !none
@@ -126,9 +128,9 @@ export function WishClipsPanel({ eventId, title, fetcher }: { eventId: string; t
         </button>
       ) : null}
       {state && state.available && !none && state.cardWishes < 8 ? (
-        <p className="lv-sub">With {state.cardWishes === 1 ? 'one card wish' : `${state.cardWishes} card wishes`}, the cards repeat and stay longer on screen. More wishes make a richer clip.</p>
+        <p className="lv-sub">With {state.cardWishes === 1 ? say('one card wish') : `${state.cardWishes} ${say('card wishes')}`}, the cards repeat and stay longer on screen. {say('More wishes make a richer clip.')}</p>
       ) : null}
-      {error ? <p className="lv-err" role="alert">{error}</p> : null}
+      {error ? <p className="lv-err" role="alert">{say(error)}</p> : null}
     </section>
   );
 }

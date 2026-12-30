@@ -1,3 +1,4 @@
+import { allAsMoments } from '@/lib/wishes/naming';
 /** The words of the QR window. */
 const en = {
   live: 'Your event is live', title: 'The code of your event', approve: 'Your link and code work now. Our team checks new events before they show on the public events page, and we tell you when yours is approved.', close: 'Close',
@@ -22,4 +23,4 @@ const es: QrWords = {
   print: 'Imprimir el cartel', printNote: 'Un cartel con el nombre de tu evento y este código, para la entrada o un folleto.', popup: 'Permite las ventanas para imprimir, o guarda la imagen.', scanEvent: 'Escanea para ver el evento', scanWish: 'Escanea para enviar tu deseo', phone: 'Se abre en tu teléfono. No hace falta ninguna aplicación.',
 };
 export const QR_WORDS = { en, fr, es };
-export const qrWords = (locale?: string | null): QrWords => QR_WORDS[(locale ?? 'en').slice(0, 2) as keyof typeof QR_WORDS] ?? en;
+export const qrWords = (locale?: string | null, moments = false): QrWords => { const w = QR_WORDS[(locale ?? 'en').slice(0, 2) as keyof typeof QR_WORDS] ?? en; return moments ? allAsMoments(w) : w; };

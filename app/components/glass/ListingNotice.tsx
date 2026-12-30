@@ -6,9 +6,10 @@
  * declined it. Nothing renders for an event that is not published or for an older response without the field.
  */
 import { useLanguage } from '@/app/context/LanguageContext';
+import { sayFor } from '@/lib/wishes/naming';
 import { Chip } from './ui';
 
-export type ListingFields = { isPublished?: boolean; listingStatus?: string | null; listingReviewNote?: string | null };
+export type ListingFields = { isPublished?: boolean; listingStatus?: string | null; listingReviewNote?: string | null; title?: string | null; category?: string | null };
 
 const state = (e: ListingFields): 'PENDING' | 'APPROVED' | 'REJECTED' | null => {
   if (!e || e.isPublished !== true) return null;
@@ -30,8 +31,8 @@ export function ListingNote({ e }: { e: ListingFields }) {
   const s = state(e);
   if (!s || s === 'APPROVED') return null;
   if (s === 'PENDING') {
-    return <p className="gpf-help" role="status">{t('Our team is checking this event before it shows on the public events page. Its link, QR code and wishes already work.')}</p>;
+    return <p className="gpf-help" role="status">{t(sayFor(e)('Our team is checking this event before it shows on the public events page. Its link, QR code and wishes already work.'))}</p>;
   }
   const why = e.listingReviewNote ? ` ${t('Reason')}: ${e.listingReviewNote}` : '';
-  return <p className="gpf-help" role="status">{t('Our team did not list this event on the public events page.')}{why} {t('Its link, QR code and wishes still work. Unpublish and publish it again to ask for another review.')}</p>;
+  return <p className="gpf-help" role="status">{t('Our team did not list this event on the public events page.')}{why} {t(sayFor(e)('Its link, QR code and wishes still work. Unpublish and publish it again to ask for another review.'))}</p>;
 }

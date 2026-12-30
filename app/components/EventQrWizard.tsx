@@ -1,5 +1,6 @@
 'use client';
 
+import { isWedding } from '@/lib/wishes/naming';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
@@ -28,6 +29,8 @@ export interface EventQrWizardProps {
   onClose: () => void;
   eventId: string;
   eventTitle: string;
+  /** The kind of event: a wedding has wishes, every other one has moments. */
+  category?: string | null;
   published: boolean;
   /** True right after a successful publish, to celebrate rather than just show. */
   justPublished?: boolean;
@@ -37,8 +40,8 @@ export default function EventQrWizard(props: EventQrWizardProps): React.JSX.Elem
   return props.open && props.published && typeof document !== 'undefined' ? createPortal(<QrWindow key={props.eventId} {...props} />, document.body) : null;
 }
 
-function QrWindow({ onClose, eventId, eventTitle, justPublished = false }: EventQrWizardProps) {
-  const { language } = useLanguage(), w = qrWords(language), box = useRef<HTMLDivElement>(null), file = useRef<HTMLInputElement>(null);
+function QrWindow({ onClose, eventId, eventTitle, category, justPublished = false }: EventQrWizardProps) {
+  const { language } = useLanguage(), w = qrWords(language, !!category && !isWedding({ title: eventTitle, category })), box = useRef<HTMLDivElement>(null), file = useRef<HTMLInputElement>(null);
   const [tab, setTab] = useState<Tab>('share'), [opens, setOpens] = useState<'event' | 'wish'>('event'), [mine, setMine] = useState(false), [look, setLook] = useState<QrLook | null>(null), [logo, setLogo] = useState<File | 'keep' | 'remove'>('keep'), [all, setAll] = useState(false);
   const [dirty, setDirty] = useState(false), [busy, setBusy] = useState(false), [note, setNote] = useState<{ text: string; bad?: boolean } | null>(null), [failed, setFailed] = useState(false);
   const link = opens === 'event' ? getEventQrLink(eventId) : wishLink(eventId), now = look ?? PLAIN;

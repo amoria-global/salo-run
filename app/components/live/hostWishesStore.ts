@@ -3,7 +3,7 @@
  * photographer, the client or the coordinator) can open it with one call. HostWishesHost, mounted once in the root
  * layout, renders it.
  */
-export type HostWishesTarget = { eventId: string; title: string };
+export type HostWishesTarget = { eventId: string; title: string; /** The kind of event: a wedding has wishes, every other one has moments. */ category?: string | null };
 
 let current: HostWishesTarget | null = null;
 const listeners = new Set<() => void>();

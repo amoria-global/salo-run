@@ -5,6 +5,7 @@
  * warning and confirmation, Republish, wish invites), Go live / Back to stream and the Host an event form are the classic
  * page's own behaviour: rows use the shared useHostedRow hook and the form and stream are passed in. Only presentation is new.
  */
+import { sayFor } from '@/lib/wishes/naming';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { MoreHorizontal, Plus, Radio } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
@@ -80,7 +81,7 @@ function GlassHostedRow({ event, deps }: { event: HostedEvent; deps: HostedRowDe
                 ) : (
                   <button type="button" role="menuitem" className="gp-menu-item" disabled={r.busy} onClick={() => r.run(true)}>{r.busy ? t('Republishing...') : t('Republish')}</button>
                 )}
-                <button type="button" role="menuitem" className="gp-menu-item" onClick={() => { r.setMenu(false); openHostWishes({ eventId: event.id, title: event.title }); }}>{t('Wishes')}</button>
+                <button type="button" role="menuitem" className="gp-menu-item" onClick={() => { r.setMenu(false); openHostWishes({ eventId: event.id, title: event.title, category: event.category }); }}>{t(sayFor(event)('Wishes'))}</button>
                 <button type="button" role="menuitem" className="gp-menu-item" disabled={r.busy} onClick={r.toggleInvites}>
                   {wishInvitesStatus(r.invites)} <span className="gp-menu-accent">{r.invites ? t('Turn off') : t('Turn on')}</span>
                 </button>

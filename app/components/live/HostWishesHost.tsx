@@ -14,9 +14,12 @@ import { WishClipsPanel } from '../wishes/WishClipsPanel';
 import { ChatVideoList, EventHeader, InviteOthers, LiveSectionsStyles, ModerationQueue, WishVideoDialog, useHostChatVideos, useHostWishes } from './index';
 import { closeHostWishes, getHostWishes, subscribeHostWishes, type HostWishesTarget } from './hostWishesStore';
 import { wishLink } from '@/lib/live/qr';
+import { Naming, useSay } from '@/lib/wishes/Say';
+import { saveVideo } from '@/lib/wishes/saveVideo';
 import type { Wish } from '@/lib/live/types';
 
 function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'light' | 'dark' }) {
+  const say = useSay();
   const { eventId, title } = target;
   const fetcher = dashboardAuthFetch as (url: string, init?: RequestInit) => Promise<Response>;
   const hostWishes = useHostWishes(eventId, fetcher);
@@ -26,7 +29,7 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
   const waiting = useMemo(() => hostWishes.wishes.filter((w) => w.visibility === 'public' && w.status === 'pending').length, [hostWishes.wishes]);
   const decide = (run: () => Promise<void>) => {
     setError(null);
-    run().catch((e: unknown) => setError(e instanceof Error ? e.message : 'Could not update this wish.'));
+    run().catch((e: unknown) => setError(e instanceof Error ? e.message : say('Could not update this wish.')));
   };
   const share = async () => {
     const url = wishLink(eventId);
@@ -38,7 +41,7 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
     }
   };
   return (
-    <div className="lv lv-page" data-theme={theme} style={{ position: 'fixed', inset: 0, overflow: 'auto', zIndex: 1200, background: 'var(--lv-bg)' }} role="dialog" aria-label={`Wishes: ${title}`}>
+    <div className="lv lv-page" data-theme={theme} style={{ position: 'fixed', inset: 0, overflow: 'auto', zIndex: 1200, background: 'var(--lv-bg)' }} role="dialog" aria-label={`${say('Wishes')}: ${title}`}>
       <LiveSectionsStyles />
       <EventHeader title={title} onBack={closeHostWishes} onShare={share} />
       <div className="lv-grid">
@@ -52,11 +55,12 @@ function HostWishesPage({ target, theme }: { target: HostWishesTarget; theme: 'l
               onHide={(w) => decide(() => hostWishes.hide(w))}
               onRetry={hostWishes.reload}
               onPlay={setPlaying}
+              onSave={(w) => saveVideo(eventId, w, fetcher)}
             />
-            <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
-            {error ? <p className="lv-err" role="alert">{error}</p> : null}
+            <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)} />
+            {error ? <p className="lv-err" role="alert">{say(error)}</p> : null}
             {waiting === 0 && hostWishes.state === 'ready' && hostWishes.wishes.length === 0 ? (
-              <p className="lv-sub" style={{ marginTop: 8 }}>No wishes yet. Share the wish link so guests can send theirs.</p>
+              <p className="lv-sub" style={{ marginTop: 8 }}>{say('No wishes yet. Share the wish link so guests can send theirs.')}</p>
             ) : null}
           </div>
         </div>
@@ -75,5 +79,5 @@ export default function HostWishesHost() {
   const target = useSyncExternalStore(subscribeHostWishes, getHostWishes, () => null);
   const { actualTheme } = useTheme();
   if (!target) return null;
-  return <HostWishesPage key={target.eventId} target={target} theme={actualTheme === 'dark' ? 'dark' : 'light'} />;
+  return <Naming event={target}><HostWishesPage key={target.eventId} target={target} theme={actualTheme === 'dark' ? 'dark' : 'light'} /></Naming>;
 }

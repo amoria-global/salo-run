@@ -6,6 +6,7 @@
  * reads that answer. Success is shown only after the server confirmed create, cover and publish; a failure
  * part-way keeps the event and the retry continues from the failed step.
  */
+import { sayFor } from '@/lib/wishes/naming';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import LocationRulesField, { useCurrencyChoices, useLocationRules } from '@/app/components/LocationRulesField';
 import Link from 'next/link';
@@ -82,7 +83,7 @@ export default function HostedEventsPage({ profilePath = '/user/photographer/pro
               }).catch((e: Error) => setListError(e.message));
             }} />
         ) : null}
-        {live ? <OwnerGoLive onClose={() => { setLive(null); loadEvents(); }} eventTitle={live.title} eventId={live.id} allowWishInvites={live.allowWishInvites} /> : null}
+        {live ? <OwnerGoLive onClose={() => { setLive(null); loadEvents(); }} eventTitle={live.title} eventId={live.id} allowWishInvites={live.allowWishInvites} category={live.category} /> : null}
       </>
     );
     return (
@@ -181,7 +182,7 @@ export default function HostedEventsPage({ profilePath = '/user/photographer/pro
           onClose={() => { setLive(null); loadEvents(); }}
           eventTitle={live.title}
           eventId={live.id}
-          allowWishInvites={live.allowWishInvites}
+          allowWishInvites={live.allowWishInvites} category={live.category}
         />
       ) : null}
     </div>
@@ -233,7 +234,7 @@ function HostedRow({ event, now, colors, card, onLive, onChanged, setPublished, 
                 ) : (
                   <button type="button" role="menuitem" disabled={busy} onClick={() => run(true)} style={item}>{busy ? 'Republishing...' : 'Republish'}</button>
                 )}
-                <button type="button" role="menuitem" onClick={() => { setMenu(false); openHostWishes({ eventId: event.id, title: event.title }); }} style={item}>Wishes</button>
+                <button type="button" role="menuitem" onClick={() => { setMenu(false); openHostWishes({ eventId: event.id, title: event.title, category: event.category }); }} style={item}>{sayFor(event)('Wishes')}</button>
                 <button type="button" role="menuitem" disabled={busy} onClick={toggleInvites} style={item}>{wishInvitesStatus(invites)}{' '}<span style={{ color: colors.brandAccent }}>{invites ? 'Turn off' : 'Turn on'}</span></button>
                 {error && !confirm ? <p role="alert" style={{ color: RED, margin: '4px 12px' }}>{error}</p> : null}
               </div>
@@ -394,7 +395,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
             {livePreview ? <span style={{ color: colors.textPrimary, fontWeight: 500 }}>{`You keep ${livePreview.hostPercent}% of each ticket, about ${Math.round(livePreview.hostEarnsPerTicket).toLocaleString()}. The platform keeps ${livePreview.platformPercent}%.`}</span> : null}
           </label>
         ) : null}
-        <WishInvitesField value={wishInvites} disabled={busy} error={errors.wishInvites}
+        <WishInvitesField event={{ title, category: 'Live show' }} value={wishInvites} disabled={busy} error={errors.wishInvites}
           onChange={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }} />
         <LocationRulesField geo={geo} currencies={currencyChoices} disabled={busy} id="host-geo-rules" />
         <label style={label}>Date *

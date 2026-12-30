@@ -1,6 +1,7 @@
 "use client";
 
 
+import { sayFor } from '@/lib/wishes/naming';
 import { eventAmountUsd } from '@/lib/bookingMoney';
 import MoneyInput from '../../components/MoneyInput';
 import { CURRENCY_FLAG_MAP } from '@/lib/currencyFlag';
@@ -507,7 +508,7 @@ const ClassicEventsBody = ({ ctl }: { ctl: PhotographerEventsController }) => {
                             </>
                           ) : (
                             <>
-                              <button type="button" onClick={() => openHostWishes({ eventId: event.id, title: event.title })} style={small}><i className="bi bi-chat-heart" aria-hidden="true" /> Wishes</button>
+                              <button type="button" onClick={() => openHostWishes({ eventId: event.id, title: event.title, category: event.category })} style={small}><i className="bi bi-chat-heart" aria-hidden="true" /> {sayFor(event)('Wishes')}</button>
                               {event.isPublished && event.bookingStatus?.toUpperCase() === 'ACCEPTED' && (
                                 <button type="button" onClick={() => setQrEvent({ id: event.id, title: event.title })} style={small}><i className="bi bi-qr-code" aria-hidden="true" /> QR code</button>
                               )}
@@ -1968,6 +1969,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
           onClose={() => setQrEvent(null)}
           eventId={qrEvent.id}
           eventTitle={qrEvent.title}
+          category={events.find((e) => e.id === qrEvent.id)?.category}
           published
         />
       )}
@@ -1993,6 +1995,7 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
           onClose={() => setShowStreamPreview(false)}
           eventTitle={selectedEvent.title}
           eventId={selectedEvent.id}
+          category={selectedEvent.category}
           whipUrl={streamConfigs[selectedEvent.id]?.whipUrl}
           whepUrl={streamConfigs[selectedEvent.id]?.whepUrl}
           inviteToken={streamConfigs[selectedEvent.id]?.streamType === 'entry_fee' ? undefined : streamConfigs[selectedEvent.id]?.inviteToken}

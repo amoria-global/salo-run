@@ -488,6 +488,7 @@ export function EventDetailModals({ ctl }: { ctl: EventDetailController }) {
           onClose={() => setQrOpen(false)}
           eventId={event.id}
           eventTitle={event.title}
+          category={event.category}
           published={event.status.toUpperCase() === 'PUBLISHED'}
           justPublished={qrJustPublished}
         />
