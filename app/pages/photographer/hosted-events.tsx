@@ -24,6 +24,9 @@ import {
 import { formatEventDay } from '@/lib/events/eventStatus';
 import { useHostedRow } from '../../components/useHostedRow';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookHostForm from '@/app/look/live/HostForm';
+import LookMine from '@/app/look/live/Mine';
 import GlassHostedEvents from '../../components/glass/pages/GlassHostedEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -38,7 +41,7 @@ const TABS: { key: HostedBucket; label: string }[] = [
 
 export default function HostedEventsPage({ profilePath = '/user/photographer/profile' }: { profilePath?: string } = {}) {
   const { colors } = useTheme();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
   const apiUrl = getApiUrl();
   const fetcher = dashboardAuthFetch as (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -56,6 +59,13 @@ export default function HostedEventsPage({ profilePath = '/user/photographer/pro
   const loadEvents = useCallback(() => {
     listHostedEvents(apiUrl, fetcher).then(setEvents).catch((e: Error) => setListError(e.message));
   }, [apiUrl, fetcher]);
+  // Whoever is on air comes back to that event, not to the ones that are still to come.
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!look || !events || opened.current) return;
+    opened.current = true;
+    if (events.some((e) => bucketOf(e, Date.now()) === 'live')) setTab('live');
+  }, [look, events]);
   useEffect(() => { loadElig(); }, [loadElig]);
   useEffect(() => { if (elig?.canHostFree) loadEvents(); }, [elig, loadEvents]);
 
@@ -85,8 +95,9 @@ export default function HostedEventsPage({ profilePath = '/user/photographer/pro
         {live ? <OwnerGoLive onClose={() => { setLive(null); loadEvents(); }} eventTitle={live.title} eventId={live.id} allowWishInvites={live.allowWishInvites} /> : null}
       </>
     );
+    const View = look ? LookMine : GlassHostedEvents, count = (b: HostedBucket) => (events ?? []).filter((e) => bucketOf(e, now) === b).length;
     return (
-      <GlassHostedEvents elig={elig} eligError={eligError} onRetryElig={() => { setEligError(null); loadElig(); }}
+      <View elig={elig} eligError={eligError} onRetryElig={() => { setEligError(null); loadElig(); }} counts={{ upcoming: count('upcoming'), live: count('live'), ended: count('ended') }}
         events={events} listError={listError} onRetryEvents={() => { setListError(null); loadEvents(); }}
         tab={tab} setTab={setTab} shown={shown} onHost={() => setShowForm(true)} modals={elig?.canHostFree ? modals : null}
         deps={{ now, onLive: openLive, onChanged: loadEvents,
@@ -274,6 +285,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
   elig: HostingEligibility; apiUrl: string; fetcher: (u: string, i?: RequestInit) => Promise<Response>;
   colors: Colors; profilePath: string; onClose: () => void; onDone: (eventId: string, goLive: boolean) => void;
 }) {
+  const look = useLook();
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(todayYmd());
   const [startTime, setStartTime] = useState('');
@@ -342,7 +354,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
       setSaved(!!result.progress.eventId);
       if (result.status === 'failed') {
         if (result.step === 'create' && result.field) geo.showServerError(result.field, result.message);
-        setFailure(result.step === 'create' ? result.message : `${result.message} Your event is saved. Press the button again to continue where it stopped.`);
+        setFailure(result.step === 'create' || look ? result.message : `${result.message} Your event is saved. Press the button again to continue where it stopped.`);
         return;
       }
       onDone(result.eventId, goLive);
@@ -351,6 +363,17 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
       setBusy(false);
     }
   };
+
+  if (look) {
+    return (
+      <LookHostForm title={title} setTitle={setTitle} cover={cover} pickCover={guardImageInput((e) => { setCover(e.target.files?.[0] ?? null); setErrors((x) => ({ ...x, cover: undefined })); }, 'cover')}
+        date={date} min={todayYmd()} setDate={setDate} time={startTime} setTime={setStartTime} paid={paid} setPaid={setPaid} mayPaid={elig.canHostPaid} price={price} setPrice={setPrice}
+        keep={livePreview && { host: livePreview.hostPercent, platform: livePreview.platformPercent, each: livePreview.hostEarnsPerTicket }} place={location} setPlace={setLocation} about={description} setAbout={setDescription}
+        wishes={<WishInvitesField value={wishInvites} disabled={busy} error={errors.wishInvites} onChange={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }} />}
+        places={<LocationRulesField geo={geo} currencies={currencyChoices} disabled={busy} id="host-geo-rules" />}
+        errors={errors} busy={busy} failure={failure} saved={saved} profile={profilePath} submit={(live) => void submit(live)} close={onClose} />
+    );
+  }
 
   const field: React.CSSProperties = { width: '100%', padding: '10px 12px', borderRadius: 10, border: `1px solid ${colors.borderPrimary}`, background: colors.bgPrimary, color: colors.textPrimary };
   const label: React.CSSProperties = { display: 'grid', gap: 6, color: colors.textSecondary, fontSize: '0.85rem', fontWeight: 600 };

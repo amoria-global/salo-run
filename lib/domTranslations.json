@@ -13050,5 +13050,173 @@
   "Fee": [
     "Frais",
     "Comisión"
+  ],
+  "Wish invites": [
+    "Invitations aux vœux",
+    "Invitaciones a deseos"
+  ],
+  "Wish invites: On": [
+    "Invitations aux vœux : oui",
+    "Invitaciones a deseos: sí"
+  ],
+  "Wish invites: Off": [
+    "Invitations aux vœux : non",
+    "Invitaciones a deseos: no"
+  ],
+  "Allow viewers to invite friends and family to send message and video wishes?": [
+    "Laisser les spectateurs inviter leurs proches à envoyer des vœux écrits ou filmés ?",
+    "¿Dejar que quienes miran inviten a familia y amigos a enviar deseos escritos o en vídeo?"
+  ],
+  "Enable": [
+    "Oui",
+    "Sí"
+  ],
+  "Disable": [
+    "Non",
+    "No"
+  ],
+  "When enabled, viewers can share a link or QR code so loved ones who can't attend can send their wishes too.": [
+    "Si oui, les spectateurs peuvent partager un lien ou un code QR pour que ceux qui ne peuvent pas venir envoient aussi leurs vœux.",
+    "Si dices que sí, quienes miran pueden compartir un enlace o un código QR para que también envíen deseos quienes no pueden asistir."
+  ],
+  "Choose whether viewers can invite others": [
+    "Choisissez si les spectateurs peuvent inviter d’autres personnes",
+    "Elige si quienes miran pueden invitar a otras personas"
+  ],
+  "Location pricing & access (optional)": [
+    "Prix et accès par pays (facultatif)",
+    "Precio y acceso por país (opcional)"
+  ],
+  "Same price everywhere": [
+    "Le même prix partout",
+    "El mismo precio en todas partes"
+  ],
+  "Waiting for Encoder": [
+    "En attente de l’image",
+    "Esperando la imagen"
+  ],
+  "Streaming setup": [
+    "Préparer le direct",
+    "Preparar la emisión"
+  ],
+  "Set Up Your Live Stream": [
+    "Préparez votre direct",
+    "Prepara tu emisión"
+  ],
+  "Generate your stream credentials, then go live from your browser camera or via OBS with no extra software required.": [
+    "Créez vos accès, puis diffusez avec la caméra de votre navigateur ou avec OBS, sans autre logiciel.",
+    "Crea tus accesos y emite con la cámara del navegador o con OBS, sin otro programa."
+  ],
+  "Click below to generate your stream credentials.": [
+    "Appuyez ci-dessous pour créer vos accès.",
+    "Pulsa abajo para crear tus accesos."
+  ],
+  "Choose Browser Camera to stream directly from this device, or switch to OBS / Software for a dedicated encoder.": [
+    "Choisissez Caméra du navigateur pour diffuser depuis cet appareil, ou OBS / logiciel pour un encodeur.",
+    "Elige Cámara del navegador para emitir desde este dispositivo, u OBS / programa para un codificador."
+  ],
+  "Browser mode: click Start Camera. OBS mode: paste the WHIP URL into Settings then Stream then Server.": [
+    "Navigateur : appuyez sur Démarrer la caméra. OBS : collez l’adresse WHIP dans Paramètres, Stream, Serveur.",
+    "Navegador: pulsa Iniciar cámara. OBS: pega la dirección WHIP en Ajustes, Emisión, Servidor."
+  ],
+  "A live preview appears above. Test your feed before going live.": [
+    "Un aperçu apparaît en haut. Vérifiez l’image avant de passer en direct.",
+    "Arriba aparece una vista previa. Comprueba la imagen antes de salir en vivo."
+  ],
+  "When ready, click Go Live to broadcast to your audience.": [
+    "Quand tout est prêt, appuyez sur Passer en direct.",
+    "Cuando esté listo, pulsa Salir en vivo."
+  ],
+  "Not live": [
+    "Pas en direct",
+    "Sin emitir"
+  ],
+  "Wishes & Memories": [
+    "Vœux et souvenirs",
+    "Deseos y recuerdos"
+  ],
+  "Read what viewers are saying while you broadcast.": [
+    "Lisez ce que disent les spectateurs pendant le direct.",
+    "Lee lo que dice la gente mientras emites."
+  ],
+  "Live chat videos": [
+    "Vidéos du chat",
+    "Vídeos del chat"
+  ],
+  "Video messages viewers sent in the chat, and who agreed to social media use": [
+    "Les vidéos envoyées dans le chat, et qui accepte leur usage sur les réseaux",
+    "Los vídeos enviados en el chat y quién acepta su uso en redes sociales"
+  ],
+  "No video messages in the chat yet.": [
+    "Pas encore de vidéo dans le chat.",
+    "Aún no hay vídeos en el chat."
+  ],
+  "Invite others": [
+    "Inviter d’autres personnes",
+    "Invitar a otras personas"
+  ],
+  "Share the link so guests can send you wishes.": [
+    "Partagez le lien pour que les invités vous envoient leurs vœux.",
+    "Comparte el enlace para que los invitados te envíen deseos."
+  ],
+  "Share link": [
+    "Partager le lien",
+    "Compartir enlace"
+  ],
+  "Wishes": [
+    "Vœux",
+    "Deseos"
+  ],
+  "Approve public wishes to show them in the feed": [
+    "Acceptez les vœux publics pour les montrer à tous",
+    "Acepta los deseos públicos para mostrarlos a todos"
+  ],
+  "No wishes yet. Share your invite link to collect some.": [
+    "Pas encore de vœux. Partagez votre lien pour en recevoir.",
+    "Aún no hay deseos. Comparte tu enlace para recibirlos."
+  ],
+  "No wishes yet. Share the wish link so guests can send theirs.": [
+    "Pas encore de vœux. Partagez le lien pour que les invités envoient les leurs.",
+    "Aún no hay deseos. Comparte el enlace para que los invitados envíen los suyos."
+  ],
+  "Wish clips": [
+    "Clips de vœux",
+    "Clips de deseos"
+  ],
+  "Two 90 second slideshows of your card wishes with music, each a different random pick. Download them in landscape or portrait.": [
+    "Deux diaporamas de 90 secondes de vos cartes de vœux en musique, chacun avec un autre choix. Téléchargez-les en largeur ou en hauteur.",
+    "Dos pases de 90 segundos con tus tarjetas de deseos y música, cada uno con otra selección. Descárgalos en horizontal o vertical."
+  ],
+  "No card wishes yet. Clips use approved public card wishes, so approve a few and come back.": [
+    "Pas encore de cartes. Les clips utilisent les cartes publiques acceptées : acceptez-en quelques-unes et revenez.",
+    "Aún no hay tarjetas. Los clips usan las tarjetas públicas aceptadas: acepta algunas y vuelve."
+  ],
+  "Event sections": [
+    "Parties de l’événement",
+    "Partes del evento"
+  ],
+  "Live chat": [
+    "Chat en direct",
+    "Chat en vivo"
+  ],
+  "Invitations and wishes": [
+    "Invitations et vœux",
+    "Invitaciones y deseos"
+  ],
+  "Invitations": [
+    "Invitations",
+    "Invitaciones"
+  ],
+  "Turn off wish invites": [
+    "Désactiver les invitations aux vœux",
+    "Desactivar las invitaciones a deseos"
+  ],
+  "Turn on wish invites": [
+    "Activer les invitations aux vœux",
+    "Activar las invitaciones a deseos"
+  ],
+  "Wishes moderation": [
+    "Choix des vœux",
+    "Selección de deseos"
   ]
 }

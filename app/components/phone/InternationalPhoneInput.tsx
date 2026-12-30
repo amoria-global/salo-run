@@ -21,6 +21,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   PHONE_COUNTRIES,
   type PhoneCountry,
@@ -74,6 +75,15 @@ function buildValue(country: PhoneCountry | null, nsn: string): PhoneValue {
   };
 }
 
+/** Our own drawings first; the countries we have none for come from where all of them used to come from. */
+const otherFlag = (e: React.SyntheticEvent<HTMLImageElement>, iso2: string) => { const i = e.currentTarget; if (!i.dataset.other) { i.dataset.other = '1'; i.src = `https://flagcdn.com/w40/${iso2.toLowerCase()}.png`; } };
+
+const PHONE_WORDS = {
+  en: { example: (x: string) => `Like ${x}`, good: 'looks good', digits: (n: number, all: number) => `${n} of ${all} digits`, search: 'Search your country', none: 'No country with that name' },
+  fr: { example: (x: string) => `Par exemple ${x}`, good: 'c’est bon', digits: (n: number, all: number) => `${n} chiffres sur ${all}`, search: 'Cherchez votre pays', none: 'Aucun pays de ce nom' },
+  es: { example: (x: string) => `Por ejemplo ${x}`, good: 'está bien', digits: (n: number, all: number) => `${n} de ${all} cifras`, search: 'Busca tu país', none: 'No hay ningún país con ese nombre' },
+};
+
 export default function InternationalPhoneInput({
   defaultIso2,
   initialNsn = '',
@@ -83,6 +93,7 @@ export default function InternationalPhoneInput({
   id,
   ariaLabel = 'Phone number',
 }: InternationalPhoneInputProps) {
+  const words = PHONE_WORDS[useLanguage().language] ?? PHONE_WORDS.en;
   const [country, setCountry] = useState<PhoneCountry>(
     () => phoneCountryFor(defaultIso2) ?? PHONE_COUNTRIES[0]
   );
@@ -168,7 +179,7 @@ export default function InternationalPhoneInput({
           disabled={disabled}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://flagcdn.com/w40/${country.iso2.toLowerCase()}.png`} alt="" />
+          <img src={`/flags/${country.iso2.toLowerCase()}.svg`} onError={(e) => otherFlag(e, country.iso2)} alt="" />
           <span className="ckph-dial">+{country.dial}</span>
           <span className={`ckph-chev${open ? ' is-open' : ''}`}>▾</span>
         </button>
@@ -195,17 +206,17 @@ export default function InternationalPhoneInput({
         role={showInvalid ? 'alert' : undefined}
       >
         {nsn.length === 0
-          ? `e.g. +${country.dial} ${exampleNsn}`
+          ? words.example(`+${country.dial} ${exampleNsn}`)
           : isValid
-            ? `${country.name} · looks good`
-            : hint || `${country.name} · ${nsn.length}/${maxLen} digits`}
+            ? `${country.name} · ${words.good}`
+            : (words === PHONE_WORDS.en && hint) || `${country.name} · ${words.digits(nsn.length, maxLen)}`}
       </div>
 
       {open && (
         <div className="ckph-menu" role="listbox" aria-label="Choose country">
           <input
             className="ckph-search"
-            placeholder="Search country or code…"
+            placeholder={words.search} aria-label={words.search}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -221,12 +232,12 @@ export default function InternationalPhoneInput({
                 onClick={() => pickCountry(c)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://flagcdn.com/w40/${c.iso2.toLowerCase()}.png`} alt="" />
+                <img src={`/flags/${c.iso2.toLowerCase()}.svg`} onError={(e) => otherFlag(e, c.iso2)} loading="lazy" alt="" />
                 <span>{c.name}</span>
                 <span className="ckph-item-dial">+{c.dial}</span>
               </button>
             ))}
-            {filtered.length === 0 && <div className="ckph-empty">No matches</div>}
+            {filtered.length === 0 && <div className="ckph-empty">{words.none}</div>}
           </div>
         </div>
       )}
@@ -268,7 +279,8 @@ export default function InternationalPhoneInput({
         .ckph-state.err { color: #dc2626; }
         .ckph-hint { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11.5px; min-height: 16px; color: #94a3b8; }
         .ckph-hint.err { color: #dc2626; }
-        .ckph-hint.ok { color: #059669; }
+        .ckph-hint.ok { color: #047857; }
+        .ckph--dark :is(.ckph-hint.ok, .ckph-state.ok) { color: #5fd6a4; } .ckph--dark :is(.ckph-hint.err, .ckph-state.err) { color: #ff8a9b; }
         .ckph-menu {
           position: absolute; top: calc(100% - 14px); left: 0; width: 100%;
           max-height: 264px; display: flex; flex-direction: column; z-index: 80;

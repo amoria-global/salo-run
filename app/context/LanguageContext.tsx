@@ -46,6 +46,11 @@ function writeCookieLocale(lang: LanguageCode) {
   }
 }
 
+/** The words of an element that are not its text. */
+const WORDED = ["placeholder", "aria-label", "title"];
+/** The nearest mark decides: new pages bring their own words (data-no-translate); an older part inside one asks for this translator again (data-translate). */
+const leftAlone = (el: Element) => !!el.closest("[data-no-translate], [data-translate]")?.hasAttribute("data-no-translate");
+
 // ─── Exact translations dictionary (EN -> [FR, ES]) ─────────────────────────────
 const EXACT_DICT: Record<string, [string, string]> = domTranslationsData as unknown as Record<string, [string, string]>;
 
@@ -88,6 +93,11 @@ export function getDashboardCanonical(raw: string): { canonical: string; leading
   const trimmed = raw.trim();
   if (!trimmed) return null;
 
+  // The phrase as it is written comes first. Its full stop used to be cut off before the look-up, so the 274 sentences that
+  // are kept with theirs were never found and stayed English.
+  const whole = EXACT_DICT[trimmed] ? trimmed : keyByLower.get(trimmed.toLowerCase());
+  if (whole !== undefined) return { canonical: whole, leading, suffix: "", trailing };
+
   const punctMatch = trimmed.match(/^([^:!?.]+)([:!?.]+)$/);
   const baseTrimmed = punctMatch ? punctMatch[1].trim() : trimmed;
   const suffix = punctMatch ? punctMatch[2] : "";
@@ -102,6 +112,8 @@ export function getDashboardCanonical(raw: string): { canonical: string; leading
   }
   // A one or two letter fragment ("s" of a plural, "m", "h") is never a translated phrase: another language's abbreviation
   // for seconds would turn the "s" of "payments" into "sec".
+  const revWhole = trimmed.length > 2 ? reverseDict.get(trimmed.toLowerCase()) : undefined;
+  if (revWhole) return { canonical: revWhole, leading, suffix: "", trailing };
   const rev = lower.length > 2 ? reverseDict.get(lower) : undefined;
   if (rev) {
     return { canonical: rev, leading, suffix, trailing };
@@ -186,7 +198,7 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
   const [language, setLanguageState] = useState<LanguageCode>(start ?? "en");
   const { isAuthenticated, user } = useDashboardAuth();
   const originalTextMapRef = useRef<WeakMap<Text, string>>(new WeakMap());
-  const originalPlaceholderMapRef = useRef<WeakMap<Element, string>>(new WeakMap());
+  const originalAttrMapRef = useRef<WeakMap<Element, Record<string, string>>>(new WeakMap());
   const trackedTextNodesRef = useRef<Set<Text>>(new Set());
   const trackedElementsRef = useRef<Set<Element>>(new Set());
 
@@ -278,13 +290,13 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
     if (typeof document === "undefined" || !document.body) return;
 
     const origTextMap = originalTextMapRef.current;
-    const origPlaceholderMap = originalPlaceholderMapRef.current;
+    const origAttrMap = originalAttrMapRef.current;
     const trackedNodes = trackedTextNodesRef.current;
     const trackedEls = trackedElementsRef.current;
 
     const processTextNode = (node: Text) => {
       const parent = node.parentElement;
-      if (!parent || SKIP_TAGS.has(parent.tagName) || parent.closest("[data-no-translate]")) return;
+      if (!parent || SKIP_TAGS.has(parent.tagName) || leftAlone(parent)) return;
       const current = node.nodeValue ?? "";
       if (!current.trim()) return;
 
@@ -313,26 +325,27 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
       }
     };
 
-    const processElementAttrs = (el: Element) => {
-      if (SKIP_TAGS.has(el.tagName) || el.closest("[data-no-translate]")) return;
-      const ph = el.getAttribute("placeholder");
-      if (ph && ph.trim()) {
-        let orig = origPlaceholderMap.get(el);
-        if (orig === undefined) {
-          const info = getDashboardCanonical(ph);
-          if (info) {
-            orig = `${info.leading}${info.canonical}${info.suffix}${info.trailing}`;
-            origPlaceholderMap.set(el, orig);
-            trackedEls.add(el);
-          }
-        }
-        if (orig !== undefined) {
-          const nextPh = language === "en" ? orig : translateDashboardText(orig, language);
-          if (el.getAttribute("placeholder") !== nextPh) {
-            el.setAttribute("placeholder", nextPh);
-          }
-        }
+    const processAttr = (el: Element, name: string) => {
+      const current = el.getAttribute(name);
+      if (!current?.trim()) return;
+      const kept = origAttrMap.get(el) ?? {};
+      let orig: string | undefined = kept[name];
+      // The page has given it another word since; the one that was kept is stale, as with text above.
+      if (orig !== undefined && current !== orig && current !== translateDashboardText(orig, language)) orig = undefined;
+      if (orig === undefined) {
+        const info = getDashboardCanonical(current);
+        if (!info) return;
+        orig = `${info.leading}${info.canonical}${info.suffix}${info.trailing}`;
+        origAttrMap.set(el, { ...kept, [name]: orig });
+        trackedEls.add(el);
       }
+      const next = language === "en" ? orig : translateDashboardText(orig, language);
+      if (current !== next) el.setAttribute(name, next);
+    };
+    /** The hint in an empty field, and what a screen reader or a resting pointer is told. */
+    const processElementAttrs = (el: Element) => {
+      if (SKIP_TAGS.has(el.tagName) || leftAlone(el)) return;
+      for (const name of WORDED) processAttr(el, name);
     };
 
     const walk = (root: Node) => {
@@ -367,13 +380,7 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
         trackedEls.delete(el);
         return;
       }
-      const orig = origPlaceholderMap.get(el);
-      if (orig !== undefined) {
-        const nextPh = language === "en" ? orig : translateDashboardText(orig, language);
-        if (el.getAttribute("placeholder") !== nextPh) {
-          el.setAttribute("placeholder", nextPh);
-        }
-      }
+      processElementAttrs(el);
     });
 
     // Walk full document body
@@ -383,6 +390,8 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
       for (const m of mutations) {
         if (m.type === "characterData" && m.target.nodeType === Node.TEXT_NODE) {
           processTextNode(m.target as Text);
+        } else if (m.type === "attributes" && m.attributeName) {
+          if (!leftAlone(m.target as Element)) processAttr(m.target as Element, m.attributeName);
         } else if (m.type === "childList") {
           m.addedNodes.forEach((n) => {
             if (n.nodeType === Node.TEXT_NODE) {
@@ -400,6 +409,8 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
       childList: true,
       subtree: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: WORDED,
     });
 
     return () => observer.disconnect();

@@ -11,6 +11,7 @@ import { isDrawn, isRoomPath, themeOf } from './look';
 import { barOf, isHere, moreOf, type Role } from './rooms';
 import { KIT_WORDS } from './kit';
 import { WITHDRAW_WORDS } from './money/Withdraw';
+import { LIVE_WORDS } from './live/words';
 import { MONEY_WORDS } from './money/words';
 import { PAY } from './pay/payCopy';
 import { PHOTO_WORDS } from './photos/words';
@@ -117,4 +118,4 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS);

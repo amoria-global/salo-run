@@ -10,6 +10,8 @@ import { useDashboardAuth, dashboardAuthFetch } from '../../providers/AuthProvid
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
 import { useClientStreams, type ClientStreamsController } from '@/app/components/streams/useClientStreams';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookPast from '@/app/look/live/Past';
 import GlassStreams from '@/app/components/glass/pages/GlassStreams';
 
 // Types
@@ -1103,7 +1105,8 @@ export const ClientStreamsPageModals = ({ ctl }: { ctl: ClientStreamsController 
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const ClientStreamsPage = ({ userRole = 'client' }: StreamsPageProps) => {
   const ctl = useClientStreams({ userRole });
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookPast ctl={ctl} />;
   if (glass) return <GlassStreams ctl={ctl} modals={<ClientStreamsPageModals ctl={ctl} />} />;
   return <><ClientStreamsPageBody ctl={ctl} /><ClientStreamsPageModals ctl={ctl} /></>;
 };

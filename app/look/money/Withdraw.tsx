@@ -101,7 +101,7 @@ export default function Withdraw(p: WithdrawView) {
         {face === 'success' && <div role="status"><p>{w.doneLine}</p><div className="dg-acts"><button type="button" className="ln-btn ln-btn-pink" onClick={p.close}>{w.ok}</button></div></div>}
         {face === 'failed' && <div role="alert"><p>{p.kycRequired ? w.kycLine : t(p.error)}</p><div className="dg-acts"><button type="button" className="ln-btn ln-btn-line" onClick={p.close}>{w.close}</button>{p.kycRequired ? <button type="button" className="ln-btn ln-btn-pink" onClick={p.openKyc}>{w.kycGo}</button> : <button type="button" className="ln-btn ln-btn-pink" onClick={p.retry}>{w.again}</button>}</div></div>}
       </Dialog>
-      {p.kyc}
+      <div data-translate="">{p.kyc}</div>
     </div>
   );
 }
