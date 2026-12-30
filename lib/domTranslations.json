@@ -12894,5 +12894,161 @@
   "Sell your photos, videos, drone footage and other creative work. Reviewed before going live.": [
     "Vendez vos photos, vidéos, images de drone et autres créations. Vérifié avant la mise en ligne.",
     "Vende tus fotos, videos, imágenes de dron y otros trabajos creativos. Se revisa antes de publicarse."
+  ],
+  "Payment sent": [
+    "Paiement envoyé",
+    "Pago enviado"
+  ],
+  "Tip sent": [
+    "Pourboire envoyé",
+    "Propina enviada"
+  ],
+  "Tips sent": [
+    "Pourboires envoyés",
+    "Propinas enviadas"
+  ],
+  "Gift sent": [
+    "Cadeau envoyé",
+    "Regalo enviado"
+  ],
+  "Gifts sent": [
+    "Cadeaux envoyés",
+    "Regalos enviados"
+  ],
+  "Gift received": [
+    "Cadeau reçu",
+    "Regalo recibido"
+  ],
+  "Tip received": [
+    "Pourboire reçu",
+    "Propina recibida"
+  ],
+  "Refund": [
+    "Remboursement",
+    "Reembolso"
+  ],
+  "Refund received": [
+    "Remboursement reçu",
+    "Reembolso recibido"
+  ],
+  "Refunds received": [
+    "Remboursements reçus",
+    "Reembolsos recibidos"
+  ],
+  "Refund issued": [
+    "Remboursement versé",
+    "Reembolso enviado"
+  ],
+  "Donation sent": [
+    "Don envoyé",
+    "Donación enviada"
+  ],
+  "Donation received": [
+    "Don reçu",
+    "Donación recibida"
+  ],
+  "Booking earnings": [
+    "Gains des réservations",
+    "Ganancias de reservas"
+  ],
+  "Booking payment": [
+    "Paiement de réservation",
+    "Pago de reserva"
+  ],
+  "Client payment": [
+    "Paiement du client",
+    "Pago del cliente"
+  ],
+  "Client spend": [
+    "Dépense du client",
+    "Gasto del cliente"
+  ],
+  "Event payment": [
+    "Paiement d’événement",
+    "Pago del evento"
+  ],
+  "Event spend": [
+    "Dépenses pour vos événements",
+    "Gasto en eventos"
+  ],
+  "Stream bonus": [
+    "Prime de direct",
+    "Bono de emisión"
+  ],
+  "Stream revenue": [
+    "Revenus des directs",
+    "Ingresos de emisiones"
+  ],
+  "Stream": [
+    "Direct",
+    "Emisión"
+  ],
+  "Streaming": [
+    "Direct",
+    "Emisión"
+  ],
+  "Photo": [
+    "Photo",
+    "Foto"
+  ],
+  "Photo sale": [
+    "Vente de photos",
+    "Venta de fotos"
+  ],
+  "Photo purchase": [
+    "Achat de photos",
+    "Compra de fotos"
+  ],
+  "Album sales": [
+    "Ventes d’albums",
+    "Ventas de álbumes"
+  ],
+  "Album & photo sales": [
+    "Ventes d’albums et de photos",
+    "Ventas de álbumes y fotos"
+  ],
+  "Ad revenue": [
+    "Revenus publicitaires",
+    "Ingresos por anuncios"
+  ],
+  "Ad revenue share": [
+    "Part des revenus publicitaires",
+    "Parte de ingresos por anuncios"
+  ],
+  "Withdrawal": [
+    "Retrait",
+    "Retiro"
+  ],
+  "Balance deduction": [
+    "Déduction du solde",
+    "Deducción del saldo"
+  ],
+  "Balance correction": [
+    "Correction du solde",
+    "Corrección del saldo"
+  ],
+  "Available balance": [
+    "Solde disponible",
+    "Saldo disponible"
+  ],
+  "Total withdrawn": [
+    "Total retiré",
+    "Total retirado"
+  ],
+  "Total spent": [
+    "Total dépensé",
+    "Total gastado"
+  ],
+  "Processing": [
+    "En traitement",
+    "En proceso"
+  ],
+  "In escrow (releases on album + photobook)": [
+    "En sécurité jusqu’à l’album et au livre photo",
+    "A salvo hasta el álbum y el fotolibro"
+  ],
+  "Fee": [
+    "Frais",
+    "Comisión"
   ]
 }

@@ -7,6 +7,8 @@ import { useTheme } from '../../context/ThemeContext';
 
 import { usePayrollReport } from '@/app/components/transactions/usePayrollReport';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { Payroll as LookPayroll } from '@/app/look/money/Work';
 import GlassPayrollReport from '@/app/components/glass/pages/GlassPayrollReport';
 
 
@@ -15,7 +17,8 @@ const PayrollReport = () => {
   // The load and print handlers are shared with the Compact Glass page (usePayrollReport, moved verbatim).
   const ctl = usePayrollReport();
   const { formatPrice, reportRef, payrollData, loading, loadError, handleDownloadPDF } = ctl;
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookPayroll ctl={ctl} />;
   if (glass) return <GlassPayrollReport ctl={ctl} />;
 
   const getStatusColor = (status: string) => {

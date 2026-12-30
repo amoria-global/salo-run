@@ -4,10 +4,16 @@ import type { Pb } from '@/lib/photobooks';
 import { NAV, bottomNav, type GlassRole } from '@/app/components/glass/nav';
 import { BOOK_WORDS } from './books/words';
 import { bindingOf, bodyOf, pagesOf } from './books/pages';
+import { EVENT_WORDS } from './events/words';
 import { HOME_WORDS } from './home/words';
 import { comingUp, waitingFor, type EventRow } from './home/waiting';
 import { isDrawn, isRoomPath, themeOf } from './look';
 import { barOf, isHere, moreOf, type Role } from './rooms';
+import { KIT_WORDS } from './kit';
+import { WITHDRAW_WORDS } from './money/Withdraw';
+import { MONEY_WORDS } from './money/words';
+import { PAY } from './pay/payCopy';
+import { PHOTO_WORDS } from './photos/words';
 import { FRAME_WORDS } from './words';
 
 const book = (n: number, more: Partial<Pb> = {}): Pb => ({ id: 'b', name: 'A Book', mediaCount: n, closedByPhotographer: false, sources: [], paymentRequired: false, photos: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, original: true, watermarked: false })), ...more });
@@ -111,4 +117,4 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY);

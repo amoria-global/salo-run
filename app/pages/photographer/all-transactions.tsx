@@ -11,6 +11,8 @@ import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
 import { useAllTransactions, type AllTransactionsController } from '@/app/components/transactions/useAllTransactions';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { AllTransactions as LookAll } from '@/app/look/money/Work';
 import GlassAllTransactions from '@/app/components/glass/pages/GlassAllTransactions';
 
 function formatTransactionDate(dateStr: string): string {
@@ -796,7 +798,8 @@ export const AllTransactionsModals = ({ ctl }: { ctl: AllTransactionsController 
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const AllTransactions = () => {
   const ctl = useAllTransactions();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookAll ctl={ctl} modals={<AllTransactionsModals ctl={ctl} />} />;
   if (glass) return <GlassAllTransactions ctl={ctl} modals={<AllTransactionsModals ctl={ctl} />} />;
   return <><AllTransactionsBody ctl={ctl} /><AllTransactionsModals ctl={ctl} /></>;
 };

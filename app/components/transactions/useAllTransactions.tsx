@@ -95,6 +95,7 @@ export function useAllTransactions() {
           const mapped = content.map((t: any, index: number) => ({
             id: t.id || index + 1,
             date: formatTransactionDate(t.createdAt || t.date || ''),
+            when: t.createdAt || t.date || '',
             transactionId: t.transactionId || t.reference || `${String(t.id).slice(0, 4)}****`,
             client: t.clientName || t.customerName || t.photographerName || 'N/A',
             service: t.service || t.paymentType || t.description || t.eventTitle || 'Payment',

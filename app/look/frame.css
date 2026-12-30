@@ -203,3 +203,4 @@
 .lk-missing { font-size: 17px; color: var(--soft); }
 @media (prefers-reduced-motion: reduce) { .lk-shape { animation: none; } }
 html.ui-look body.lk::before { content: none; }
+.fr-tabs { padding-top: 20px; } .fr-tabs a { display: inline-flex; align-items: center; text-decoration: none; } .fr-tabs [aria-current] { color: #fff; background: var(--fill); border-color: var(--fill); } .fr-tabs + .kt, .fr-tabs + * + .kt { padding-top: 22px; }

@@ -15,6 +15,8 @@ import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { fetchPlatformConfig, type PlatformConfig, DEFAULT_CONFIG } from '@/lib/platformConfig';
 import { usePhotographerTransactions, type PhotographerTransactionsController } from '@/app/components/transactions/usePhotographerTransactions';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { Transactions as LookTransactions } from '@/app/look/money/Work';
 import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassTransactions from '@/app/components/glass/pages/GlassTransactions';
 
@@ -1957,7 +1959,8 @@ export const TransactionsPageModals = ({ ctl }: { ctl: PhotographerTransactionsC
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const TransactionsPage = () => {
   const ctl = usePhotographerTransactions();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookTransactions ctl={ctl} modals={<TransactionsPageModals ctl={ctl} />} />;
   if (glass) return <GlassTransactions ctl={ctl} modals={<TransactionsPageModals ctl={ctl} />} chart={<EarningsChart data={ctl.earningsData} height={150} chartType={ctl.chartType} />} />;
   return <><TransactionsPageBody ctl={ctl} /><TransactionsPageModals ctl={ctl} /></>;
 };

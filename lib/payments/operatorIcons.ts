@@ -2,10 +2,10 @@
  * Maps a PawaPay operator `iconKey` to a /public logo asset, with a
  * graceful fallback so the payment UI never shows a broken image.
  *
- * Ported verbatim from knockout so both apps render the same real
- * operator logos (MoMo, Airtel, M-Pesa, …) instead of a phone emoji.
- * Operators we don't yet ship a brand asset for fall back to a clean
- * generic mobile-money icon (never a 404).
+ * The same file as on the website. Shared by the payment window and PaymentMethodPicker so the operator
+ * tiles render the same real logos (MoMo, Airtel, M-Pesa, …) instead
+ * of a phone emoji. The files in public/pay are the icons of the companies' own apps; docs/landing/ASSETS.md says which. Operators we don't yet ship a brand asset for fall
+ * back to a clean generic mobile-money icon (never a 404).
  */
 
 export const GENERIC_OPERATOR_ICON = '/mobile-money.svg';
@@ -13,24 +13,22 @@ export const CARD_ICON = '/cards.png';
 
 export function iconForOperator(iconKey: string): string {
   switch ((iconKey || '').toLowerCase()) {
-    case 'mtn': return '/mtn.png';
-    case 'airtel': return '/airtel.png';
-    case 'mpesa': return '/mpesa.svg';
-    case 'vodafone': return '/vodafone.svg';
-    case 'airteltigo': return '/airteltigo.png';
+    case 'mtn': return '/pay/momo.webp';
+    case 'airtel': return '/pay/airtel.svg';
+    case 'mpesa': return '/pay/mpesa.svg';
+    case 'vodafone': return '/pay/vodafone.svg';
     case 'orange': return '/orange.svg';
-    case 'moov': return '/moov.png';
-    case 'wave': return '/wave.png';
-    case 'free': return '/free.png';
-    case 'tigo': return '/tigo.svg';
-    case 'zamtel': return '/zamtel.png';
-    case 'halotel': return '/halotel.png';
-    case 'tnm': return '/tnm.png';
-    case 'movitel': return '/movitel.png';
+    case 'free': return '/pay/mixx-sn.webp';
+    case 'tigo': return '/pay/mixx-tz.webp';
+    case 'zamtel': return '/pay/zamtel.webp';
+    case 'halotel': return '/pay/halopesa.webp';
     case 'card': return CARD_ICON;
     default: return GENERIC_OPERATOR_ICON;
   }
 }
+
+/** Free Money in Senegal has been Mixx by Yas since the end of 2024. Until the server says so, both names stand, as Tanzania has them. */
+export const nameForOperator = (name: string): string => (name === 'Free Money' ? 'Mixx by Yas (Free Money)' : name);
 
 /**
  * <img onError> handler — swaps a missing operator logo for the generic

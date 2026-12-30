@@ -11,6 +11,8 @@ import { useDashboardAuth } from '../../providers/AuthProvider';
 import { Can } from '@/app/lib/usePermissions';
 import { useMyWallet } from '@/app/components/wallet/useMyWallet';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { WalletPage as LookWallet } from '@/app/look/money/Work';
 import GlassWallet from '@/app/components/glass/pages/GlassWallet';
 import { useWorkspace } from '../../providers/WorkspaceProvider';
 
@@ -23,7 +25,8 @@ export default function PhotographerWalletPage() {
   // The load is shared with the Compact Glass wallet (useMyWallet, moved verbatim).
   const { wallet, loading, error, reload } = useMyWallet();
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookWallet role="photographer" wallet={wallet} loading={loading} error={error} reload={reload} shared={isShared} />;
   if (glass) {
     return <GlassWallet role="photographer" wallet={wallet} loading={loading} error={error} reload={reload} shared={isShared}
       panelTitle={isShared ? 'Workspace earnings' : 'My earnings'} subtitle={isShared

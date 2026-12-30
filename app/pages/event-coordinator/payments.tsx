@@ -24,6 +24,8 @@ import SatisfactionSurveyModal from '../../components/SatisfactionSurveyModal';
 import { getMyWallet, type WalletDTO } from '@/lib/walletApi';
 import { useCoordinatorPayments, type CoordinatorPaymentsController } from '@/app/components/payments/useCoordinatorPayments';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import { OrganizerPayments as LookPayments } from '@/app/look/money/Payments';
 import { barLayout, labelIndexes, labelStyle } from '@/lib/chartLayout';
 import GlassCoordinatorPayments from '@/app/components/glass/pages/GlassCoordinatorPayments';
 import { cardReturnUrl, goToCardPage } from '@/lib/payments/cardPage';
@@ -3098,7 +3100,8 @@ export const PaymentsPageModals = ({ ctl }: { ctl: CoordinatorPaymentsController
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PaymentsPage = () => {
   const ctl = useCoordinatorPayments();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookPayments ctl={ctl} modals={<PaymentsPageModals ctl={ctl} />} />;
   if (glass) return <GlassCoordinatorPayments ctl={ctl} modals={<PaymentsPageModals ctl={ctl} />} chart={<SpendingChart data={ctl.spendingData} height={150} chartType={ctl.chartType} />} />;
   return <><PaymentsPageBody ctl={ctl} /><PaymentsPageModals ctl={ctl} /></>;
 };

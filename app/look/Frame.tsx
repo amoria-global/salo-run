@@ -55,7 +55,7 @@ export default function Frame({ children }: { children: ReactNode }) {
       <a href="#page" className="fr-skip" data-no-translate="" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>{c.skip}</a>
       <Suspense fallback={<div className="nv" style={{ height: 64 }} />}><Bar /></Suspense>
       <div id="page" ref={main} tabIndex={-1} className="fr-page">
-        {isDrawn(path) ? children : isLate(path) ? <Later meanwhile={waiting}>{children}</Later> : (
+        {isDrawn(path) ? children : isLate(path) ? <Later meanwhile={waiting}>{money && !/\/payments\/./.test(path) && <Tabs role={role} path={path} />}{children}</Later> : (
           <div className="fr-old">
             <Later meanwhile={waiting}>
               {money && <div className="g-banners"><GlassBanners role={role} state={top} /></div>}
@@ -68,6 +68,13 @@ export default function Frame({ children }: { children: ReactNode }) {
       <GlassDialogs role={role} state={top} />
     </FrameState.Provider>
   );
+}
+
+/** The money rooms belong together; each keeps its own address. */
+function Tabs({ role, path }: { role: Role; path: string }) {
+  const c = useFrameWords(), { visible } = useFrame(), b = `/user/${role}`, pay = { requires: ['payments.view'] };
+  const tabs: Room[] = role === 'photographer' ? [{ key: 'Wallet', word: 'wallet', href: `${b}/wallet`, ...pay }, { key: 'Transactions', word: 'transactions', href: `${b}/transaction`, ...pay }, { key: 'Transactions', word: 'all', href: `${b}/all-transactions`, ...pay }, { key: 'Transactions', word: 'payroll', href: `${b}/payroll-report`, ...pay }] : [{ key: 'Payments', word: 'payments', href: `${b}/payments`, ...pay }, { key: 'Wallet', word: 'wallet', href: `${b}/wallet`, ...pay }];
+  return <nav className="ln fr-tabs" aria-label={c.rooms.money} data-no-translate=""><div className="ln-in ln-chips">{tabs.filter(visible).map((r) => <Link key={r.word} href={r.href} className="ln-chip" aria-current={path === r.href ? 'page' : undefined}>{c.rooms[r.word]}</Link>)}</div></nav>;
 }
 
 const face = (picture: string | undefined, name: string) => (

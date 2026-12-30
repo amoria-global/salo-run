@@ -23,6 +23,8 @@ export type TransactionStatus = 'completed' | 'pending' | 'in_progress' | 'withd
 export interface Transaction {
   id: number;
   date: string;
+  /** The day as the server sent it, to be written in the reader's own language. */
+  when?: string;
   clientName: string;
   clientImage: string;
   service: string;
@@ -37,7 +39,8 @@ export interface Transaction {
   saleSplit?: SaleSplit | null;
 }
 
-export type ChartType = 'line' | 'bar' | 'scatter';
+export type ChartType = 'line' | 'bar' | 'scatter';
+
 
 export function usePhotographerTransactions() {
   const { colors, actualTheme } = useTheme();
@@ -160,6 +163,7 @@ Amount: ${formatPrice(transaction.amountNum)}
           const mapped: Transaction[] = content.map((t: any, i: number) => ({
             id: t.id || i + 1,
             date: formatTxDate(t.createdAt || t.date || ''),
+            when: t.createdAt || t.date || '',
             // Ledger rows have no counterparty (a photographer's row is their
             // own earning leg). Never fall back to photographerName. that
             // wrongly showed the photographer as their own client.

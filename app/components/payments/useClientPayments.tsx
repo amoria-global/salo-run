@@ -33,6 +33,8 @@ export interface Payment {
   declarationId: string;
   eventId?: string;
   date: string;
+  /** The day as the server sent it, to be written in the reader's own language. */
+  when?: string;
   eventName: string;
   eventType: string;
   photographerName: string;
@@ -214,6 +216,7 @@ Amount: ${formatPrice(payment.amountNum)}
         declarationId: item.id,
         eventId: item.eventId,
         date: formatDate(item.createdAt),
+        when: item.createdAt,
         eventName: item.eventTitle || 'Untitled Event',
         eventType: item.paymentType || 'Booking',
         photographerName: item.photographerName || 'Unknown',

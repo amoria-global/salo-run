@@ -12,6 +12,8 @@ import PayNowModal, { Payment as PayNowPayment } from '../../components/UnlockMo
 import { useHighlightOnMount } from '@/lib/useHighlightOnMount';
 import { usePaymentDetail, type PaymentDetailController } from '@/app/components/payments/usePaymentDetail';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookReceipt from '@/app/look/money/Receipt';
 import GlassPaymentDetail from '@/app/components/glass/pages/GlassPaymentDetail';
 
 // ── Icons ──────────────────────────────────────────────────────────────────────
@@ -1035,7 +1037,8 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ colors, icon, label, date, 
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PaymentDetailPage: React.FC<PaymentDetailPageProps> = ({ userRole }) => {
   const ctl = usePaymentDetail(userRole);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookReceipt ctl={ctl} />;
   return glass ? <GlassPaymentDetail ctl={ctl} /> : <ClassicPaymentDetailPage ctl={ctl} />;
 };
 
