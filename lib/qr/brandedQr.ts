@@ -16,6 +16,11 @@ export const NAVY = '#083A85';
 export const BADGE_SHARE = 0.21;
 export const MARK_FILL = 0.84;
 
+/** How a host's codes look (lib/qr/look.ts asks the server for it). Without one, a code has the Connekyt look. */
+export type QrShape = 'SQUARE' | 'SOFT' | 'DOTS';
+export interface QrLook { custom: boolean; forAll: boolean; /** A square PNG as a data address, or null for our mark. */ logo: string | null; colour: string; shape: QrShape; /** A few words under a saved or printed code. */ caption: string | null }
+export const PLAIN: QrLook = { custom: false, forAll: false, logo: null, colour: NAVY, shape: 'SQUARE', caption: null };
+
 export type BrandedQr = {
   /** Modules per side (no margin). */
   n: number;
@@ -30,7 +35,13 @@ export type BrandedQr = {
   covered: number;
 };
 
-export function buildBrandedQr(value: string, margin = 2): BrandedQr {
+/** The three corner marks stay whole in every shape: a reader looks for them first. */
+const inFinder = (r: number, c: number, n: number) => (r < 7 && (c < 7 || c >= n - 7)) || (r >= n - 7 && c < 7);
+const box = (x: number, y: number, side: number, r: number) => `M${x + r} ${y}h${side - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${side - 2 * r}a${r} ${r} 0 0 1 -${r} ${r}h-${side - 2 * r}a${r} ${r} 0 0 1 -${r} -${r}v-${side - 2 * r}a${r} ${r} 0 0 1 ${r} -${r}z`;
+const finder = (x: number, y: number) => box(x, y, 7, 2) + box(x + 1, y + 1, 5, 1.3) + box(x + 2, y + 2, 3, 0.9);
+
+/** The path must be filled with the even-odd rule, which makes the rings of the round corner marks. */
+export function buildBrandedQr(value: string, margin = 2, shape: QrShape = 'SQUARE'): BrandedQr {
   const qr = QRCode.create(value, { errorCorrectionLevel: 'H' });
   const n = qr.modules.size;
   let side = Math.max(5, Math.round(n * BADGE_SHARE));
@@ -40,7 +51,13 @@ export function buildBrandedQr(value: string, margin = 2): BrandedQr {
   const inBadge = (r: number, c: number) => r >= start && r <= end && c >= start && c <= end;
 
   let path = '';
-  for (let r = 0; r < n; r++) {
+  if (shape !== 'SQUARE') {
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (!qr.modules.get(r, c) || inBadge(r, c) || inFinder(r, c, n)) continue;
+      path += shape === 'DOTS' ? `M${c + margin + 0.04} ${r + margin + 0.5}a.46 .46 0 1 0 .92 0a.46 .46 0 1 0 -.92 0z` : box(c + margin, r + margin, 1, 0.3);
+    }
+    path += finder(margin, margin) + finder(n - 7 + margin, margin) + finder(margin, n - 7 + margin);
+  } else for (let r = 0; r < n; r++) {
     let c = 0;
     while (c < n) {
       if (qr.modules.get(r, c) && !inBadge(r, c)) {
@@ -67,52 +84,66 @@ export function buildBrandedQr(value: string, margin = 2): BrandedQr {
 const round = (v: number) => Math.round(v * 1000) / 1000;
 
 /** The finished code as an SVG string (the logo is embedded, so it survives being saved or printed on its own). */
-export function brandedQrSvg(value: string, { fg = NAVY, bg = '#FFFFFF', margin = 2 }: { fg?: string; bg?: string; margin?: number } = {}): string {
-  const q = buildBrandedQr(value, margin);
+export function brandedQrSvg(value: string, { fg, bg = '#FFFFFF', margin = 2, look = PLAIN }: { fg?: string; bg?: string; margin?: number; look?: QrLook } = {}): string {
+  const q = buildBrandedQr(value, margin, look.shape), mark = look.logo ?? BRAND_MARK_DATA_URI, ink = fg ?? look.colour;
   const b = q.badge;
   const m = q.mark;
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${q.size} ${q.size}" shape-rendering="crispEdges" role="img" aria-label="QR code">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${q.size} ${q.size}" shape-rendering="${look.shape === 'SQUARE' ? 'crispEdges' : 'geometricPrecision'}" role="img" aria-label="QR code">` +
     `<rect width="${q.size}" height="${q.size}" fill="${bg}"/>` +
-    `<path d="${q.path}" fill="${fg}"/>` +
+    `<path d="${q.path}" fill="${ink}" fill-rule="evenodd"/>` +
     `<rect x="${round(b.x)}" y="${round(b.y)}" width="${b.side}" height="${b.side}" rx="${round(b.side * 0.22)}" fill="${bg}"/>` +
-    `<image href="${BRAND_MARK_DATA_URI}" xlink:href="${BRAND_MARK_DATA_URI}" x="${round(m.x)}" y="${round(m.y)}" width="${round(m.side)}" height="${round(m.side)}" preserveAspectRatio="xMidYMid meet" shape-rendering="auto"/>` +
+    `<image href="${mark}" xlink:href="${mark}" x="${round(m.x)}" y="${round(m.y)}" width="${round(m.side)}" height="${round(m.side)}" preserveAspectRatio="xMidYMid meet" shape-rendering="auto"/>` +
     `</svg>`
   );
 }
 
-let markImage: Promise<HTMLImageElement> | null = null;
-function loadMark(): Promise<HTMLImageElement> {
-  markImage ??= new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('The logo could not be loaded'));
-    img.src = BRAND_MARK_DATA_URI;
-  });
-  return markImage;
+const marks = new Map<string, Promise<HTMLImageElement>>();
+function loadMark(src: string): Promise<HTMLImageElement> {
+  let m = marks.get(src);
+  if (!m) {
+    m = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => { marks.delete(src); reject(new Error('The logo could not be loaded')); };
+      img.src = src;
+    });
+    marks.set(src, m);
+  }
+  return m;
 }
 
 /** The finished code as a PNG data URL (browser only), `width` pixels wide. */
-export async function brandedQrPngDataUrl(value: string, { width = 480, fg = NAVY, bg = '#FFFFFF', margin = 2 }: { width?: number; fg?: string; bg?: string; margin?: number } = {}): Promise<string> {
-  const q = buildBrandedQr(value, margin);
+export async function brandedQrPngDataUrl(value: string, { width = 480, fg, bg = '#FFFFFF', margin = 2, look = PLAIN }: { width?: number; fg?: string; bg?: string; margin?: number; look?: QrLook } = {}): Promise<string> {
+  const q = buildBrandedQr(value, margin, look.shape), ink = fg ?? look.colour;
   const scale = Math.max(1, Math.round(width / q.size));
   const px = q.size * scale;
   const canvas = document.createElement('canvas');
   canvas.width = px;
-  canvas.height = px;
+  const words = look.caption ? Math.round(px * 0.13) : 0;
+  canvas.height = px + words;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is not available');
-  ctx.scale(scale, scale);
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, q.size, q.size);
-  ctx.fillStyle = fg;
-  ctx.fill(new Path2D(q.path));
+  ctx.fillRect(0, 0, px, px + words);
+  if (look.caption) {
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'center';
+    const font = (size: number) => { ctx.font = `700 ${size}px "Pragati Narrow", "Arial Narrow", sans-serif`; };
+    font(words * 0.62);
+    const wide = ctx.measureText(look.caption).width;
+    if (wide > px * 0.88) font((words * 0.62 * px * 0.88) / wide);
+    ctx.fillText(look.caption, px / 2, px + words * 0.42);
+  }
+  ctx.scale(scale, scale);
+  ctx.fillStyle = ink;
+  ctx.fill(new Path2D(q.path), 'evenodd');
   const b = q.badge;
   ctx.fillStyle = bg;
   ctx.beginPath();
   ctx.roundRect(b.x, b.y, b.side, b.side, b.side * 0.22);
   ctx.fill();
-  const img = await loadMark();
+  const img = await loadMark(look.logo ?? BRAND_MARK_DATA_URI);
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, q.mark.x, q.mark.y, q.mark.side, q.mark.side);
   return canvas.toDataURL('image/png');
