@@ -13,6 +13,7 @@ import EventConfirmModal from '@/app/components/EventConfirmModal';
 import EventQrWizard from '@/app/components/EventQrWizard';
 import { platformAlert } from '@/app/components/PlatformAlert';
 import { useTheme } from '@/app/context/ThemeContext';
+import { readEventAnswer } from '@/lib/events/eventAnswer';
 import { useCurrency } from '@/app/context/CurrencyContext';
 import { useDashboardAuth, dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
@@ -379,13 +380,14 @@ export function useEventDetail(userRole: EventDetailPageProps['userRole']) {
       const eventResult = await eventRes.json();
       const data = eventResult?.data || eventResult;
 
+      const read = readEventAnswer(data);
       const mappedEvent: EventData = {
         id: data.id || eventId,
         title: data.title || data.eventTitle || 'Untitled Event',
         description: data.description || '',
-        eventType: data.eventType || data.type || '',
-        category: data.category || '',
-        status: data.eventStatus || data.status || 'UPCOMING',
+        eventType: read.kind,
+        category: read.category,
+        status: read.status,
         eventStatus: data.eventStatus || data.status || null,
         bookingMode: data.bookingMode || null,
         eventDate: data.eventDate || data.date || '',
@@ -396,20 +398,27 @@ export function useEventDetail(userRole: EventDetailPageProps['userRole']) {
         endTime: data.endTime || '',
         duration: data.duration || '',
         venueName: data.venueName || data.venue || '',
-        address: data.address || '',
-        city: data.city || '',
-        country: data.country || '',
+        address: read.address,
+        city: read.city,
+        country: read.country,
         maxGuests: Number(data.maxGuests || data.maxAttendees) || 0,
-        organizer: data.organizer || data.organizerName || '',
-        tags: data.tags || [],
-        bannerImage: normalizeImageUrl(data.bannerImage || data.bannerImageUrl) || null,
-        photographerId: data.photographerId || null,
-        photographerName: data.photographerName || data.photographer?.name || null,
-        photographerImage: normalizeImageUrl(data.photographerImage || data.photographer?.profileImage) || null,
+        organizer: read.organizer,
+        tags: read.tags,
+        bannerImage: normalizeImageUrl(read.picture) || null,
+        photographerId: read.photographerId,
+        photographerName: read.photographerName,
+        photographerImage: normalizeImageUrl(read.photographerImage) || null,
         packageId: data.packageId || data.booking?.packageId || null,
         packageName: data.packageName || data.booking?.packageName || null,
         packagePrice: data.packagePrice != null ? Number(data.packagePrice) : (data.booking?.packagePrice != null ? Number(data.booking.packagePrice) : null),
-        bookingStatus: data.bookingStatus || data.booking?.status || null,
+        // Without its currency a package of RWF 50,000 was shown as USD 50,000, and what it includes was never shown at all.
+        packageCurrencyAbbreviation: data.packageCurrencyAbbreviation || undefined,
+        packageCurrencySymbol: data.packageCurrencySymbol || undefined,
+        packageDurationHours: Number(data.packageDurationHours) || undefined,
+        packageIncludedPhotos: Number(data.packageIncludedPhotos) || undefined,
+        packageIncludedVideos: Number(data.packageIncludedVideos) || undefined,
+        packageDescription: data.packageDescription || undefined,
+        bookingStatus: read.bookingStatus,
         bookingId: data.bookingId || data.booking?.id || null,
         completionStatus: data.completionStatus || data.eventCompletionStatus || null,
         createdAt: data.createdAt || '',

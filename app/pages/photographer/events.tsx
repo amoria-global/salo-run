@@ -63,6 +63,8 @@ import { albumShareUrl } from '@/lib/albums/albumShare';
 import { SearchIcon, CloseIcon, CalendarIcon, ClockIcon, LocationIcon, UserIcon, PackageIcon, BroadcastIcon, PlayIcon, StopIcon, CopyIcon, EyeIcon, EyeOffIcon, HeartIcon, DownloadIcon, ShareIcon, SendIcon, ImageIcon, EditIcon, TrashIcon, GridIcon, ListIcon, ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, CheckCircleIcon, WhatsAppIcon, FacebookIcon, TwitterIcon, EmailIcon, LinkIcon, QRCodeIcon, ServerIcon, PlusIcon, FaceRecognitionIcon, InviteCodeIcon, EventsViewIcon, AlbumsViewIcon, PhotobooksViewIcon } from '../../components/events/photographer/icons';
 import { usePhotographerEvents, type PhotographerEventsController, type AssignedEvent, type Album } from '../../components/events/photographer/usePhotographerEvents';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import dynamicView from 'next/dynamic';
 import GlassEvents from '../../components/glass/pages/GlassEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -4102,10 +4104,12 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
 };
 
 
+const LookStudio = dynamicView(() => import('@/app/look/events/StudioEvents'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PhotographerEventsPage = () => {
   const ctl = usePhotographerEvents();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookStudio ctl={ctl} modals={<EventsModals ctl={ctl} />} />;
   if (glass) return <GlassEvents ctl={ctl} modals={<EventsModals ctl={ctl} />} />;
   return <><ClassicEventsBody ctl={ctl} /><EventsModals ctl={ctl} /></>;
 };

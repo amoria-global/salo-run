@@ -19,6 +19,14 @@ export function Top({ title, line, children, back }: { title: string; line?: Rea
   return <header className="kt-top">{back}<div><h1><Pen text={title} /></h1>{line && <p>{line}</p>}</div>{children && <div className="ln-acts">{children}</div>}</header>;
 }
 
+/** A picture as wide as the room, whatever its shape: sharp on one side, and its own colours, soft, across the rest. An upright one is not blown up to a chin. */
+export const Wide = ({ src }: { src: string }) => (
+  <span className="kt-wide" aria-hidden="true">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={src} alt="" /><img src={src} alt="" fetchPriority="high" onError={(e) => { e.currentTarget.parentElement!.hidden = true; }} />
+  </span>
+);
+
 export function Find({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   return <label className="kt-find"><Sign name="search" size={19} /><span className="ln-hear">{label}</span><input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} /></label>;
 }

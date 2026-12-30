@@ -20,7 +20,7 @@ import GlassBanners from '@/app/components/glass/GlassBanners';
 import GlassDialogs from '@/app/components/glass/GlassDialogs';
 import { MoneyTabs } from '@/app/components/glass/GlassShell';
 import { getLandingUrl } from '@/lib/urls';
-import { isDrawn } from './look';
+import { isDrawn, isLate } from './look';
 import { Later } from './LookContext';
 import { Shape, Sign, Sum, named } from './parts';
 import { barOf, isHere, moreOf, roleOf, thumbOf, type Role, type Room } from './rooms';
@@ -48,15 +48,16 @@ export default function Frame({ children }: { children: ReactNode }) {
   const visible = useCallback((r: Room) => (!r.requires || hasAny(r.requires)) && (!r.hosts || (host.canHost && !isShared))
     && !(role === 'photographer' && isShared && (SHARED_WORKSPACE_HIDDEN.has(r.key) || (isCollaborator && r.key === 'Wallet'))), [hasAny, host.canHost, isShared, isCollaborator, role]);
   const main = useRef<HTMLDivElement>(null), money = /\/(wallet|payments|transactions?|all-transactions|payroll-report)(\/|$)/.test(path);
+  const waiting = <div className="ln fr-waiting" role="status" aria-label={c.loading}><Shape h={44} w="min(340px, 70%)" /><Shape h={220} /><Shape h={120} /></div>;
 
   return (
     <FrameState.Provider value={{ role, top, counts, canHost: host.canHost && !isShared, hostLine: host.caption, visible }}>
       <a href="#page" className="fr-skip" data-no-translate="" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>{c.skip}</a>
       <Suspense fallback={<div className="nv" style={{ height: 64 }} />}><Bar /></Suspense>
       <div id="page" ref={main} tabIndex={-1} className="fr-page">
-        {isDrawn(path) ? children : (
+        {isDrawn(path) ? children : isLate(path) ? <Later meanwhile={waiting}>{children}</Later> : (
           <div className="fr-old">
-            <Later meanwhile={<div className="ln fr-waiting" role="status" aria-label={c.loading}><Shape h={44} w="min(340px, 70%)" /><Shape h={220} /><Shape h={120} /></div>}>
+            <Later meanwhile={waiting}>
               {money && <div className="g-banners"><GlassBanners role={role} state={top} /></div>}
               <MoneyTabs role={role} />
               <div className="g-page-host">{children}</div>

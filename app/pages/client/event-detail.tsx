@@ -21,6 +21,8 @@ import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { friendlyEventStatus, isOpenHybrid } from '@/app/lib/hybridStatus';
 import { useEventDetail, type EventDetailController } from '@/app/components/events/detail/useEventDetail';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import dynamicView from 'next/dynamic';
 import GlassEventDetail from '@/app/components/glass/pages/GlassEventDetail';
 
 // ── Icons ────────────────────────────────────────────────────────────────────
@@ -997,10 +999,12 @@ export function EventDetailModals({ ctl }: { ctl: EventDetailController }) {
   );
 }
 
+const LookEvent = dynamicView(() => import('@/app/look/events/EventPage'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 export default function EventDetailPage({ userRole }: EventDetailPageProps) {
   const ctl = useEventDetail(userRole);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookEvent ctl={ctl} modals={<EventDetailModals ctl={ctl} />} />;
   if (glass) return <GlassEventDetail ctl={ctl} modals={<EventDetailModals ctl={ctl} />} />;
   return <><EventDetailBody ctl={ctl} /><EventDetailModals ctl={ctl} /></>;
 }

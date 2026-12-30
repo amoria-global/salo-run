@@ -11,7 +11,7 @@ import { useAlbumDetail } from '@/app/components/gallery/useAlbumDetail';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { archivedOn, archiveFeeText } from '@/lib/archivedCopy';
 import { rowsOf, useAsk } from '../ask';
-import { Dots, Nothing, Share, Sure } from '../kit';
+import { Dots, Nothing, Share, Sure, Wide } from '../kit';
 import { Missing, Pen, Shape, Sign, Sum, named } from '../parts';
 import type { Role } from '../rooms';
 import type { Row } from './Gallery';
@@ -54,8 +54,7 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
   return (
     <main className="ln al" data-choosing={choosing || undefined} data-no-translate="">
       <header className="al-hero" data-locked={a.isLocked || undefined}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {hero && <img src={hero} alt="" fetchPriority="high" />}
+        {hero && <Wide src={hero} />}
         <div className="ln-in"><Link href={`${base}/gallery`} className="ln-text"><Sign name="left" size={18} />{w.back}</Link>
           <h1>{a.isLocked ? <Pen text={w.sleeping} /> : name}</h1>
           <p>{a.isLocked ? <><b>{name}.</b> {w.sleepLine(archivedOn(a.lockedAt), archiveFeeText(a.archiveFee, a.archiveCurrency))}</> : [w.photos(a.photoCount || images.length), a.photographer && w.by(named(a.photographer)), day(a.date)].filter(Boolean).join(', ')}</p>

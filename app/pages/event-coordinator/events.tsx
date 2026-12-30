@@ -45,6 +45,8 @@ import CandidatesShortlistModal from '../../components/hybrid/CandidatesShortlis
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '../../components/hybrid/hybridUi';
 import { useCoordinatorEvents, type CoordinatorEventsController } from '@/app/components/events/coordinator/useCoordinatorEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import dynamicView from 'next/dynamic';
 import GlassCoordinatorEvents from '@/app/components/glass/pages/GlassCoordinatorEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -3606,10 +3608,12 @@ export const MyEventsPageModals = ({ ctl }: { ctl: CoordinatorEventsController }
   );
 };
 
+const LookEvents = dynamicView(() => import('@/app/look/events/MyEvents'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const MyEventsPage = () => {
   const ctl = useCoordinatorEvents();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookEvents ctl={ctl} role="event-coordinator" modals={<MyEventsPageModals ctl={ctl} />} />;
   if (glass) return <GlassCoordinatorEvents ctl={ctl} modals={<MyEventsPageModals ctl={ctl} />} />;
   return <><MyEventsPageBody ctl={ctl} /><MyEventsPageModals ctl={ctl} /></>;
 };

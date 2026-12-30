@@ -21,6 +21,9 @@ export const isDrawn = (path: string) =>
   || /^\/user\/(client|event-coordinator|photographer)\/photobooks(\/[^/]+)?\/?$/.test(path)
   || /^\/user\/(client|event-coordinator)\/gallery(\/(photobooks|albums)\/[^/]+)?\/?$/.test(path);
 
+/** Redrawn too, but their windows were written for the browser only, so the server sends the shape of the page and the browser fills it. */
+export const isLate = (path: string) => /^\/user\/(client|event-coordinator|photographer)\/events(\/[^/]+)?\/?$/.test(path);
+
 /**
  * Runs first in <head>. The server has already written the colours it knows; this settles "as my device does", which only the device
  * knows, and carries the choice over to the older pages, which read data-theme.

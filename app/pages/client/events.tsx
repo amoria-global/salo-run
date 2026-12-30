@@ -42,6 +42,8 @@ import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { ModeBadge, friendlyEventStatus, isOpenHybrid, isUpcomingEventStatus, modeOf } from '../../components/hybrid/hybridUi';
 import { useClientEvents, type ClientEventsController } from '@/app/components/events/client/useClientEvents';
 import { useUiGlass } from '@/app/lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import dynamicView from 'next/dynamic';
 import GlassClientEvents from '@/app/components/glass/pages/GlassClientEvents';
 import { guardImageInput } from '../../lib/imageQuality';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -3635,10 +3637,12 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
   );
 };
 
+const LookEvents = dynamicView(() => import('@/app/look/events/MyEvents'));
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const MyEventsPage = () => {
   const ctl = useClientEvents();
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookEvents ctl={ctl} role="client" modals={<MyEventsPageModals ctl={ctl} />} />;
   if (glass) return <GlassClientEvents ctl={ctl} modals={<MyEventsPageModals ctl={ctl} />} />;
   return <><MyEventsPageBody ctl={ctl} /><MyEventsPageModals ctl={ctl} /></>;
 };
