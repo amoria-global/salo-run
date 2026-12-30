@@ -15,6 +15,8 @@ import { lastMessagePreview, partnerProfileHref } from '../../components/chat/ch
 import { normalizeImg, emojiCategories } from '../../components/chat/chatData';
 import { useClientInbox, type ClientInboxController } from '../../components/chat/useClientInbox';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookInbox from '@/app/look/talk/Inbox';
 import GlassInbox from '../../components/glass/pages/GlassInbox';
 
 
@@ -1143,5 +1145,7 @@ function ClassicInboxHost({ userRole }: { userRole: 'client' | 'event-coordinato
 
 function GlassInboxClient({ userRole }: { userRole: 'client' | 'event-coordinator' }) {
   const ctl = useClientInbox(userRole, { keepFailedBubble: true });
+  const look = useLook();
+  if (look) return <LookInbox role={userRole} ctl={ctl} />;
   return <GlassInbox kind={userRole} ctl={ctl} />;
 }

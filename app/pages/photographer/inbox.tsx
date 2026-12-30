@@ -15,6 +15,8 @@ import { lastMessagePreview, partnerProfileHref } from '../../components/chat/ch
 import { normalizeImg, emojiCategories } from '../../components/chat/chatData';
 import { usePhotographerInbox, type PhotographerInboxController } from '../../components/chat/usePhotographerInbox';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookInbox from '@/app/look/talk/Inbox';
 import GlassInbox from '../../components/glass/pages/GlassInbox';
 import { useWorkspace } from '../../providers/WorkspaceProvider';
 
@@ -1155,5 +1157,7 @@ function ClassicInboxHost() {
 
 function GlassInboxPhotographer() {
   const ctl = usePhotographerInbox({ keepFailedBubble: true });
+  const look = useLook();
+  if (look) return <LookInbox role="photographer" ctl={ctl} />;
   return <GlassInbox kind="photographer" ctl={ctl} />;
 }

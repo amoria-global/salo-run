@@ -15,6 +15,7 @@ import { LIVE_WORDS } from './live/words';
 import { MONEY_WORDS } from './money/words';
 import { PAY } from './pay/payCopy';
 import { PHOTO_WORDS } from './photos/words';
+import { TALK_WORDS } from './talk/words';
 import { FRAME_WORDS } from './words';
 
 const book = (n: number, more: Partial<Pb> = {}): Pb => ({ id: 'b', name: 'A Book', mediaCount: n, closedByPhotographer: false, sources: [], paymentRequired: false, photos: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, original: true, watermarked: false })), ...more });
@@ -118,4 +119,4 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS);

@@ -42,6 +42,8 @@ export interface Notification {
   title: string;
   message: string;
   timestamp: string;
+  /** The moment as the server sent it, to be written in the reader's own language. */
+  when?: string;
   read: boolean;
   avatar?: string;
   albumPreview?: string;
@@ -62,6 +64,8 @@ export function useClientNotifications(userRole: 'client' | 'event-coordinator' 
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState<'all' | NotificationType>('all');
   const [loading, setLoading] = useState(true);
+  /** The list could not be read; that is not the same as having no news. */
+  const [loadFailed, setLoadFailed] = useState(false);
   // Modal: clicking a row opens it; closing the modal auto-marks as read.
   const [selectedNotif, setSelectedNotif] = useState<Notification | null>(null);
 
@@ -116,12 +120,15 @@ export function useClientNotifications(userRole: 'client' | 'event-coordinator' 
         title: n.title,
         message: n.message,
         timestamp: formatRelativeTime(n.createdAt),
+        when: n.createdAt || undefined,
         read: n.isRead ?? n.read ?? false,
         actionUrl: n.link || undefined,
         referenceId: n.referenceId || undefined,
       }));
       setNotifications(mapped);
+      setLoadFailed(result?.action !== 1);
     } catch (err) {
+      setLoadFailed(true);
       console.error('Failed to fetch notifications:', err);
     } finally {
       setLoading(false);
@@ -306,7 +313,7 @@ export function useClientNotifications(userRole: 'client' | 'event-coordinator' 
       ];
 
   return {
-    notifications, activeFilter, setActiveFilter, loading, selectedNotif, setSelectedNotif, unreadCount, markAsRead, openNotifModal,
+    notifications, activeFilter, setActiveFilter, loading, loadFailed, again: fetchNotifications, selectedNotif, setSelectedNotif, unreadCount, markAsRead, openNotifModal,
     closeNotifModal, getNotificationDest, markAllAsRead, deleteNotification, deleteAllRead, deleteAllNotifications,
     deleteAllNotificationsConfirmed, filteredNotifications, filterOptions,
   };

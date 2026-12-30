@@ -22,7 +22,7 @@ export const isDrawn = (path: string) =>
   || /^\/user\/(client|event-coordinator)\/gallery(\/(photobooks|albums)\/[^/]+)?\/?$/.test(path);
 
 /** Redrawn too, but their windows were written for the browser only, so the server sends the shape of the page and the browser fills it. */
-export const isLate = (path: string) => /^\/user\/(client|event-coordinator|photographer)\/(events|payments)(\/[^/]+)?\/?$/.test(path) || /^\/user\/(client|event-coordinator|photographer)\/(streams|host|wallet|transaction|all-transactions|payroll-report)\/?$/.test(path);
+export const isLate = (path: string) => /^\/user\/(client|event-coordinator|photographer)\/(events|payments)(\/[^/]+)?\/?$/.test(path) || /^\/user\/(client|event-coordinator|photographer)\/(inbox|notifications|streams|host|wallet|transaction|all-transactions|payroll-report)\/?$/.test(path);
 
 /**
  * Runs first in <head>. The server has already written the colours it knows; this settles "as my device does", which only the device

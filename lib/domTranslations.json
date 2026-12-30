@@ -299,10 +299,6 @@
     "Diffusion en Direct",
     "Transmisión en Vivo"
   ],
-  "Go beyond memories, host and share your event live with real-time reactions and over dual-event split-screen streaming!": [
-    "Allez au-delà des souvenirs, organisez et partagez votre événement en direct avec des réactions en temps réel et une diffusion en écran partagé double événement!",
-    "Ve más allá de los recuerdos, organiza y comparte tu evento en vivo con reacciones en tiempo real y transmisión en pantalla dividida de eventos duales"
-  ],
   "Secure Payments": [
     "Paiements sécurisés",
     "Pagos seguros"
@@ -3136,8 +3132,8 @@
     "& Possibility"
   ],
   "(Select your areas of expertise)": [
-    "(Sélectionner your areas sur expertise)",
-    "(Seleccionar your areas de expertise)"
+    "(Choisissez vos domaines)",
+    "(Elige tus especialidades)"
   ],
   "(Tell clients about yourself)": [
     "(Tell clients À Propos yourself)",
@@ -3148,16 +3144,16 @@
     "(Desde Google)"
   ],
   "(not needed)": [
-    "(not needed)",
-    "(not needed)"
+    "(pas nécessaire)",
+    "(no hace falta)"
   ],
   "(optional)": [
     "(facultatif)",
     "(opcional)"
   ],
   "(optional, only you see this)": [
-    "(facultatif, only Vous see this)",
-    "(opcional, only Tú see this)"
+    "(facultatif, vous seul le voyez)",
+    "(opcional, solo lo ves tú)"
   ],
   "(required)": [
     "(requis)",
@@ -3170,10 +3166,6 @@
   "+ New content album": [
     "Nouvel album de contenu",
     "Nuevo álbum de contenido"
-  ],
-  ", but this account is registered as": [
-    ", but this compte is registered as",
-    ", but this cuenta is registered as"
   ],
   "- Crafted in Kigali": [
     "- Crafted in Kigali",
@@ -3204,20 +3196,12 @@
     "1. Access Perfil Configuración"
   ],
   "1. Did the photographer attend the event as agreed?": [
-    "1. Did the photographe attend the événement as agreed?",
-    "1. Did the fotógrafo attend the evento as agreed?"
+    "1. Le photographe est-il venu comme prévu ?",
+    "1. ¿Vino el fotógrafo como estaba acordado?"
   ],
   "1. General Support - Platform Assistance and User Help": [
     "1. Général Support - Platform Assistance et User Aide",
     "1. General Soporte - Platform Assistance y User Ayuda"
-  ],
-  "1. Privacy Office Contact - Your Primary Privacy Resource": [
-    "1. Privacy Office Contact - Your Principal Privacy Resource",
-    "1. Privacy Office Contacto - Your Principal Privacy Resource"
-  ],
-  "1. Right to Be Informed - Transparency as Foundation": [
-    "1. Right Au Be Informed - Transparency as Foundation",
-    "1. Right Hasta Be Informed - Transparency as Foundation"
   ],
   "10 minutes": [
     "10 minutes",
@@ -3226,10 +3210,6 @@
   "10. Cross-Border Data Transfers - International Protection": [
     "10. Cross - Border Data Transfers - International Protection",
     "10. Cross - Border Data Transfers - International Protection"
-  ],
-  "11. Data Retention - Keeping Data Only as Long as Necessary": [
-    "11. Data Retention - Keeping Data Only as Long as Necessary",
-    "11. Data Retention - Keeping Data Only as Long as Necessary"
   ],
   "12. How to Exercise Your Rights - Practical Steps": [
     "12. Comment exercer vos droits - Étapes pratiques",
@@ -3251,17 +3231,13 @@
     "2. Legal & Compliance - Serious Matters et Regulatory Issues",
     "2. Legal & Compliance - Serious Matters y Regulatory Issues"
   ],
-  "2. Right of Access - Understanding What We Know": [
-    "2. Right sur Access - Understanding What We Know",
-    "2. Right de Access - Understanding What We Know"
-  ],
   "2. Update Personal Information": [
     "2. Mettre à jour Personnels Information",
     "2. Actualizar Personales Information"
   ],
   "2. Was the service delivered as expected?": [
-    "2. Was the service delivered as expected?",
-    "2. Was the service delivered as expected?"
+    "2. Le service était-il comme attendu ?",
+    "2. ¿Fue el servicio como esperabas?"
   ],
   "24/7 support": [
     "Support 24h/24 et 7j/7",
@@ -3270,10 +3246,6 @@
   "256-bit SSL Encryption": [
     "256 - bit SSL Encryption:",
     "256 - bit SSL Encryption:"
-  ],
-  "3 · Exchange code for tokens": [
-    "3 · Exchange code for tokens",
-    "3 · Exchange code for tokens"
   ],
   "3. Are you satisfied with the quality of service?": [
     "3. Êtes-vous satisfait de la qualité du service ?",
@@ -3299,10 +3271,6 @@
     "3D Secure 2.0 :",
     "3D Secure 2.0:"
   ],
-  "4 · Call the APIs": [
-    "4 · Call the APIs",
-    "4 · Call the APIs"
-  ],
   "4. General Inquiries - Business and Partnership Matters": [
     "4. Général Inquiries - Business et Partnership Matters",
     "4. General Inquiries - Business y Partnership Matters"
@@ -3323,14 +3291,6 @@
     "48.2 MP",
     "48.2 MP"
   ],
-  "5. In-Platform Reporting - Quick Access While Using Amoria Connekyt": [
-    "5. In - Platform Reporting - Quick Access While Using Amoria Connekyt",
-    "5. In - Platform Reporting - Quick Access While Using Amoria Connekyt"
-  ],
-  "5. Response Times and Escalation - What to Expect": [
-    "5. Réponse Times et Escalation - What Au Expect",
-    "5. Respuesta Times y Escalation - What Hasta Expect"
-  ],
   "5. Right to Restrict Processing - Pausing Without Deleting": [
     "5. Right Au Restrict Processing - Pausing Without Deleting",
     "5. Right Hasta Restrict Processing - Pausing Without Deleting"
@@ -3340,16 +3300,16 @@
     "5. Guardar cambios"
   ],
   "5. Were there any issues during the service?": [
-    "5. Were there Tous issues during the service?",
-    "5. Were there Cualquiera issues during the service?"
+    "5. Y a-t-il eu des problèmes ?",
+    "5. ¿Hubo algún problema?"
   ],
   "50% Initial Deposit": [
     "50 % Initial Déposer:",
     "50 % Initial Depositar:"
   ],
   "6-digit access code for verification": [
-    "6 - digit access code for verification",
-    "6 - digit access code for verification"
+    "Code à 6 chiffres pour vérifier",
+    "Código de 6 cifras para comprobar"
   ],
   "6. Language and Accessibility - Communicating Effectively": [
     "6. LANGUE et Accessibility - Communicating Effectively",
@@ -3364,8 +3324,8 @@
     "6. Sitio web y En Línea Resources"
   ],
   "6. Would you book this photographer again?": [
-    "6. Would Vous book this photographe again?",
-    "6. Would Tú book this fotógrafo again?"
+    "6. Réserveriez-vous encore ce photographe ?",
+    "6. ¿Reservarías otra vez a este fotógrafo?"
   ],
   "60-day access period information": [
     "60 - jour access period information",
@@ -3395,17 +3355,13 @@
     "8. Rights in Automated Decision - Making - Human Oversight sur Algorithms",
     "8. Rights in Automated Decision - Making - Human Oversight de Algorithms"
   ],
-  "9. Data Protection and Security - Our Technical and Organizational Safeguards": [
-    "9. Data Protection et SÉCURITÉ - Our Technical et Organizational Safeguards",
-    "9. Data Protection y SEGURIDAD - Our Technical y Organizational Safeguards"
-  ],
   "9. Language and Accessibility": [
     "9. LANGUE et Accessibility",
     "9. IDIOMA y Accessibility"
   ],
   "? You won't be able to use it for payments or withdrawals.": [
-    "? Vous won' t be able Au use it for paiements ou Retraits.",
-    "? Tú won' t be able Hasta use it for pagos o Retiros."
+    "? Vous ne pourrez plus l’utiliser pour payer ou retirer de l’argent.",
+    "? Ya no podrás usarla para pagar o retirar dinero."
   ],
   "@yourstudio": [
     "@ yourstudio",
@@ -3415,13 +3371,9 @@
     "@ yourstudio ou instagram. com / yourstudio",
     "@ yourstudio o instagram. com / yourstudio"
   ],
-  "A 6-digit code was sent to": [
-    "A 6 - digit code was sent Au",
-    "A 6 - digit code was sent Hasta"
-  ],
   "A 6-digit code will be generated automatically": [
-    "A 6 - digit code will be generated automatically",
-    "A 6 - digit code will be generated automatically"
+    "Un code à 6 chiffres est créé automatiquement",
+    "Se crea un código de 6 cifras automáticamente"
   ],
   "A photographer is booked for this event": [
     "Un photographe est réservé pour cet événement",
@@ -3627,10 +3579,6 @@
     "Tous les événements",
     "Todos los eventos"
   ],
-  "All invite slots have been used.": [
-    "Tout invite slots have been used.",
-    "Todo invite slots have been used."
-  ],
   "All photographers": [
     "Tous les photographes",
     "Todos los fotógrafos"
@@ -3644,8 +3592,8 @@
     "Already activo elsewhere"
   ],
   "Already booked for this date": [
-    "Already Réservé for this date",
-    "Already Reservado for this fecha"
+    "Déjà réservé ce jour-là",
+    "Ya reservado para esa fecha"
   ],
   "Already installed? Open Connekyt App": [
     "Already installed? Ouvrir Connekyt Application",
@@ -3712,8 +3660,8 @@
     "Cualquiera Especialidad"
   ],
   "Anything the photographer should know…": [
-    "Anything the photographe should know …",
-    "Anything the fotógrafo should know …"
+    "Ce que le photographe doit savoir…",
+    "Lo que el fotógrafo debe saber…"
   ],
   "App": [
     "Application",
@@ -3724,8 +3672,8 @@
     "Apple & Google Store notarized"
   ],
   "Appreciation from your clients": [
-    "Appreciation À partir de your clients",
-    "Appreciation Desde your clientes"
+    "Les remerciements de vos clients",
+    "El agradecimiento de tus clientes"
   ],
   "Architecture": [
     "Architecture",
@@ -3736,28 +3684,28 @@
     "¿Estás seguro de que la transmisión en vivo para"
   ],
   "Are you sure you want to delete": [
-    "Are Vous sure Vous want Au supprimer",
-    "Are Tú sure Tú want Hasta eliminar"
+    "Voulez-vous vraiment supprimer",
+    "¿Seguro que quieres borrar"
   ],
   "Are you sure you want to pause": [
-    "Are Vous sure Vous want Au Pause",
-    "Are Tú sure Tú want Hasta Pausar"
+    "Voulez-vous vraiment mettre en pause",
+    "¿Seguro que quieres pausar"
   ],
   "Are you sure you want to publish": [
-    "Are Vous sure Vous want Au Publier",
-    "Are Tú sure Tú want Hasta Publicar"
+    "Voulez-vous vraiment publier",
+    "¿Seguro que quieres publicar"
   ],
   "Are you sure you want to unpublish": [
-    "Are Vous sure Vous want Au Dépublier",
-    "Are Tú sure Tú want Hasta Despublicar"
+    "Voulez-vous vraiment dépublier",
+    "¿Seguro que quieres despublicar"
   ],
   "Artist Management Agency": [
     "Artist Management Agency",
     "Artist Management Agency"
   ],
   "As it appears on your ID": [
-    "As it appears on your ID",
-    "As it appears on your ID"
+    "Comme sur votre pièce d’identité",
+    "Como aparece en tu documento"
   ],
   "Attendance": [
     "Attendance",
@@ -3770,10 +3718,6 @@
   "Availability Days": [
     "Disponibilité Jours",
     "Disponibilidad Días"
-  ],
-  "Available now": [
-    "Disponible now",
-    "Disponible now"
   ],
   "Available on website": [
     "Disponible on Site web",
@@ -3827,29 +3771,17 @@
     "Basic information",
     "Basic information"
   ],
-  "Be Alert for Phishing:": [
-    "Be Alert for Phishing:",
-    "Be Alert for Phishing:"
-  ],
   "Become a partner": [
     "Become a partner",
     "Become a partner"
   ],
-  "Before anything else": [
-    "Before anything else:",
-    "Before anything else:"
-  ],
   "Before you pay": [
-    "Before Vous pay",
-    "Before Tú pay"
+    "Avant de payer",
+    "Antes de pagar"
   ],
   "Best Matches": [
     "Best Matches",
     "Best Matches"
-  ],
-  "Best when": [
-    "Best when:",
-    "Best when:"
   ],
   "Birthday Party": [
     "Anniversaire Party",
@@ -3866,10 +3798,6 @@
   "Book a photographer": [
     "Réserver un photographe",
     "Reservar un fotógrafo"
-  ],
-  "Book your perfect photographer today!": [
-    "Book your perfect photographe Aujourd'hui!",
-    "Book your perfect fotógrafo Hoy!"
   ],
   "Booked Photographer": [
     "Réservé Photographe",
@@ -3914,14 +3842,6 @@
   "Born in Kigali · Built worldwide": [
     "Born in Kigali · Built Dans le monde entier",
     "Born in Kigali · Built En todo el mundo"
-  ],
-  "Brands that stand": [
-    "Brands that stand",
-    "Brands that stand"
-  ],
-  "Briefly describe what": [
-    "Briefly describe what",
-    "Briefly describe what"
   ],
   "Broadcast finished": [
     "Broadcast finished",
@@ -3971,10 +3891,6 @@
     "Build client avis et ratings",
     "Build cliente reseñas y ratings"
   ],
-  "Build with Connekyt": [
-    "Build with Connekyt",
-    "Build with Connekyt"
-  ],
   "Burundi": [
     "Burundi",
     "Burundi"
@@ -3990,10 +3906,6 @@
   "Business Type": [
     "Type d’activité",
     "Tipo de negocio"
-  ],
-  "Buy this photo": [
-    "Acheter this photo",
-    "Comprar this foto"
   ],
   "CONNEKYT": [
     "Connekyt",
@@ -4028,8 +3940,8 @@
     "Capacity"
   ],
   "Caption-style summary that public browsers will see.": [
-    "Caption - style Résumé that public browsers will see.",
-    "Caption - style Resumen that public browsers will see."
+    "Une courte légende que tout le monde verra.",
+    "Un texto corto que verá todo el mundo."
   ],
   "Capture": [
     "Capture",
@@ -4103,25 +4015,13 @@
     "Modifiez la zone, le budget ou le type et alertez à nouveau les photographes.",
     "Cambia el área, presupuesto o tipo y alerta a los fotógrafos de nuevo."
   ],
-  "Charged to each anonymous viewer who joins the live stream.": [
-    "Charged Au each anonymous Spectateur who joins the en direct diffusion.",
-    "Charged Hasta each anonymous Espectador who joins the en vivo transmisión."
-  ],
-  "Check your inbox": [
-    "Check your boîte de réception.",
-    "Check your bandeja de entrada."
-  ],
   "Checking availability…": [
     "Checking Disponibilité …",
     "Checking Disponibilidad …"
   ],
   "Checking that the document matches the selected type…": [
-    "Checking that the document matches the Sélectionnée Type …",
-    "Checking that the document matches the Seleccionada Tipo …"
-  ],
-  "Checking your reset link…": [
-    "Checking your Réinitialiser link …",
-    "Checking your Restablecer link …"
+    "Vérification du type de document…",
+    "Comprobando el tipo de documento…"
   ],
   "Checkout": [
     "Payer",
@@ -4136,24 +4036,24 @@
     "Choose Cuenta Tipo:"
   ],
   "Choose Payment Method": [
-    "Choose Paiement Méthode",
-    "Choose Pago Método"
+    "Choisir un moyen de paiement",
+    "Elegir forma de pago"
   ],
   "Choose Payment Option": [
-    "Choose Paiement Option",
-    "Choose Pago Option"
+    "Choisir une option de paiement",
+    "Elegir opción de pago"
   ],
   "Choose Where Your": [
     "Choisissez où va votre",
     "Elija dónde va su"
   ],
   "Choose a bank...": [
-    "Choose a bank...",
-    "Choose a bank..."
+    "Choisir une banque...",
+    "Elegir un banco..."
   ],
   "Choose a bank…": [
-    "Choose a bank …",
-    "Choose a bank …"
+    "Choisir une banque…",
+    "Elegir un banco…"
   ],
   "Choose a conversation from the list, or start a new chat with a client.": [
     "Choisissez une conversation dans la liste, ou démarrez une nouvelle discussion avec un client.",
@@ -4164,24 +4064,20 @@
     "Elige una conversación de la lista o inicia un nuevo chat con un fotógrafo."
   ],
   "Choose an event...": [
-    "Choose an événement...",
-    "Choose an evento..."
+    "Choisir un événement...",
+    "Elegir un evento..."
   ],
   "Choose country": [
-    "Choose Pays",
-    "Choose País"
-  ],
-  "Choose how you'd like to pay": [
-    "Choose how Vous' d like Au pay",
-    "Choose how Tú' d like Hasta pay"
+    "Choisir un pays",
+    "Elegir país"
   ],
   "Choose photos": [
-    "Choose photos",
-    "Choose fotos"
+    "Choisir des photos",
+    "Elegir fotos"
   ],
   "Choose photos to submit": [
-    "Choose photos Au Soumettre",
-    "Choose fotos Hasta Enviar"
+    "Choisir les photos à envoyer",
+    "Elegir las fotos que enviar"
   ],
   "Choose your city": [
     "Choisissez votre ville",
@@ -4199,17 +4095,9 @@
     "Ville",
     "Ciudad"
   ],
-  "City you are based in": [
-    "Ville Vous are based in",
-    "Ciudad Tú are based in"
-  ],
   "City, Country": [
     "Ville, Pays",
     "Ciudad, País"
-  ],
-  "Claim your album": [
-    "Claim your album.",
-    "Claim your álbum."
   ],
   "Claire M.:": [
     "Claire M.:",
@@ -4224,36 +4112,28 @@
     "Borrar búsqueda"
   ],
   "Click": [
-    "Click",
-    "Click"
+    "Appuyez sur",
+    "Pulsa"
   ],
   "Click on an image to set it as the album cover": [
-    "Click on an image Au set it as the album cover",
-    "Click on an image Hasta set it as the álbum cover"
+    "Appuyez sur une image pour en faire la couverture",
+    "Pulsa una imagen para usarla como portada"
   ],
   "Click or drop a cover image": [
-    "Click ou drop a cover image",
-    "Click o drop a cover image"
+    "Choisissez ou déposez une image de couverture",
+    "Elige o suelta una imagen de portada"
   ],
   "Click or drop a new image to replace.": [
-    "Click ou drop a nouveau image Au replace.",
-    "Click o drop a nuevo image Hasta replace."
+    "Choisissez ou déposez une autre image pour la remplacer.",
+    "Elige o suelta otra imagen para cambiarla."
   ],
   "Click to upload": [
-    "Click Au téléverser",
-    "Click Hasta subir"
-  ],
-  "Click to upload a hero image": [
-    "Click Au téléverser a hero image",
-    "Click Hasta subir a hero image"
-  ],
-  "Click to upload cover photo": [
-    "Click Au téléverser cover photo",
-    "Click Hasta subir cover foto"
+    "Appuyez pour envoyer",
+    "Pulsa para subir"
   ],
   "Click to upload photos": [
-    "Click Au téléverser photos",
-    "Click Hasta subir fotos"
+    "Appuyez pour envoyer des photos",
+    "Pulsa para subir fotos"
   ],
   "Client / Service": [
     "Client / Service",
@@ -4310,10 +4190,6 @@
   "Collapse sidebar": [
     "Réduire la barre latérale",
     "Contraer la barra lateral"
-  ],
-  "Collect answers for": [
-    "Collect answers for",
-    "Collect answers for"
   ],
   "Commission": [
     "Commission:",
@@ -4411,21 +4287,9 @@
     "Confirmer selection",
     "Confirmar selection"
   ],
-  "Confirming your payment…": [
-    "Confirming your paiement …",
-    "Confirming your pago …"
-  ],
-  "Congratulations to the newlyweds! 💍": [
-    "Congratulations Au the newlyweds! 💍",
-    "Congratulations Hasta the newlyweds! 💍"
-  ],
   "Connecting you to": [
     "Connecting Vous Au",
     "Connecting Tú Hasta"
-  ],
-  "Connecting you to the live stream…": [
-    "Connecting Vous Au the en direct diffusion …",
-    "Connecting Tú Hasta the en vivo transmisión …"
   ],
   "Connecting...": [
     "Connecting...",
@@ -4483,10 +4347,6 @@
     "Continuer vers le paiement",
     "Continuar al pago"
   ],
-  "Continue with Connekyt": [
-    "Continuer with Connekyt",
-    "Continuar with Connekyt"
-  ],
   "Copy code": [
     "Copier code",
     "Copiar code"
@@ -4495,13 +4355,9 @@
     "Copier le lien",
     "Copiar enlace"
   ],
-  "Copy now, shown only once": [
-    "Copier now, shown only once",
-    "Copiar now, shown only once"
-  ],
   "Copy public link to this album": [
-    "Copier public link Au this album",
-    "Copiar public link Hasta this álbum"
+    "Copier le lien public de cet album",
+    "Copiar el enlace público de este álbum"
   ],
   "Copy share link": [
     "Copier Partager link",
@@ -4524,20 +4380,16 @@
     "Corporativo Evento Agency"
   ],
   "Could not load invitations": [
-    "Could not load invitations",
-    "Could not load invitations"
-  ],
-  "Could not load profile": [
-    "Could not load profil",
-    "Could not load perfil"
+    "Les invitations n’ont pas pu être chargées",
+    "No se pudieron cargar las invitaciones"
   ],
   "Could not load your albums": [
-    "Could not load your albums",
-    "Could not load your álbumes"
+    "Vos albums n’ont pas pu être chargés",
+    "No se pudieron cargar tus álbumes"
   ],
   "Could not open this album": [
-    "Could not Ouvrir this album",
-    "Could not Abrir this álbum"
+    "Cet album n’a pas pu être ouvert",
+    "No se pudo abrir este álbum"
   ],
   "Couldn't load events": [
     "Impossible de charger les événements",
@@ -4568,8 +4420,8 @@
     "Coverage"
   ],
   "Create Album from this Event": [
-    "Créer album à partir de this événement",
-    "Crear álbum desde this evento"
+    "Créer un album de cet événement",
+    "Crear un álbum de este evento"
   ],
   "Create New Album": [
     "Créer nouvel album",
@@ -4594,10 +4446,6 @@
   "Create stunning portfolio galleries": [
     "Créer stunning portfolio galeries",
     "Crear stunning portafolio galerías"
-  ],
-  "Create your account to get started": [
-    "Créer your compte au get started",
-    "Crear your cuenta hasta get started"
   ],
   "Created": [
     "Created",
@@ -4747,10 +4595,6 @@
     "Supprimer diffusion record?",
     "Eliminar transmisión record?"
   ],
-  "Delete your account and data": [
-    "Supprimer your compte et data",
-    "Eliminar your cuenta y data"
-  ],
   "Deliver photos": [
     "Deliver photos",
     "Deliver fotos"
@@ -4760,24 +4604,20 @@
     "Rechazar"
   ],
   "Describe what this package includes...": [
-    "Describe what this Forfait includes...",
-    "Describe what this Paquete includes..."
+    "Décrivez ce que comprend ce forfait...",
+    "Describe qué incluye este paquete..."
   ],
   "Describe your event in detail...": [
-    "Describe your événement in detail...",
-    "Describe your evento in detail..."
+    "Décrivez votre événement en détail...",
+    "Describe tu evento con detalle..."
   ],
   "Describe your event in detail…": [
-    "Describe your événement in detail …",
-    "Describe your evento in detail …"
-  ],
-  "Describe your issue in detail...": [
-    "Describe your issue in detail...",
-    "Describe your issue in detail..."
+    "Décrivez votre événement en détail…",
+    "Describe tu evento con detalle…"
   ],
   "Describe your responsibilities, achievements, and key projects...": [
-    "Describe your responsibilities, achievements, et key projects...",
-    "Describe your responsibilities, achievements, y key projects..."
+    "Décrivez votre rôle, vos réussites et vos projets importants...",
+    "Describe tu papel, tus logros y tus proyectos importantes..."
   ],
   "Description *": [
     "Description *",
@@ -4803,10 +4643,6 @@
     "Diamond",
     "Diamond"
   ],
-  "Didn't receive the code?": [
-    "Didn' t receive the code?",
-    "Didn' t receive the code?"
-  ],
   "Direct APNs/FCM": [
     "Direct APNs / FCM",
     "Direct APNs / FCM"
@@ -4818,10 +4654,6 @@
   "Direction": [
     "Sens",
     "Dirección"
-  ],
-  "Disabling 2FA will disable withdrawals": [
-    "Disabling 2FA will disable Retraits",
-    "Disabling 2FA will disable Retiros"
   ],
   "Discover amazing events near you!": [
     "Découvrez des Événements Incroyables Près de Chez Vous",
@@ -4868,8 +4700,8 @@
     "Document Tipo *"
   ],
   "Document verified. You can continue.": [
-    "Document vérifié. Vous can Continuer.",
-    "Document verificado. Tú can Continuar."
+    "Document vérifié. Vous pouvez continuer.",
+    "Documento comprobado. Puedes continuar."
   ],
   "Doe": [
     "Doe",
@@ -4907,10 +4739,6 @@
     "Télécharger image",
     "Descargar image"
   ],
-  "Download this photo": [
-    "Télécharger this photo",
-    "Descargar this foto"
-  ],
   "Downloads": [
     "Downloads",
     "Downloads"
@@ -4920,8 +4748,8 @@
     "Drift"
   ],
   "Drop photos here to add them": [
-    "Drop photos here Au ajouter them",
-    "Drop fotos here Hasta añadir them"
+    "Déposez des photos ici pour les ajouter",
+    "Suelta fotos aquí para añadirlas"
   ],
   "Earnings": [
     "Gains",
@@ -5076,8 +4904,8 @@
     "Enter nuevo contraseña"
   ],
   "Enter number of maximum images to be selected": [
-    "Enter number sur maximum images Au be Sélectionnée",
-    "Enter number de maximum images Hasta be Seleccionada"
+    "Nombre maximal d’images à choisir",
+    "Número máximo de imágenes que se pueden elegir"
   ],
   "Enter or select event type": [
     "Enter ou sélectionner événement Type",
@@ -5103,10 +4931,6 @@
     "Enter tax ID",
     "Enter tax ID"
   ],
-  "Enter their email": [
-    "Enter their e-mail",
-    "Enter their correo electrónico"
-  ],
   "Enter viewer": [
     "Enter Spectateur",
     "Enter Espectador"
@@ -5116,28 +4940,12 @@
     "Enter Sitio web URL"
   ],
   "Enter your bank account number": [
-    "Enter your bank compte number",
-    "Enter your bank cuenta number"
-  ],
-  "Enter your country": [
-    "Enter your Pays",
-    "Enter your País"
+    "Numéro de votre compte bancaire",
+    "Número de tu cuenta bancaria"
   ],
   "Enter your email address": [
     "Saisissez votre adresse e-mail",
     "Introduce tu correo electrónico"
-  ],
-  "Enter your event type": [
-    "Enter your événement Type",
-    "Enter your evento Tipo"
-  ],
-  "Enter your price": [
-    "Enter your prix",
-    "Enter your precio"
-  ],
-  "Erasure is required to comply with Rwandan law, legal obligations may mandate deletion in specific circumstances.": [
-    "Erasure is requis Au comply with Rwandan law, legal obligations may mandate deletion in specific circumstances.",
-    "Erasure is requerido Hasta comply with Rwandan law, legal obligations may mandate deletion in specific circumstances."
   ],
   "Esc": [
     "Esc",
@@ -5180,8 +4988,8 @@
     "Evento Management Empresa"
   ],
   "Event Not Published": [
-    "Événement Not Publié",
-    "Evento Not Publicado"
+    "Événement non publié",
+    "Evento sin publicar"
   ],
   "Event Performance": [
     "Événement Performance",
@@ -5228,12 +5036,8 @@
     "Evento image"
   ],
   "Event is currently live": [
-    "Événement is currently en direct",
-    "Evento is currently en vivo"
-  ],
-  "Event is live now": [
-    "Événement is en direct now",
-    "Evento is en vivo now"
+    "L’événement est en direct",
+    "El evento está en vivo"
   ],
   "Event name": [
     "Nom de l'événement",
@@ -5312,8 +5116,8 @@
     "Expires"
   ],
   "Expires In": [
-    "Expires In",
-    "Expires In"
+    "Expire dans",
+    "Caduca en"
   ],
   "Expiry *": [
     "Expiry *",
@@ -5412,8 +5216,8 @@
     "File Formats"
   ],
   "Fill in": [
-    "Fill in",
-    "Fill in"
+    "Remplissez",
+    "Rellena"
   ],
   "Film & Media Production": [
     "Film & Media Production",
@@ -5428,8 +5232,8 @@
     "Filtrar por fotógrafo"
   ],
   "Filter your photos": [
-    "Filtrer your photos",
-    "Filtrar your fotos"
+    "Filtrer vos photos",
+    "Filtrar tus fotos"
   ],
   "Financial Summary": [
     "Financial Résumé",
@@ -5459,10 +5263,6 @@
     "Find - my - photos",
     "Find - my - fotos"
   ],
-  "Finding Your Photos": [
-    "Finding Your Photos",
-    "Finding Your Fotos"
-  ],
   "Finding photographers...": [
     "Finding photographes...",
     "Finding fotógrafos..."
@@ -5474,10 +5274,6 @@
   "First payment": [
     "Premier paiement",
     "Primer pago"
-  ],
-  "Five stories, one mission. Tap a marker, or use the arrows, to navigate the timeline.": [
-    "Five stories, one mission. Tap a marker, ou use the arrows, Au navigate the timeline.",
-    "Five stories, one mission. Tap a marker, o use the arrows, Hasta navigate the timeline."
   ],
   "Flexible budget": [
     "Flexible budget",
@@ -5531,10 +5327,6 @@
     "À partir de",
     "Desde"
   ],
-  "From Kigali · To the world": [
-    "À partir de Kigali · Au the world",
-    "Desde Kigali · Hasta the world"
-  ],
   "From Year": [
     "À partir de Year",
     "Desde Year"
@@ -5580,8 +5372,8 @@
     "Get Connekyt on Mobile"
   ],
   "Get Stream Credentials & Test Stream": [
-    "Get Diffusion Credentials & Test Diffusion",
-    "Get Transmisión Credentials & Test Transmisión"
+    "Créer mes accès et tester l’image",
+    "Crear mis accesos y probar la imagen"
   ],
   "Get Your Photos": [
     "Obtenez Vos Photos",
@@ -5623,29 +5415,21 @@
     "cadeau Catégories",
     "regalo Categorías"
   ],
-  "Gifting isn't available right now.": [
-    "Gifting isn' t Disponible right now.",
-    "Gifting isn' t Disponible right now."
-  ],
   "Gifts": [
     "Cadeaux",
     "Regalos"
   ],
   "Gifts Received": [
-    "Cadeaux Received",
-    "Regalos Received"
+    "Cadeaux reçus",
+    "Regalos recibidos"
   ],
   "Gifts received from live-stream viewers": [
-    "Cadeaux received À partir de en direct - diffusion Spectateurs",
-    "Regalos received Desde en vivo - transmisión Espectadores"
+    "Cadeaux reçus des spectateurs du direct",
+    "Regalos recibidos de quienes ven la emisión"
   ],
   "Give back": [
     "Give retour",
     "Give volver"
-  ],
-  "Giving history wings to fly across the digital universe, bridging eras.": [
-    "Giving historique wings Au fly across the digital universe, bridging eras.",
-    "Giving historial wings Hasta fly across the digital universe, bridging eras."
   ],
   "Go back": [
     "Revenir en arrière",
@@ -5672,8 +5456,8 @@
     "Go Hasta ANTERIOR step"
   ],
   "Go to the": [
-    "Go Au the",
-    "Go Hasta the"
+    "Aller à",
+    "Ir a"
   ],
   "Gold": [
     "Gold",
@@ -5756,8 +5540,8 @@
     "Held Monto"
   ],
   "Held for Delivery": [
-    "Held for Delivery",
-    "Held for Delivery"
+    "Gardé jusqu’à la livraison",
+    "Retenido hasta la entrega"
   ],
   "Held safely by Connekyt.": [
     "Held safely par Connekyt.",
@@ -5791,30 +5575,6 @@
     "Heures sur coverage",
     "Horas de coverage"
   ],
-  "How can we help?": [
-    "How can we Aide?",
-    "How can we Ayuda?"
-  ],
-  "How do you want to book a photographer?": [
-    "How do Vous want Au book a photographe?",
-    "How do Tú want Hasta book a fotógrafo?"
-  ],
-  "How to Enable 2FA:": [
-    "How Au Enable 2FA:",
-    "How Hasta Enable 2FA:"
-  ],
-  "How to Manage Notifications:": [
-    "How Au Gérer Notifications:",
-    "How Hasta Gestionar Notificaciones:"
-  ],
-  "How we collect, use, and protect your data": [
-    "How we collect, use, et protect your data",
-    "How we collect, use, y protect your data"
-  ],
-  "I have a code": [
-    "I have a code",
-    "I have a code"
-  ],
   "ID back": [
     "ID retour",
     "ID volver"
@@ -5828,8 +5588,8 @@
     "ID · Front"
   ],
   "Image received. A reviewer will check it against your details.": [
-    "Image received. A reviewer will check it against your détails.",
-    "Image received. A reviewer will check it against your detalles."
+    "Image reçue. Quelqu’un de l’équipe va la comparer à vos informations.",
+    "Imagen recibida. Alguien del equipo la comparará con tus datos."
   ],
   "Image viewer": [
     "Image Spectateur",
@@ -5848,8 +5608,8 @@
     "En momentos de necesidad"
   ],
   "In the": [
-    "In the",
-    "In the"
+    "Dans",
+    "En"
   ],
   "Included Features": [
     "Included Features",
@@ -5912,12 +5672,12 @@
     "Invalid Pago Link"
   ],
   "Invitation Sent To": [
-    "Invitation Sent Au",
-    "Invitation Sent Hasta"
+    "Invitation envoyée à",
+    "Invitación enviada a"
   ],
   "Invitations for you": [
-    "Invitations for Vous",
-    "Invitations for Tú"
+    "Invitations pour vous",
+    "Invitaciones para ti"
   ],
   "Invitations you sent": [
     "Invitations Vous sent",
@@ -5964,12 +5724,8 @@
     "Issuing institution"
   ],
   "It goes to the next photographer. A reason is optional and helps us match you better.": [
-    "It goes Au the suivant photographe. A reason is facultatif et helps us match Vous better.",
-    "It goes Hasta the siguiente fotógrafo. A reason is opcional y helps us match Tú better."
-  ],
-  "It will be able to:": [
-    "It will be able Au:",
-    "It will be able Hasta:"
+    "Elle passe au photographe suivant. Une raison est facultative et nous aide à mieux vous proposer.",
+    "Pasa al siguiente fotógrafo. El motivo es opcional y nos ayuda a proponerte mejor."
   ],
   "Jane Uwase": [
     "Jane Uwase",
@@ -5987,21 +5743,13 @@
     "Rejoindre l'album",
     "Unirse al álbum"
   ],
-  "Join now": [
-    "Rejoindre now",
-    "Unirse now"
-  ],
-  "Join the live stream now": [
-    "Rejoindre the en direct diffusion now",
-    "Unirse the en vivo transmisión now"
-  ],
   "Join the platform": [
-    "Rejoindre the platform",
-    "Unirse the platform"
+    "Rejoindre la plateforme",
+    "Unirse a la plataforma"
   ],
   "Join with a link": [
-    "Rejoindre with a link",
-    "Unirse with a link"
+    "Rejoindre avec un lien",
+    "Unirse con un enlace"
   ],
   "Journey + mission + vision": [
     "Journey + mission + vision",
@@ -6010,14 +5758,6 @@
   "Jules Sentore": [
     "Jules Sentore",
     "Jules Sentore"
-  ],
-  "Jules Sentore performing at the Umudende Live Concert 2026": [
-    "Jules Sentore performing at the Umudende En direct Concert 2026",
-    "Jules Sentore performing at the Umudende En vivo Concierto 2026"
-  ],
-  "Just now": [
-    "Just now",
-    "Just now"
   ],
   "KGL": [
     "KGL",
@@ -6028,8 +5768,8 @@
     "Keep"
   ],
   "Keep it": [
-    "Keep it",
-    "Keep it"
+    "Garder",
+    "Conservar"
   ],
   "Keep your information current so clients find and trust you.": [
     "Gardez vos informations à jour pour que les clients vous trouvent et vous fassent confiance.",
@@ -6112,20 +5852,16 @@
     "Learn Más & scan QR code"
   ],
   "Learn more about our donation program →": [
-    "Learn Plus À Propos our Don program →",
-    "Learn Más Acerca de our Donación program →"
+    "En savoir plus sur nos dons →",
+    "Más sobre nuestras donaciones →"
   ],
   "Leave": [
     "Leave",
     "Leave"
   ],
-  "Leave blank or 0 for free streaming": [
-    "Leave blank ou 0 for Gratuit streaming",
-    "Leave blank o 0 for Gratis streaming"
-  ],
   "Leave this album": [
-    "Leave this album?",
-    "Leave this álbum?"
+    "Quitter cet album",
+    "Salir de este álbum"
   ],
   "Leaving stream": [
     "Leaving diffusion",
@@ -6134,10 +5870,6 @@
   "Length": [
     "Length:",
     "Length:"
-  ],
-  "Let another photographer work in your workspace": [
-    "Let another photographe Travail in your workspace",
-    "Let another fotógrafo Trabajo in your workspace"
   ],
   "Library": [
     "BIBLIOTHÈQUE",
@@ -6279,10 +6011,6 @@
     "Chargement Transactions...",
     "Cargando Transacciones..."
   ],
-  "Loading your album…": [
-    "Chargement your album …",
-    "Cargando your álbum …"
-  ],
   "Loading…": [
     "Chargement…",
     "Cargando…"
@@ -6304,8 +6032,8 @@
     "Ubicación coverage"
   ],
   "Location not set": [
-    "Lieu not set",
-    "Ubicación not set"
+    "Lieu non indiqué",
+    "Lugar sin indicar"
   ],
   "Location prices": [
     "Lieu prices",
@@ -6318,10 +6046,6 @@
   "Log In & Continue": [
     "Log In & Continuer",
     "Log In & Continuar"
-  ],
-  "Login with Google": [
-    "Se Connecter with Google",
-    "Iniciar Sesión with Google"
   ],
   "Logo": [
     "Logo",
@@ -6358,10 +6082,6 @@
   "Manage multiple event bookings": [
     "Gérer multiple événement réservations",
     "Gestionar multiple evento reservas"
-  ],
-  "Manage your apps, OAuth credentials & API keys.": [
-    "Gérer your apps, oauth credentials & api keys.",
-    "Gestionar your apps, oauth credentials & api keys."
   ],
   "Manual scrolling through 2,000+ photos": [
     "Manual scrolling through 2, 000 + photos",
@@ -6459,10 +6179,6 @@
     "Minimum prix",
     "Minimum precio"
   ],
-  "Minimum price is 1.00": [
-    "Minimum prix is 1. 00",
-    "Minimum precio is 1. 00"
-  ],
   "Mirror": [
     "Mirror",
     "Mirror"
@@ -6470,10 +6186,6 @@
   "Mobile money network": [
     "Mobile argent network",
     "Mobile dinero network"
-  ],
-  "Moments that": [
-    "Moments that",
-    "Moments that"
   ],
   "Mon-Fri, 9 AM - 6 PM EAT": [
     "Mon - Fri, 9 AM - 6 PM EAT",
@@ -6491,17 +6203,13 @@
     "Multi - Angle Tolerance",
     "Multi - Angle Tolerance"
   ],
-  "Multiple ways to reach our dedicated support team": [
-    "Multiple ways Au reach our dedicated Support team",
-    "Multiple ways Hasta reach our dedicated Soporte team"
-  ],
   "Music Production Company": [
     "Music Production Entreprise",
     "Music Production Empresa"
   ],
   "Must be 18+": [
-    "Must be 18 +",
-    "Must be 18 +"
+    "18 ans ou plus",
+    "18 años o más"
   ],
   "My Account": [
     "Mon compte",
@@ -6552,16 +6260,16 @@
     "Nombre *"
   ],
   "Name as it appears on your bank account": [
-    "Nom as it appears on your bank compte",
-    "Nombre as it appears on your bank cuenta"
+    "Nom comme sur votre compte bancaire",
+    "Nombre como aparece en tu cuenta bancaria"
   ],
   "Name on card": [
     "Nom on card",
     "Nombre on card"
   ],
   "Name registered on your mobile money": [
-    "Nom registered on your mobile argent",
-    "Nombre registered on your mobile dinero"
+    "Nom enregistré sur votre mobile money",
+    "Nombre registrado en tu dinero móvil"
   ],
   "Native iOS & Android": [
     "Native iOS & Android",
@@ -6582,10 +6290,6 @@
   "Network reach": [
     "Network reach",
     "Network reach"
-  ],
-  "Network security including firewalls, intrusion detection systems, and continuous monitoring for suspicious activities.": [
-    "Network SÉCURITÉ including firewalls, intrusion detection systems, et continuous monitoring for suspicious activities.",
-    "Network SEGURIDAD including firewalls, intrusion detection systems, y continuous monitoring for suspicious activities."
   ],
   "Never reconciled": [
     "Never reconciled",
@@ -6664,8 +6368,8 @@
     "No se encontraron álbumes"
   ],
   "No albums match your filters": [
-    "No albums match your Filtres",
-    "No álbumes match your Filtros"
+    "Aucun album ne correspond",
+    "Ningún álbum coincide"
   ],
   "No albums yet": [
     "Aucun album pour le moment",
@@ -6680,8 +6384,8 @@
     "No reservas"
   ],
   "No client assigned to this album": [
-    "No client assigned Au this album",
-    "No cliente assigned Hasta this álbum"
+    "Aucun client pour cet album",
+    "Ningún cliente para este álbum"
   ],
   "No clients found": [
     "No clients found",
@@ -6692,12 +6396,12 @@
     "No collaborators yet"
   ],
   "No content albums yet. Ask an owner to grant you": [
-    "No Contenu albums yet. Ask an owner Au grant Vous",
-    "No Contenido álbumes yet. Ask an owner Hasta grant Tú"
+    "Aucun album de contenu. Demandez au propriétaire l’accès",
+    "Aún sin álbumes de contenido. Pide al dueño el acceso"
   ],
   "No content albums yet. Click": [
-    "No Contenu albums yet. Click",
-    "No Contenido álbumes yet. Click"
+    "Aucun album de contenu. Appuyez sur",
+    "Aún sin álbumes de contenido. Pulsa"
   ],
   "No conversations yet": [
     "No conversations yet",
@@ -6712,8 +6416,8 @@
     "No Descripción provided yet. Check volver Pronto."
   ],
   "No exact matches for this date": [
-    "No exact matches for this date",
-    "No exact matches for this fecha"
+    "Rien exactement pour cette date",
+    "Nada exacto para esa fecha"
   ],
   "No frames matched": [
     "No frames matched",
@@ -6724,12 +6428,8 @@
     "No images yet"
   ],
   "No images yet. Switch to \"View Sent Albums\" to add images.": [
-    "No images yet. Switch Au \" Voir Sent Albums \" Au ajouter images.",
-    "No images yet. Switch Hasta \" Ver Sent Álbumes \" Hasta añadir images."
-  ],
-  "No location prices yet — everyone pays your default.": [
-    "No lieu prices yet — everyone pays your Par défaut.",
-    "No ubicación prices yet — everyone pays your Predeterminado."
+    "Pas encore d’images. Ouvrez « Voir les albums envoyés » pour en ajouter.",
+    "Aún sin imágenes. Abre «Ver álbumes enviados» para añadir."
   ],
   "No matches": [
     "Aucune correspondance",
@@ -6740,24 +6440,24 @@
     "No notificaciones"
   ],
   "No one matches this search and is free on your event date. Try a different name.": [
-    "No one matches this rechercher et is Gratuit on your événement date. Try a different nom.",
-    "No one matches this buscar y is Gratis on your evento fecha. Try a different nombre."
+    "Personne de ce nom n’est libre ce jour-là. Essayez un autre nom.",
+    "Nadie con ese nombre está libre ese día. Prueba otro nombre."
   ],
   "No packages available": [
     "No Forfaits Disponible",
     "No Paquetes Disponible"
   ],
   "No payment methods are available right now.": [
-    "No paiement methods are Disponible right now.",
-    "No pago methods are Disponible right now."
+    "Aucun moyen de paiement disponible pour le moment.",
+    "No hay formas de pago disponibles ahora."
   ],
   "No photographer assigned": [
     "No photographe assigned",
     "No fotógrafo assigned"
   ],
   "No photographer yet. Post My Event: matching photographers say yes, you pick one.": [
-    "No photographe yet. Post My Événement: matching photographes say yes, Vous pick one.",
-    "No fotógrafo yet. Post My Evento: matching fotógrafos say yes, Tú pick one."
+    "Pas encore de photographe. Publiez votre demande : des photographes disent oui, vous en choisissez un.",
+    "Aún sin fotógrafo. Publica tu petición: varios fotógrafos dicen que sí y tú eliges uno."
   ],
   "No photographers available": [
     "No photographes Disponible",
@@ -6766,14 +6466,6 @@
   "No photographers found on platform.": [
     "No photographes found on platform.",
     "No fotógrafos found on platform."
-  ],
-  "No photographers match your criteria.": [
-    "No photographes match your criteria.",
-    "No fotógrafos match your criteria."
-  ],
-  "No photographers match your filters": [
-    "No photographes match your Filtres",
-    "No fotógrafos match your Filtros"
   ],
   "No portfolio yet": [
     "No Portfolio yet",
@@ -6784,16 +6476,12 @@
     "No perfil detalles yet"
   ],
   "No projects added yet": [
-    "No projects added yet",
-    "No projects added yet"
+    "Aucun projet ajouté",
+    "Aún sin proyectos"
   ],
   "No purchase required": [
     "No purchase requis",
     "No purchase requerido"
-  ],
-  "No results found for": [
-    "No results found for",
-    "No results found for"
   ],
   "No reviews yet": [
     "No avis yet",
@@ -6820,12 +6508,8 @@
     "None yet"
   ],
   "None. One link can bring in as many photographers as you send it to.": [
-    "None. One link can bring in as many photographes as Vous Envoyer it Au.",
-    "None. One link can bring in as many fotógrafos as Tú Enviar it Hasta."
-  ],
-  "Notes for photographers": [
-    "Notes for photographes",
-    "Notas for fotógrafos"
+    "Aucune. Un seul lien peut faire venir autant de photographes que vous voulez.",
+    "Ninguno. Un solo enlace puede traer a todos los fotógrafos que quieras."
   ],
   "Notes to photographer": [
     "Notes Au photographe",
@@ -6879,10 +6563,6 @@
     "One last step",
     "One last step"
   ],
-  "One ticket, multiple viewers. Share a single invite code with friends and family.": [
-    "One ticket, multiple Spectateurs. Partager a single invite code with friends et family.",
-    "One ticket, multiple Espectadores. Compartir a single invite code with friends y family."
-  ],
   "Open Payment Page": [
     "Ouvrir Paiement Page",
     "Abrir Pago Página"
@@ -6907,21 +6587,9 @@
     "Ouvrir menu",
     "Abrir menu"
   ],
-  "Open the Connekyt app and sign in.": [
-    "Ouvrir the Connekyt Application et sign in.",
-    "Abrir the Connekyt Aplicación y sign in."
-  ],
   "Open workspace": [
     "Ouvrir workspace",
     "Abrir workspace"
-  ],
-  "Option 1 — delete it yourself in the app": [
-    "Option 1 — supprimer it yourself in the Application",
-    "Option 1 — eliminar it yourself in the Aplicación"
-  ],
-  "Option 2 — ask us to delete it": [
-    "Option 2 — ask us Au supprimer it",
-    "Option 2 — ask us Hasta eliminar it"
   ],
   "Optional": [
     "Facultatif",
@@ -6955,41 +6623,9 @@
     "Original RAW / JPEG exports",
     "Original RAW / JPEG exports"
   ],
-  "Our Commitment to Accessible Privacy Communication:": [
-    "Our Commitment Au Accessible Privacy Communication:",
-    "Our Commitment Hasta Accessible Privacy Communication:"
-  ],
-  "Our Commitment to Accessible Trust & Safety Communication:": [
-    "Our Commitment Au Accessible Confiance & Safety Communication:",
-    "Our Commitment Hasta Accessible Confianza & Safety Communication:"
-  ],
-  "Our Commitment to Rwandan Data Protection Standards:": [
-    "Our Commitment Au Rwandan Data Protection Standards:",
-    "Our Commitment Hasta Rwandan Data Protection Standards:"
-  ],
-  "Our Fraud Protection Guarantee": [
-    "Our Fraud Protection Guarantee",
-    "Our Fraud Protection Guarantee"
-  ],
   "Our Impact": [
     "Notre impact",
     "Nuestro impacto"
-  ],
-  "Our Journey · Mission · Vision": [
-    "Our Journey · Mission · Vision",
-    "Our Journey · Mission · Vision"
-  ],
-  "Our Platform": [
-    "Our Platform",
-    "Our Platform"
-  ],
-  "Our Security Guarantee": [
-    "Our SÉCURITÉ Guarantee",
-    "Our SEGURIDAD Guarantee"
-  ],
-  "Our team is happy to help. Reach out any time.": [
-    "Our team is happy Au Aide. Reach out Tous heure.",
-    "Our team is happy Hasta Ayuda. Reach out Cualquiera hora."
   ],
   "Outdoor Packages": [
     "Extérieur Forfaits",
@@ -7004,8 +6640,8 @@
     "PCI - DSS Level 1 Compliance:"
   ],
   "PNG, JPG, GIF up to 10MB each": [
-    "PNG, JPG, GIF up Au 10MB each",
-    "PNG, JPG, GIF up Hasta 10MB each"
+    "PNG, JPG, GIF, jusqu’à 10 Mo chacun",
+    "PNG, JPG, GIF, hasta 10 MB cada uno"
   ],
   "PR & Marketing Agency": [
     "PR & Marketing Agency",
@@ -7054,10 +6690,6 @@
   "Pause Event": [
     "Pause Événement",
     "Pausar Evento"
-  ],
-  "Pay with": [
-    "Pay with",
-    "Pay with"
   ],
   "Payment": [
     "Paiement",
@@ -7127,13 +6759,9 @@
     "Paiement mode",
     "Pago mode"
   ],
-  "Payment not available": [
-    "Paiement not Disponible",
-    "Pago not Disponible"
-  ],
   "Payment received": [
-    "Paiement received",
-    "Pago received"
+    "Paiement reçu",
+    "Pago recibido"
   ],
   "Payment split": [
     "Paiement split",
@@ -7203,18 +6831,6 @@
     "Photographe Tableau de bord",
     "Fotógrafo Panel"
   ],
-  "Photographer is free. Click to select": [
-    "Photographe is Gratuit. Click Au sélectionner",
-    "Fotógrafo is Gratis. Click Hasta seleccionar"
-  ],
-  "Photographer is fully booked or unavailable that day": [
-    "Photographe is fully Réservé ou unavailable that jour",
-    "Fotógrafo is fully Reservado o unavailable that día"
-  ],
-  "Photographer not found": [
-    "Photographe not found.",
-    "Fotógrafo not found."
-  ],
   "Photographer required": [
     "Photographe requis",
     "Fotógrafo requerido"
@@ -7227,13 +6843,9 @@
     "Photographe Type",
     "Fotógrafo Tipo"
   ],
-  "Photographer with camera": [
-    "Photographe with camera",
-    "Fotógrafo with camera"
-  ],
   "Photographers who said yes": [
-    "Photographes who said yes",
-    "Fotógrafos who said yes"
+    "Photographes qui ont dit oui",
+    "Fotógrafos que dijeron que sí"
   ],
   "Photos": [
     "Photos",
@@ -7254,14 +6866,6 @@
   "Pick a currency…": [
     "Pick a Devise …",
     "Pick a Moneda …"
-  ],
-  "Pick how you want to watch. Pay once, watch live in HD.": [
-    "Pick how Vous want Au watch. Pay once, watch en direct in HD.",
-    "Pick how Tú want Hasta watch. Pay once, watch en vivo in HD."
-  ],
-  "Pick the day": [
-    "Pick the jour",
-    "Pick the día"
   ],
   "Pick the day for your studio session with": [
     "Choisissez le jour de votre séance en studio avec",
@@ -7288,16 +6892,16 @@
     "Compromisos de la plataforma"
   ],
   "Please provide a reason...": [
-    "Please provide a reason...",
-    "Please provide a reason..."
+    "Donnez une raison...",
+    "Da un motivo..."
   ],
   "Please select a donation amount or skip to continue": [
-    "Please sélectionner a Don montant ou Passer Au Continuer",
-    "Please seleccionar a Donación monto o Saltar Hasta Continuar"
+    "Choisissez un don ou passez cette étape",
+    "Elige una donación o salta este paso"
   ],
   "Please specify your reason...": [
-    "Please specify your reason...",
-    "Please specify your reason..."
+    "Précisez votre raison...",
+    "Explica tu motivo..."
   ],
   "Please wait while we process your request...": [
     "Veuillez patienter pendant le traitement de votre demande...",
@@ -7323,10 +6927,6 @@
     "Publier Mon Événement",
     "Publicar Mi Evento"
   ],
-  "Post My Event is paused right now. Use Find a Photographer to book directly.": [
-    "Post My Événement is En Pause right now. Use Find a Photographe Au book directly.",
-    "Post My Evento is Pausado right now. Use Find a Fotógrafo Hasta book directly."
-  ],
   "Post again": [
     "Republier",
     "Publicar de nuevo"
@@ -7348,16 +6948,16 @@
     "Preferred Nombre de usuario *"
   ],
   "Preparing your QR code...": [
-    "Preparing your QR code...",
-    "Preparing your QR code..."
+    "Préparation de votre code QR...",
+    "Preparando tu código QR..."
   ],
   "Present": [
     "Present",
     "Present"
   ],
   "Preview your stream above. When ready, click Go Live to broadcast to viewers.": [
-    "APERÇU your diffusion above. When ready, click Go En direct Au broadcast Au Spectateurs.",
-    "VISTA PREVIA your transmisión above. When ready, click Go En vivo Hasta broadcast Hasta Espectadores."
+    "Vérifiez l’image en haut. Quand tout est prêt, passez en direct.",
+    "Mira la imagen arriba. Cuando esté lista, sal en vivo."
   ],
   "Previous month": [
     "PRÉCÉDENT month",
@@ -7368,8 +6968,8 @@
     "ANTERIOR Página"
   ],
   "Previous payment attempt failed. Please try again with a different payment method.": [
-    "PRÉCÉDENT paiement attempt ÉCHOUÉ. Please try again with a different paiement Méthode.",
-    "ANTERIOR pago attempt FALLIDO. Please try again with a different pago Método."
+    "Le dernier paiement n’a pas marché. Essayez avec un autre moyen de paiement.",
+    "El último pago no funcionó. Prueba con otra forma de pago."
   ],
   "Previous photo": [
     "PRÉCÉDENT photo",
@@ -7504,8 +7104,8 @@
     "Publicar evento"
   ],
   "Publish this event to assign a photographer.": [
-    "Publier this événement Au assign a photographe.",
-    "Publicar this evento Hasta assign a fotógrafo."
+    "Publiez cet événement pour choisir un photographe.",
+    "Publica este evento para elegir un fotógrafo."
   ],
   "Publishing…": [
     "Publishing …",
@@ -7563,10 +7163,6 @@
     "Reactivating...",
     "Reactivating..."
   ],
-  "Read the docs →": [
-    "Read the docs →",
-    "Read the docs →"
-  ],
   "Reason": [
     "Reason",
     "Reason"
@@ -7588,8 +7184,8 @@
     "Volver a reservar fotógrafo"
   ],
   "Rebook request sent": [
-    "Réserver à nouveau request sent",
-    "Volver a reservar request sent"
+    "Nouvelle demande envoyée",
+    "Nueva petición enviada"
   ],
   "Receipt": [
     "Receipt",
@@ -7600,8 +7196,8 @@
     "Receive pagos through secure escrow"
   ],
   "Received": [
-    "Received",
-    "Received"
+    "Reçu",
+    "Recibido"
   ],
   "Recent Activities": [
     "Activités récentes",
@@ -7619,10 +7215,6 @@
     "Récent Pourboires",
     "Reciente Propinas"
   ],
-  "Recenter to your location": [
-    "Recenter Au your lieu",
-    "Recenter Hasta your ubicación"
-  ],
   "Recently ended": [
     "Récemment terminés",
     "Terminados recientemente"
@@ -7634,10 +7226,6 @@
   "Recipient Email": [
     "Recipient E-mail",
     "Recipient Correo electrónico"
-  ],
-  "Recipient must verify with OTP sent to their email": [
-    "Recipient must Vérifier with OTP sent Au their e-mail",
-    "Recipient must Verificar with OTP sent Hasta their correo electrónico"
   ],
   "Recommended": [
     "Recommended",
@@ -7654,10 +7242,6 @@
   "Recover past purchases": [
     "Recover Passé purchases",
     "Recover Pasado purchases"
-  ],
-  "Redirecting to complete your booking...": [
-    "Redirecting Au complete your réservation...",
-    "Redirecting Hasta complete your reserva..."
   ],
   "Ref": [
     "Ref",
@@ -7744,12 +7328,8 @@
     "Eliminar staged foto"
   ],
   "Remove this package": [
-    "Supprimer this Forfait?",
-    "Eliminar this Paquete?"
-  ],
-  "Removed from your account and no longer identifies you:": [
-    "Removed À partir de your compte et no longer identifies Vous:",
-    "Removed Desde your cuenta y no longer identifies Tú:"
+    "Retirer ce forfait",
+    "Quitar este paquete"
   ],
   "Removing...": [
     "Removing...",
@@ -7772,16 +7352,16 @@
     "Request ID"
   ],
   "Request received": [
-    "Request received",
-    "Request received"
+    "Demande reçue",
+    "Petición recibida"
   ],
   "Require Changes": [
     "Require Changes",
     "Require Changes"
   ],
   "Required for Rwanda": [
-    "Requis for Rwanda:",
-    "Requerido for Rwanda:"
+    "Obligatoire pour le Rwanda",
+    "Obligatorio para Ruanda"
   ],
   "Resend": [
     "Renvoyer",
@@ -7804,8 +7384,8 @@
     "Resolution: 6000 × 4000"
   ],
   "Respond in": [
-    "Respond in",
-    "Respond in"
+    "Répondre dans",
+    "Responder en"
   ],
   "Response within 24 hours": [
     "Réponse within 24 heures",
@@ -7836,8 +7416,8 @@
     "Returning buyer"
   ],
   "Reusing your original details": [
-    "Reusing your original détails",
-    "Reusing your original detalles"
+    "Avec vos premières informations",
+    "Con tus primeros datos"
   ],
   "Review Account": [
     "Review Compte:",
@@ -7907,14 +7487,6 @@
     "Enregistrer photographe",
     "Guardar fotógrafo"
   ],
-  "Save your backup codes": [
-    "Enregistrer your backup codes",
-    "Guardar your backup codes"
-  ],
-  "Save your unlock code": [
-    "Enregistrer your unlock code",
-    "Guardar your unlock code"
-  ],
   "Saving": [
     "Saving",
     "Saving"
@@ -7946,14 +7518,6 @@
   "Scopes": [
     "Scopes",
     "Scopes"
-  ],
-  "Scroll to step inside the cabin": [
-    "Scroll Au step inside the cabin",
-    "Scroll Hasta step inside the cabin"
-  ],
-  "Scroll to the bottom and tap": [
-    "Scroll Au the bottom et tap",
-    "Scroll Hasta the bottom y tap"
   ],
   "Search & Filter Options:": [
     "Rechercher & filtrer options:",
@@ -8039,17 +7603,13 @@
     "Rechercher platform photographes...",
     "Buscar platform fotógrafos..."
   ],
-  "Search the archive - photos, photographers, subjects…": [
-    "Rechercher the archive - photos, photographes, subjects …",
-    "Buscar the archive - fotos, fotógrafos, subjects …"
-  ],
   "Search your booked photographers…": [
-    "Rechercher your réservé photographes …",
-    "Buscar your reservado fotógrafos …"
+    "Chercher parmi vos photographes…",
+    "Buscar entre tus fotógrafos…"
   ],
   "Search your clients…": [
-    "Rechercher your clients …",
-    "Buscar your clientes …"
+    "Chercher parmi vos clients…",
+    "Buscar entre tus clientes…"
   ],
   "Searching photographers…": [
     "Searching photographes …",
@@ -8103,17 +7663,13 @@
     "Sélectionner le mode de paiement",
     "Seleccionar método de pago"
   ],
-  "Select Your Country": [
-    "Sélectionner your pays",
-    "Seleccionar your país"
-  ],
   "Select a Package": [
     "Sélectionner a forfait",
     "Seleccionar a paquete"
   ],
   "Select a client you've worked with": [
-    "Sélectionner a client vous' ve worked with",
-    "Seleccionar a cliente tú' ve worked with"
+    "Choisissez un client avec qui vous avez travaillé",
+    "Elige un cliente con quien has trabajado"
   ],
   "Select a conversation": [
     "Sélectionner a conversation",
@@ -8155,10 +7711,6 @@
     "Sélectionner type",
     "Seleccionar tipo"
   ],
-  "Select what you specialize in": [
-    "Sélectionner what vous specialize in",
-    "Seleccionar what tú specialize in"
-  ],
   "Selected tier": [
     "Sélectionnée Niveau",
     "Seleccionada Nivel"
@@ -8187,17 +7739,13 @@
     "Envoyer cadeau",
     "Enviar regalo"
   ],
-  "Send a gift to the organizer": [
-    "Envoyer a cadeau Au the Organisateur",
-    "Enviar a regalo Hasta the Organizador"
-  ],
   "Send an invitation email to a photographer to join the platform and be assigned to this event.": [
-    "Envoyer an invitation e-mail Au a photographe Au Rejoindre the platform et be assigned Au this événement.",
-    "Enviar an invitation correo electrónico Hasta a fotógrafo Hasta Unirse the platform y be assigned Hasta this evento."
+    "Invitez un photographe par e-mail à rejoindre la plateforme et cet événement.",
+    "Invita por correo a un fotógrafo a unirse a la plataforma y a este evento."
   ],
   "Send an invitation email to a photographer to join the platform.": [
-    "Envoyer an invitation e-mail Au a photographe Au Rejoindre the platform.",
-    "Enviar an invitation correo electrónico Hasta a fotógrafo Hasta Unirse the platform."
+    "Invitez un photographe par e-mail à rejoindre la plateforme.",
+    "Invita por correo a un fotógrafo a unirse a la plataforma."
   ],
   "Send invitation": [
     "Envoyer invitation",
@@ -8224,8 +7772,8 @@
     "Enviando…"
   ],
   "Sent": [
-    "Sent",
-    "Sent"
+    "Envoyé",
+    "Enviado"
   ],
   "Service": [
     "Service",
@@ -8259,10 +7807,6 @@
     "Partager profil",
     "Compartir perfil"
   ],
-  "Share this code or invite viewers by email below.": [
-    "Partager this code ou invite Spectateurs par e-mail below.",
-    "Compartir this code o invite Espectadores por correo electrónico below."
-  ],
   "Share this token with viewers so they can access the live stream on the event page.": [
     "Partagez ce jeton avec les spectateurs afin qu'ils puissent accéder au direct sur la page de l'événement.",
     "Comparte este token con los espectadores para que puedan acceder a la transmisión en la página del evento."
@@ -8274,10 +7818,6 @@
   "Share your experience working with this photographer…": [
     "Partagez votre expérience avec ce photographe…",
     "Comparte tu experiencia trabajando con este fotógrafo…"
-  ],
-  "Share your thoughts about this live stream...": [
-    "Partager your thoughts À Propos this en direct diffusion...",
-    "Compartir your thoughts Acerca de this en vivo transmisión..."
   ],
   "Shared": [
     "Shared",
@@ -8295,10 +7835,6 @@
     "Afficher",
     "Mostrar"
   ],
-  "Show us your face.": [
-    "Afficher us your face.",
-    "Mostrar us your face."
-  ],
   "Sign in as someone else": [
     "Sign in as Quelqu'un else",
     "Sign in as Alguien else"
@@ -8306,10 +7842,6 @@
   "Sign in to manage developer apps.": [
     "Sign in Au gérer developer apps.",
     "Sign in Hasta gestionar developer apps."
-  ],
-  "Sign up with Google": [
-    "Sign up with Google",
-    "Sign up with Google"
   ],
   "Signing in...": [
     "Connexion en cours...",
@@ -8352,8 +7884,8 @@
     "Solutions:"
   ],
   "Something needs to be fixed": [
-    "Something needs Au be fixed",
-    "Something needs Hasta be fixed"
+    "Quelque chose est à corriger",
+    "Hay algo que corregir"
   ],
   "Something went wrong": [
     "Une erreur est survenue",
@@ -8386,10 +7918,6 @@
   "Sports & Entertainment Venue": [
     "Sports & Divertissement Venue",
     "Deportes & Entretenimiento Venue"
-  ],
-  "Stand with": [
-    "Stand with",
-    "Stand with"
   ],
   "Standard Web View": [
     "Standard Web Voir",
@@ -8439,17 +7967,9 @@
     "Stay",
     "Stay"
   ],
-  "Stay on this page and cancel auto-join": [
-    "Stay on this Page et annuler auto - Rejoindre",
-    "Stay on this Página y cancelar auto - Unirse"
-  ],
   "Step 1 of 7 · Basics": [
     "Step 1 sur 7 · Basics",
     "Step 1 de 7 · Basics"
-  ],
-  "Still have questions": [
-    "Still have questions?",
-    "Still have questions?"
   ],
   "Still unconfirmed": [
     "Still unconfirmed",
@@ -8516,8 +8036,8 @@
     "Enviar Calificación"
   ],
   "Submit for approval": [
-    "Soumettre for approval",
-    "Enviar for approval"
+    "Envoyer pour validation",
+    "Enviar para su aprobación"
   ],
   "Submitting profile…": [
     "Submitting profil …",
@@ -8579,17 +8099,9 @@
     "Talent & Réservation Agency",
     "Talent & Reserva Agency"
   ],
-  "Talk to our team →": [
-    "Talk Au our team →",
-    "Talk Hasta our team →"
-  ],
   "Tanzania": [
     "Tanzania",
     "Tanzania"
-  ],
-  "Tap to view, share, or skip to the stream": [
-    "Tap Au voir, Partager, ou Passer Au the diffusion",
-    "Tap Hasta ver, Compartir, o Saltar Hasta the transmisión"
   ],
   "Target V1": [
     "Target V1",
@@ -8615,14 +8127,6 @@
     "Tax ID / TIN",
     "Tax ID / TIN"
   ],
-  "Tell clients about your experience and style…": [
-    "Tell clients À Propos your experience et style …",
-    "Tell clientes Acerca de your experience y style …"
-  ],
-  "Tell clients where you've shot before": [
-    "Tell clients where Vous' ve shot before",
-    "Tell clientes where Tú' ve shot before"
-  ],
   "Tell the photographer about your event...": [
     "Parlez de votre événement au photographe...",
     "Cuéntale al fotógrafo sobre tu evento..."
@@ -8643,17 +8147,9 @@
     "Merci - vos photos sont en route",
     "Gracias - tus fotos están en camino"
   ],
-  "Thanks for watching": [
-    "Thanks for watching!",
-    "Thanks for watching!"
-  ],
   "The amount is set aside from your balance. Our team reviews each withdrawal before it is paid out to your account, and you will be notified when it is sent.": [
     "Le montant est prélevé de votre solde. Notre équipe vérifie chaque retrait avant qu'il ne soit versé sur votre compte, et vous serez notifié lors de l'envoi.",
     "El monto se reserva de tu saldo. Nuestro equipo revisa cada retiro antes de abonarlo a tu cuenta, y se te notificará cuando se envíe."
-  ],
-  "The data has been unlawfully processed, if we processed data without proper legal basis, erasure remedies the violation.": [
-    "The data  a  been unlawfully processed, if we processed data without proper legal basis, erasure remedies the violation.",
-    "The data  ha  been unlawfully processed, if we processed data without proper legal basis, erasure remedies the violation."
   ],
   "The data is no longer needed for the purposes for which it was originally collected or processed, if you close your account and we have no ongoing need for your information, deletion is appropriate.": [
     "Les données ne sont plus nécessaires aux fins pour lesquelles elles ont été initialement collectées ou traitées ; si vous fermez votre compte et que nous n'avons plus besoin de vos informations, la suppression est appropriée.",
@@ -8664,72 +8160,40 @@
     "Los datos se recopilaron en relación con la oferta de servicios de la sociedad de la información a un menor; las protecciones especiales para datos de menores pueden requerir su supresión."
   ],
   "The event has started": [
-    "The événement  a  started",
-    "The evento  ha  started"
-  ],
-  "The event is happening. You're in!": [
-    "The événement is happening. Vous' re in!",
-    "The evento is happening. Tú' re in!"
-  ],
-  "The fastest route. Takes effect immediately.": [
-    "The fastest route. Takes effect immediately.",
-    "The fastest route. Takes effect immediately."
-  ],
-  "The library is being stocked. Check back soon.": [
-    "The BIBLIOTHÈQUE is being stocked. Check retour Bientôt.",
-    "The BIBLIOTECA is being stocked. Check volver Pronto."
-  ],
-  "The principles that guide everything we build at Amoria Connekyt.": [
-    "The principles that guide everything we build at Amoria Connekyt.",
-    "The principles that guide everything we build at Amoria Connekyt."
+    "L’événement a commencé",
+    "El evento ha empezado"
   ],
   "Theater & Performing Arts": [
     "Theater & Performing Arts",
     "Theater & Performing Arts"
   ],
   "Their email": [
-    "Their e-mail",
-    "Their correo electrónico"
+    "Son e-mail",
+    "Su correo"
   ],
   "They stay with you until you press Submit.": [
-    "They stay with Vous until Vous press Soumettre.",
-    "They stay with Tú until Tú press Enviar."
+    "Elles restent chez vous jusqu’à ce que vous les envoyiez.",
+    "Se quedan contigo hasta que las envíes."
   ],
   "This Saturday": [
-    "This Saturday",
-    "This Saturday"
+    "Ce samedi",
+    "Este sábado"
   ],
   "This cannot be undone.": [
-    "This cannot be undone.",
-    "This cannot be undone."
-  ],
-  "This deposit link is missing required details. Re-open it from your booking confirmation page on Schedule.": [
-    "This Déposer link is missing requis détails. Re - Ouvrir it À partir de your réservation confirmation Page on Schedule.",
-    "This Depositar link is missing requerido detalles. Re - Abrir it Desde your reserva confirmation Página on Schedule."
+    "C’est définitif.",
+    "No se puede deshacer."
   ],
   "This invite link does not work": [
-    "This invite link does not Travail",
-    "This invite link does not Trabajo"
-  ],
-  "This is the Connekyt authorization screen. It opens automatically when an app you’re connecting sends you here to approve access.": [
-    "This is the Connekyt authorization screen. It opens automatically when an Application Vous ’ re connecting sends Vous here Au Approuver access.",
-    "This is the Connekyt authorization screen. It opens automatically when an Aplicación Tú ’ re connecting sends Tú here Hasta Aprobar access."
-  ],
-  "This link isn": [
-    "This link isn",
-    "This link isn"
-  ],
-  "This package already includes": [
-    "This Forfait already includes",
-    "This Paquete already includes"
+    "Ce lien d’invitation ne marche pas",
+    "Este enlace de invitación no funciona"
   ],
   "This period": [
-    "This period",
-    "This period"
+    "Cette période",
+    "Este periodo"
   ],
   "This usually takes a few seconds.": [
-    "This usually takes a few seconds.",
-    "This usually takes a few seconds."
+    "Cela prend quelques secondes.",
+    "Suele tardar unos segundos."
   ],
   "This will permanently delete the stream record for": [
     "Cela supprimera définitivement l'enregistrement de diffusion pour",
@@ -8752,8 +8216,8 @@
     "Tip Monto"
   ],
   "Tip for great service": [
-    "Tip for great service",
-    "Tip for great service"
+    "Pourboire pour un excellent service",
+    "Propina por un gran servicio"
   ],
   "Tips History": [
     "Pourboires Historique",
@@ -8844,8 +8308,8 @@
     "GASTO TOTAL"
   ],
   "Total Tips Received": [
-    "Total Pourboires Received",
-    "Total Propinas Received"
+    "Total des pourboires reçus",
+    "Total de propinas recibidas"
   ],
   "Total clients": [
     "Total clients",
@@ -8856,8 +8320,8 @@
     "Ingresos totales"
   ],
   "Total from this stream": [
-    "Total À partir de this diffusion",
-    "Total Desde this transmisión"
+    "Total de ce direct",
+    "Total de esta emisión"
   ],
   "Total to pay": [
     "Total à payer",
@@ -8900,32 +8364,20 @@
     "Intentar de nuevo"
   ],
   "Try adjusting your filters or search query": [
-    "Try adjusting your Filtres ou rechercher query",
-    "Try adjusting your Filtros o buscar query"
+    "Changez les filtres ou la recherche",
+    "Cambia los filtros o la búsqueda"
   ],
   "Try adjusting your search or filters": [
-    "Try adjusting your rechercher ou Filtres",
-    "Try adjusting your buscar o Filtros"
+    "Changez la recherche ou les filtres",
+    "Cambia la búsqueda o los filtros"
   ],
   "Try again": [
     "Réessayer",
     "Intentar de nuevo"
   ],
-  "Try widening your request:": [
-    "Try widening your request:",
-    "Try widening your request:"
-  ],
-  "Try widening your search, picking a different location, or clearing filters.": [
-    "Try widening your rechercher, picking a different lieu, ou clearing Filtres.",
-    "Try widening your buscar, picking a different ubicación, o clearing Filtros."
-  ],
-  "Two ways in. Both end in the same secure booking and payment.": [
-    "Two ways in. Both end in the same secure réservation et paiement.",
-    "Two ways in. Both end in the same secure reserva y pago."
-  ],
   "Type it again": [
-    "Type it again",
-    "Tipo it again"
+    "Écrivez-le encore une fois",
+    "Escríbelo otra vez"
   ],
   "UNLK-XXXX-XXXX": [
     "UNLK - XXXX - XXXX",
@@ -8950,10 +8402,6 @@
   "Unique Passwords": [
     "Unique Passwords:",
     "Unique Passwords:"
-  ],
-  "Unlock code, save it to re-download from any device:": [
-    "Unlock code, enregistrer it Au re - télécharger À partir de Tous device:",
-    "Unlock code, guardar it Hasta re - descargar Desde Cualquiera device:"
   ],
   "Unpublish": [
     "Dépublier",
@@ -8996,8 +8444,8 @@
     "Subiendo tus documentos. Esto solo tomará un momento."
   ],
   "Used to send you Post My Event opportunities": [
-    "Used Au Envoyer Vous Post My Événement Opportunités",
-    "Used Hasta Enviar Tú Post My Evento Oportunidades"
+    "Sert à vous envoyer des demandes d’événements",
+    "Sirve para enviarte peticiones de eventos"
   ],
   "User Bea": [
     "User Bea",
@@ -9096,8 +8544,8 @@
     "Ver galería"
   ],
   "View in": [
-    "Voir in",
-    "Ver in"
+    "Voir en",
+    "Ver en"
   ],
   "View in Camera Roll": [
     "Voir in camera roll",
@@ -9112,8 +8560,8 @@
     "Ver reportar"
   ],
   "View-only": [
-    "Voir - only:",
-    "Ver - only:"
+    "Lecture seule",
+    "Solo ver"
   ],
   "Viewer": [
     "Spectateur",
@@ -9164,12 +8612,8 @@
     "WLD"
   ],
   "Wait for Review": [
-    "Wait for Review",
-    "Wait for Review"
-  ],
-  "Waiting for payment confirmation…": [
-    "Waiting for paiement confirmation …",
-    "Waiting for pago confirmation …"
+    "En attente de vérification",
+    "En espera de revisión"
   ],
   "Waiting for photographers to answer": [
     "En attente de la réponse des photographes",
@@ -9187,29 +8631,17 @@
     "En attente de confirmation. Cela peut prendre jusqu'à une minute.",
     "Esperando confirmación. Esto puede tardar hasta un minuto."
   ],
-  "Was this helpful": [
-    "Was this helpful?",
-    "Was this helpful?"
-  ],
   "Watch as a group": [
     "Watch as a group",
     "Watch as a group"
-  ],
-  "Watch in full quality from any device, anywhere in the world.": [
-    "Watch in full Qualité À partir de Tous device, anywhere in the world.",
-    "Watch in full Calidad Desde Cualquiera device, anywhere in the world."
   ],
   "Watching for the gateway's confirmation…": [
     "En attente de la confirmation de la passerelle…",
     "Esperando la confirmación de la pasarela…"
   ],
   "We couldn't confirm this payment yet": [
-    "We couldn' t confirmer this paiement yet",
-    "We couldn' t confirmar this pago yet"
-  ],
-  "We send you Post My Event opportunities near this city.": [
-    "We Envoyer Vous Post My Événement Opportunités near this Ville.",
-    "We Enviar Tú Post My Evento Oportunidades near this Ciudad."
+    "Nous n’avons pas encore pu confirmer ce paiement",
+    "Aún no pudimos confirmar este pago"
   ],
   "Weather & Emergency Exceptions": [
     "Weather & Emergency Exceptions",
@@ -9231,81 +8663,45 @@
     "Mariage & Ceremony Planner",
     "Boda & Ceremony Planner"
   ],
-  "Wedding date, location, anything else the photographer should know…": [
-    "Mariage date, lieu, anything else the photographe should know …",
-    "Boda fecha, ubicación, anything else the fotógrafo should know …"
-  ],
   "Welcome back, Sarah ✨": [
     "Welcome retour, Sarah ✨",
     "Welcome volver, Sarah ✨"
   ],
   "Welcome email with album access link": [
-    "Welcome e-mail with album access link",
-    "Welcome correo electrónico with álbum access link"
-  ],
-  "What Drives Us": [
-    "What Drives Us",
-    "What Drives Us"
-  ],
-  "What did you do? *": [
-    "What did Vous do? *",
-    "What did Tú do? *"
+    "E-mail de bienvenue avec le lien de l’album",
+    "Correo de bienvenida con el enlace del álbum"
   ],
   "What does this indoor package include?": [
-    "What does this indoor Forfait include?",
-    "What does this indoor Paquete include?"
+    "Que comprend ce forfait en intérieur ?",
+    "¿Qué incluye este paquete en interior?"
   ],
   "What drives your work? What": [
     "Qu'est-ce qui motive votre travail ? Que",
     "¿Qué motiva tu trabajo? ¿Qué"
   ],
-  "What gets deleted": [
-    "What gets deleted",
-    "What gets deleted"
-  ],
   "What happens next": [
-    "What happens suivant",
-    "What happens siguiente"
-  ],
-  "What kind of event is it?": [
-    "What kind sur événement is it?",
-    "What kind de evento is it?"
+    "La suite",
+    "Qué pasa después"
   ],
   "What was the brief? Where was it? What made it memorable?": [
     "Quel était le brief ? Où était-ce ? Qu'est-ce qui l'a rendu mémorable ?",
     "¿Cuál fue el encargo? ¿Dónde fue? ¿Qué lo hizo memorable?"
   ],
-  "What we keep, and why": [
-    "What we keep, et why",
-    "What we keep, y why"
-  ],
-  "What would you like to book?": [
-    "What would Vous like Au book?",
-    "What would Tú like Hasta book?"
-  ],
   "What's important to you?": [
     "What' s important Au Vous?",
     "What' s important Hasta Tú?"
   ],
-  "When is it": [
-    "When is it?",
-    "When is it?"
-  ],
   "Where are you based?": [
-    "Where are Vous based?",
-    "Where are Tú based?"
-  ],
-  "Where can the photographer come from?": [
-    "Where can the photographe come À partir de?",
-    "Where can the fotógrafo come Desde?"
+    "Où êtes-vous installé ?",
+    "¿Dónde trabajas?"
   ],
   "Who's watching": [
     "Who' s watching?",
     "Who' s watching?"
   ],
   "Why you were matched": [
-    "Why Vous were matched",
-    "Why Tú were matched"
+    "Pourquoi on vous la propose",
+    "Por qué te la proponemos"
   ],
   "Withdraw From": [
     "Retirer depuis",
@@ -9316,8 +8712,8 @@
     "Retirar Transmisión Revenue"
   ],
   "Withdraw Your Gifts": [
-    "Retirer Your Cadeaux",
-    "Retirar Your Regalos"
+    "Retirer vos cadeaux",
+    "Retirar tus regalos"
   ],
   "Withdrawable": [
     "Withdrawable",
@@ -9360,24 +8756,24 @@
     "Workspace Inicio"
   ],
   "Workspaces you can open": [
-    "Workspaces Vous can Ouvrir",
-    "Workspaces Tú can Abrir"
+    "Espaces que vous pouvez ouvrir",
+    "Espacios que puedes abrir"
   ],
   "Wrap up the event": [
-    "Wrap up the événement",
-    "Wrap up the evento"
+    "Terminer l’événement",
+    "Cerrar el evento"
   ],
   "Write a congratulatory message...": [
     "Write a congratulatory MESSAGE...",
     "Write a congratulatory MENSAJE..."
   ],
   "Wrong side in BACK slot": [
-    "Wrong side in Retour slot",
-    "Wrong side in Volver slot"
+    "Mauvais côté à la place du VERSO",
+    "Lado equivocado en el lugar del REVERSO"
   ],
   "Wrong side in FRONT slot": [
-    "Wrong side in FRONT slot",
-    "Wrong side in FRONT slot"
+    "Mauvais côté à la place du RECTO",
+    "Lado equivocado en el lugar del ANVERSO"
   ],
   "X-API-Key": [
     "X - API - Key",
@@ -9395,53 +8791,33 @@
     "Year obtained",
     "Year obtained"
   ],
-  "You already have access": [
-    "Vous already have access",
-    "Tú already have access"
-  ],
   "You are about to permanently delete": [
-    "Vous are À Propos Au permanently supprimer",
-    "Tú are Acerca de Hasta permanently eliminar"
-  ],
-  "You can close this tab once the app opens.": [
-    "Vous can Fermer this tab once the Application opens.",
-    "Tú can Cerrar this tab once the Aplicación opens."
-  ],
-  "You can revoke access anytime from your Connekyt account.": [
-    "Vous can revoke access anytime À partir de your Connekyt compte.",
-    "Tú can revoke access anytime Desde your Connekyt cuenta."
+    "Vous allez supprimer pour toujours",
+    "Vas a borrar para siempre"
   ],
   "You can submit your photos to this album.": [
-    "Vous can Soumettre your photos Au this album.",
-    "Tú can Enviar your fotos Hasta this álbum."
+    "Vous pouvez envoyer vos photos dans cet album.",
+    "Puedes enviar tus fotos a este álbum."
   ],
   "You cannot open this album": [
-    "Vous cannot Ouvrir this album",
-    "Tú cannot Abrir this álbum"
+    "Vous ne pouvez pas ouvrir cet album",
+    "No puedes abrir este álbum"
   ],
   "You cannot publish": [
     "Vous cannot Publier",
     "Tú cannot Publicar"
   ],
   "You do not get access to their dashboard, clients or earnings, and they do not get access to yours.": [
-    "Vous do not get access Au their Tableau de bord, clients ou Gains, et they do not get access Au yours.",
-    "Tú do not get access Hasta their Panel, clientes o Ganancias, y they do not get access Hasta yours."
-  ],
-  "You don't need to keep this open, everything also goes to": [
-    "Vous don' t need Au keep this Ouvrir, everything also goes Au",
-    "Tú don' t need Hasta keep this Abrir, everything also goes Hasta"
-  ],
-  "You have a group code": [
-    "Vous have a group code",
-    "Tú have a group code"
+    "Vous ne voyez ni son tableau de bord, ni ses clients, ni ses gains, et lui ne voit pas les vôtres.",
+    "No ves su panel, sus clientes ni sus ganancias, y tampoco ve los tuyos."
   ],
   "You have not invited anyone yet": [
-    "Vous have not invited anyone yet",
-    "Tú have not invited anyone yet"
+    "Vous n’avez encore invité personne",
+    "Aún no has invitado a nadie"
   ],
   "You must select either MTN or Airtel Mobile Money as a payment method. You can also add other methods optionally.": [
-    "Vous must sélectionner either MTN ou Airtel Mobile Argent as a paiement Méthode. Vous can also ajouter Autre methods optionally.",
-    "Tú must seleccionar either MTN o Airtel Mobile Dinero as a pago Método. Tú can also añadir Otro methods optionally."
+    "Choisissez MTN ou Airtel Mobile Money. Vous pouvez ajouter d’autres moyens ensuite.",
+    "Elige MTN o Airtel Mobile Money. Después puedes añadir otras formas."
   ],
   "You need to complete a satisfaction survey before making the full payment. The survey will appear in the next step.": [
     "Vous devez remplir un questionnaire de satisfaction avant d'effectuer le paiement intégral. Le questionnaire apparaîtra à l'étape suivante.",
@@ -9451,33 +8827,13 @@
     "Vous recevez",
     "Recibes"
   ],
-  "You successfully object to processing, if your objection is upheld, continued retention isn't justified.": [
-    "Vous successfully object Au processing, if your objection is upheld, continued retention isn' t justified.",
-    "Tú successfully object Hasta processing, if your objection is upheld, continued retention isn' t justified."
-  ],
-  "You weren't charged. Close this and try again from your cart.": [
-    "Vous weren' t charged. Fermer this et try again À partir de your cart.",
-    "Tú weren' t charged. Cerrar this y try again Desde your cart."
-  ],
-  "You weren't charged. Head back to your cart and try again.": [
-    "Vous weren' t charged. Head retour Au your cart et try again.",
-    "Tú weren' t charged. Head volver Hasta your cart y try again."
-  ],
-  "You will receive a payment confirmation SMS on this number": [
-    "Vous will receive a paiement confirmation SMS on this number",
-    "Tú will receive a pago confirmation SMS on this number"
-  ],
   "You withdraw consent that was the basis for processing, if we processed data based on your consent and you revoke that consent, the legal basis for continued processing disappears.": [
     "Vous retirez votre consentement qui constituait la base du traitement ; si nous avons traité des données sur la base de votre consentement et que vous le révoquez, la base juridique du traitement disparaît.",
     "Retiras el consentimiento que servía de base para el tratamiento; si tratamos datos basándonos en tu consentimiento y lo revocas, desaparece la base jurídica para continuar el tratamiento."
   ],
-  "You'll get an email the moment this event goes live.": [
-    "Vous' ll get an e-mail the moment this événement goes en direct.",
-    "Tú' ll get an correo electrónico the moment this evento goes en vivo."
-  ],
   "You're about to remove your": [
-    "Vous' re À Propos Au Supprimer your",
-    "Tú' re Acerca de Hasta Eliminar your"
+    "Vous allez retirer",
+    "Vas a quitar"
   ],
   "You're about to send": [
     "Vous' re À Propos Au Envoyer",
@@ -9488,8 +8844,8 @@
     "Tú' re Todo set!"
   ],
   "You're in": [
-    "Vous' re in!",
-    "Tú' re in!"
+    "C’est bon, vous y êtes",
+    "Ya estás dentro"
   ],
   "You're signed in": [
     "Vous' re signed in",
@@ -9499,125 +8855,85 @@
     "Vous' re vérifié",
     "Tú' re verificado"
   ],
-  "Your Card is Safe": [
-    "Your Card is Safe",
-    "Your Card is Safe"
-  ],
   "Your Dashboard": [
-    "Your Tableau de bord",
-    "Your Panel"
+    "Votre tableau de bord",
+    "Tu panel"
   ],
   "Your Details": [
-    "Your Détails",
-    "Your Detalles"
+    "Vos informations",
+    "Tus datos"
   ],
   "Your First Project": [
     "Votre premier projet",
     "Tu primer proyecto"
   ],
-  "Your Group Access Code": [
-    "Your Group Access Code",
-    "Your Group Access Code"
-  ],
   "Your Indoor Packages": [
-    "Your Indoor Forfaits",
-    "Your Indoor Paquetes"
+    "Vos forfaits en intérieur",
+    "Tus paquetes en interior"
   ],
   "Your Information": [
     "Vos coordonnées",
     "Su información"
   ],
-  "Your Invite Code": [
-    "Your Invite Code",
-    "Your Invite Code"
-  ],
   "Your Listed Indoor Packages": [
-    "Your Listed Indoor Forfaits",
-    "Your Listed Indoor Paquetes"
+    "Vos forfaits en intérieur publiés",
+    "Tus paquetes en interior publicados"
   ],
   "Your Listed Outdoor Packages": [
-    "Your Listed Extérieur Forfaits",
-    "Your Listed Exterior Paquetes"
+    "Vos forfaits en extérieur publiés",
+    "Tus paquetes en exterior publicados"
   ],
   "Your Outdoor Packages": [
-    "Your Extérieur Forfaits",
-    "Your Exterior Paquetes"
-  ],
-  "Your Phone Number *": [
-    "Your Téléphone Number *",
-    "Your Teléfono Number *"
+    "Vos forfaits en extérieur",
+    "Tus paquetes en exterior"
   ],
   "Your Review": [
-    "Your Review",
-    "Your Review"
-  ],
-  "Your Specialties": [
-    "Your Spécialités",
-    "Your Especialidades"
+    "Votre avis",
+    "Tu opinión"
   ],
   "Your album": [
-    "Your album",
-    "Your álbum"
+    "Votre album",
+    "Tu álbum"
   ],
   "Your chats with clients will appear here.": [
     "Vos discussions avec les clients apparaîtront ici.",
     "Tus chats con los clientes aparecerán aquí."
   ],
   "Your complete earnings and payment history": [
-    "Your complete Gains et paiement historique",
-    "Your complete Ganancias y pago historial"
+    "Tous vos gains et paiements",
+    "Todas tus ganancias y pagos"
   ],
   "Your current role": [
-    "Your current role",
-    "Your current role"
+    "Votre rôle actuel",
+    "Tu papel actual"
   ],
   "Your details": [
-    "Your détails",
-    "Your detalles"
+    "Vos informations",
+    "Tus datos"
   ],
   "Your event is published. You can now hire a photographer.": [
-    "Your événement is Publié. Vous can now hire a photographe.",
-    "Your evento is Publicado. Tú can now hire a fotógrafo."
-  ],
-  "Your full name": [
-    "Your full nom",
-    "Your full nombre"
-  ],
-  "Your generosity reaches": [
-    "Your generosity reaches",
-    "Your generosity reaches"
+    "Votre événement est publié. Vous pouvez maintenant choisir un photographe.",
+    "Tu evento está publicado. Ya puedes elegir un fotógrafo."
   ],
   "Your gift just made": [
-    "Your cadeau just made",
-    "Your regalo just made"
+    "Votre cadeau vient de faire",
+    "Tu regalo acaba de alegrar"
   ],
   "Your gift just made the host's day. ✨": [
     "Votre cadeau a illuminé la journée de l'hôte. ✨",
     "Tu regalo alegró el día del anfitrión. ✨"
   ],
   "Your history": [
-    "Your historique",
-    "Your historial"
+    "Votre historique",
+    "Tu historial"
   ],
   "Your message, typed or recorded, will appear on screen during the event.": [
     "Votre message, écrit ou enregistré, apparaîtra à l'écran pendant l'événement.",
     "Tu mensaje, escrito o grabado, aparecerá en pantalla durante el evento."
   ],
-  "Your money is protected.": [
-    "Your argent is protected.",
-    "Your dinero is protected."
-  ],
   "Your name": [
     "Votre nom",
     "Tu nombre"
-  ],
-  "Your prints": [
-    "Your prints",
-    "Your prints"
-  ],
-  "Your selfie": [
-    "Your Selfie",
-    "Your Selfie"
   ],
   "ZIP emailed to": [
     "ZIP emailed Au",
@@ -9636,8 +8952,8 @@
     "a few horas"
   ],
   "added": [
-    "added",
-    "added"
+    "ajouté",
+    "añadido"
   ],
   "albums.create": [
     "albums. créer",
@@ -9656,12 +8972,12 @@
     "volver Hasta"
   ],
   "because no photographer has been assigned to it.": [
-    "because no photographe  a  been assigned Au it.",
-    "because no fotógrafo  ha  been assigned Hasta it."
+    "car aucun photographe n’est choisi.",
+    "porque no hay ningún fotógrafo elegido."
   ],
   "because the assigned photographer has not yet accepted the booking.": [
-    "because the assigned photographe  a  not yet ACCEPTÉ the réservation.",
-    "because the assigned fotógrafo  ha  not yet ACEPTADO the reserva."
+    "car le photographe n’a pas encore accepté la réservation.",
+    "porque el fotógrafo aún no ha aceptado la reserva."
   ],
   "booked": [
     "Réservé",
@@ -9676,12 +8992,12 @@
     "creado para el mundo"
   ],
   "can't be unpublished while the stream is still running. Viewers are watching right now.": [
-    "can' t be Non publié while the diffusion is still running. Spectateurs are watching right now.",
-    "can' t be No publicado while the transmisión is still running. Espectadores are watching right now."
+    "ne peut pas être dépublié pendant le direct. Des spectateurs regardent en ce moment.",
+    "no se puede despublicar durante la emisión. Hay gente viéndola ahora."
   ],
   "come from clients who used": [
-    "come À partir de clients who used",
-    "come Desde clientes who used"
+    "viennent de clients qui ont utilisé",
+    "vienen de clientes que usaron"
   ],
   "configured": [
     "configured",
@@ -9719,10 +9035,6 @@
     "e. g. Bella & Eric",
     "e. g. Bella & Eric"
   ],
-  "e.g. Compensation for lost event media": [
-    "e. g. Compensation for lost événement media",
-    "e. g. Compensation for lost evento media"
-  ],
   "e.g. Diplomatic Reception, Kigali 2026": [
     "e. g. Diplomatic Reception, Kigali 2026",
     "e. g. Diplomatic Reception, Kigali 2026"
@@ -9732,8 +9044,8 @@
     "e. g. Fraud investigation pendiente"
   ],
   "e.g. Joe Photocuts. the name clients know you by": [
-    "e. g. Joe Photocuts. the nom clients know Vous par",
-    "e. g. Joe Photocuts. the nombre clientes know Tú por"
+    "p. ex. Joe Photocuts, le nom que vos clients connaissent",
+    "p. ej. Joe Photocuts, el nombre que conocen tus clientes"
   ],
   "e.g. Kigali Convention Centre": [
     "ex. Kigali Convention Centre",
@@ -9752,8 +9064,8 @@
     "e. g. Sarah & John"
   ],
   "e.g. Slightly out of focus, we have a sharper one": [
-    "e. g. Slightly out sur focus, we have a sharper one",
-    "e. g. Slightly out de focus, we have a sharper one"
+    "p. ex. un peu floue, nous en avons une plus nette",
+    "p. ej. algo borrosa, tenemos otra más nítida"
   ],
   "e.g. Studio Kigali": [
     "e. g. Studio Kigali",
@@ -9764,8 +9076,8 @@
     "e. g. Estudio Kigali Ltd"
   ],
   "e.g. Wedding at Serena": [
-    "e. g. Mariage at Serena",
-    "e. g. Boda at Serena"
+    "p. ex. Mariage au Serena",
+    "p. ej. Boda en el Serena"
   ],
   "e.g. Wedding crew, second shooters": [
     "e. g. Mariage crew, second shooters",
@@ -9828,8 +9140,8 @@
     "for"
   ],
   "for review": [
-    "for review.",
-    "for review."
+    "à vérifier",
+    "para revisar"
   ],
   "for the stats you care about. Leave others blank to skip them.": [
     "pour les statistiques qui vous intéressent. Laissez les autres vides pour les ignorer.",
@@ -9868,16 +9180,16 @@
     "en números"
   ],
   "in the": [
-    "in the",
-    "in the"
+    "dans",
+    "en"
   ],
   "info@amoriaglobal.com": [
     "info @ amoriaglobal. com",
     "info @ amoriaglobal. com"
   ],
   "is complete": [
-    "is complete?",
-    "is complete?"
+    "est terminé",
+    "está completo"
   ],
   "jane@example.com": [
     "jane @ example. com",
@@ -9892,12 +9204,12 @@
     "legal @ amoriaglobal. com"
   ],
   "made": [
-    "made",
-    "made"
+    "fait",
+    "hecho"
   ],
   "matching how you want to track progress.": [
-    "matching how Vous want Au track progress.",
-    "matching how Tú want Hasta track progress."
+    "selon votre façon de suivre l’avancement.",
+    "según cómo quieras seguir el avance."
   ],
   "min": [
     "min",
@@ -9912,8 +9224,8 @@
     "nuevo cover"
   ],
   "not accepted": [
-    "not ACCEPTÉ",
-    "not ACEPTADO"
+    "non accepté",
+    "no aceptado"
   ],
   "on the dashboard to overlay your targets on real stats.": [
     "sur le tableau de bord pour superposer vos objectifs aux statistiques réelles.",
@@ -9932,8 +9244,8 @@
     "o call"
   ],
   "or drag & drop your files here": [
-    "ou drag & drop your files here",
-    "o drag & drop your files here"
+    "ou déposez vos fichiers ici",
+    "o suelta aquí tus archivos"
   ],
   "or share invite link": [
     "ou Partager invite link",
@@ -9950,10 +9262,6 @@
   "people": [
     "Personnes",
     "Personas"
-  ],
-  "people behind every memory": [
-    "Personnes behind every memory",
-    "Personas behind every memory"
   ],
   "photographer@email.com": [
     "photographe @ e-mail. com",
@@ -10076,16 +9384,16 @@
     "se eliminará de tu lista de álbumes. El álbum y sus fotos seguirán siendo accesibles para el cliente."
   ],
   "will be removed from your events list.": [
-    "will be removed À partir de your événements Liste.",
-    "will be removed Desde your eventos Lista."
+    "sera retiré de votre liste d’événements.",
+    "se quitará de tu lista de eventos."
   ],
   "with": [
-    "with",
-    "with"
+    "avec",
+    "con"
   ],
   "with facial recognition enabled, or": [
-    "with facial recognition enabled, ou",
-    "with facial recognition enabled, o"
+    "avec la recherche par visage activée, ou",
+    "con la búsqueda por rostro activada, o"
   ],
   "without a banner image.": [
     "without a banner image.",
@@ -10100,8 +9408,8 @@
     "www. ncsa. gov. rw"
   ],
   "you don't have the": [
-    "Vous don' t have the",
-    "Tú don' t have the"
+    "vous n’avez pas",
+    "no tienes"
   ],
   "you@example.com": [
     "vous@exemple.com",
@@ -10114,10 +9422,6 @@
   "your.email@example.com": [
     "votre.email@exemple.com",
     "tu.correo@ejemplo.com"
-  ],
-  "your@email.com": [
-    "your @ e-mail. com",
-    "your @ correo electrónico. com"
   ],
   "· Best match": [
     "· Best match",
@@ -10139,14 +9443,6 @@
     "← Préc.",
     "← Ant."
   ],
-  "◈ Albums stay private to your event": [
-    "◈ Albums stay private Au your événement",
-    "◈ Álbumes stay private Hasta your evento"
-  ],
-  "◈ Every photo credited to its photographer": [
-    "◈ Every photo credited Au its photographe",
-    "◈ Every foto credited Hasta its fotógrafo"
-  ],
   "◈ Mobile money & card": [
     "◈ Mobile argent & card",
     "◈ Mobile dinero & card"
@@ -10154,10 +9450,6 @@
   "◈ Originals delivered by email": [
     "◈ Originals delivered par e-mail",
     "◈ Originals delivered por correo electrónico"
-  ],
-  "◈ Originals emailed straight after checkout": [
-    "◈ Originals emailed straight after Payer",
-    "◈ Originals emailed straight after Pagar"
   ],
   "◈ Pay per photo, or claim free frames": [
     "◈ Pay per photo, ou claim Gratuit frames",
@@ -13218,5 +12510,29 @@
   "Wishes moderation": [
     "Choix des vœux",
     "Selección de deseos"
+  ],
+  "Send to": [
+    "Envoyer à",
+    "Enviar a"
+  ],
+  "Share an album": [
+    "Partager un album",
+    "Compartir un álbum"
+  ],
+  "Send a link to one of your albums": [
+    "Envoyer le lien d’un de vos albums",
+    "Enviar el enlace de uno de tus álbumes"
+  ],
+  "Share something": [
+    "Partager quelque chose",
+    "Compartir algo"
+  ],
+  "View album ›": [
+    "Voir l’album ›",
+    "Ver álbum ›"
+  ],
+  "This album is no longer available": [
+    "Cet album n’est plus disponible",
+    "Este álbum ya no está disponible"
   ]
 }

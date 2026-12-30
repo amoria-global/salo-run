@@ -52,4 +52,9 @@ describe('short fragments are never read back from another language', () => {
     const lost = Object.keys(d).filter((k) => /^[^:!?.]+[:!?.]+$/.test(k) && translateDashboardText(k, 'fr') !== d[k][0]);
     expect(lost).toEqual([]);
   });
+
+  it('keeps no half-translated sentence, as "Vous won\' t be able Au use it" once was', () => {
+    const english = /\b(the|your|with|this|that|received|from|please|and|you|was|were|will|have|their|which)\b/i;
+    expect(Object.entries(dict as unknown as Record<string, [string, string]>).filter(([, v]) => v.some((x) => english.test(x))).map(([k]) => k)).toEqual([]);
+  });
 });
