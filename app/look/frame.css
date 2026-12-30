@@ -204,3 +204,9 @@
 @media (prefers-reduced-motion: reduce) { .lk-shape { animation: none; } }
 html.ui-look body.lk::before { content: none; }
 .fr-tabs { padding-top: 20px; } .fr-tabs a { display: inline-flex; align-items: center; text-decoration: none; } .fr-tabs [aria-current] { color: #fff; background: var(--fill); border-color: var(--fill); } .fr-tabs + .kt, .fr-tabs + * + .kt { padding-top: 22px; }
+
+/* Finding something. */
+.fr-find > label { display: flex; align-items: center; gap: 14px; padding: 8px 64px 8px 24px; border-bottom: 1px solid var(--rule); } .ln .fr-find input { flex: 1; min-width: 0; min-height: 56px; padding: 0; font: inherit; font-size: 23px; color: var(--ink); background: none; border: 0; border-radius: 0; outline: 0; box-shadow: none; } .fr-find input::placeholder { color: var(--mute); opacity: 1; } .fr-find p:not(:empty) { padding: 14px 24px 0; color: var(--soft); }
+.fr-find ul { max-height: min(56vh, 540px); overflow-y: auto; padding: 10px; } .fr-find ul[data-many] { display: grid; grid-template-columns: 1fr 1fr; } .fr-find li { display: flex; align-items: center; gap: 13px; min-height: 48px; padding: 6px 14px; font-size: 18px; border-radius: 9px; cursor: pointer; } .fr-find li b { overflow-wrap: anywhere; } .fr-find li small { margin-left: auto; font-size: 16px; text-align: right; color: var(--soft); } .fr-find li svg { flex: none; color: var(--mute); } .fr-find [aria-selected="true"] { background: var(--hollow); } .fr-find [aria-selected="true"] svg { color: var(--navy); }
+@media (max-width: 767px) { .fr-find ul { max-height: none; } }
+.ln .fr-find input, .ln .fr-find input:is(:focus, :focus-visible) { padding: 0 !important; font-size: 23px !important; background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; } .fr-find > label:focus-within { box-shadow: inset 0 -2px 0 var(--navy); }

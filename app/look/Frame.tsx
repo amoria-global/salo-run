@@ -27,7 +27,7 @@ import { barOf, isHere, moreOf, roleOf, thumbOf, type Role, type Room } from './
 import { setTheme, useThemeNow } from './theme';
 import { useFrameWords } from './words';
 
-const CommandPalette = dynamic(() => import('@/app/components/glass/CommandPalette'), { ssr: false });
+const Search = dynamic(() => import('./Search'), { ssr: false });
 
 type State = { role: Role; top: ReturnType<typeof useTopbarState>; counts: ReturnType<typeof useNavBadges>; canHost: boolean; hostLine: string; visible: (r: Room) => boolean };
 const FrameState = createContext<State | null>(null);
@@ -209,7 +209,7 @@ function Bar() {
         <Link href={thumb.rooms[2].href} aria-current={isHere(thumb.rooms[2], path, search) ? 'page' : undefined}><Sign name="chat" size={23} />{c.rooms.messages}<N n={letters} end={9} /></Link>
         <button type="button" aria-expanded={sheet} aria-controls="nv-sheet" onClick={() => setSheet(true)}><Sign name="menu" size={23} />{c.more}</button>
       </nav>
-      {find && <CommandPalette role={role} onClose={() => setFind(false)} />}
+      {find && <Search onClose={() => setFind(false)} />}
     </>
   );
 }

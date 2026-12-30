@@ -87,7 +87,7 @@ export default function SellForm({ album, kinds, currencies, defaultCurrencyId, 
             <h3>{w.photosTitle}</h3>
             <div className="sell-drop" data-over={over || undefined} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); void screenFiles(pictures(e.dataTransfer.files), 'delivery').then(add); }}>
               <button type="button" className="ln-btn ln-btn-line" onClick={() => pickFiles.current?.click()}><Sign name="plus" size={18} />{w.add}</button><span>{w.drop}</span>
-              <input ref={pickFiles} type="file" hidden multiple accept="image/*" aria-label={w.add} onChange={guardImageInput((e) => { add(pictures(e.target.files)); if (pickFiles.current) pickFiles.current.value = ''; }, 'delivery')} />
+              <input ref={pickFiles} type="file" hidden multiple accept="image/*" aria-label={w.add} onChange={guardImageInput((e) => { add(pictures(e.target.files)); e.target.value = ''; }, 'delivery')} />
             </div>
             {few.length > 0 && <ul className="sell-few">{few.map((p, i) => (
               <li key={p.url}>

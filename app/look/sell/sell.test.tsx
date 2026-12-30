@@ -3,7 +3,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const ask = vi.fn(), can = vi.fn((_: string) => true);
+const ask = vi.fn(), can = vi.fn<(p: string) => boolean>(() => true);
 vi.mock('@/app/context/LanguageContext', () => ({ useLanguage: () => ({ language: 'en', t: (s: string) => s }) }));
 vi.mock('@/app/providers/AuthProvider', () => ({ dashboardAuthFetch: (...a: unknown[]) => ask(...a), useDashboardAuth: () => ({ user: { id: 'u' } }) }));
 vi.mock('@/lib/api', () => ({ getApiUrl: () => '' }));

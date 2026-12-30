@@ -1,20 +1,19 @@
 'use client';
 /**
  * A photographer's work: shoots, albums, and what is for sale. All rules, calls and windows are those of usePhotographerEvents. Requests
- * and photobooks have rooms of their own in the bar now; an older link to them inside this page still opens them here.
+ * and photobooks have rooms of their own in the bar; an older link to them inside this page leads there.
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { EmptyResult, EventsCalendar } from '@/app/components/events/EventsBrowser';
 import type { Album, PhotographerEventsController } from '@/app/components/events/photographer/usePhotographerEvents';
-import GlassOpportunities from '@/app/components/glass/pages/GlassOpportunities';
 import { ListingNote } from '@/app/components/glass/ListingNotice';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
-import PhotobooksShelf from '@/app/components/photobooks/PhotobooksShelf';
 import { useLanguage } from '@/app/context/LanguageContext';
 import Sell from '../sell/Sell';
 import { dateChipLabel, dayFilter, type StatusKey } from '@/lib/events/eventsFilter';
 import { notVisibleBadge } from '@/lib/albums/sellPhotos';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Choice, Dots, Find, Nothing, Top, type Deed } from '../kit';
 import { Sign, named } from '../parts';
 import { useFrame } from '../Frame';
@@ -26,7 +25,16 @@ type Ctl = PhotographerEventsController;
 type Side = 'events' | 'opportunities' | 'albums' | 'photobooks' | 'content';
 
 export default function StudioEvents({ ctl: c, modals }: { ctl: Ctl; modals: ReactNode }) {
-  const w = useEventWords(), side = c.activeTab as Side, { canHost } = useFrame(), sides: Side[] = ['events', 'albums', 'content', ...(side === 'opportunities' || side === 'photobooks' ? [side] : [])];
+  const w = useEventWords(), side = c.activeTab as Side, { canHost } = useFrame(), sides: Side[] = ['events', 'albums', 'content'];
+  // Requests and photobooks have pages of their own; older links still name them as a tab of this one.
+  const router = useRouter(), moved = side === 'opportunities' || side === 'photobooks';
+  useEffect(() => {
+    if (!moved) return;
+    const rest = new URLSearchParams(window.location.search); rest.delete('tab');
+    c.setActiveTab('events'); router.replace(`/user/photographer/${side}${rest.size ? `?${rest}` : ''}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moved]);
+  if (moved) return null;
   return (
     <>
       <main className="ln kt ev" data-no-translate=""><div className="ln-in">
@@ -37,8 +45,6 @@ export default function StudioEvents({ ctl: c, modals }: { ctl: Ctl; modals: Rea
         <div className="kt-tools"><Choice<Side> value={side} onChange={c.setActiveTab as (s: Side) => void} label={w.side} options={sides.map((s) => [s, w.sides[s]])} /></div>
         {side === 'events' && <Shoots c={c} />}{side === 'albums' && <Albums c={c} />}{side === 'content' && <Sell openSignal={c.contentCreateSignal} currencies={c.currencies as never} defaultCurrencyId={c.paidAlbumCurrencyId} />}
       </div></main>
-      {(side === 'opportunities' || side === 'photobooks') && <div className="fr-old"><div className="g-page-host"><div className="gp-page gev-page">
-        {side === 'opportunities' && <GlassOpportunities />}{side === 'photobooks' && <PhotobooksShelf role="photographer" embedded />}</div></div></div>}
       {modals}
     </>
   );
