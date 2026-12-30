@@ -63,9 +63,9 @@ function LivePage(props: Props) {
       <Room {...props} waiting={pending} onChat={() => setChatOpen(true)} invite={<InviteOthers eventId={eventId} title={eventTitle} prominent />}
         wishes={<>
           <HostWishInvitesRow eventId={eventId} initial={props.wishInvites} fetcher={fetcher} />
-          <ModerationQueue state={hostWishes.state} wishes={hostWishes.wishes} busyId={hostWishes.busyId} onApprove={(w) => decide(() => hostWishes.approve(w))} onHide={(w) => decide(() => hostWishes.hide(w))} onRetry={hostWishes.reload} onPlay={setPlaying} />
-          {wishError ? <p className="lv-err" role="alert">{wishError}</p> : null}
-          <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} />
+          <ModerationQueue state={hostWishes.state} wishes={hostWishes.wishes} busyId={hostWishes.busyId} onApprove={(w) => decide(() => hostWishes.approve(w))} onHide={(w) => decide(() => hostWishes.hide(w))} onRetry={hostWishes.reload} onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)} />
+          {wishError ? <p className="lv-err" role="alert">{say(wishError)}</p> : null}
+          <ChatVideoList state={chatVideos.state} videos={chatVideos.videos} onRetry={chatVideos.reload} onPlay={setPlaying} onSave={(w) => saveVideo(eventId, w, fetcher)} />
         </>} />
       <WishVideoDialog wish={playing} onClose={() => setPlaying(null)} />
       <LiveChatPreviewDrawer eventId={chatOpen ? eventId : null} eventTitle={eventTitle} isOpen={chatOpen} onClose={() => setChatOpen(false)} />

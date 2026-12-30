@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type StreamPreview from '@/app/components/StreamPreview';
 import StreamGiftOverlay from '@/app/components/StreamGiftOverlay';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { useSay } from '@/lib/wishes/Say';
 import { WHEPPlayer } from '@/lib/whip-client';
 import { Share, Sure } from '../kit';
 import { Few } from '../make/Making';
@@ -50,7 +51,7 @@ function Film({ stream }: { stream: MediaStream }) {
 }
 
 export default function Room(p: Props) {
-  const w = useRoomWords(), { t } = useLanguage(), status = p.connectionStatus, live = status === 'connected', paused = status === 'paused', ended = status === 'ended', stopped = status === 'stopped', begun = live || paused;
+  const w = useRoomWords(), say = useSay(), { t } = useLanguage(), status = p.connectionStatus, live = status === 'connected', paused = status === 'paused', ended = status === 'ended', stopped = status === 'stopped', begun = live || paused;
   const [way, setWay] = useState<'camera' | 'studio'>('camera'), [tab, setTab] = useState<Tab>('wishes'), [asks, setAsks] = useState<'end' | 'leave' | 'share' | null>(null), [count, setCount] = useState(0), [going, setGoing] = useState(false), [shown, setShown] = useState(false), [copied, setCopied] = useState('');
   const cam = useCamera(way === 'camera' && !ended ? p.whipUrl : undefined, p.onStartStream), bars = useRef<HTMLSpanElement>(null), heard = useLoud(cam.muted ? null : cam.stream, bars), far = useArriving(p.whepUrl, !ended && !cam.stream && (way === 'studio' || live)), film = cam.stream ?? far;
   const ready = way === 'camera' ? cam.sending === 'yes' : !!far, filming = !!cam.stream && begun, hidden = p.isPublished === false && !ended, name = named(p.eventTitle);
@@ -85,7 +86,7 @@ export default function Room(p: Props) {
         <main data-no-translate="">
           <div className="rm-screen">
             {film && !ended && !stopped ? <Film stream={film} /> : null}
-            {(!film || ended || stopped || paused) && <div className="rm-say">{ended ? <><h2><Pen text={w.ended} brand={false} /></h2><p>{w.endedLine}</p></> : stopped ? <><h2><Pen text={w.stopped} brand={false} /></h2><p>{w.stoppedLine}</p></> : paused ? <><h2><Pen text={w.paused} brand={false} /></h2><p>{w.pausedLine}</p></> : live ? <p>{w.liveLost}</p> : way === 'camera' ? <><Sign name="camera" size={46} /><h2><Pen text={w.off} brand={false} /></h2><p>{w.offLine}</p></> : <><Sign name="live" size={46} /><p>{w.arrivesNot}</p></>}</div>}
+            {(!film || ended || stopped || paused) && <div className="rm-say">{ended ? <><h2><Pen text={w.ended} brand={false} /></h2><p>{say(w.endedLine)}</p></> : stopped ? <><h2><Pen text={w.stopped} brand={false} /></h2><p>{w.stoppedLine}</p></> : paused ? <><h2><Pen text={w.paused} brand={false} /></h2><p>{w.pausedLine}</p></> : live ? <p>{w.liveLost}</p> : way === 'camera' ? <><Sign name="camera" size={46} /><h2><Pen text={w.off} brand={false} /></h2><p>{w.offLine}</p></> : <><Sign name="live" size={46} /><p>{w.arrivesNot}</p></>}</div>}
             {live && <span className="rm-air">{w.state.live}</span>}
             {count > 0 && <div className="rm-count" role="status"><p>{w.count}</p><b key={count}>{count}</b><button type="button" className="ln-btn ln-btn-line" onClick={() => setCount(0)}>{w.stop}</button></div>}
             <StreamGiftOverlay eventId={p.eventId} active />
@@ -119,7 +120,7 @@ export default function Room(p: Props) {
             <details className="mk-more"><summary>{w.best}</summary><div><table><thead><tr>{w.bestHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{BEST.map((r) => <tr key={r[0]}>{r.map((x) => <td key={x}>{x}</td>)}</tr>)}</tbody></table><p className="ln-fine">{w.bestTip}</p></div></details>
           </section>}
         </main>
-        <aside><div className="ln-chips" role="group" data-no-translate=""><button type="button" className="ln-chip" aria-pressed={tab === 'wishes'} onClick={() => setTab('wishes')}>{w.tabs.wishes}{p.waiting > 0 ? ` ${p.waiting}` : ''}</button><button type="button" className="ln-chip" aria-pressed={tab === 'invite'} onClick={() => setTab('invite')}>{w.tabs.invite}</button><button type="button" className="ln-chip" onClick={p.onChat}>{w.tabs.chat}</button></div>
+        <aside><div className="ln-chips" role="group" data-no-translate=""><button type="button" className="ln-chip" aria-pressed={tab === 'wishes'} onClick={() => setTab('wishes')}>{say(w.tabs.wishes)}{p.waiting > 0 ? ` ${p.waiting}` : ''}</button><button type="button" className="ln-chip" aria-pressed={tab === 'invite'} onClick={() => setTab('invite')}>{w.tabs.invite}</button><button type="button" className="ln-chip" onClick={p.onChat}>{w.tabs.chat}</button></div>
           <div className="lv rm-side">{tab === 'wishes' ? p.wishes : <>{p.inviteToken && <section className="rm-code" data-no-translate=""><p>{w.code}<b>{p.inviteToken}</b></p><button type="button" className="ln-btn ln-btn-2 ln-btn-line" onClick={() => void copy(p.inviteToken!, 'code')}>{copied === 'code' ? w.copied : w.copy}</button></section>}{p.invite}</>}</div></aside>
       </div>
       {asks === 'end' && <Sure title={w.endSure} line={w.endLine} yes={w.endYes} bad onNo={() => setAsks(null)} onYes={end} />}

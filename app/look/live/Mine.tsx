@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { HostedRowDeps } from '@/app/components/glass/pages/GlassHostedEvents';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
+import { sayFor } from '@/lib/wishes/naming';
 import { useHostedRow } from '@/app/components/useHostedRow';
 import { useLanguage } from '@/app/context/LanguageContext';
 import type { HostedBucket, HostedEvent, HostingEligibility } from '@/lib/hosting/hostedEvents';
@@ -23,7 +24,7 @@ function Ticket({ event: e, deps }: { event: HostedEvent; deps: HostedRowDeps })
       <div><h2>{name}</h2><p>{[hour, e.streamFee ? w.paid : w.free].filter(Boolean).join(', ')}</p>
         <p className="tkt-now">{live ? <span className="on-air">{m.onAir}</span> : r.status === 'ENDED' ? <span className="kt-state">{m.over}</span> : r.soon ? <span className="kt-state" data-tone="new">{m.soon}</span> : null}{!e.published && <span className="kt-state" data-tone="wait">{m.hidden}</span>}</p>{r.error && !r.confirm && <p className="wrong" role="alert">{t(r.error)}</p>}</div>
       <div className="ln-acts">{r.canGoLive && <button type="button" className={`ln-btn ${live || r.soon ? 'ln-btn-pink' : 'ln-btn-navy'}`} aria-label={live ? m.backFor(name) : m.goFor(name)} onClick={() => deps.onLive(e)}>{live ? m.back : m.go}</button>}
-        <Dots label={m.more(name)} deeds={[{ word: m.wishes, go: () => openHostWishes({ eventId: e.id, title: e.title }) }, { word: r.invites ? m.wishesOn : m.wishesOff, off: r.busy, go: () => void r.toggleInvites() }, r.action.kind === 'unpublish' && { word: m.hide, go: r.askUnpublish }, r.action.kind === 'republish' && { word: r.busy ? m.showing : m.show, off: r.busy, go: () => void r.run(true) }, r.action.kind === 'blocked' && { word: m.stopFirst, off: true }]} /></div>
+        <Dots label={m.more(name)} deeds={[{ word: sayFor(e)(m.wishes), go: () => openHostWishes({ eventId: e.id, title: e.title, category: e.category }) }, { word: sayFor(e)(r.invites ? m.wishesOn : m.wishesOff), off: r.busy, go: () => void r.toggleInvites() }, r.action.kind === 'unpublish' && { word: m.hide, go: r.askUnpublish }, r.action.kind === 'republish' && { word: r.busy ? m.showing : m.show, off: r.busy, go: () => void r.run(true) }, r.action.kind === 'blocked' && { word: m.stopFirst, off: true }]} /></div>
       {r.confirm && <Sure title={m.sure} line={<>{m.sureLine} {r.warning && <b>{t(r.warning)}</b>}</>} yes={r.busy ? m.hiding : m.yes} busy={r.busy} error={r.error && t(r.error)} onYes={() => void r.run(false)} onNo={() => r.setConfirm(false)} />}
     </li>
   );

@@ -8,6 +8,7 @@ import { EmptyResult, EventsCalendar } from '@/app/components/events/EventsBrows
 import type { Album, PhotographerEventsController } from '@/app/components/events/photographer/usePhotographerEvents';
 import { ListingNote } from '@/app/components/glass/ListingNotice';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
+import { sayFor } from '@/lib/wishes/naming';
 import { useLanguage } from '@/app/context/LanguageContext';
 import Sell from '../sell/Sell';
 import { dateChipLabel, dayFilter, type StatusKey } from '@/lib/events/eventsFilter';
@@ -82,7 +83,7 @@ function Shoot({ c, e }: { c: Ctl; e: Ctl['events'][number] }) {
       <ListingNote e={e} />
       <div className="ln-acts">
         {asked ? <><button type="button" className="ln-btn ln-btn-2 ln-btn-pink" onClick={() => c.openBookingAction(e, 'accept')}>{w.accept}</button><button type="button" className="ln-btn ln-btn-2 ln-btn-line" onClick={() => c.openBookingAction(e, 'decline')}>{w.decline}</button></> : main && <button type="button" className={`ln-btn ln-btn-2 ${e.status === 'ongoing' ? 'ln-btn-red' : 'ln-btn-navy'}`} onClick={main.go}>{main.word}</button>}
-        {!asked && <Dots label={w.more(name)} deeds={[streams && main?.word !== w.stream && { word: w.stream, sign: 'live', go: stream }, adds && main?.word !== w.deliver && { word: w.deliver, sign: 'plus', go: add }, { word: w.wishes, go: () => openHostWishes({ eventId: e.id, title: e.title }) }, e.isPublished && taken && { word: t('QR code'), go: () => c.setQrEvent({ id: e.id, title: e.title }) }, e.hasLiveStream && e.status === 'ongoing' && { word: w.finish, sign: 'check', go: () => c.setMarkCompleteTarget(e) }, c.canDismissEvent(e) && { word: w.dismiss, sign: 'cross', go: () => { c.setEventToDismiss(e); c.setShowDismissEventModal(true); } }]} />}
+        {!asked && <Dots label={w.more(name)} deeds={[streams && main?.word !== w.stream && { word: w.stream, sign: 'live', go: stream }, adds && main?.word !== w.deliver && { word: w.deliver, sign: 'plus', go: add }, { word: sayFor({ title: e.title, category: e.eventType })(w.wishes), go: () => openHostWishes({ eventId: e.id, title: e.title, category: e.eventType }) }, e.isPublished && taken && { word: t('QR code'), go: () => c.setQrEvent({ id: e.id, title: e.title }) }, e.hasLiveStream && e.status === 'ongoing' && { word: w.finish, sign: 'check', go: () => c.setMarkCompleteTarget(e) }, c.canDismissEvent(e) && { word: w.dismiss, sign: 'cross', go: () => { c.setEventToDismiss(e); c.setShowDismissEventModal(true); } }]} />}
       </div>
     </li>
   );

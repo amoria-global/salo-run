@@ -12,6 +12,7 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
 import { hasRealVenue, validateEventForm, type AttendanceChoice } from '@/lib/events/eventFormRules';
+import { isWedding, sayFor } from '@/lib/wishes/naming';
 import { getPlatformConfig } from '@/lib/platformConfig';
 import { Sign, named, priced } from '../parts';
 import Making, { Ask, Band, Few, Lay, Month, toWrong } from './Making';
@@ -68,7 +69,7 @@ export default function EventForm({ ctl: c, role, mode }: { ctl: Ctl; role: 'cli
   const poster = { src: cover, title: named(title), day, time: [start, end].filter(Boolean).join(' - '), place, kind: kind && t(String(kind)), tags, by: who ? named(who.name) : '', price: !organizer || price === '' ? '' : sum ? priced(sum, money, language) : w.gratis };
   const kinds = [...((c.eventCategories ?? []) as { id: string; name: string }[])]; if (kind && !kinds.some((k) => k.name === kind)) kinds.push({ id: String(kind), name: String(kind) });
   const heads: Record<Part, [string, string]> = { look: [w.look, w.lookLine], day: [w.day, w.dayLine], place: [w.place, w.placeLine], guests: [w.guests, w.guestsLine], price: [w.price, w.priceLine], who: [w.who, w.whoLine] };
-  const size = getPlatformConfig().streaming.groupSize, last = step === parts.length;
+  const size = getPlatformConfig().streaming.groupSize, word = sayFor({ title, tags, category: String(kind) }), invite = isWedding({ title, tags, category: String(kind) }) ? w.wishes : w.moments, last = step === parts.length;
 
   return (
     <Making label={make ? w.make : w.change} thing={<Poster {...poster} />} band={<Band src={cover || undefined} title={named(title) || (make ? w.make : w.change)} line={shown || (title ? (make ? w.make : w.change) : '')} />} steps={parts.map((p) => w.steps[p])} step={step} onStep={(n) => go(parts[n - 1])} open={!make} wrong={parts.flatMap((p, i) => (wrongIn(p) && (all || seen.includes(p)) ? [i + 1] : []))}
@@ -97,7 +98,7 @@ export default function EventForm({ ctl: c, role, mode }: { ctl: Ctl; role: 'cli
             <Ask name={w.country} free><input value={get('Country') || (make ? c.profile?.country ?? '' : '')} disabled={working} onChange={(e) => set('Country')(e.target.value.replace(/,/g, ''))} /></Ask></>}
         </>}
         {part === 'guests' && <>
-          <Ask name={w.wishes} wrong={say('wishInvites')} group><Few id="wish-invites-field" label={w.wishes} value={wishes === null || wishes === undefined ? null : wishes ? 'yes' : 'no'} disabled={working} onPick={(v) => set('WishInvites')(v === 'yes')} options={[{ value: 'yes', label: w.wishesYes, note: w.wishesYesLine, sign: 'gift' }, { value: 'no', label: w.wishesNo, note: w.wishesNoLine }]} /></Ask>
+          <Ask name={invite} wrong={say('wishInvites') && word(w.need.wishInvites)} group><Few id="wish-invites-field" label={invite} value={wishes === null || wishes === undefined ? null : wishes ? 'yes' : 'no'} disabled={working} onPick={(v) => set('WishInvites')(v === 'yes')} options={[{ value: 'yes', label: w.wishesYes, note: w.wishesYesLine, sign: 'gift' }, { value: 'no', label: w.wishesNo, note: word(w.wishesNoLine) }]} /></Ask>
           <Ask name={w.about} free><textarea rows={3} value={get('Description')} disabled={working} placeholder={w.aboutLike} onChange={(e) => set('Description')(e.target.value)} /></Ask>
           <div className="mk-two"><Ask name={w.limit} hint={w.limitLine} free><input inputMode="numeric" value={get('MaxGuests') === '0' ? '' : get('MaxGuests')} disabled={working} placeholder={w.noLimit} onChange={(e) => set('MaxGuests')(e.target.value.replace(/\D/g, ''))} /></Ask>
             <Ask name={w.host} free><input value={get('Organizer')} disabled={working} placeholder={w.hostLike} onChange={(e) => set('Organizer')(e.target.value)} /></Ask></div>

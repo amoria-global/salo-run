@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ListingNote } from '@/app/components/glass/ListingNotice';
 import { friendlyEventStatus, isOpenHybrid, modeOf } from '@/app/components/hybrid/hybridUi';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
+import { sayFor } from '@/lib/wishes/naming';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { canOwnerGoLive } from '@/lib/events/ownerGoLive';
 import { Choice, Dots, Find, Nothing, Top, type Deed } from '../kit';
@@ -70,7 +71,7 @@ function Poster({ e, c, role, today }: { e: Ev; c: Ctl; role: R; today: string }
     ...(status !== 'COMPLETED' && (e.isPublished || status === 'PUBLISHED') ? [{ word: t('QR code'), go: () => c.setQrEvent({ id: e.id, title: e.title, justPublished: false }) }] : []),
   ];
   const [first, ...rest] = can, deeds: (Deed | false)[] = [
-    ...rest, !!e.isPublished && { word: t('Share'), go: () => { c.setShareEvent(e); c.setShowShareModal(true); } }, { word: w.wishes, go: () => openHostWishes({ eventId: e.id, title: e.title }) },
+    ...rest, !!e.isPublished && { word: t('Share'), go: () => { c.setShareEvent(e); c.setShowShareModal(true); } }, { word: sayFor(e)(w.wishes), go: () => openHostWishes({ eventId: e.id, title: e.title, category: e.category }) },
     editable && { word: t('Edit'), sign: 'pen', go: () => c.openEditModal(e) }, editable && organizer && { word: t('Geo pricing'), go: () => c.setGeoEvent(e) },
     status !== 'COMPLETED' && published && { word: c.unpublishingEventId === e.id ? t('Unpublishing…') : t('Unpublish'), off: c.unpublishingEventId === e.id, go: unpublish },
     c.isEventPausable(e) && { word: t('Pause'), off: c.pausingEventId === e.id, go: () => { c.setPauseEvent(e); c.setShowPauseModal(true); } }, c.isEventResumable(e) && { word: t('Resume'), off: c.resumingEventId === e.id, go: () => c.handleResumeEvent(e.id) },

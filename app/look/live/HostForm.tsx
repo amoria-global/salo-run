@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import type { HostFormErrors } from '@/lib/hosting/hostedEvents';
+import { isWedding, sayFor } from '@/lib/wishes/naming';
 import Making, { Ask, Band, Few, Lay, Month, toWrong, useSeen } from '../make/Making';
 import Poster from '../make/Poster';
 import { useMakeWords } from '../make/words';
@@ -17,7 +18,7 @@ export type HostFormView = {
 const HOURS = ['14:00', '16:00', '18:00', '19:00', '20:00', '21:00'];
 
 export default function HostForm(p: HostFormView) {
-  const w = useLiveWords(), f = w.form, words = useMakeWords(), m = words.event, { t, language } = useLanguage(), [step, setStep] = useState(1), [tried, setTried] = useState<number[]>([]), files = useMemo(() => (p.cover ? [p.cover] : []), [p.cover]), seen = useSeen(files)[0], label = f.title.replace(/[{}]/g, '');
+  const w = useLiveWords(), f = w.form, words = useMakeWords(), m = words.event, { t, language } = useLanguage(), [step, setStep] = useState(1), [tried, setTried] = useState<number[]>([]), files = useMemo(() => (p.cover ? [p.cover] : []), [p.cover]), seen = useSeen(files)[0], label = f.title.replace(/[{}]/g, ''), about = { title: p.title, category: 'Live show' }, say = sayFor(about), invite = isWedding(about) ? m.wishes : m.moments;
   // What is missing is said on the step where it can be put right.
   const e = p.errors, need = { cover: p.cover ? '' : m.need.cover, title: p.title.trim() ? '' : m.need.title, date: p.date ? '' : m.need.eventDate }, wrong = [!!(need.cover || need.title), !!(need.date || e.date || e.startTime), !!(e.price || e.wishInvites)], shows = (n: number) => tried.includes(n);
   const next = () => { if (wrong[step - 1]) { setTried([...tried, step]); toWrong(); } else setStep(step + 1); };
@@ -42,7 +43,7 @@ export default function HostForm(p: HostFormView) {
         <Ask name={f.ticket} group><Few label={f.ticket} value={p.paid ? 'paid' : 'free'} disabled={p.busy} onPick={(v) => { if (v === 'free' || p.mayPaid) p.setPaid(v === 'paid'); }} options={[{ value: 'free', label: w.free, note: f.freeLine, sign: 'people' }, { value: 'paid', label: w.paid, note: f.paidLine, sign: 'money' }]} /></Ask>
         {!p.mayPaid && <p className="mk-tip">{f.verify} <Link className="ln-text" href={p.profile}>{f.verifyGo}</Link></p>}
         {p.paid && <Ask name={f.price} wrong={e.price ? t(e.price) : null} hint={p.keep ? f.keep(p.keep.host, Math.round(p.keep.each).toLocaleString(language), p.keep.platform) : undefined}><input className="mk-sum" inputMode="decimal" value={p.price} disabled={p.busy} placeholder={f.priceLike} onChange={(x) => p.setPrice(x.target.value)} /></Ask>}
-        <Ask name={m.wishes} wrong={e.wishInvites ? m.need.wishInvites : null} group><Few label={m.wishes} value={p.wish === null ? null : p.wish ? 'yes' : 'no'} disabled={p.busy} onPick={(v) => p.setWish(v === 'yes')} options={[{ value: 'yes', label: m.wishesYes, note: m.wishesYesLine, sign: 'gift' }, { value: 'no', label: m.wishesNo, note: m.wishesNoLine }]} /></Ask><details className="mk-more"><summary>{m.places}</summary><div data-translate="">{p.places}</div></details>
+        <Ask name={invite} wrong={e.wishInvites ? say(m.need.wishInvites) : null} group><Few label={invite} value={p.wish === null ? null : p.wish ? 'yes' : 'no'} disabled={p.busy} onPick={(v) => p.setWish(v === 'yes')} options={[{ value: 'yes', label: m.wishesYes, note: m.wishesYesLine, sign: 'gift' }, { value: 'no', label: m.wishesNo, note: say(m.wishesNoLine) }]} /></Ask><details className="mk-more"><summary>{m.places}</summary><div data-translate="">{p.places}</div></details>
       </>}
     </Making>
   );
