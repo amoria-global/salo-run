@@ -185,7 +185,6 @@ export function usePhotographerEvents() {
       const params = new URLSearchParams(window.location.search);
       const qTab = params.get('tab');
       if (qTab === 'opportunities' || qTab === 'albums' || qTab === 'photobooks' || qTab === 'events' || qTab === 'content') {
-        window.history.replaceState({}, '', window.location.pathname);
         return qTab;
       }
       // Otherwise restore from localStorage
@@ -194,6 +193,10 @@ export function usePhotographerEvents() {
     }
     return 'events';
   });
+  // Reading the address must not change it: while a page is being drawn that upset the router, and the tab asked for was lost.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('tab')) window.history.replaceState(window.history.state, '', window.location.pathname);
+  }, []);
   useEffect(() => {
     localStorage.setItem('connekt_events_tab', activeTab);
   }, [activeTab]);

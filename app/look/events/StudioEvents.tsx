@@ -11,7 +11,7 @@ import { ListingNote } from '@/app/components/glass/ListingNotice';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
 import PhotobooksShelf from '@/app/components/photobooks/PhotobooksShelf';
 import { useLanguage } from '@/app/context/LanguageContext';
-import ContentAlbumsTab from '@/app/pages/photographer/ContentAlbumsTab';
+import Sell from '../sell/Sell';
 import { dateChipLabel, dayFilter, type StatusKey } from '@/lib/events/eventsFilter';
 import { notVisibleBadge } from '@/lib/albums/sellPhotos';
 import Link from 'next/link';
@@ -35,10 +35,10 @@ export default function StudioEvents({ ctl: c, modals }: { ctl: Ctl; modals: Rea
           {canHost && <Link href="/user/photographer/host?new=1" className="ln-btn ln-btn-line">{w.stream}</Link>}
           <button type="button" className="kt-round" onClick={c.getStarted.show} aria-label={w.help} title={w.help}><Sign name="help" size={22} /></button></Top>
         <div className="kt-tools"><Choice<Side> value={side} onChange={c.setActiveTab as (s: Side) => void} label={w.side} options={sides.map((s) => [s, w.sides[s]])} /></div>
-        {side === 'events' && <Shoots c={c} />}{side === 'albums' && <Albums c={c} />}
+        {side === 'events' && <Shoots c={c} />}{side === 'albums' && <Albums c={c} />}{side === 'content' && <Sell openSignal={c.contentCreateSignal} currencies={c.currencies as never} defaultCurrencyId={c.paidAlbumCurrencyId} />}
       </div></main>
-      {(side === 'content' || side === 'opportunities' || side === 'photobooks') && <div className="fr-old"><div className="g-page-host"><div className="gp-page gev-page">
-        {side === 'content' && <ContentAlbumsTab openCreateSignal={c.contentCreateSignal} currencies={c.currencies as never} defaultCurrencyId={c.paidAlbumCurrencyId} />}{side === 'opportunities' && <GlassOpportunities />}{side === 'photobooks' && <PhotobooksShelf role="photographer" embedded />}</div></div></div>}
+      {(side === 'opportunities' || side === 'photobooks') && <div className="fr-old"><div className="g-page-host"><div className="gp-page gev-page">
+        {side === 'opportunities' && <GlassOpportunities />}{side === 'photobooks' && <PhotobooksShelf role="photographer" embedded />}</div></div></div>}
       {modals}
     </>
   );

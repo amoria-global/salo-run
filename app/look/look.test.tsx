@@ -5,6 +5,7 @@ import { NAV, bottomNav, type GlassRole } from '@/app/components/glass/nav';
 import { BOOK_WORDS } from './books/words';
 import { bindingOf, bodyOf, pagesOf } from './books/pages';
 import { PASSWORD_WORDS, passwordHas } from './team/NewPassword';
+import { SELL_WORDS } from './sell/words';
 import { GIVE_WORDS } from './give/words';
 import { KEPT_WORDS } from './kept/words';
 import { DESIGN_WORDS } from './designs/designs';
@@ -128,7 +129,7 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('designs', DESIGN_WORDS); sameShape('give', GIVE_WORDS); sameShape('password', PASSWORD_WORDS); sameShape('kept', KEPT_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('designs', DESIGN_WORDS); sameShape('give', GIVE_WORDS); sameShape('sell', SELL_WORDS); sameShape('password', PASSWORD_WORDS); sameShape('kept', KEPT_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);
 
 it('ticks off exactly what the server asks of a password', () => {
   const server = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@!#$%^&*=+]).{8,}$/;

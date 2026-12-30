@@ -10,13 +10,12 @@ import { clockOf, listPurchases, listSaved, unlock, unsave, type PurchaseRow, ty
 import { useAsk } from '../ask';
 import Dialog from '../Dialog';
 import { Nothing, Top } from '../kit';
-import { Missing, Pen, Shape, Sign, named } from '../parts';
+import { Missing, Pen, Shape, Sign, named, priced } from '../parts';
 import { useKeptWords } from './words';
 import './kept.css';
 
 const exploreUrl = () => `${(getLandingUrl() || 'https://connekyt.com').replace(/\/$/, '')}/explore`;
-/** In the money it was sold in, with its three letters, so a price is never taken for another money. */
-export const priced = (n: number | null, code: string | null, lang: string) => (n == null || !code ? '' : `${code} ${new Intl.NumberFormat(lang, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)}`);
+
 
 export default function Kept({ view }: { view: 'saved' | 'purchases' }) {
   const w = useKeptWords();

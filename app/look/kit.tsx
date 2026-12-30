@@ -45,7 +45,7 @@ export function Nothing({ title, line, children }: { title: string; line?: React
 export function Sure({ title, line, yes, bad = false, busy = false, error, onYes, onNo, children }: { title: string; line: ReactNode; yes: string; bad?: boolean; busy?: boolean; error?: string | null; onYes: () => void; onNo: () => void; children?: ReactNode }) {
   const id = useId(), w = useKitWords();
   return (
-    <Dialog labelledBy={id} onClose={onNo} busy={busy} closeLabel={w.close}><h2 id={id}>{title}</h2><p>{line}</p>{children}{error && <p className="wrong" role="alert">{error}</p>}
+    <Dialog labelledBy={id} onClose={onNo} busy={busy} closeLabel={w.close}><h2 id={id}><Pen text={title} brand={false} /></h2><p>{line}</p>{children}{error && <p className="wrong" role="alert">{error}</p>}
       <div className="dg-acts"><button type="button" className="ln-btn ln-btn-line" disabled={busy} onClick={onNo}>{w.cancel}</button><button type="button" className={`ln-btn ${bad ? 'ln-btn-red' : 'ln-btn-pink'}`} disabled={busy} onClick={onYes}>{yes}</button></div></Dialog>
   );
 }

@@ -13754,5 +13754,109 @@
   "Your invite link is ready": [
     "Votre lien est prêt",
     "Tu enlace está listo"
+  ],
+  "Press": [
+    "Presse",
+    "Prensa"
+  ],
+  "Newspaper": [
+    "Journal",
+    "Periódico"
+  ],
+  "Luxury": [
+    "Luxe",
+    "Lujo"
+  ],
+  "Diplomatic": [
+    "Diplomatie",
+    "Diplomacia"
+  ],
+  "Nature": [
+    "Nature",
+    "Naturaleza"
+  ],
+  "Environment": [
+    "Environnement",
+    "Medio ambiente"
+  ],
+  "Art": [
+    "Art",
+    "Arte"
+  ],
+  "Travel": [
+    "Voyage",
+    "Viajes"
+  ],
+  "Wildlife": [
+    "Animaux sauvages",
+    "Vida salvaje"
+  ],
+  "Food": [
+    "Cuisine",
+    "Comida"
+  ],
+  "Lifestyle": [
+    "Art de vivre",
+    "Estilo de vida"
+  ],
+  "Business": [
+    "Affaires",
+    "Negocios"
+  ],
+  "Politics": [
+    "Politique",
+    "Política"
+  ],
+  "Culture": [
+    "Culture",
+    "Cultura"
+  ],
+  "Health": [
+    "Santé",
+    "Salud"
+  ],
+  "Technology": [
+    "Technologie",
+    "Tecnología"
+  ],
+  "Aerial": [
+    "Vue du ciel",
+    "Vista aérea"
+  ],
+  "Abstract": [
+    "Abstrait",
+    "Abstracto"
+  ],
+  "Enter a price above zero, or leave it empty to use the album price.": [
+    "Indiquez un prix au-dessus de zéro, ou laissez vide pour garder le prix de l’album.",
+    "Escribe un precio mayor que cero, o déjalo vacío para usar el precio del álbum."
+  ],
+  "Could not load the items.": [
+    "Impossible de charger les photos.",
+    "No se pudieron cargar las fotos."
+  ],
+  "Could not save.": [
+    "Impossible d’enregistrer.",
+    "No se pudo guardar."
+  ],
+  "A photo can be up to 30 MB.": [
+    "Une photo peut faire jusqu’à 30 Mo.",
+    "Una foto puede pesar hasta 30 MB."
+  ],
+  "A clip can be up to 1 GB and 2 minutes.": [
+    "Un clip peut faire jusqu’à 1 Go et 2 minutes.",
+    "Un clip puede pesar hasta 1 GB y durar 2 minutos."
+  ],
+  "This clip is shorter than 1 second.": [
+    "Ce clip dure moins d’une seconde.",
+    "Este clip dura menos de un segundo."
+  ],
+  "Enter a valid price.": [
+    "Indiquez un prix valable.",
+    "Escribe un precio válido."
+  ],
+  "Enter a price above zero.": [
+    "Indiquez un prix au-dessus de zéro.",
+    "Escribe un precio mayor que cero."
   ]
 }
