@@ -17,7 +17,7 @@ import Hang from '../designs/Hang';
 import Picker from '../designs/Picker';
 import Print from '../designs/Print';
 import { Dots, Nothing, Share, Sure, Wide } from '../kit';
-import { Missing, Pen, Shape, Sign, Sum, named } from '../parts';
+import { Missing, Pen, Shape, Sign, Sum, named, priced } from '../parts';
 import type { Role } from '../rooms';
 import type { Row } from './Gallery';
 import { fileName, savePhotos } from './save';
@@ -59,7 +59,7 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
   const day = (d?: string | null) => { const x = d ? new Date(d) : null; return x && !Number.isNaN(+x) ? x.toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }, all = images.map((_, i) => i), over = !!a.expiresAt && new Date(a.expiresAt) < new Date(), hero = a.thumbnail ?? images[0]?.fileUrl;
   const parts = Array.from({ length: Math.ceil(images.length / PART) }, (_, p) => images.slice(p * PART, p * PART + PART));
 
-  const actsOf = (i: number) => <><button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save([i])}>{w.save}</button><button type="button" className="ln-btn ln-btn-line" onClick={() => { c.closeLightbox(); setChoosing(true); setChosen((x) => new Set(x).add(i)); }}>{w.choose}</button></>;
+  const actsOf = (i: number) => a.downloadsLocked ? null : <><button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save([i])}>{w.save}</button><button type="button" className="ln-btn ln-btn-line" onClick={() => { c.closeLightbox(); setChoosing(true); setChosen((x) => new Set(x).add(i)); }}>{w.choose}</button></>;
   return (
     <main className="ln al" data-choosing={choosing || undefined} data-no-translate="">
       <header className="al-hero" data-locked={a.isLocked || undefined}>
@@ -68,26 +68,27 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
           <h1>{a.isLocked ? <Pen text={w.sleeping} /> : name}</h1>
           <p>{a.isLocked ? <><b>{name}.</b> {w.sleepLine(archivedOn(a.lockedAt), archiveFeeText(a.archiveFee, a.archiveCurrency))}</> : [w.photos(a.photoCount || images.length), a.photographer && w.by(named(a.photographer)), day(a.date)].filter(Boolean).join(', ')}</p>
           <div className="ln-acts">
-            {a.isLocked ? <button type="button" className="ln-btn ln-btn-pink" onClick={c.handleUnlock}>{w.restore}</button> : images.length > 0 && <button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save(all)}>{saving ? w.saving(saving.at, saving.of) : w.saveAll}</button>}
-            {!a.isLocked && images.length > 0 && <Link className="ln-btn hm-glass" href={`${base}/gallery?tab=photobooks&create=1&albumId=${encodeURIComponent(a.id)}`}>{w.makeBook}</Link>}
+            {a.isLocked ? <button type="button" className="ln-btn ln-btn-pink" onClick={c.handleUnlock}>{w.restore}</button> : a.downloadsLocked ? a.eventId && <Link className="ln-btn ln-btn-pink" href={`${base}/events/${a.eventId}`}>{w.payRest(priced(a.balanceDue, a.balanceCurrency, language))}</Link> : images.length > 0 && <button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save(all)}>{saving ? w.saving(saving.at, saving.of) : w.saveAll}</button>}
+            {!a.isLocked && !a.downloadsLocked && images.length > 0 && <Link className="ln-btn hm-glass" href={`${base}/gallery?tab=photobooks&create=1&albumId=${encodeURIComponent(a.id)}`}>{w.makeBook}</Link>}
             {link && !a.isLocked && <button type="button" className="ln-btn hm-glass" onClick={() => setShare(true)}>{w.share}</button>}
             <Dots label={w.deeds(name)} deeds={[role === 'client' && { word: w.changes, sign: 'pen', href: a.eventId ? `/user/client/events?requestChanges=${encodeURIComponent(a.eventId)}` : `/user/client/events?requestChangesAlbum=${encodeURIComponent(a.id)}` }, { word: w.remove, sign: 'trash', bad: true, go: () => c.setShowDeleteConfirm(true) }]} />
           </div>
         </div>
       </header>
 
+      {a.downloadsLocked && !a.isLocked && <div className="ln-in"><p className="al-rest" role="status"><Sign name="lock" size={24} />{w.restLine(day(a.balanceDueDate))}</p></div>}
       {!a.isLocked && (
         <section aria-label={w.photos(images.length)} className="ln-in al-room" data-room={design}>
           {images.length === 0 ? <Nothing title={w.noPhotos} line={w.noPhotosLine} /> : (
             <>
-              <div className="al-tools"><p role="status">{said ?? (choosing ? w.chosen(chosen.size) : '')}</p><button type="button" className="ln-chip al-design" onClick={() => setPicking(true)}>{dw.change}</button><button type="button" className="ln-chip" aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()); }}>{choosing ? w.stop : w.choose}</button></div>
+              <div className="al-tools"><p role="status">{said ?? (choosing ? w.chosen(chosen.size) : '')}</p><button type="button" className="ln-chip al-design" onClick={() => setPicking(true)}>{dw.change}</button>{!a.downloadsLocked && <button type="button" className="ln-chip" aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()); }}>{choosing ? w.stop : w.choose}</button>}</div>
               {parts.map((part, p) => (
                 <ul key={p} className={design === 'own' ? 'wall' : 'wall ds'} data-design={design}>
                   {part.map((m, k) => {
                     const i = p * PART + k;
                     return (
                       <li key={m.id ?? i} data-on={chosen.has(i) || undefined}>
-                        <button type="button" aria-label={choosing ? w.pick(i + 1) : w.look(i + 1)} aria-pressed={choosing ? chosen.has(i) : undefined} onClick={hit(i)} onTouchStart={() => hold(i)} onTouchEnd={let_} onTouchMove={let_} onContextMenu={(e) => { if (press.current) e.preventDefault(); }}>
+                        <button type="button" aria-label={choosing ? w.pick(i + 1) : w.look(i + 1)} aria-pressed={choosing ? chosen.has(i) : undefined} onClick={hit(i)} onTouchStart={() => { if (!a.downloadsLocked) hold(i); }} onTouchEnd={let_} onTouchMove={let_} onContextMenu={(e) => { if (press.current) e.preventDefault(); }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           {design === 'own' ? <img src={smallOf(m.fileUrl)} alt={m.caption ?? ''} loading="lazy" decoding="async" draggable={false} onError={(e) => { showOriginal(e.currentTarget, m.fileUrl); }} /> : <Print design={design} src={smallOf(m.fileUrl)} alt={m.caption ?? ''} caption={m.caption} onError={(e) => { showOriginal(e.currentTarget, m.fileUrl); }} />}{choosing && <i><Sign name="check" size={18} /></i>}</button>
                       </li>

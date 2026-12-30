@@ -131,6 +131,11 @@ export interface Album {
   expiresAt: string | null;
   isLocked: boolean;
   storageSubscriptionId: string | null;
+  /** The rest of the booking is not paid yet: small copies to look at, originals and downloads with the payment. */
+  downloadsLocked: boolean;
+  balanceDue: number | null;
+  balanceCurrency: string | null;
+  balanceDueDate: string | null;
 }
 
 export interface MediaItem {
@@ -245,6 +250,10 @@ export function useAlbumDetail(userRole: AlbumDetailPageProps['userRole']) {
         photoCount: Number(data.photoCount) || 0,
         downloadedCount: Number(data.downloadedCount) || 0,
         favoriteCount: Number(data.favoriteCount) || 0,
+        downloadsLocked: data.downloadsLocked === true,
+        balanceDue: data.balanceDue ?? null,
+        balanceCurrency: data.balanceCurrency ?? null,
+        balanceDueDate: data.balanceDueDate ?? null,
         images: (data.images || []).map((img: any) => ({
           id: img.id,
           fileUrl: normalizeImageUrl(img.fileUrl) || '',

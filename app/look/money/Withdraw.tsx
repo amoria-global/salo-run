@@ -13,6 +13,7 @@ import { Pen, Shape } from '../parts';
 import './money.css';
 
 const en = {
+  late: 'Ticket money that waits for its event', off: 'This event was cancelled. The buyers get their money back first.', fromDay: (d: string) => `You can take it out from ${d}`,
   title: 'Withdraw {money}', line: 'From your wallet to your phone or your bank.', have: 'In your wallet', lost: 'Your balance could not be loaded.', again: 'Try again',
   amount: 'How much?', inMoney: 'Show in', all: 'All of it', half: 'Half', from: 'From which part?', to: 'Where should it go?', noTo: 'Tell us first where your money should go.', add: 'Add an account', other: 'Change my accounts', toLost: 'Your accounts could not be loaded. They are safe.', love: 'Give a little of it?', loveLine: 'It helps families with medical bills, school and food for children.', own: (c: string) => `Another amount, in ${c}`, learn: 'What we do with it',
   goOn: 'Continue', next: 'Next we email you a code. Nothing leaves your wallet before you type it.', wait: 'One moment, please', check: 'Checking your account',
@@ -24,6 +25,7 @@ const en = {
 };
 type Words = typeof en;
 const fr: Words = {
+  late: 'L’argent des billets qui attend son événement', off: 'Cet événement a été annulé. Les acheteurs sont remboursés d’abord.', fromDay: (d) => `Vous pourrez le retirer à partir du ${d}`,
   title: 'Retirer de l’{argent}', line: 'De votre portefeuille à votre téléphone ou votre banque.', have: 'Dans votre portefeuille', lost: 'Votre solde n’a pas pu être chargé.', again: 'Réessayer',
   amount: 'Combien ?', inMoney: 'Afficher en', all: 'Tout', half: 'La moitié', from: 'De quelle partie ?', to: 'Où l’envoyer ?', noTo: 'Dites-nous d’abord où envoyer votre argent.', add: 'Ajouter un compte', other: 'Changer mes comptes', toLost: 'Vos comptes n’ont pas pu être chargés. Ils sont en sécurité.', love: 'En donner un peu ?', loveLine: 'Cela aide des familles pour les soins, l’école et la nourriture des enfants.', own: (c) => `Un autre montant, en ${c}`, learn: 'Ce que nous en faisons',
   goOn: 'Continuer', next: 'Nous vous envoyons ensuite un code par e-mail. Rien ne quitte votre portefeuille avant que vous l’ayez saisi.', wait: 'Un instant', check: 'Vérification de votre compte',
@@ -34,6 +36,7 @@ const fr: Words = {
   kyc: 'D’abord, montrez que c’est {vous}', kycLine: 'Nous vérifions une fois qui vous êtes, pour que personne d’autre ne prenne votre argent.', kycGo: 'Vérifier mon identité', no: 'Cela n’a pas marché', close: 'Fermer',
 };
 const es: Words = {
+  late: 'Dinero de entradas que espera su evento', off: 'Este evento se canceló. Primero se devuelve el dinero a los compradores.', fromDay: (d) => `Podrás retirarlo desde el ${d}`,
   title: 'Retirar {dinero}', line: 'De tu billetera a tu teléfono o a tu banco.', have: 'En tu billetera', lost: 'No se pudo cargar tu saldo.', again: 'Intentar de nuevo',
   amount: '¿Cuánto?', inMoney: 'Mostrar en', all: 'Todo', half: 'La mitad', from: '¿De qué parte?', to: '¿Adónde lo enviamos?', noTo: 'Primero dinos adónde debe ir tu dinero.', add: 'Añadir una cuenta', other: 'Cambiar mis cuentas', toLost: 'No se pudieron cargar tus cuentas. Están a salvo.', love: '¿Dar un poco?', loveLine: 'Ayuda a familias con gastos médicos, escuela y comida para los niños.', own: (c) => `Otra cantidad, en ${c}`, learn: 'Qué hacemos con ello',
   goOn: 'Continuar', next: 'Después te enviamos un código por correo. Nada sale de tu billetera hasta que lo escribas.', wait: 'Un momento', check: 'Comprobando tu cuenta',
@@ -49,6 +52,7 @@ export type WithdrawView = {
   step: 'form' | 'verification' | 'processing' | 'success' | 'failed'; twoFactorOn: boolean | null; ratesReady: boolean; error: string; kycRequired: boolean; close: () => void; retry: () => void; reload: () => void; openKyc: () => void; kyc: ReactNode;
   total: string; balanceFailed: boolean; money: { code: string; list: string[]; set: (c: string) => void };
   amount: string; setAmount: (v: string) => void; share: (part: number) => string; empty: boolean; amountError: string;
+  waiting?: { id: string; event: string; sum: string; from: string | null; cancelled: boolean }[];
   sources: { source: string; label: string; shown: string; off: boolean }[]; source?: string; setSource: (s: string) => void;
   accounts: { id: string; type: 'mtn' | 'airtel' | 'bank'; label: string; accountNumber: string; accountName: string }[]; account: string; setAccount: (id: string) => void; accountsLoading: boolean; accountsFailed: boolean; prefs: string; security: string;
   gifts: { value: string; shown: string }[]; gift: string; setGift: (v: string) => void; ownGift: string; setOwnGift: (v: string) => void;
@@ -57,7 +61,7 @@ export type WithdrawView = {
 };
 
 export default function Withdraw(p: WithdrawView) {
-  const w = WITHDRAW_WORDS[useLanguage().language], { t } = useLanguage(), id = useId(), k = useKitWords(), [love, setLove] = useState(false), form = p.step === 'form';
+  const { t, language } = useLanguage(), w = WITHDRAW_WORDS[language], id = useId(), k = useKitWords(), [love, setLove] = useState(false), form = p.step === 'form';
   const face = p.step !== 'form' ? p.step : p.twoFactorOn === null ? 'check' : !p.twoFactorOn ? 'two' : !p.ratesReady ? 'rates' : 'form';
   const head = { form: w.title, check: w.check, two: w.two, rates: w.rates, verification: w.code, processing: w.wait, success: w.done, failed: p.kycRequired ? w.kyc : w.no }[face];
   return (
@@ -71,6 +75,7 @@ export default function Withdraw(p: WithdrawView) {
           <form onSubmit={(e) => { e.preventDefault(); if (p.ready && !p.busy) p.go(); }}>
             <div className="wd-have"><p>{w.have}{p.balanceFailed ? <b>{w.lost} <button type="button" className="ln-text" onClick={p.reload}>{w.again}</button></b> : <strong>{p.total}</strong>}</p>
               <label className="kt-pick"><span className="ln-hear">{w.inMoney}</span><select value={p.money.code} onChange={(e) => p.money.set(e.target.value)}>{p.money.list.map((c) => <option key={c}>{c}</option>)}</select></label></div>
+            {!!p.waiting?.length && <div className="wd-late"><b>{w.late}</b><ul>{p.waiting.map((x) => <li key={x.id}><span>{x.event}<small>{x.cancelled ? w.off : x.from ? w.fromDay(new Date(x.from).toLocaleDateString(language, { day: 'numeric', month: 'long' })) : ''}</small></span><b>{x.sum}</b></li>)}</ul></div>}
             {p.sources.length > 1 && <fieldset className="wd-pick"><legend>{w.from}</legend>{p.sources.map((s) => <label key={s.source} data-off={s.off || undefined}><input type="radio" name={`${id}f`} checked={p.source === s.source} disabled={s.off} onChange={() => p.setSource(s.source)} /><span><b>{t(s.label)}</b><small>{s.shown}</small></span></label>)}</fieldset>}
             <label className="fld wd-sum">{w.amount}<span><i>{p.money.code}</i><input inputMode="decimal" autoComplete="off" placeholder="0" value={p.amount} onChange={(e) => p.setAmount(e.target.value)} aria-invalid={!!p.amountError} aria-describedby={p.amountError ? `${id}e` : undefined} /></span></label>
             <div className="ln-chips wd-part"><button type="button" className="ln-chip" disabled={p.empty} aria-pressed={!p.empty && p.amount === p.share(0.5)} onClick={() => p.setAmount(p.share(0.5))}>{w.half}</button><button type="button" className="ln-chip" disabled={p.empty} aria-pressed={!p.empty && p.amount === p.share(1)} onClick={() => p.setAmount(p.share(1))}>{w.all}</button></div>

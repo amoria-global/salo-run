@@ -16,3 +16,4 @@
 @media (min-width: 1000px) { .dl-jump.ln-btn { display: none; } .dl-side { position: sticky; bottom: 24px; align-self: end; } }
 @media (max-width: 999px) { .dl-two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .dl-note { grid-template-columns: auto minmax(0, 1fr); padding: 18px; } .dl-note .ln-btn { grid-column: 1 / -1; } .dl-sign { padding: 20px 18px; } }
+.cs { align-items: start; } .cs blockquote { margin: 12px 0 0; padding-left: 14px; font-size: 18px; border-left: 3px solid var(--edge); overflow-wrap: anywhere; white-space: pre-line; } .cs blockquote b { display: block; font-size: 16px; color: var(--soft); } .cs .fld, .cs .ln-btn, .cs .ln-text { margin-top: 12px; } .cs-back { font-size: 19px; }

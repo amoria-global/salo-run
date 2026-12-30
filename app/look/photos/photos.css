@@ -18,3 +18,4 @@
 @media (prefers-reduced-motion: reduce) { .ph *, .al * { animation: none !important; transition: none !important; } }
 
 .al-tools .al-design { margin-left: auto; margin-right: 8px; } .al-room:not([data-room="own"]) .al-tools { background: none; } .al-room:not([data-room="own"]) .al-tools p:not(:empty) { padding: 5px 14px; color: #14181f; background: #fff; border-radius: 16px; }
+.al-rest { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 16px 20px; font-size: 19px; font-weight: 700; background: var(--pale); border-radius: var(--ck-card); box-shadow: inset 5px 0 0 #f5b400; }

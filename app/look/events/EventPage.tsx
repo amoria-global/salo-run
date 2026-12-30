@@ -4,7 +4,7 @@
  * money. Rules, calls and windows are those of useEventDetail; nothing about payments is worked out here that was not before.
  */
 import Link from 'next/link';
-import { type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { formatTime, getPaymentStatusLabel, getStatusLabel, type EventDetailController } from '@/app/components/events/detail/useEventDetail';
 import { ListingNote } from '@/app/components/glass/ListingNotice';
 import { openHostWishes } from '@/app/components/live/hostWishesStore';
@@ -14,6 +14,8 @@ import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { isOpenHybrid } from '@/app/lib/hybridStatus';
 import { isShut, useDealOf } from '../deal/deal';
 import DealNote from '../deal/DealNote';
+import Cases, { useCases } from '../deal/Cases';
+import { useCaseWords } from '../deal/caseWords';
 import { Dots, Wide, type Deed } from '../kit';
 import { Missing, Pen, Shape, Sign, Sum, named } from '../parts';
 import { useEventWords } from './words';
@@ -27,6 +29,7 @@ const toneOf = (s?: string | null) => { const v = up(s); return ['COMPLETED', 'A
 export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactNode }) {
   const w = useEventWords(), { t, language } = useLanguage(), e = c.event, studio = c.userRole === 'photographer', list = `/user/${c.userRole}/events`;
   const deal = useDealOf(e && ['PENDING', 'ACCEPTED'].includes(up(e.bookingStatus)) ? e.id : null), shut = isShut(deal);
+  const [asked, askAgain] = useCases(e?.photographerName || e?.bookingStatus ? e?.id ?? null : null), look = asked.state === 'here' ? asked.data : null, cw = useCaseWords(), [open, setOpen] = useState<'cancel' | 'complain' | null>(null);
   if (!e) return <main className="ln kt" data-no-translate=""><div className="ln-in"><Link href={list} className="ln-text"><Sign name="left" size={18} />{studio ? w.backStudio : w.back}</Link>{c.loading ? <div role="status"><Shape h={380} r={14} /><br /><Shape h={160} r={14} /></div> : <Missing say={<>{w.gone} {c.error && t(c.error)}</>} again={w.again} onAgain={() => void c.fetchEvent()} />}</div></main>;
 
   const status = up(e.status), booking = up(e.bookingStatus), done = up(e.completionStatus), busy = (k: string) => c.actionLoading === k, place = named([e.venueName, e.address, e.city, e.country].filter((x, i, all) => x && all.indexOf(x) === i).join(', '));
@@ -44,6 +47,8 @@ export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactN
     ] : [];
   const deeds: (Deed | false)[] = studio ? [{ word: w.wishes, go: () => openHostWishes({ eventId: e.id, title: e.title }) }, booking === 'ACCEPTED' && e.isPublished && { word: t('Share'), go: c.handleShareEvent }, booking === 'ACCEPTED' && status === 'PUBLISHED' && { word: t('QR code'), go: qr }]
     : [{ word: t('Edit'), sign: 'pen', href: `${list}?edit=${encodeURIComponent(e.id)}` }, status === 'PUBLISHED' && { word: busy('unpublish') ? t('Unpublishing…') : t('Unpublish'), off: busy('unpublish'), go: c.handleUnpublish }, c.isEventPausable() && { word: t('Pause'), off: busy('pause'), go: () => c.setShowPauseConfirm(true) }, c.isEventResumable() && { word: t('Resume'), off: busy('resume'), go: c.handleResume }, c.isEventDeletable() && { word: t('Delete'), sign: 'trash', bad: true, go: () => c.setShowDeleteConfirm(true) }];
+  if (look?.on && look.cancel.possible) deeds.push({ word: cw.cancel, sign: 'cross', bad: true, go: () => setOpen('cancel') });
+  if (look?.on && look.canComplain) deeds.push({ word: cw.complain, sign: 'bell', go: () => setOpen('complain') });
   const facts: [string, ReactNode][] = [[w.when, <>{day}<small>{e.time ? formatTime(e.time) : ''}{e.endTime ? ` ${t('to')} ${formatTime(e.endTime)}` : ''}</small></>], [w.place, <>{place || w.noPlace}{e.latitude && e.longitude ? <small><a href={`https://www.google.com/maps/search/?api=1&query=${e.latitude},${e.longitude}`} target="_blank" rel="noopener noreferrer">{w.map}</a></small> : null}</>]];
   if (e.maxGuests > 0) facts.push([w.room, w.guests(e.maxGuests)]); if (e.organizer) facts.push([t('Organizer'), named(e.organizer)]); if (e.duration) facts.push([t('Duration'), e.duration]); if (e.eventType) facts.push([t('Event type'), t(e.eventType)]); if (e.category && e.category !== e.eventType) facts.push([t('Category'), t(e.category)]); if (e.eventVisibility) facts.push([t('Visibility'), t(e.eventVisibility.charAt(0) + e.eventVisibility.slice(1).toLowerCase())]);
 
@@ -59,6 +64,7 @@ export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactN
           <ListingNote e={e} />
           {e.description && <p className="ep-about">{e.description}</p>}{e.tags?.length > 0 && <p className="ln-fine">{e.tags.map((x) => named(x)).join(', ')}</p>}
           {e.bookingProgress?.length > 0 && <section aria-labelledby="ep-way"><h2 id="ep-way" className="kt-h">{w.way}</h2><ol className="stamps">{e.bookingProgress.map((s, i) => <li key={s.key} data-state={s.done ? 'done' : i === e.bookingProgress.findIndex((x) => !x.done) ? 'current' : 'todo'} style={{ '--i': i } as CSSProperties}><span><b>{t(s.label)}</b>{s.done && <small className="ln-hear">{t('done')}</small>}</span></li>)}</ol></section>}
+          <Cases look={look} eventId={e.id} open={open} onOpen={setOpen} done={() => { askAgain(); void c.fetchEvent(); }} />
           <DealNote deal={deal} role={c.userRole} eventId={e.id} />
           <div className="ep-two">
             {!studio && <section aria-labelledby="ep-who"><h2 id="ep-who" className="kt-h"><Pen text={w.who} brand={false} /></h2><Who c={c} /></section>}

@@ -15,6 +15,7 @@ import { usePaymentCountry } from '@/lib/payments/usePaymentCountry';
 import { usePaymentOptions } from '@/lib/payments/usePaymentOptions';
 import { Top } from '../kit';
 import { Pen, named } from '../parts';
+import { costsOf, useCosts } from '../pay/costs';
 import PayNow from '../pay/PayNow';
 import type { Role } from '../rooms';
 import { CAUSES, CAUSE_NOTE, useGiveWords, type Cause } from './words';
@@ -34,6 +35,7 @@ export default function Give({ role }: { role: Role }) {
   // What is paid is settled when the window opens: another currency chosen in there changes how it reads, never what it is.
   const [open, setOpen] = useState<{ n: number; code: string; money: string } | null>(null), [step, setStep] = useState<'select' | 'processing' | 'success' | 'failed'>('select'), [failure, setFailure] = useState<'declined' | 'unknown'>('unknown'), [error, setError] = useState(''), [refid, setRefid] = useState(''), [done, setDone] = useState<string | null>(null);
   const [method, setMethod] = useState<{ id: string; type: 'MOBILE_MONEY' | 'CARD'; provider: string }>({ id: '', type: 'MOBILE_MONEY', provider: '' }), [phone, setPhone] = useState<PhoneValue | null>(null), { country, setCountry } = usePaymentCountry(), { options, loading, supported } = usePaymentOptions(country);
+  const share = useCosts(), [cover, setCover] = useState(false);
   const stop = useRef<(() => void) | null>(null), busy = useRef(false), gift = useRef<{ id: string; of: string } | null>(null);
 
   useEffect(() => () => stop.current?.(), []);
@@ -43,7 +45,7 @@ export default function Give({ role }: { role: Role }) {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setPick(null); setOwn(''); }, [code]);
 
-  const typed = Number(own.replace(',', '.')), mine = Number.isFinite(typed) && typed > 0 ? Math.round(typed * (code === 'RWF' ? 1 : 100)) / (code === 'RWF' ? 1 : 100) : 0, sum = own ? mine : pick ?? 0, money = formatPriceIso(sum, code), whole = hide || (!!name.trim() && /\S+@\S+\.\S+/.test(email));
+  const typed = Number(own.replace(',', '.')), mine = Number.isFinite(typed) && typed > 0 ? Math.round(typed * (code === 'RWF' ? 1 : 100)) / (code === 'RWF' ? 1 : 100) : 0, sum = own ? mine : pick ?? 0, extra = cover ? costsOf(sum, share, code) : 0, money = formatPriceIso(sum + extra, code), whole = hide || (!!name.trim() && /\S+@\S+\.\S+/.test(email));
   const fail = (kind: 'declined' | 'unknown', say = '') => { busy.current = false; setFailure(kind); setError(say); setStep('failed'); };
   const pay = async () => {
     const card = method.type === 'CARD';
@@ -73,12 +75,12 @@ export default function Give({ role }: { role: Role }) {
     <main className="ln kt gv" data-no-translate="">
       <div className="ln-in">
         <Top title={w.title} line={w.line} />
-        <form onSubmit={(e) => { e.preventDefault(); if (sum && whole) { fresh(); setOpen({ n: sum, code, money }); } }}>
+        <form onSubmit={(e) => { e.preventDefault(); if (sum && whole) { fresh(); setOpen({ n: Math.round((sum + extra) * 100) / 100, code, money }); } }}>
           <fieldset><legend className="ln-hear">{w.where}</legend><div className="gv-jars">{CAUSES.map((c) => <label key={c}><input type="radio" name="cause" checked={cause === c} onChange={() => setCause(c)} /><Jar label={w.causes[c][0]} on={cause === c} drop={cause === c && sum > 0 ? sum : 0} /><small>{w.causes[c][1]}</small></label>)}</div></fieldset>
           <div className="gv-two">
             <fieldset><legend>{w.much}</legend>{!known && <p>{w.noRate}</p>}
               <div className="ln-chips">{sumsIn(tiers, code, rateOf('RWF'), rateOf(code)).map((n) => <button key={n} type="button" className="ln-chip" aria-pressed={!own && pick === n} onClick={() => { setPick(n); setOwn(''); }}>{formatPriceIso(n, code)}</button>)}</div>
-              <label className="fld">{w.own(code)}<input inputMode="decimal" autoComplete="off" value={own} onChange={(e) => setOwn(e.target.value)} /></label></fieldset>
+              <label className="fld">{w.own(code)}<input inputMode="decimal" autoComplete="off" value={own} onChange={(e) => setOwn(e.target.value)} /></label>{share > 0 && <label className="gv-hide"><input type="checkbox" checked={cover} onChange={(e) => setCover(e.target.checked)} />{w.cover(Math.round(share * 100))}</label>}</fieldset>
             <div>
               <label className="gv-hide"><input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} />{w.hide}</label>
               {!hide && <div className="kt-two"><label className="fld">{w.name}<input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label><label className="fld">{w.email}<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label></div>}
