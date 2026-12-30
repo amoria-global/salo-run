@@ -4208,8 +4208,8 @@
     "Empresa / Organización *"
   ],
   "Complete": [
-    "Complete",
-    "Complete"
+    "Complet",
+    "Completo"
   ],
   "Complete Booking": [
     "Complete Réservation",
@@ -4848,8 +4848,8 @@
     "End fecha"
   ],
   "Ends": [
-    "Ends",
-    "Ends"
+    "Fin",
+    "Termina"
   ],
   "Enter Personal Information": [
     "Enter Personnels Information:",
@@ -6324,8 +6324,8 @@
     "Nuevo Retiro Método"
   ],
   "Next Saturday": [
-    "Suivant Saturday",
-    "Siguiente Saturday"
+    "Samedi prochain",
+    "El próximo sábado"
   ],
   "Next month": [
     "Le mois prochain",
@@ -7224,8 +7224,8 @@
     "Recipient Correo electrónico"
   ],
   "Recommended": [
-    "Recommended",
-    "Recommended"
+    "Conseillé",
+    "Aconsejado"
   ],
   "Recommended OBS Output Settings": [
     "Recommended OBS Output Paramètres",
@@ -7948,8 +7948,8 @@
     "Starting Desde"
   ],
   "Starts": [
-    "Starts",
-    "Starts"
+    "Début",
+    "Empieza"
   ],
   "Starts in": [
     "Commence dans",
@@ -8472,8 +8472,8 @@
     "Venue Nombre *"
   ],
   "Venue or address": [
-    "Venue ou Adresse",
-    "Venue o Dirección"
+    "Lieu ou adresse",
+    "Lugar o dirección"
   ],
   "Verification Code": [
     "Code de vérification",
@@ -12804,8 +12804,8 @@
     "Exterior ("
   ],
   "Indoor (Studio)": [
-    "Intérieur (studio)",
-    "Interior (estudio)"
+    "En studio",
+    "En el estudio"
   ],
   "Outdoor (Events)": [
     "Extérieur (événements)",
@@ -13858,5 +13858,713 @@
   "Enter a price above zero.": [
     "Indiquez un prix au-dessus de zéro.",
     "Escribe un precio mayor que cero."
+  ],
+  "Pick whether you are booking an indoor studio session (small events) or an outdoor on-location session (large events).": [
+    "En studio pour une petite séance, ou sur place pour un événement plus grand.",
+    "En el estudio para una sesión pequeña, o en el lugar para un evento más grande."
+  ],
+  "Small events · Individual or Org": [
+    "Petits événements, seul ou en groupe",
+    "Eventos pequeños, personas u organizaciones"
+  ],
+  "Indoor session (Studio session)": [
+    "Séance en studio",
+    "Sesión en el estudio"
+  ],
+  "Studio portraits, birthday shoots, family & baby, maternity, corporate headshots, product photography & small team sessions.": [
+    "Portraits, anniversaires, famille et bébé, grossesse, portraits professionnels, produits et petites équipes.",
+    "Retratos, cumpleaños, familia y bebé, embarazo, retratos profesionales, productos y equipos pequeños."
+  ],
+  "Tailored for individuals & organizations": [
+    "Pour les particuliers et les organisations",
+    "Para personas y organizaciones"
+  ],
+  "Large events · Individual or Org": [
+    "Grands événements, seul ou en groupe",
+    "Eventos grandes, personas u organizaciones"
+  ],
+  "Outdoor session (Outside studio session)": [
+    "Séance sur place, hors du studio",
+    "Sesión en el lugar, fuera del estudio"
+  ],
+  "Weddings, traditional ceremonies, conferences, corporate galas, commercial campaigns, concerts, graduations & outdoor celebrations.": [
+    "Mariages, cérémonies traditionnelles, conférences, galas, campagnes, concerts, remises de diplômes et fêtes en plein air.",
+    "Bodas, ceremonias tradicionales, conferencias, galas, campañas, conciertos, graduaciones y fiestas al aire libre."
+  ],
+  "Full on-location event coverage": [
+    "Tout l’événement, sur place",
+    "Todo el evento, en el lugar"
+  ],
+  "Session setting": [
+    "Lieu de la séance",
+    "Lugar de la sesión"
+  ],
+  "Switch between an indoor studio session or an outdoor on-location event": [
+    "En studio, ou sur place",
+    "En el estudio, o en el lugar"
+  ],
+  "Outdoor (Outside studio)": [
+    "Sur place",
+    "En el lugar"
+  ],
+  "Booking as": [
+    "Vous réservez pour",
+    "Reservas para"
+  ],
+  "Choose whether this event is for an individual or an organization": [
+    "Pour vous, ou pour une organisation",
+    "Para ti, o para una organización"
+  ],
+  "Individual": [
+    "Moi",
+    "Para mí"
+  ],
+  "Organization": [
+    "Une organisation",
+    "Una organización"
+  ],
+  "What are you planning?": [
+    "Que préparez-vous ?",
+    "¿Qué vas a celebrar?"
+  ],
+  "Select the outdoor event type for your personal celebration": [
+    "Choisissez le genre de fête",
+    "Elige el tipo de fiesta"
+  ],
+  "Select the outdoor event type for your organization": [
+    "Choisissez le genre d’événement",
+    "Elige el tipo de evento"
+  ],
+  "Select the indoor studio session type for your personal shoot": [
+    "Choisissez le genre de séance",
+    "Elige el tipo de sesión"
+  ],
+  "Select the indoor studio session type for your organization": [
+    "Choisissez le genre de séance pour votre organisation",
+    "Elige el tipo de sesión para tu organización"
+  ],
+  "Traditional / Gusaba": [
+    "Traditionnel, Gusaba",
+    "Tradicional, Gusaba"
+  ],
+  "Outdoor Engagement": [
+    "Fiançailles en plein air",
+    "Pedida al aire libre"
+  ],
+  "Family Gathering": [
+    "Réunion de famille",
+    "Reunión familiar"
+  ],
+  "Studio Portrait": [
+    "Portrait en studio",
+    "Retrato en el estudio"
+  ],
+  "Birthday Shoot": [
+    "Photos d’anniversaire",
+    "Fotos de cumpleaños"
+  ],
+  "Family & Baby": [
+    "Famille et bébé",
+    "Familia y bebé"
+  ],
+  "Couple / Engagement": [
+    "Couple, fiançailles",
+    "Pareja, pedida"
+  ],
+  "Maternity Shoot": [
+    "Photos de grossesse",
+    "Fotos de embarazo"
+  ],
+  "Passport / Headshot": [
+    "Photo d’identité, portrait",
+    "Foto de carné, retrato"
+  ],
+  "Corporate Headshots": [
+    "Portraits professionnels",
+    "Retratos profesionales"
+  ],
+  "Product / Studio": [
+    "Produits en studio",
+    "Productos en el estudio"
+  ],
+  "Team Portraits": [
+    "Portraits d’équipe",
+    "Retratos de equipo"
+  ],
+  "Brand / Catalog": [
+    "Marque, catalogue",
+    "Marca, catálogo"
+  ],
+  "Podcast / Interview": [
+    "Podcast, entretien",
+    "Pódcast, entrevista"
+  ],
+  "Small Office Session": [
+    "Petite séance au bureau",
+    "Sesión pequeña en la oficina"
+  ],
+  "Date • Start & end time": [
+    "Date, début et fin",
+    "Fecha, inicio y fin"
+  ],
+  "Location • Venue": [
+    "Lieu",
+    "Lugar"
+  ],
+  "Digital coverage": [
+    "Photos et vidéos",
+    "Fotos y vídeos"
+  ],
+  "Both": [
+    "Les deux",
+    "Las dos cosas"
+  ],
+  "Edited photos • quantity": [
+    "Photos retouchées, combien",
+    "Fotos editadas, cuántas"
+  ],
+  "Short videos • quantity & duration": [
+    "Vidéos courtes, combien et quelle durée",
+    "Vídeos cortos, cuántos y cuánto duran"
+  ],
+  "Long videos • quantity & duration": [
+    "Vidéos longues, combien et quelle durée",
+    "Vídeos largos, cuántos y cuánto duran"
+  ],
+  "short videos": [
+    "vidéos courtes",
+    "vídeos cortos"
+  ],
+  "long videos": [
+    "vidéos longues",
+    "vídeos largos"
+  ],
+  "each": [
+    "chacune",
+    "cada uno"
+  ],
+  "Up to": [
+    "Jusqu’à",
+    "Hasta"
+  ],
+  "None": [
+    "Aucune",
+    "Ninguno"
+  ],
+  "Custom...": [
+    "Autre...",
+    "Otro..."
+  ],
+  "Instant updates (same day)": [
+    "Des photos le jour même",
+    "Fotos el mismo día"
+  ],
+  "Yes (10–20 same-day preview photos)": [
+    "Oui, 10 à 20 photos le jour même",
+    "Sí, de 10 a 20 fotos el mismo día"
+  ],
+  "Yes (same day)": [
+    "Oui, le jour même",
+    "Sí, el mismo día"
+  ],
+  "Live stream, Drone Capturing & instant wishes": [
+    "Direct, drone et vœux",
+    "Directo, dron y deseos"
+  ],
+  "Live stream": [
+    "Direct",
+    "Directo"
+  ],
+  "Drone capturing (aerial 4K)": [
+    "Prises de vue par drone en 4K",
+    "Tomas con dron en 4K"
+  ],
+  "Drone capturing": [
+    "Prises de vue par drone",
+    "Tomas con dron"
+  ],
+  "Instant wishes & memories sharing": [
+    "Vœux et souvenirs des invités",
+    "Deseos y recuerdos de los invitados"
+  ],
+  "Photo books, albums & portraits": [
+    "Livres, albums et portraits",
+    "Libros, álbumes y retratos"
+  ],
+  "Photo books • quantity, size & photos": [
+    "Livres photo, combien, format et photos",
+    "Fotolibros, cuántos, tamaño y fotos"
+  ],
+  "Photo albums • quantity, size & prints": [
+    "Albums photo, combien, format et tirages",
+    "Álbumes de fotos, cuántos, tamaño y copias"
+  ],
+  "Wall portraits • quantity, size & frame": [
+    "Portraits muraux, combien, format et cadre",
+    "Retratos de pared, cuántos, tamaño y marco"
+  ],
+  "photo books": [
+    "livres photo",
+    "fotolibros"
+  ],
+  "photo albums": [
+    "albums photo",
+    "álbumes de fotos"
+  ],
+  "wall portraits": [
+    "portraits muraux",
+    "retratos de pared"
+  ],
+  "30 × 30 cm Square": [
+    "30 × 30 cm, carré",
+    "30 × 30 cm, cuadrado"
+  ],
+  "Framed": [
+    "Encadré",
+    "Con marco"
+  ],
+  "Unframed": [
+    "Sans cadre",
+    "Sin marco"
+  ],
+  "Canvas wrap": [
+    "Toile tendue",
+    "Lienzo"
+  ],
+  "More options: editing style & usage": [
+    "Plus de choix : style et usage",
+    "Más opciones: estilo y uso"
+  ],
+  "Editing style": [
+    "Style des retouches",
+    "Estilo de edición"
+  ],
+  "Natural & true to life": [
+    "Naturel, fidèle",
+    "Natural, como es"
+  ],
+  "Warm & cinematic": [
+    "Chaud, comme au cinéma",
+    "Cálido, como en el cine"
+  ],
+  "Bright & airy": [
+    "Clair et léger",
+    "Claro y ligero"
+  ],
+  "Editorial & crisp": [
+    "Net, comme dans un magazine",
+    "Nítido, como en una revista"
+  ],
+  "Usage rights": [
+    "À quoi serviront les photos",
+    "Para qué son las fotos"
+  ],
+  "Personal & family": [
+    "Pour la famille",
+    "Para la familia"
+  ],
+  "Commercial & brand": [
+    "Pour une marque",
+    "Para una marca"
+  ],
+  "Social media & press": [
+    "Réseaux sociaux et presse",
+    "Redes sociales y prensa"
+  ],
+  "Delivery schedule": [
+    "Quand vous recevez tout",
+    "Cuándo lo recibes todo"
+  ],
+  "Digital delivery • days after event": [
+    "Photos en ligne, jours après l’événement",
+    "Fotos en línea, días después del evento"
+  ],
+  "Within": [
+    "En",
+    "En"
+  ],
+  "Print production time": [
+    "Durée d’impression",
+    "Tiempo de impresión"
+  ],
+  "Standard (7–10 days)": [
+    "Normal, 7 à 10 jours",
+    "Normal, de 7 a 10 días"
+  ],
+  "Express (3–5 days)": [
+    "Rapide, 3 à 5 jours",
+    "Rápido, de 3 a 5 días"
+  ],
+  "Flexible (14–21 days)": [
+    "Sans urgence, 14 à 21 jours",
+    "Sin prisa, de 14 a 21 días"
+  ],
+  "Propose production & handover date": [
+    "Proposer une date",
+    "Proponer una fecha"
+  ],
+  "Proposed production & handover date": [
+    "Date proposée pour les tirages",
+    "Fecha propuesta para las copias"
+  ],
+  "Collection / delivery": [
+    "Retrait ou livraison",
+    "Recogida o entrega"
+  ],
+  "Collect from photographer": [
+    "À retirer chez le photographe",
+    "Recoger donde el fotógrafo"
+  ],
+  "Deliver to my home address": [
+    "Livrer à mon adresse",
+    "Entregar en mi dirección"
+  ],
+  "Handover at venue / studio": [
+    "Remis sur place ou au studio",
+    "Entrega en el lugar o en el estudio"
+  ],
+  "Home / office delivery address": [
+    "Adresse de livraison",
+    "Dirección de entrega"
+  ],
+  "Your budget (preferred range)": [
+    "Votre budget",
+    "Tu presupuesto"
+  ],
+  "Pick a range or tap Flexible to enter your own minimum and maximum offer": [
+    "Choisissez une fourchette, ou Libre pour donner vos propres chiffres",
+    "Elige un rango, o Libre para poner tus propias cifras"
+  ],
+  "Flexible": [
+    "Libre",
+    "Libre"
+  ],
+  "Minimum offer (RWF)": [
+    "Minimum (RWF)",
+    "Mínimo (RWF)"
+  ],
+  "Maximum offer (RWF)": [
+    "Maximum (RWF)",
+    "Máximo (RWF)"
+  ],
+  "Your offer": [
+    "Votre offre",
+    "Tu oferta"
+  ],
+  "Budget: RWF": [
+    "Budget : RWF",
+    "Presupuesto: RWF"
+  ],
+  "Recommended pricing": [
+    "Notre conseil",
+    "Nuestro consejo"
+  ],
+  "USD/foreign converted to": [
+    "prix étrangers convertis en",
+    "precios extranjeros convertidos a"
+  ],
+  "Best 3 Packages Analysis per Selected Item": [
+    "Les trois meilleurs prix pour chaque chose choisie",
+    "Los tres mejores precios de cada cosa elegida"
+  ],
+  "Avg:": [
+    "Moyenne :",
+    "Media:"
+  ],
+  "Top 3:": [
+    "Les 3 meilleurs :",
+    "Los 3 mejores:"
+  ],
+  "Instant same-day updates": [
+    "Photos le jour même",
+    "Fotos el mismo día"
+  ],
+  "Summation of selected items averages": [
+    "Total des moyennes",
+    "Suma de las medias"
+  ],
+  "Essential": [
+    "L’essentiel",
+    "Lo esencial"
+  ],
+  "Priority": [
+    "En priorité",
+    "Con prioridad"
+  ],
+  "Within budget": [
+    "Dans le budget",
+    "Dentro del presupuesto"
+  ],
+  "Faster delivery": [
+    "Livraison plus rapide",
+    "Entrega más rápida"
+  ],
+  "Photo book & portraits not included": [
+    "Sans livre photo ni portraits",
+    "Sin fotolibro ni retratos"
+  ],
+  "Fits comfortably within your range": [
+    "Bien dans votre fourchette",
+    "Entra bien en tu rango"
+  ],
+  "Matches your full requested scope": [
+    "Tout ce que vous avez demandé",
+    "Todo lo que pediste"
+  ],
+  "Same-day highlights": [
+    "Photos le jour même",
+    "Fotos el mismo día"
+  ],
+  "Express print production & priority handling": [
+    "Tirages rapides et priorité",
+    "Copias rápidas y prioridad"
+  ],
+  "Use recommended pricing": [
+    "Suivre ce conseil",
+    "Seguir este consejo"
+  ],
+  "Publish my offer anyway": [
+    "Garder mon offre",
+    "Mantener mi oferta"
+  ],
+  "View booking policies": [
+    "Voir les règles",
+    "Ver las reglas"
+  ],
+  "• Photographers can accept your offer or send a counter-offer": [
+    "Les photographes acceptent votre offre ou en font une autre",
+    "Los fotógrafos aceptan tu oferta o hacen otra"
+  ],
+  "• No payment until you confirm a photographer": [
+    "Rien à payer avant d’avoir choisi un photographe",
+    "No pagas nada hasta elegir un fotógrafo"
+  ],
+  "• Payments are protected in Connekyt escrow until delivery": [
+    "Votre argent reste en sécurité chez nous jusqu’à la livraison",
+    "Tu dinero queda seguro con nosotros hasta la entrega"
+  ],
+  "Photography + video": [
+    "Photos et vidéos",
+    "Fotos y vídeos"
+  ],
+  "Published budget offer": [
+    "Budget annoncé",
+    "Presupuesto anunciado"
+  ],
+  "Change budget": [
+    "Changer le budget",
+    "Cambiar el presupuesto"
+  ],
+  "Ready to broadcast": [
+    "Prêt à partir",
+    "Listo para enviar"
+  ],
+  "Requested deliverables": [
+    "Ce que vous demandez",
+    "Lo que pides"
+  ],
+  "Coverage hours": [
+    "Heures sur place",
+    "Horas en el lugar"
+  ],
+  "Short videos": [
+    "Vidéos courtes",
+    "Vídeos cortos"
+  ],
+  "Long videos": [
+    "Vidéos longues",
+    "Vídeos largos"
+  ],
+  "Not requested": [
+    "Non demandé",
+    "No lo pides"
+  ],
+  "Photo book": [
+    "Livre photo",
+    "Fotolibro"
+  ],
+  "Photo album": [
+    "Album photo",
+    "Álbum de fotos"
+  ],
+  "Wall portraits": [
+    "Portraits muraux",
+    "Retratos de pared"
+  ],
+  "Instant updates": [
+    "Photos le jour même",
+    "Fotos el mismo día"
+  ],
+  "Delivery & preferences": [
+    "Livraison et préférences",
+    "Entrega y preferencias"
+  ],
+  "Digital delivery": [
+    "Photos en ligne",
+    "Fotos en línea"
+  ],
+  "Print production": [
+    "Tirages",
+    "Copias"
+  ],
+  "Print handover": [
+    "Remise des tirages",
+    "Entrega de las copias"
+  ],
+  "Suggestion": [
+    "Conseil",
+    "Consejo"
+  ],
+  "Google Maps": [
+    "Google Maps",
+    "Google Maps"
+  ],
+  "Searching Google Maps...": [
+    "Recherche sur Google Maps...",
+    "Buscando en Google Maps..."
+  ],
+  "Checking...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Choose a start and end time.": [
+    "Choisissez une heure de début et de fin.",
+    "Elige una hora de inicio y de fin."
+  ],
+  "Choose the city.": [
+    "Choisissez la ville.",
+    "Elige la ciudad."
+  ],
+  "Choose the event date.": [
+    "Choisissez la date.",
+    "Elige la fecha."
+  ],
+  "Choose what type of event you are planning.": [
+    "Choisissez le genre d’événement.",
+    "Elige el tipo de evento."
+  ],
+  "Enter the venue or location so photographers know where to go.": [
+    "Indiquez le lieu, pour que les photographes sachent où aller.",
+    "Escribe el lugar, para que los fotógrafos sepan adónde ir."
+  ],
+  "Enter your maximum budget offer in RWF.": [
+    "Indiquez votre budget maximum en RWF.",
+    "Escribe tu presupuesto máximo en RWF."
+  ],
+  "Select at least one digital or print deliverable for your event.": [
+    "Choisissez au moins une chose : photos, vidéos ou tirages.",
+    "Elige al menos una cosa: fotos, vídeos o copias."
+  ],
+  "That start time has passed. Choose a later time.": [
+    "Cette heure est passée. Choisissez une heure plus tard.",
+    "Esa hora ya pasó. Elige una más tarde."
+  ],
+  "The event date has passed. Choose a future date.": [
+    "Cette date est passée. Choisissez une date à venir.",
+    "Esa fecha ya pasó. Elige una futura."
+  ],
+  "The minimum offer cannot be higher than the maximum offer.": [
+    "Le minimum ne peut pas dépasser le maximum.",
+    "El mínimo no puede ser mayor que el máximo."
+  ],
+  "Could not create your event. Please try again.": [
+    "Impossible de créer votre événement. Réessayez.",
+    "No se pudo crear tu evento. Inténtalo otra vez."
+  ],
+  "Could not load the event options.": [
+    "Impossible de charger les choix.",
+    "No se pudieron cargar las opciones."
+  ],
+  "Could not count matching photographers.": [
+    "Impossible de compter les photographes qui conviennent.",
+    "No se pudo contar los fotógrafos que encajan."
+  ],
+  "Network error. Check your connection and try again.": [
+    "Problème de connexion. Vérifiez votre réseau et réessayez.",
+    "Problema de conexión. Revisa tu red e inténtalo otra vez."
+  ],
+  "A very good fit for your event": [
+    "Convient très bien à votre événement",
+    "Encaja muy bien con tu evento"
+  ],
+  "Alternative choice": [
+    "Autre possibilité",
+    "Otra posibilidad"
+  ],
+  "Available, with a looser fit": [
+    "Libre, convient un peu moins",
+    "Libre, encaja algo menos"
+  ],
+  "Available, with fewer requirements matched": [
+    "Libre, mais ne répond pas à tout",
+    "Libre, pero no cumple todo"
+  ],
+  "Closest fit to what you asked for": [
+    "Le plus proche de votre demande",
+    "Lo más parecido a lo que pides"
+  ],
+  "Fits most of your requirements": [
+    "Répond à presque tout",
+    "Cumple casi todo"
+  ],
+  "Good match": [
+    "Convient bien",
+    "Encaja bien"
+  ],
+  "Possible match": [
+    "Peut convenir",
+    "Puede encajar"
+  ],
+  "Preferred choice": [
+    "Choix préféré",
+    "Opción preferida"
+  ],
+  "Premium choice": [
+    "Le meilleur choix",
+    "La mejor opción"
+  ],
+  "Strongest all-round fit for your event": [
+    "Convient le mieux dans l’ensemble",
+    "Lo que mejor encaja en conjunto"
+  ],
+  "Suggested choice": [
+    "Choix conseillé",
+    "Opción aconsejada"
+  ],
+  "Top match": [
+    "Convient le mieux",
+    "Lo que mejor encaja"
+  ],
+  "This photographer is no longer available for your event. Please choose another.": [
+    "Ce photographe n’est plus libre pour votre événement. Choisissez-en un autre.",
+    "Este fotógrafo ya no está libre para tu evento. Elige otro."
+  ],
+  "We couldn't confirm whether your selection went through. Refresh the event before selecting again.": [
+    "Nous ne savons pas encore si votre choix est passé. Actualisez l’événement avant de choisir à nouveau.",
+    "Aún no sabemos si tu elección se guardó. Actualiza el evento antes de elegir otra vez."
+  ],
+  "Direct booking": [
+    "Réservation directe",
+    "Reserva directa"
+  ],
+  "Matched booking": [
+    "Réservation par demande",
+    "Reserva por solicitud"
+  ],
+  "Next Friday": [
+    "Vendredi prochain",
+    "El próximo viernes"
+  ],
+  "Next Sunday": [
+    "Dimanche prochain",
+    "El próximo domingo"
+  ],
+  "Yes": [
+    "Oui",
+    "Sí"
+  ],
+  "Video": [
+    "Vidéo",
+    "Vídeo"
   ]
 }

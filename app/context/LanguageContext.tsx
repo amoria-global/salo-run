@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import { planPhrase } from '@/lib/planPhrases';
 import { getActiveWorkspaceId } from '@/app/lib/workspace';
 import { getApiUrl } from "@/lib/api";
 import { useDashboardAuth, dashboardAuthFetch } from "../providers/AuthProvider";
@@ -178,7 +179,8 @@ export function translateDashboardText(raw: string, lang: LanguageCode): string 
     return `${leading}Página ${m[1]} de ${m[2]}${trailing}`;
   }
 
-  return raw;
+  const said = planPhrase(trimmed, lang, (x) => translateDashboardText(x, lang));
+  return said === null ? raw : `${leading}${said}${trailing}`;
 }
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -314,6 +316,11 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
           orig = `${info.leading}${info.canonical}${info.suffix}${info.trailing}`;
           origTextMap.set(node, orig);
           trackedNodes.add(node);
+        } else if (language !== "en" && translateDashboardText(current, language) !== current) {
+          // A sentence with numbers has no entry of its own, only a pattern; it used to be passed over here.
+          orig = current;
+          origTextMap.set(node, orig);
+          trackedNodes.add(node);
         } else {
           return;
         }
@@ -334,8 +341,8 @@ export function LanguageProvider({ children, start }: { children: React.ReactNod
       if (orig !== undefined && current !== orig && current !== translateDashboardText(orig, language)) orig = undefined;
       if (orig === undefined) {
         const info = getDashboardCanonical(current);
-        if (!info) return;
-        orig = `${info.leading}${info.canonical}${info.suffix}${info.trailing}`;
+        if (!info && (language === "en" || translateDashboardText(current, language) === current)) return;
+        orig = info ? `${info.leading}${info.canonical}${info.suffix}${info.trailing}` : current;
         origAttrMap.set(el, { ...kept, [name]: orig });
         trackedEls.add(el);
       }
