@@ -28,6 +28,8 @@ export interface DonationTiersResponse {
 export interface PublicDonationRequest {
   amount: string;
   currencyId?: string;
+  /** Three letters, for a caller that does not know the id. */
+  currencyCode?: string;
   donorName?: string;
   donorEmail?: string;
   message?: string;
@@ -109,12 +111,16 @@ export async function createPublicDonation(data: PublicDonationRequest): Promise
     const params = new URLSearchParams();
     params.append('amount', data.amount);
     if (data.currencyId) params.append('currencyId', data.currencyId);
+    if (data.currencyCode) params.append('currencyCode', data.currencyCode);
     if (data.donorName) params.append('donorName', data.donorName);
     if (data.donorEmail) params.append('donorEmail', data.donorEmail);
     if (data.message) params.append('message', data.message);
 
-    const res = await fetch(`${getApiUrl()}/api/remote/public/donations?${params.toString()}`, {
+    // In the body, never in the address: a name and an email address in a URL end up in every log on the way.
+    const res = await fetch(`${getApiUrl()}/api/remote/public/donations`, {
       method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString(),
     });
     const json = await res.json();
     if (json.action === 1 && json.data) {

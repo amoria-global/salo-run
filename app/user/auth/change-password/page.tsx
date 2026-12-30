@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useDashboardAuth } from '@/app/providers/AuthProvider';
 import { usePermissions } from '@/app/lib/usePermissions';
 import { getApiUrl } from '@/lib/api';
+import { useLook } from '@/app/look/LookContext';
+import NewPassword from '@/app/look/team/NewPassword';
 
 /**
  * Forced first-login password-change page.
@@ -25,7 +27,7 @@ import { getApiUrl } from '@/lib/api';
  * firing) and push the user to their role's home.
  */
 export default function ChangePasswordPage() {
-  const router = useRouter();
+  const router = useRouter(), look = useLook();
   const { user } = useDashboardAuth();
   const { refresh } = usePermissions();
   const [password, setPassword] = useState('');
@@ -57,7 +59,7 @@ export default function ChangePasswordPage() {
         throw new Error(b.message || `Failed (HTTP ${res.status})`);
       }
       await refresh();
-      const type = (user.customerType || '').toUpperCase();
+      const type = (user.customerType || '').toUpperCase().replace(/[-\s]/g, '_');
       const home =
         type === 'PHOTOGRAPHER' || type === 'VIDEOGRAPHER' ? '/user/photographer/dashboard' :
         type === 'EVENT_COORDINATOR' ? '/user/event-coordinator/home' :
@@ -69,6 +71,8 @@ export default function ChangePasswordPage() {
       setBusy(false);
     }
   };
+
+  if (look) return <NewPassword email={user?.email || ''} password={password} confirm={confirm} setPassword={setPassword} setConfirm={setConfirm} busy={busy} error={error} onSubmit={onSubmit} />;
 
   return (
     <main style={{

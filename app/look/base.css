@@ -128,3 +128,5 @@ html[data-ck-theme="dark"] body { background: #0b111d; }
 
 /* Turning from one to the other opens like an iris, from the switch. */
 .ck-turning::view-transition-old(root), .ck-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.ln .ln-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }

@@ -1,4 +1,8 @@
+'use client';
 import DonatePage from '@/app/pages/donate';
+import Give from '@/app/look/give/Give';
+import { useLook } from '@/app/look/LookContext';
+
 export default function Page() {
-  return <DonatePage userRole="client" />;
+  return useLook() ? <Give role="client" /> : <DonatePage userRole="client" />;
 }
