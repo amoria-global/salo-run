@@ -15,11 +15,11 @@ export function InviteOthers({ eventId, title, prominent }: { eventId: string; t
 
   useEffect(() => {
     let live = true;
-    qrDataUrl(link, 240).then((u) => live && setQr(u)).catch(() => live && setQr(null));
+    qrDataUrl(link, 240, eventId).then((u) => live && setQr(u)).catch(() => live && setQr(null));
     return () => {
       live = false;
     };
-  }, [link]);
+  }, [link, eventId]);
 
   const onCopy = async () => {
     try {
