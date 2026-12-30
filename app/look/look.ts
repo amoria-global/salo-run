@@ -2,7 +2,7 @@
  * The look that continues the website. Which pages have it, and which colours are on, is known before the first paint:
  * proxy.ts decides and tells the root layout through a request header, and the theme travels in a cookie both sites can read.
  *
- * Server settings: UI_LOOK = off | allowlist | all (default off), with UI_GLASS_ALLOWLIST for the accounts.
+ * Server settings: UI_LOOK = off | allowlist | all (default all since 31 December 2026), with UI_GLASS_ALLOWLIST for the accounts.
  * The way back: UI_LOOK=off and a restart. Everything the older look needs is still there until each section is approved.
  */
 export const LOOK_HEADER = 'x-ck-look';
