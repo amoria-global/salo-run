@@ -12,6 +12,8 @@ import { platformAlert } from '@/app/components/PlatformAlert';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { convertToHybrid } from '@/app/lib/hybridBooking';
 import { isOpenHybrid } from '@/app/lib/hybridStatus';
+import { isShut, useDealOf } from '../deal/deal';
+import DealNote from '../deal/DealNote';
 import { Dots, Wide, type Deed } from '../kit';
 import { Missing, Pen, Shape, Sign, Sum, named } from '../parts';
 import { useEventWords } from './words';
@@ -24,6 +26,7 @@ const toneOf = (s?: string | null) => { const v = up(s); return ['COMPLETED', 'A
 
 export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactNode }) {
   const w = useEventWords(), { t, language } = useLanguage(), e = c.event, studio = c.userRole === 'photographer', list = `/user/${c.userRole}/events`;
+  const deal = useDealOf(e && ['PENDING', 'ACCEPTED'].includes(up(e.bookingStatus)) ? e.id : null), shut = isShut(deal);
   if (!e) return <main className="ln kt" data-no-translate=""><div className="ln-in"><Link href={list} className="ln-text"><Sign name="left" size={18} />{studio ? w.backStudio : w.back}</Link>{c.loading ? <div role="status"><Shape h={380} r={14} /><br /><Shape h={160} r={14} /></div> : <Missing say={<>{w.gone} {c.error && t(c.error)}</>} again={w.again} onAgain={() => void c.fetchEvent()} />}</div></main>;
 
   const status = up(e.status), booking = up(e.bookingStatus), done = up(e.completionStatus), busy = (k: string) => c.actionLoading === k, place = named([e.venueName, e.address, e.city, e.country].filter((x, i, all) => x && all.indexOf(x) === i).join(', '));
@@ -31,7 +34,7 @@ export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactN
   const due = c.payments.find((x) => x.status === 'PENDING' || x.status === 'PARTIAL');
   const can: Deed[] = !studio ? [
     ...(done === 'PENDING_CUSTOMER_CONFIRMATION' ? [{ word: t('Confirm completion'), go: () => c.setShowCompletionModal(true) }] : []),
-    ...(c.hasPendingPayments && due ? [{ word: w.payNow, go: () => c.handlePayNowClick(due) }] : []),
+    ...(c.hasPendingPayments && due && !shut ? [{ word: w.payNow, go: () => c.handlePayNowClick(due) }] : []),
     ...(status !== 'PUBLISHED' && status !== 'COMPLETED' ? [{ word: busy('publish') ? t('Publishing…') : t('Publish'), off: busy('publish'), go: c.handlePublish }] : []),
     ...(status === 'PUBLISHED' ? [{ word: t('QR code'), go: qr }] : []),
     { word: w.wishes, go: () => openHostWishes({ eventId: e.id, title: e.title }) },
@@ -56,6 +59,7 @@ export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactN
           <ListingNote e={e} />
           {e.description && <p className="ep-about">{e.description}</p>}{e.tags?.length > 0 && <p className="ln-fine">{e.tags.map((x) => named(x)).join(', ')}</p>}
           {e.bookingProgress?.length > 0 && <section aria-labelledby="ep-way"><h2 id="ep-way" className="kt-h">{w.way}</h2><ol className="stamps">{e.bookingProgress.map((s, i) => <li key={s.key} data-state={s.done ? 'done' : i === e.bookingProgress.findIndex((x) => !x.done) ? 'current' : 'todo'} style={{ '--i': i } as CSSProperties}><span><b>{t(s.label)}</b>{s.done && <small className="ln-hear">{t('done')}</small>}</span></li>)}</ol></section>}
+          <DealNote deal={deal} role={c.userRole} eventId={e.id} />
           <div className="ep-two">
             {!studio && <section aria-labelledby="ep-who"><h2 id="ep-who" className="kt-h"><Pen text={w.who} brand={false} /></h2><Who c={c} /></section>}
             <section aria-labelledby="ep-pack"><h2 id="ep-pack" className="kt-h">{w.booked}</h2>
@@ -66,7 +70,7 @@ export default function EventPage({ ctl: c, modals }: { ctl: Ctl; modals: ReactN
               {e.completionStatus && <p className="kt-state" data-tone={toneOf(e.completionStatus)} style={{ marginTop: 14 }}>{t(getStatusLabel(e.completionStatus))}</p>}
             </section>
           </div>
-          <Money c={c} />
+          <Money c={c} shut={shut} />
           <section aria-labelledby="ep-facts"><h2 id="ep-facts" className="kt-h">{w.facts}</h2><dl className="kt-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
         </div>
       </main>
@@ -93,7 +97,7 @@ function Who({ c }: { c: Ctl }) {
 }
 
 /** Each payment is a ticket with a ring that closes as it is paid. What is held and what is free is said in words. */
-function Money({ c }: { c: Ctl }) {
+function Money({ c, shut }: { c: Ctl; shut: boolean }) {
   const w = useEventWords(), { t } = useLanguage();
   if (!c.payments.length) return c.event!.packageName ? <section aria-labelledby="ep-money"><h2 id="ep-money" className="kt-h"><Pen text={w.money} brand={false} /></h2><p className="ln-fine">{w.noPay}</p></section> : null;
   return (
@@ -106,7 +110,7 @@ function Money({ c }: { c: Ctl }) {
             <div><h3>{t(p.paymentType || 'Booking payment')}</h3><strong><Sum amount={p.amountInUsd} /></strong><p className="kt-state" data-tone={toneOf(p.status)}>{t(getPaymentStatusLabel(p.status))}</p>
               <p>{left > 0 ? <>{w.left}: <Sum amount={left} /></> : w.full}</p>
               {!!p.escrowPercentage && <p className="ln-fine">{freed ? w.freed : w.held(p.escrowPercentage)}.</p>}{kept > 0 && <p className="ln-fine">{w.free}: <Sum amount={p.amountInUsd - kept} />. {w.kept}: <Sum amount={kept} />.</p>}{held && <p className="ln-fine">{p.eventCompletionStatus === 'COMPLETED' ? w.canFree : w.whenDone}</p>}</div>
-            {open && !held && <button type="button" className="ln-btn ln-btn-pink" onClick={() => c.handlePayNowClick(p)}>{w.payNow}</button>}</li>
+            {open && !held && !shut && <button type="button" className="ln-btn ln-btn-pink" onClick={() => c.handlePayNowClick(p)}>{w.payNow}</button>}</li>
         );
       })}</ul>
     </section>

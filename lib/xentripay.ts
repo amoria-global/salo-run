@@ -159,10 +159,20 @@ export async function initiateBookingPayment(
 
     if (isUnconfirmedAnswer(result)) return unconfirmedStart();
 
+    // The first payment waits for the contract. Nothing was charged; the page that can solve it opens.
+    const contract = contractPath(result, window.location.pathname);
+    if (contract) window.location.assign(contract);
+
     return { success: false, error: startFailureMessage(result, 'Failed to initiate payment. Please try again.') };
   } catch (error) {
     return startThrown(error);
   }
+}
+
+/** Where the missing signature is given, when the server answers 409 CONTRACT_REQUIRED (backend docs/CONTRACTS.md). */
+export function contractPath(answer: { errorCode?: string; eventId?: string } | null, here: string): string | null {
+  const role = here.match(/^\/user\/(client|event-coordinator|photographer)(\/|$)/)?.[1];
+  return role && answer?.errorCode === 'CONTRACT_REQUIRED' && /^[\w-]+$/.test(answer.eventId ?? '') ? `/user/${role}/contracts/event/${answer.eventId}` : null;
 }
 
 /**
