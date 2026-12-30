@@ -4,6 +4,7 @@ import type { Pb } from '@/lib/photobooks';
 import { NAV, bottomNav, type GlassRole } from '@/app/components/glass/nav';
 import { BOOK_WORDS } from './books/words';
 import { bindingOf, bodyOf, pagesOf } from './books/pages';
+import { DESIGN_WORDS } from './designs/designs';
 import { EVENT_WORDS } from './events/words';
 import { HOME_WORDS } from './home/words';
 import { comingUp, waitingFor, type EventRow } from './home/waiting';
@@ -124,4 +125,4 @@ export function sameShape(name: string, sets: Record<'en' | 'fr' | 'es', unknown
     });
   });
 }
-sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);
+sameShape('the frame', FRAME_WORDS); sameShape('home', HOME_WORDS); sameShape('the books', BOOK_WORDS); sameShape('photos', PHOTO_WORDS); sameShape('designs', DESIGN_WORDS); sameShape('events', EVENT_WORDS); sameShape('shared parts', KIT_WORDS); sameShape('money', MONEY_WORDS); sameShape('withdrawing', WITHDRAW_WORDS); sameShape('paying', PAY); sameShape('live', LIVE_WORDS); sameShape('messages', TALK_WORDS); sameShape('people', PEOPLE_WORDS); sameShape('the stairs', STEP_WORDS); sameShape('you', YOU_WORDS); sameShape('the studio', STUDIO_WORDS); sameShape('a closed door', DOOR_WORDS);

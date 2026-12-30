@@ -8,6 +8,8 @@ import type { CSSProperties } from 'react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { pbCopy, photoCountLabel, type CopyKey } from '@/lib/photobookCopy';
 import { statusInfo, type Pb, type Shelf as Side } from '@/lib/photobooks';
+import { isDesign } from '../designs/designs';
+import { Front } from '../designs/Volume';
 import { named } from '../parts';
 import type { Role } from '../rooms';
 import { Cover } from './Box';
@@ -29,12 +31,12 @@ export default function Shelf({ books, role, side = 'mine' }: Props) {
   return (
     <ul className="shelf">
       {books.map((b, i) => {
-        const { cloth, ink, tall, thick } = bindingOf(b), { info, state, many } = of(b), name = named(b.name), raw = bodyOf(b) === 'bench';
+        const { cloth, ink, tall, thick } = bindingOf(b), { info, state, many } = of(b), name = named(b.name), raw = bodyOf(b) === 'bench', look = isDesign(b.layout) ? b.layout : 'own';
         return (
           <li key={b.id} data-face={i < front ? (i === 0 ? 'always' : 'wide') : undefined}>
             <Link href={bookHref(role, b.id, side === 'received')} className="spine" data-raw={raw || undefined} data-needs={info.bucket === 'needs' || undefined} aria-label={`${name}. ${state}. ${many}`}
               style={{ '--cloth': cloth, '--ink': ink, '--tall': `${tall}px`, '--thick': `${thick}px`, '--len': Math.max(12, name.length) } as CSSProperties}>
-              {i < front && <span className="spine-face"><Cover book={b} /></span>}<b>{name}</b><i className="spine-top" /><span className="spine-say"><strong>{name}</strong>{state}</span>
+              {i < front && <span className="spine-face">{look === 'own' ? <Cover book={b} /> : <Front design={look} book={b} />}</span>}<b>{name}</b><i className="spine-top" /><span className="spine-say"><strong>{name}</strong>{state}</span>
             </Link>
           </li>
         );

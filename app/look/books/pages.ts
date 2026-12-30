@@ -12,10 +12,10 @@ export type Page =
 const SIZE = { full: 1, one: 1, pair: 2, trio: 3, four: 4 } as const;
 type Plan = keyof typeof SIZE;
 /** A gallery wall breathes; a grid keeps its photos close together. */
-const PLANS: Record<'wall' | 'grid', Plan[]> = { wall: ['full', 'one', 'pair', 'full', 'trio', 'one'], grid: ['full', 'four', 'pair', 'full', 'four', 'trio'] };
+const PLANS: Record<'wall' | 'grid' | 'leather' | 'magazine', Plan[]> = { leather: ['one', 'pair', 'trio', 'one', 'four'], magazine: ['full', 'full', 'pair', 'one', 'full', 'trio'], wall: ['full', 'one', 'pair', 'full', 'trio', 'one'], grid: ['full', 'four', 'pair', 'full', 'four', 'trio'] };
 
 export function pagesOf(book: Pick<Pb, 'photos' | 'layout'>): Page[] {
-  const plan = PLANS[book.layout === 'gallery-wall' ? 'wall' : 'grid'], photos = book.photos, out: Page[] = [{ kind: 'title' }];
+  const plan = PLANS[book.layout === 'gallery-wall' ? 'wall' : book.layout === 'leather' || book.layout === 'magazine' ? book.layout : 'grid'], photos = book.photos, out: Page[] = [{ kind: 'title' }];
   for (let i = 0, at = 0; at < photos.length; i++) {
     const left = photos.length - at, want = plan[i % plan.length], kind = SIZE[want] <= left ? want : (['full', 'pair', 'trio'] as const)[left - 1];
     out.push({ kind, photos: photos.slice(at, at + SIZE[kind]) });

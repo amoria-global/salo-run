@@ -11,6 +11,10 @@ import { useAlbumDetail } from '@/app/components/gallery/useAlbumDetail';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { archivedOn, archiveFeeText } from '@/lib/archivedCopy';
 import { rowsOf, useAsk } from '../ask';
+import { isSingle, useDesign, useDesignWords } from '../designs/designs';
+import Hang from '../designs/Hang';
+import Picker from '../designs/Picker';
+import Print from '../designs/Print';
 import { Dots, Nothing, Share, Sure, Wide } from '../kit';
 import { Missing, Pen, Shape, Sign, Sum, named } from '../parts';
 import type { Role } from '../rooms';
@@ -28,6 +32,8 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
   const c = useAlbumDetail(role), w = usePhotoWords(), { t, language } = useLanguage(), a = c.album, base = `/user/${role}`;
   // The page of one album does not carry its share code, the list does.
   const [list] = useAsk<Row[]>('/api/remote/customer/albums'), code = rowsOf(list).find((x) => x.id === a?.id)?.shareCode ?? null, link = clientAlbumLink({ shareCode: code });
+  // An album belongs to several people and the server keeps no design for it, so everybody chooses for their own device.
+  const look = useDesign('album', a?.id, null), design = look.design, dw = useDesignWords(), [picking, setPicking] = useState(false);
   const [choosing, setChoosing] = useState(false), [chosen, setChosen] = useState<Set<number>>(new Set()), [share, setShare] = useState(false), [saving, setSaving] = useState<{ at: number; of: number } | null>(null), [said, setSaid] = useState<string | null>(null), last = useRef(-1), stop = useRef(false), press = useRef(0);
   const images = useMemo(() => a?.images ?? [], [a]), name = named(a?.title);
   useEffect(() => () => { stop.current = true; }, []);
@@ -51,6 +57,7 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
   const day = (d?: string | null) => { const x = d ? new Date(d) : null; return x && !Number.isNaN(+x) ? x.toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }, all = images.map((_, i) => i), over = !!a.expiresAt && new Date(a.expiresAt) < new Date(), hero = a.thumbnail ?? images[0]?.fileUrl;
   const parts = Array.from({ length: Math.ceil(images.length / PART) }, (_, p) => images.slice(p * PART, p * PART + PART));
 
+  const actsOf = (i: number) => <><button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save([i])}>{w.save}</button><button type="button" className="ln-btn ln-btn-line" onClick={() => { c.closeLightbox(); setChoosing(true); setChosen((x) => new Set(x).add(i)); }}>{w.choose}</button></>;
   return (
     <main className="ln al" data-choosing={choosing || undefined} data-no-translate="">
       <header className="al-hero" data-locked={a.isLocked || undefined}>
@@ -68,19 +75,19 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
       </header>
 
       {!a.isLocked && (
-        <section aria-label={w.photos(images.length)} className="ln-in">
+        <section aria-label={w.photos(images.length)} className="ln-in al-room" data-room={design}>
           {images.length === 0 ? <Nothing title={w.noPhotos} line={w.noPhotosLine} /> : (
             <>
-              <div className="al-tools"><p role="status">{said ?? (choosing ? w.chosen(chosen.size) : '')}</p><button type="button" className="ln-chip" aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()); }}>{choosing ? w.stop : w.choose}</button></div>
+              <div className="al-tools"><p role="status">{said ?? (choosing ? w.chosen(chosen.size) : '')}</p><button type="button" className="ln-chip al-design" onClick={() => setPicking(true)}>{dw.change}</button><button type="button" className="ln-chip" aria-pressed={choosing} onClick={() => { setChoosing(!choosing); setChosen(new Set()); }}>{choosing ? w.stop : w.choose}</button></div>
               {parts.map((part, p) => (
-                <ul key={p} className="wall">
+                <ul key={p} className={design === 'own' ? 'wall' : 'wall ds'} data-design={design}>
                   {part.map((m, k) => {
                     const i = p * PART + k;
                     return (
                       <li key={m.id ?? i} data-on={chosen.has(i) || undefined}>
                         <button type="button" aria-label={choosing ? w.pick(i + 1) : w.look(i + 1)} aria-pressed={choosing ? chosen.has(i) : undefined} onClick={hit(i)} onTouchStart={() => hold(i)} onTouchEnd={let_} onTouchMove={let_} onContextMenu={(e) => { if (press.current) e.preventDefault(); }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={m.fileUrl} alt={m.caption ?? ''} loading="lazy" decoding="async" draggable={false} />{choosing && <i><Sign name="check" size={18} /></i>}</button>
+                          {design === 'own' ? <img src={m.fileUrl} alt={m.caption ?? ''} loading="lazy" decoding="async" draggable={false} /> : <Print design={design} src={m.fileUrl} alt={m.caption ?? ''} caption={m.caption} />}{choosing && <i><Sign name="check" size={18} /></i>}</button>
                       </li>
                     );
                   })}
@@ -101,7 +108,10 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
       </section>
 
       {choosing && <div className="al-bar" role="toolbar" aria-label={w.choose}><button type="button" className="ln-text" onClick={() => setChosen(chosen.size === images.length ? new Set() : new Set(all))}>{chosen.size === images.length ? w.nothing : w.everything}</button><b>{w.chosen(chosen.size)}</b><button type="button" className="ln-btn ln-btn-pink" disabled={!chosen.size || !!saving} onClick={() => void save([...chosen].sort((x, y) => x - y))}>{saving ? w.saving(saving.at, saving.of) : w.save}</button></div>}
-      {c.lightboxIndex !== null && images.length > 0 && <Viewer shots={images.map((m) => ({ url: m.fileUrl, caption: m.caption }))} at={c.lightboxIndex} onMove={c.setLightboxIndex} onClose={c.closeLightbox} acts={<><button type="button" className="ln-btn ln-btn-pink" disabled={!!saving} onClick={() => void save([c.lightboxIndex!])}>{w.save}</button><button type="button" className="ln-btn ln-btn-line" onClick={() => { const i = c.lightboxIndex!; c.closeLightbox(); setChoosing(true); setChosen((s) => new Set(s).add(i)); }}>{w.choose}</button></>} />}
+      {c.lightboxIndex !== null && images.length > 0 && (isSingle(design)
+        ? <Hang design={design} shots={images.map((m, i) => ({ id: m.id ?? String(i), src: m.fileUrl, caption: m.caption }))} start={c.lightboxIndex} name={name} locked="" onClose={c.closeLightbox} acts={actsOf} />
+        : <Viewer shots={images.map((m) => ({ url: m.fileUrl, caption: m.caption }))} at={c.lightboxIndex} onMove={c.setLightboxIndex} onClose={c.closeLightbox} acts={actsOf(c.lightboxIndex)} />)}
+      {picking && <Picker kind="album" design={design} photos={images.slice(0, 4).map((m) => m.fileUrl)} forAll={false} busy={look.busy} failed={look.failed} onChoose={(d) => void look.choose(d)} onClose={() => setPicking(false)} />}
       {share && <Share title={w.shareTitle(name)} line={w.shareLine} link={link} code={code} text={w.shareText(name)} file={`Connekyt_${code}.png`} onClose={() => setShare(false)} />}
       {c.showDeleteConfirm && <Sure title={w.removeTitle} line={w.removeLine(name)} yes={w.removeYes} bad busy={c.actionLoading} onNo={() => c.setShowDeleteConfirm(false)} onYes={() => void c.handleDelete()} />}
       {c.showRestore && <Restore album={{ id: a.id, title: name, eventId: a.eventId, photographer: a.photographer, lockedAt: a.lockedAt, archiveFee: a.archiveFee, archiveCurrency: a.archiveCurrency }} colors={c.colors} actualTheme={c.actualTheme} onClose={() => c.setShowRestore(false)} onRestored={() => { c.setShowRestore(false); void c.fetchAlbum(); }} />}

@@ -3,15 +3,18 @@
  * The open book. Pages follow the finger, or turn by the arrows, the keys and a press on either side. Two pages lie next to each other on a
  * wide screen, one on a phone. Only the leaves that can be seen exist, so a book of three hundred photos is as light as one of ten.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
 import type { Pb, PbPhoto } from '@/lib/photobooks';
 import { Sign, named } from '../parts';
 import { Cover } from './Box';
 import { bindingOf, pagesOf, type Page } from './pages';
 import { useBookWords } from './words';
+import Print from '../designs/Print';
+import { Front } from '../designs/Volume';
+import type { Design } from '../designs/designs';
 import './reader.css';
 
-export default function Reader({ book, start = 0, onClose }: { book: Pb; /** The page to open at. */ start?: number; onClose: () => void }) {
+export default function Reader({ book, design = 'own', line, start = 0, onClose }: { book: Pb; design?: Design; /** What stands small on the cover. */ line?: string; /** The page to open at. */ start?: number; onClose: () => void }) {
   const w = useBookWords(), box = useRef<HTMLDivElement>(null), [single, setSingle] = useState(false), pages = useMemo(() => pagesOf(book), [book]);
   // A leaf is what turns. In the wide book it carries two pages; the cover is the front of the first one.
   const leaves = useMemo(() => (single ? pages.map((p) => [p, null] as const) : Array.from({ length: pages.length / 2 + 1 }, (_, i) => [pages[i * 2 - 1] ?? null, pages[i * 2] ?? null] as const)), [pages, single]);
@@ -60,10 +63,10 @@ export default function Reader({ book, start = 0, onClose }: { book: Pb; /** The
 
   const { cloth, ink } = bindingOf(book), way = grip.current?.way ?? 1, first = single ? turned : turned * 2 - 1, many = pages.length;
   const say = !single && turned === 0 ? w.cover : single ? w.page(turned + 1, many) : w.pages(Math.max(1, first), Math.min(many, first + 1), many);
-  const render = (p: Page | null, side: 'l' | 'r') => (p ? <Paper page={p} book={book} side={side} /> : null);
+  const render = (p: Page | null, side: 'l' | 'r') => (p ? <Paper page={p} book={book} side={side} held={design === 'leather'} /> : null);
 
   return (
-    <div ref={box} className="ln rd" role="dialog" aria-modal="true" aria-label={named(book.name)} tabIndex={-1} data-no-translate="" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div ref={box} className="ln rd" data-design={design} role="dialog" aria-modal="true" aria-label={named(book.name)} tabIndex={-1} data-no-translate="" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="rd-book" data-single={single || undefined} data-shut={(!single && turned === 0 && drag === null) || undefined} style={{ '--cloth': cloth, '--ink': ink } as CSSProperties} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { grip.current = null; setDrag(null); }}>
         <i className="rd-board" /><i className="rd-board rd-board-r" /><i className="rd-edge" /><i className="rd-edge rd-edge-r" />
         {leaves.map(([front, back], i) => {
@@ -71,7 +74,7 @@ export default function Reader({ book, start = 0, onClose }: { book: Pb; /** The
           const over = i < turned, moving = drag !== null && (way === 1 ? i === turned : i === turned - 1), at = moving ? (way === 1 ? drag! : 1 - drag!) : over ? 1 : 0;
           return (
             <div key={i} className="rd-leaf" data-moving={moving || undefined} data-over={over || undefined} style={{ '--at': at, zIndex: moving ? 50 : over ? 10 + i : 30 - i } as CSSProperties} aria-hidden={!(single ? i === turned : i === turned || i === turned - 1)}>
-              <div className="rd-side rd-front">{single ? render(front, 'r') : i === 0 ? <div className="rd-cover"><Cover book={book} flat /></div> : render(front, 'r')}<i className="rd-shade" /></div>
+              <div className="rd-side rd-front">{single ? render(front, 'r') : i === 0 ? <div className="rd-cover">{design === 'own' ? <Cover book={book} flat /> : <Front design={design} book={book} line={line} />}</div> : render(front, 'r')}<i className="rd-shade" /></div>
               <div className="rd-side rd-behind">{render(back, 'l')}<i className="rd-shade" /></div>
             </div>
           );
@@ -87,15 +90,16 @@ export default function Reader({ book, start = 0, onClose }: { book: Pb; /** The
   );
 }
 
-function Paper({ page, book, side }: { page: Page; book: Pb; side: 'l' | 'r' }): ReactNode {
+function Paper({ page, book, side, held }: { page: Page; book: Pb; side: 'l' | 'r'; /** Held by corners, not printed on the page. */ held: boolean }): ReactNode {
   const w = useBookWords();
   if (page.kind === 'title') return <div className="rd-page rd-words" data-side={side}><p className="rd-name" style={{ '--len': Math.max(9, book.name.length) } as CSSProperties}>{named(book.name)}</p>{book.description && <p>{book.description}</p>}<small>{book.toName ? w.by(named(book.toName)) : ''}</small></div>;
   if (page.kind === 'end') return <div className="rd-page rd-words" data-side={side}><p className="rd-name" style={{ '--len': 12 } as CSSProperties}>{w.end}</p><small>{w.count(book.photos.length)}</small></div>;
   if (page.kind === 'blank') return <div className="rd-page" data-side={side} />;
-  return <div className="rd-page" data-side={side} data-kind={page.kind}>{page.photos.map((p) => <Shot key={p.id} photo={p} />)}</div>;
+  return <div className="rd-page" data-side={side} data-kind={page.kind}>{page.photos.map((p) => <Shot key={p.id} photo={p} held={held} />)}</div>;
 }
-function Shot({ photo }: { photo: PbPhoto }) {
-  const w = useBookWords(), src = photo.url ?? photo.thumb;
+function Shot({ photo, held }: { photo: PbPhoto; held: boolean }) {
+  const w = useBookWords(), src = photo.url ?? photo.thumb, small = (e: SyntheticEvent<HTMLImageElement>) => { if (photo.thumb && e.currentTarget.src !== photo.thumb) e.currentTarget.src = photo.thumb; };
+  if (held && src) return <figure><Print design="leather" src={src} alt={photo.caption ?? ''} eager onError={small} />{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>;
   // eslint-disable-next-line @next/next/no-img-element
-  return <figure>{src ? <img src={src} alt={photo.caption ?? ''} draggable={false} onError={(e) => { if (photo.thumb && e.currentTarget.src !== photo.thumb) e.currentTarget.src = photo.thumb; }} /> : <span className="rd-locked"><Sign name="lock" size={26} />{w.locked}</span>}{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>;
+  return <figure>{src ? <img src={src} alt={photo.caption ?? ''} draggable={false} onError={small} /> : <span className="rd-locked"><Sign name="lock" size={26} />{w.locked}</span>}{photo.caption && <figcaption>{photo.caption}</figcaption>}</figure>;
 }

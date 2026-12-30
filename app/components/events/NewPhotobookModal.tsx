@@ -20,6 +20,9 @@ import {
   type PickerAlbum, type PickerPhoto, type SourceKey,
 } from '@/lib/photobooks';
 import { Chip } from '../glass/ui';
+import { useLook } from '@/app/look/LookContext';
+import { isDesign } from '@/app/look/designs/designs';
+import { Designs } from '@/app/look/designs/Picker';
 
 type Step = 'albums' | 'photos' | 'details';
 type Picked = { id: string; thumb?: string; albumId: string; ownerId?: string };
@@ -43,7 +46,8 @@ export default function NewPhotobookModal({ onClose, onCreated, albumId }: { onC
   const [picked, setPicked] = useState<Picked[]>([]);
   const [terms, setTerms] = useState<{ eventId: string; free: number; price: number; title?: string } | null>(null);
   const [name, setName] = useState('');
-  const [layout, setLayout] = useState<'grid' | 'gallery-wall'>('grid');
+  const drawn = useLook();
+  const [layout, setLayout] = useState<string>('grid');
   const [coverId, setCoverId] = useState<string | null>(null);
   const [linkEvent, setLinkEvent] = useState(true);
   const [busy, setBusy] = useState<'create' | 'send' | null>(null);
@@ -221,11 +225,15 @@ export default function NewPhotobookModal({ onClose, onCreated, albumId }: { onC
           <label>{t('name_label')}
             <input className="ck-input" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} placeholder={t('name_placeholder')} />
           </label>
-          <fieldset className="pbk-radios"><legend>{t('layout_label')}</legend>
-            {(['grid', 'gallery-wall'] as const).map((l) => (
-              <label key={l} className={layout === l ? 'is-on' : ''}><input type="radio" name="pbk-layout" checked={layout === l} onChange={() => setLayout(l)} /> {t(l === 'grid' ? 'layout_grid' : 'layout_wall')}</label>
-            ))}
-          </fieldset>
+          {drawn ? (
+            <div className="ln ds-in" data-no-translate=""><Designs kind="book" design={isDesign(layout) ? layout : 'own'} photos={picked.slice(0, 4).map((p) => p.thumb).filter((x): x is string => !!x)} onChoose={(d) => setLayout(d === 'own' ? 'grid' : d)} /></div>
+          ) : (
+            <fieldset className="pbk-radios"><legend>{t('layout_label')}</legend>
+              {(['grid', 'gallery-wall'] as const).map((l) => (
+                <label key={l} className={layout === l ? 'is-on' : ''}><input type="radio" name="pbk-layout" checked={layout === l} onChange={() => setLayout(l)} /> {t(l === 'grid' ? 'layout_grid' : 'layout_wall')}</label>
+              ))}
+            </fieldset>
+          )}
           <div><span className="pbk-label">{t('cover_label')}</span><small className="gpf-help">{t('cover_hint')}</small>
             <div className="pbk-covers">
               {picked.slice(0, 60).map((p, i) => {
