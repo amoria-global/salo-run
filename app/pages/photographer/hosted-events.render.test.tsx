@@ -106,8 +106,8 @@ describe('HostedEventsPage', () => {
     serve(elig());
     await mount();
     await act(async () => { buttonByText('Host an event')!.click(); });
-    expect(host.textContent).toContain('Wish invites');
-    expect(host.textContent).toContain('Allow viewers to invite friends and family to send message and video wishes?');
+    expect(host.textContent).toContain('Moment invites');
+    expect(host.textContent).toContain('Allow viewers to invite friends and family to share their moments, in words or on video?');
     const radios = () => [...host.querySelectorAll('fieldset input[type="radio"]')] as HTMLInputElement[];
     expect(radios()).toHaveLength(2);
     expect(radios().some((r) => r.checked)).toBe(false);

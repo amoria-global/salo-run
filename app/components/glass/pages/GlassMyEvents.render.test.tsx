@@ -87,7 +87,7 @@ describe('GlassMyEvents events page approval', () => {
     const c = ctl([{ ...base, status: 'PUBLISHED', isPublished: true, listingStatus: 'PENDING' }]);
     await render(c, 'client');
     expect(document.body.textContent).toContain('Under review');
-    expect(document.body.textContent).toContain('Its link, QR code and wishes already work');
+    expect(document.body.textContent).toContain('Its link, QR code and moments already work');
     expect(button(/QR code/)).toBeTruthy();
   });
 

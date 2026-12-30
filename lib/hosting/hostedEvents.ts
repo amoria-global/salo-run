@@ -43,6 +43,8 @@ export type HostedEvent = {
   /** Whether viewers may invite others to send wishes. Undefined on a server that predates the setting (treated as on). */
   allowWishInvites?: boolean;
   title: string;
+  /** The kind of event, where it has one. */
+  category?: string;
   eventDate?: string;
   startTime?: string;
   endTime?: string;
@@ -104,6 +106,7 @@ export function mapHostedEvent(r: Raw): HostedEvent {
   return {
     id: String(r.id ?? ''),
     title: typeof r.title === 'string' ? r.title : 'Untitled event',
+    category: ((r.eventCategory as { name?: unknown } | null)?.name as string | undefined) || undefined,
     eventDate: typeof r.eventDate === 'string' ? r.eventDate : undefined,
     startTime: typeof r.startTime === 'string' ? r.startTime : undefined,
     endTime: typeof r.endTime === 'string' ? r.endTime : undefined,

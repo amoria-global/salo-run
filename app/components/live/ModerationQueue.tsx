@@ -1,8 +1,10 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import { formatClock } from '@/lib/live/composer';
 import type { FeedState, Wish } from '@/lib/live/types';
 import { Icon } from './icons';
+import { SaveVideo } from './SaveVideo';
 
 const statusText = (w: Wish) =>
   w.visibility === 'private'
@@ -25,6 +27,7 @@ export function ModerationQueue({
   onHide,
   onRetry,
   onPlay,
+  onSave,
   limit,
   onSeeAll,
 }: {
@@ -38,16 +41,19 @@ export function ModerationQueue({
   onHide: (w: Wish) => void;
   onRetry: () => void;
   onPlay: (w: Wish) => void;
+  /** Hands the host the file of a video. */
+  onSave?: (w: Wish) => Promise<void>;
 }) {
+  const say = useSay();
   const waiting = wishes.filter((w) => w.visibility === 'public' && w.status === 'pending').length;
   return (
-    <section className="lv-card" aria-label="Wishes moderation">
+    <section className="lv-card" aria-label={say('Wishes moderation')}>
       <div>
-        <h3>Wishes</h3>
-        <p className="lv-sub">{state === 'ready' && waiting > 0 ? `${waiting} waiting for your decision` : 'Approve public wishes to show them in the feed'}</p>
+        <h3>{say('Wishes')}</h3>
+        <p className="lv-sub">{state === 'ready' && waiting > 0 ? `${waiting} waiting for your decision` : say('Approve public wishes to show them in the feed')}</p>
       </div>
       {state === 'loading' ? (
-        <div role="status" aria-label="Loading wishes" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div role="status" aria-label={say('Loading wishes')} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {[0, 1].map((i) => (
             <div key={i} className="lv-skel" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
               <i style={{ width: '40%', height: 12 }} />
@@ -58,7 +64,7 @@ export function ModerationQueue({
       ) : state === 'error' ? (
         <div className="lv-state" role="alert">
           <Icon name="cloudOff" size={22} />
-          Could not load the wishes.
+          {say('Could not load the wishes.')}
           <button type="button" className="lv-btn" onClick={onRetry}>
             Try again
           </button>
@@ -66,7 +72,7 @@ export function ModerationQueue({
       ) : wishes.length === 0 ? (
         <div className="lv-state">
           <Icon name="message" size={22} />
-          No wishes yet. Share your invite link to collect some.
+          {say('No wishes yet. Share your invite link to collect some.')}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -85,11 +91,11 @@ export function ModerationQueue({
               ) : null}
               {w.cardUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={w.cardUrl} alt={`Wish card from ${w.authorName}: ${w.message}`} loading="lazy" style={{ width: '100%', borderRadius: 12, display: 'block' }} />
+                <img src={w.cardUrl} alt={`${say('Wish card from')} ${w.authorName}: ${w.message}`} loading="lazy" style={{ width: '100%', borderRadius: 12, display: 'block' }} />
               ) : (
                 <p className="lv-wish-msg">
                   {w.type === 'video'
-                    ? `Video wish${w.durationSeconds ? ` (${formatClock(w.durationSeconds)})` : ''}${w.message && w.message !== '[Video Wish]' ? `: ${w.message}` : ''}`
+                    ? `${say('Video wish')}${w.durationSeconds ? ` (${formatClock(w.durationSeconds)})` : ''}${w.message && w.message !== '[Video Wish]' ? `: ${w.message}` : ''}`
                     : w.message}
                 </p>
               )}
@@ -99,6 +105,7 @@ export function ModerationQueue({
                     <Icon name="play" size={16} /> Watch
                   </button>
                 ) : null}
+                {w.type === 'video' && w.videoUrl && onSave ? <SaveVideo wish={w} onSave={onSave} /> : null}
                 {w.type === 'video' && w.videoStatus === 'PROCESSING' ? <span className="lv-status">Preparing the video for every device…</span> : null}
                 {w.visibility === 'public' && w.status !== 'approved' ? (
                   <button type="button" className="lv-btn lv-btn--primary" disabled={busyId === w.id} onClick={() => onApprove(w)}>

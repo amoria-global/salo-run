@@ -3,12 +3,13 @@
 import { formatClock } from '@/lib/live/composer';
 import type { FeedState, Wish } from '@/lib/live/types';
 import { Icon } from './icons';
+import { SaveVideo } from './SaveVideo';
 
 /**
  * Host: the video messages viewers sent in the live chat, newest first, each with whether the sender agreed it may appear
  * on the host's social media pages (the same line the wish queue shows). Read only: a chat video has no approve or hide.
  */
-export function ChatVideoList({ state, videos, onRetry, onPlay }: { state: FeedState; videos: Wish[]; onRetry: () => void; onPlay: (w: Wish) => void }) {
+export function ChatVideoList({ state, videos, onRetry, onPlay, onSave }: { state: FeedState; videos: Wish[]; onRetry: () => void; onPlay: (w: Wish) => void; onSave?: (w: Wish) => Promise<void> }) {
   const agreed = videos.filter((v) => v.consentAt).length;
   return (
     <section className="lv-card" aria-label="Live chat videos">
@@ -59,6 +60,7 @@ export function ChatVideoList({ state, videos, onRetry, onPlay }: { state: FeedS
                 <button type="button" className="lv-btn" onClick={() => onPlay(v)}>
                   <Icon name="play" size={16} /> Watch
                 </button>
+                {onSave ? <SaveVideo wish={v} onSave={onSave} /> : null}
               </div>
             </div>
           ))}

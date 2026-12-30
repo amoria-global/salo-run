@@ -1,5 +1,6 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import { useEffect, useState } from 'react';
 import { downloadQr, qrDataUrl, wishLink } from '@/lib/live/qr';
 import { Icon } from './icons';
@@ -9,6 +10,7 @@ import { Icon } from './icons';
  * mobile, where Share link opens the native share sheet instead of copying.
  */
 export function InviteOthers({ eventId, title, prominent }: { eventId: string; title: string; prominent?: boolean }) {
+  const say = useSay();
   const link = wishLink(eventId);
   const [qr, setQr] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -42,7 +44,7 @@ export function InviteOthers({ eventId, title, prominent }: { eventId: string; t
     <section className="lv-card" aria-label={`Invite others to ${title}`}>
       <div>
         <h3>Invite others</h3>
-        <p className="lv-sub">{prominent ? 'Share the link so guests can send you wishes.' : 'Share the link or the QR code.'}</p>
+        <p className="lv-sub">{prominent ? say('Share the link so guests can send you wishes.') : 'Share the link or the QR code.'}</p>
       </div>
       <div className="lv-invite">
         <div className="lv-invite-actions">
@@ -55,7 +57,7 @@ export function InviteOthers({ eventId, title, prominent }: { eventId: string; t
         </div>
         {/* A data: URL made in the browser; next/image has nothing to optimise here. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="lv-qr">{qr ? <img src={qr} alt="QR code for the wish link" /> : null}</div>
+        <div className="lv-qr">{qr ? <img src={qr} alt={say('QR code for the wish link')} /> : null}</div>
       </div>
       <p className="lv-note" role="status" aria-live="polite">
         {note}

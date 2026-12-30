@@ -1,5 +1,6 @@
 "use client";
 
+import { sayFor } from '@/lib/wishes/naming';
 import { WishInvitesField, focusWishInvitesField } from '../../components/wishes/WishInvitesField';
 import { AttendanceField, eventFieldId, focusEventField } from '../../components/events/AttendanceField';
 import { FieldError, invalidFieldProps } from '../../components/errors/FieldError';
@@ -1030,7 +1031,7 @@ const MyEventsPageBody = ({ ctl }: { ctl: ClientEventsController }) => {
                         {event.isPublished && <button onClick={() => { setShareEvent(event); setShowShareModal(true); }} title="Share" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
                           <ShareIcon />
                         </button>}
-                        <button onClick={() => openHostWishes({ eventId: event.id, title: event.title })} title="Wishes" aria-label="Wishes" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
+                        <button onClick={() => openHostWishes({ eventId: event.id, title: event.title, category: event.category })} title={sayFor(event)('Wishes')} aria-label={sayFor(event)('Wishes')} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
                           <i className="bi bi-chat-heart" aria-hidden />
                         </button>
                         <button onClick={() => openEditModal(event)} title="Edit" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.5rem 0.5rem', background: 'rgba(255,255,255,0.10)', color: '#fff', border: '1px solid rgba(255,255,255,0.20)', borderRadius: 9, cursor: 'pointer', backdropFilter: 'blur(6px)', transition: 'background 0.15s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.20)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; }}>
@@ -1843,7 +1844,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
           </div>
 
                     <div style={{ marginBottom: '1rem' }}>
-            <WishInvitesField value={createWishInvites} error={createShown.wishInvites} disabled={isSubmitting}
+            <WishInvitesField event={{ title: createTitle, category: createCategory }} value={createWishInvites} error={createShown.wishInvites} disabled={isSubmitting}
               onChange={(v) => setCreateWishInvites(v)} />
           </div>
 {/* More options: only optional fields. Required fields are never in here, so collapsing it cannot block Create. */}
@@ -2739,7 +2740,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
 
       {/* Share Modal */}
       {goLiveEvent ? (
-        <OwnerGoLive eventId={goLiveEvent.id} eventTitle={goLiveEvent.title} allowWishInvites={goLiveEvent.allowWishInvites} onClose={() => setGoLiveEvent(null)} />
+        <OwnerGoLive eventId={goLiveEvent.id} eventTitle={goLiveEvent.title} allowWishInvites={goLiveEvent.allowWishInvites} category={goLiveEvent.category} onClose={() => setGoLiveEvent(null)} />
       ) : null}
 
       <Modal isOpen={showShareModal} onClose={() => setShowShareModal(false)} title="Share event stream">
@@ -3029,6 +3030,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
           onClose={() => setQrEvent(null)}
           eventId={qrEvent.id}
           eventTitle={qrEvent.title}
+          category={events.find((e) => e.id === qrEvent.id)?.category}
           published
           justPublished={qrEvent.justPublished}
         />
@@ -3430,7 +3432,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
 
             {/* Submit Error (Edit) */}
             <div style={{ marginBottom: '1rem' }}>
-              <WishInvitesField value={editWishInvites} onChange={setEditWishInvites} />
+              <WishInvitesField event={{ title: editTitle, category: editCategory }} value={editWishInvites} onChange={setEditWishInvites} />
             </div>
             {submitError && (
               <div style={{ padding: '0.75rem', backgroundColor: '#FEE2E2', color: 'var(--g-error, #DC2626)', borderRadius: '0.5rem', fontSize: '0.85rem', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

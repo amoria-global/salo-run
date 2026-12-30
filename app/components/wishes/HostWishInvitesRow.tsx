@@ -1,5 +1,6 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import { getApiUrl } from '@/lib/api';
@@ -15,6 +16,7 @@ export function HostWishInvitesRow({ eventId, initial, fetcher }: {
   initial?: boolean;
   fetcher: (url: string, init?: RequestInit) => Promise<Response>;
 }) {
+  const say = useSay();
   const { colors } = useTheme();
   const [value, setValue] = useState<boolean | undefined>(initial);
   const [busy, setBusy] = useState(false);
@@ -31,7 +33,7 @@ export function HostWishInvitesRow({ eventId, initial, fetcher }: {
       await setWishInvites(getApiUrl(), fetcher, eventId, next);
     } catch (e) {
       setValue(on);
-      setError(e instanceof Error ? e.message : 'Could not change wish invites. Please try again.');
+      setError(e instanceof Error ? e.message : say('Could not change wish invites. Please try again.'));
     } finally {
       setBusy(false);
     }
@@ -41,13 +43,13 @@ export function HostWishInvitesRow({ eventId, initial, fetcher }: {
     <div style={{ display: 'grid', gap: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 44 }}>
         <span aria-hidden="true" style={{ color: on ? '#1fb6cf' : colors.textSecondary }}>{'●'}</span>
-        <span role="status" style={{ flex: 1, fontSize: '0.92rem', fontWeight: 700, color: colors.textPrimary }}>{wishInvitesStatus(value)}</span>
-        <button type="button" onClick={toggle} disabled={busy} aria-label={on ? 'Turn off wish invites' : 'Turn on wish invites'}
+        <span role="status" style={{ flex: 1, fontSize: '0.92rem', fontWeight: 700, color: colors.textPrimary }}>{say(wishInvitesStatus(value))}</span>
+        <button type="button" onClick={toggle} disabled={busy} aria-label={on ? say('Turn off wish invites') : say('Turn on wish invites')}
           style={{ minHeight: 36, padding: '0 14px', borderRadius: 9999, border: `1px solid ${colors.borderPrimary}`, background: 'transparent', color: colors.brandAccent, fontWeight: 700, cursor: 'pointer' }}>
           {on ? 'Turn off' : 'Turn on'}
         </button>
       </div>
-      {error ? <p role="alert" style={{ margin: 0, color: 'var(--g-error, #DC2626)', fontSize: '0.8rem' }}>{error}</p> : null}
+      {error ? <p role="alert" style={{ margin: 0, color: 'var(--g-error, #DC2626)', fontSize: '0.8rem' }}>{say(error)}</p> : null}
     </div>
   );
 }

@@ -9,6 +9,7 @@
  * buttons), Albums (summary cards, filters with counts, search, glass album cards in Grid or List), Photobooks
  * (summary cards, search, cards with the review status as a chip), Content and Opportunities (their own views).
  */
+import { sayFor } from '@/lib/wishes/naming';
 import { Archive, Check, CheckCheck, CircleHelp, EyeOff, Images, LayoutGrid, Link2, List, Pencil, Plus, QrCode, Radio, RotateCw, Search, Send, Share2, Tag, Trash2, UserRoundSearch, X, MessageCircleHeart } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import HostEntryTiles from '@/app/components/HostEntryTiles';
@@ -78,7 +79,7 @@ function EventsSection({ c }: { c: Ctl }) {
               ) : (
                 <>
                   <ListingChip e={event} />
-                  <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => openHostWishes({ eventId: event.id, title: event.title })}><MessageCircleHeart size={15} aria-hidden /> {t('Wishes')}</button>
+                  <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => openHostWishes({ eventId: event.id, title: event.title, category: event.category })}><MessageCircleHeart size={15} aria-hidden /> {t(sayFor(event)('Wishes'))}</button>
                   {event.isPublished && accepted && <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => c.setQrEvent({ id: event.id, title: event.title })}><QrCode size={15} aria-hidden /> {t('QR code')}</button>}
                   {event.hasLiveStream && (event.status === 'upcoming' || event.status === 'ongoing') && (
                     <button type="button" className="g-btn g-btn-ghost gev-act" onClick={() => { c.setSelectedEvent(event); if (!event.isPublished && event.streamStatus !== 'stopped') c.setShowUnpublishedModal(true); else c.setShowStreamPreview(true); }}>

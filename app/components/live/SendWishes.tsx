@@ -1,5 +1,6 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import { useState } from 'react';
 import type { Identity } from '@/lib/live/composer';
 import { MAX_WISH_VIDEO_SECONDS } from '@/lib/live/types';
@@ -24,22 +25,23 @@ export function SendWishes({
   getFingerprint: () => Promise<string>;
   onSent?: () => void;
 }) {
+  const say = useSay();
   const [kind, setKind] = useState<'text' | 'video' | null>(null);
   if (closed) {
     return (
-      <section className="lv-card" aria-label="Send your wishes">
-        <h3>Send your wishes</h3>
-        <p className="lv-sub">Wishes are closed for this event.</p>
+      <section className="lv-card" aria-label={say('Send your wishes')}>
+        <h3>{say('Send your wishes')}</h3>
+        <p className="lv-sub">{say('Wishes are closed for this event.')}</p>
       </section>
     );
   }
   return (
-    <section className="lv-card" aria-label="Send your wishes">
-      <h3>Send your wishes</h3>
+    <section className="lv-card" aria-label={say('Send your wishes')}>
+      <h3>{say('Send your wishes')}</h3>
       <div className="lv-pair">
         <div className="lv-option">
           <div className="lv-option-head">
-            <Icon name="video" size={18} /> Video wish
+            <Icon name="video" size={18} /> {say('Video wish')}
           </div>
           <p className="lv-sub">Up to {MAX_WISH_VIDEO_SECONDS} seconds</p>
           <button type="button" className="lv-btn" onClick={() => setKind('video')}>
@@ -48,11 +50,11 @@ export function SendWishes({
         </div>
         <div className="lv-option">
           <div className="lv-option-head">
-            <Icon name="message" size={18} /> Text wish
+            <Icon name="message" size={18} /> {say('Text wish')}
           </div>
           <p className="lv-sub">A short message</p>
           <button type="button" className="lv-btn" onClick={() => setKind('text')}>
-            Write a wish
+            {say('Write a wish')}
           </button>
         </div>
       </div>

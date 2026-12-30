@@ -31,7 +31,7 @@ describe('HostWishesHost', () => {
     await act(async () => root.render(<HostWishesHost />));
     await act(async () => { openHostWishes({ eventId: 'e1', title: 'My gala' }); });
     await act(async () => { await Promise.resolve(); });
-    expect(host.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Wishes: My gala');
+    expect(host.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Moments: My gala');
     expect(mockFetch.mock.calls.some((c) => String(c[0]).endsWith('/api/remote/photographer/events/e1/wishes'))).toBe(true);
     expect(host.textContent).toContain('Congratulations!');
     expect(host.textContent).toContain('Approve');
@@ -42,6 +42,6 @@ describe('HostWishesHost', () => {
     await act(async () => root.render(<HostWishesHost />));
     await act(async () => { openHostWishes({ eventId: 'e2', title: 'Quiet one' }); });
     await act(async () => { await Promise.resolve(); });
-    expect(host.textContent).toContain('No wishes yet');
+    expect(host.textContent).toContain('No moments yet');
   });
 });

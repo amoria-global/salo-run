@@ -1,5 +1,6 @@
 'use client';
 
+import { useSay } from '@/lib/wishes/Say';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendTextWish, sendVideoWish } from '@/lib/live/api';
 import { canSend, formatClock, remainingChars, sentNotice, validateDraft, type ComposerDraft, type Identity } from '@/lib/live/composer';
@@ -45,6 +46,7 @@ export function WishComposer({
   onClose: () => void;
   onSent?: () => void;
 }) {
+  const say = useSay();
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [visibility, setVisibility] = useState<WishVisibility | null>(null);
@@ -99,7 +101,7 @@ export function WishComposer({
       v.onloadedmetadata = () => {
         const d = Number.isFinite(v.duration) ? Math.round(v.duration) : null;
         setClip((c) => (c && c.url === url ? { ...c, seconds: d } : c));
-        if (d != null && d > MAX_WISH_VIDEO_SECONDS) setError(`That clip is ${formatClock(d)}. A video wish can be at most ${MAX_WISH_VIDEO_SECONDS} seconds.`);
+        if (d != null && d > MAX_WISH_VIDEO_SECONDS) setError(`That clip is ${formatClock(d)}. ${say('A video wish can be at most')} ${MAX_WISH_VIDEO_SECONDS} seconds.`);
       };
       v.src = url;
     }
@@ -153,7 +155,7 @@ export function WishComposer({
       setSent(sentNotice(visibility));
       onSent?.();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not send your wish. Please try again.');
+      setError(e instanceof Error ? e.message : say('Could not send your wish. Please try again.'));
     } finally {
       setBusy(false);
     }
@@ -168,7 +170,7 @@ export function WishComposer({
       <div className="lv-dialog" role="dialog" aria-modal="true" aria-labelledby="lv-wish-title" ref={dialogRef}>
         <div className="lv-dialog-head">
           <div>
-            <h3 id="lv-wish-title">{sent ? 'Wish sent' : kind === 'video' ? 'Video wish' : 'Text wish'}</h3>
+            <h3 id="lv-wish-title">{sent ? say('Wish sent') : kind === 'video' ? say('Video wish') : say('Text wish')}</h3>
             {kind === 'video' && !sent ? <p className="lv-sub">Record or upload up to {MAX_WISH_VIDEO_SECONDS} seconds.</p> : null}
           </div>
           <button type="button" className="lv-icon-btn" onClick={onClose} disabled={busy} aria-label="Close">
@@ -179,7 +181,7 @@ export function WishComposer({
         {sent ? (
           <>
             <p className="lv-note" role="status">
-              {sent}
+              {say(sent)}
             </p>
             <button type="button" className="lv-btn lv-btn--primary" onClick={onClose}>
               Done
@@ -189,7 +191,7 @@ export function WishComposer({
           <>
             {kind === 'video' ? (
               <div className="lv-field">
-                {clip ? <video className="lv-preview" src={clip.url} controls aria-label="Preview of your video wish" /> : null}
+                {clip ? <video className="lv-preview" src={clip.url} controls aria-label={say('Preview of your video wish')} /> : null}
                 {recording ? (
                   <div className="lv-rec" role="status">
                     <i /> Recording {formatClock(elapsed)} of {formatClock(MAX_WISH_VIDEO_SECONDS)}
@@ -240,7 +242,7 @@ export function WishComposer({
             ) : null}
 
             <div className="lv-field">
-              <label htmlFor="lv-msg">{kind === 'video' ? 'Caption (optional)' : 'Your wish'}</label>
+              <label htmlFor="lv-msg">{kind === 'video' ? 'Caption (optional)' : say('Your wish')}</label>
               <textarea id="lv-msg" className="lv-textarea" value={message} maxLength={MAX_WISH_TEXT} onChange={(e) => setMessage(e.target.value)} aria-invalid={!!shown('message')} />
               <span className="lv-count" aria-live="polite">
                 {remainingChars(message)} left
@@ -250,7 +252,7 @@ export function WishComposer({
 
             <fieldset className="lv-field lv-radios" aria-describedby="lv-vis-note">
               <legend className="lv-legend" style={{ gridColumn: '1 / -1' }}>
-                Who can see this wish?
+                {say('Who can see this wish?')}
               </legend>
               <label className="lv-radio">
                 <input type="radio" name="lv-vis" checked={visibility === 'public'} onChange={() => setVisibility('public')} />
@@ -274,7 +276,7 @@ export function WishComposer({
 
             {error ? (
               <p className="lv-err" role="alert">
-                {error}
+                {say(error)}
               </p>
             ) : null}
             {kind === 'video' ? (
@@ -293,7 +295,7 @@ export function WishComposer({
               </div>
             ) : null}
             <button type="button" className="lv-btn lv-btn--primary" onClick={send} disabled={busy || recording || (tried && !canSend(errors))}>
-              {busy ? 'Sending…' : 'Send wish'}
+              {busy ? 'Sending…' : say('Send wish')}
             </button>
           </>
         )}
