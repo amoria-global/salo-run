@@ -14566,5 +14566,1205 @@
   "Video": [
     "Vidéo",
     "Vídeo"
+  ],
+  "A code is already on its way": [
+    "Un code est déjà en route",
+    "Ya hay un código en camino"
+  ],
+  "Ask for a new one and enter it within 5 minutes.": [
+    "Demandez-en un nouveau et saisissez-le dans les 5 minutes.",
+    "Pide uno nuevo y escríbelo antes de 5 minutos."
+  ],
+  "Ask the owner to invite you again. Your own account is unchanged.": [
+    "Demandez à être invité à nouveau. Votre propre compte n’a pas changé.",
+    "Pide que te inviten otra vez. Tu propia cuenta no ha cambiado."
+  ],
+  "Change method": [
+    "Changer de méthode",
+    "Cambiar de método"
+  ],
+  "Check it and try again.": [
+    "Vérifiez-le et réessayez.",
+    "Revísalo e inténtalo otra vez."
+  ],
+  "Check your connection and try again.": [
+    "Vérifiez votre connexion et réessayez.",
+    "Revisa tu conexión e inténtalo otra vez."
+  ],
+  "Choose a stronger password": [
+    "Choisissez un mot de passe plus sûr",
+    "Elige una contraseña más segura"
+  ],
+  "Enter the code from your authenticator or email to continue.": [
+    "Saisissez le code de votre application ou de votre e-mail pour continuer.",
+    "Escribe el código de tu aplicación o de tu correo para seguir."
+  ],
+  "Fill in the highlighted fields and try again.": [
+    "Complétez les champs marqués et réessayez.",
+    "Rellena los campos marcados e inténtalo otra vez."
+  ],
+  "Go to Home": [
+    "Aller à l’accueil",
+    "Ir al inicio"
+  ],
+  "If you think that is a mistake, contact support.": [
+    "Si c’est une erreur, écrivez-nous.",
+    "Si es un error, escríbenos."
+  ],
+  "It may have been removed. Go back and try again.": [
+    "Cela a peut-être été supprimé. Revenez en arrière et réessayez.",
+    "Puede que se haya eliminado. Vuelve atrás e inténtalo otra vez."
+  ],
+  "It may have expired or already been used. Ask for a new one.": [
+    "Il a peut-être expiré ou déjà servi. Demandez-en un nouveau.",
+    "Puede que haya caducado o ya se haya usado. Pide uno nuevo."
+  ],
+  "One more step to sign in": [
+    "Encore une étape pour vous connecter",
+    "Un paso más para entrar"
+  ],
+  "Please slow down a little": [
+    "Un peu moins vite, s’il vous plaît",
+    "Un poco más despacio, por favor"
+  ],
+  "Please wait a moment": [
+    "Un instant, s’il vous plaît",
+    "Un momento, por favor"
+  ],
+  "Profile pending": [
+    "Profil en cours d’examen",
+    "Perfil en revisión"
+  ],
+  "Reload to see the latest version, then try again.": [
+    "Actualisez la page pour voir la dernière version, puis réessayez.",
+    "Actualiza la página para ver la última versión e inténtalo otra vez."
+  ],
+  "Send a new code": [
+    "Envoyer un nouveau code",
+    "Enviar un código nuevo"
+  ],
+  "Sign in again to continue.": [
+    "Reconnectez-vous pour continuer.",
+    "Entra otra vez para seguir."
+  ],
+  "Sign in with that email, or reset your password if you forgot it.": [
+    "Connectez-vous avec cette adresse, ou changez votre mot de passe si vous l’avez oublié.",
+    "Entra con ese correo, o cambia tu contraseña si la olvidaste."
+  ],
+  "Some details are missing": [
+    "Il manque des informations",
+    "Faltan algunos datos"
+  ],
+  "That changed while you were editing": [
+    "Quelque chose a changé pendant que vous écriviez",
+    "Algo cambió mientras escribías"
+  ],
+  "That code didn't work": [
+    "Ce code n’a pas marché",
+    "Ese código no funcionó"
+  ],
+  "That code has expired": [
+    "Ce code a expiré",
+    "Ese código ha caducado"
+  ],
+  "That code was already used": [
+    "Ce code a déjà servi",
+    "Ese código ya se usó"
+  ],
+  "That link no longer works": [
+    "Ce lien ne marche plus",
+    "Ese enlace ya no funciona"
+  ],
+  "That took too long": [
+    "Cela a pris trop de temps",
+    "Tardó demasiado"
+  ],
+  "The passwords don't match": [
+    "Les mots de passe ne sont pas identiques",
+    "Las contraseñas no son iguales"
+  ],
+  "This is on our side, not yours. Please try again in a moment.": [
+    "Le problème vient de nous. Réessayez dans un instant.",
+    "El problema es nuestro. Inténtalo otra vez en un momento."
+  ],
+  "This photographer's profile is still being reviewed. Choose another photographer or check back soon.": [
+    "Nous examinons encore le profil de ce photographe. Choisissez-en un autre ou revenez bientôt.",
+    "Todavía revisamos el perfil de este fotógrafo. Elige otro o vuelve pronto."
+  ],
+  "Too many tries": [
+    "Trop d’essais",
+    "Demasiados intentos"
+  ],
+  "Turn it on in Security settings, then try again.": [
+    "Activez-la dans la sécurité du compte, puis réessayez.",
+    "Actívala en la seguridad de la cuenta e inténtalo otra vez."
+  ],
+  "Two-factor is not set up yet": [
+    "La connexion en deux étapes n’est pas encore activée",
+    "La entrada en dos pasos todavía no está activada"
+  ],
+  "Type the same password in both fields.": [
+    "Écrivez le même mot de passe deux fois.",
+    "Escribe la misma contraseña dos veces."
+  ],
+  "Use at least 8 characters with a mix of letters and numbers.": [
+    "Au moins 8 caractères, avec des lettres et des chiffres.",
+    "Al menos 8 caracteres, con letras y números."
+  ],
+  "Wait for the next code in your app, then enter it.": [
+    "Attendez le prochain code de votre application, puis saisissez-le.",
+    "Espera el próximo código de tu aplicación y escríbelo."
+  ],
+  "We can't reach Connekyt right now": [
+    "Connekyt n’est pas joignable en ce moment",
+    "No podemos conectar con Connekyt ahora mismo"
+  ],
+  "We couldn't find that": [
+    "Nous ne l’avons pas trouvé",
+    "No lo encontramos"
+  ],
+  "We couldn't finish that. Try again, and contact support if it keeps happening.": [
+    "Nous n’avons pas pu terminer. Réessayez, et écrivez-nous si cela continue.",
+    "No pudimos terminar. Inténtalo otra vez, y escríbenos si sigue pasando."
+  ],
+  "You already have an account": [
+    "Vous avez déjà un compte",
+    "Ya tienes una cuenta"
+  ],
+  "You don't have access to this": [
+    "Vous n’avez pas accès à ceci",
+    "No tienes acceso a esto"
+  ],
+  "You're offline": [
+    "Vous êtes hors ligne",
+    "No tienes conexión"
+  ],
+  "Your access to this workspace ended": [
+    "Votre accès à cet espace est terminé",
+    "Tu acceso a este espacio terminó"
+  ],
+  "Your sign-in session ended": [
+    "Vous avez été déconnecté",
+    "Se cerró tu sesión"
+  ],
+  "Accepting...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Marking...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Pausing...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Resuming...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Unpublishing...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Escrow funds will be released after event completion": [
+    "L’argent est versé une fois l’événement terminé",
+    "El dinero se paga cuando termina el evento"
+  ],
+  "Event completed - funds eligible for release": [
+    "Événement terminé, l’argent peut être versé",
+    "Evento terminado, el dinero se puede pagar"
+  ],
+  "Event has been completed successfully": [
+    "L’événement est terminé",
+    "El evento ha terminado"
+  ],
+  "Event link copied to clipboard.": [
+    "Le lien de l’événement est copié.",
+    "El enlace del evento está copiado."
+  ],
+  "Failed to accept booking": [
+    "Impossible d’accepter la réservation",
+    "No se pudo aceptar la reserva"
+  ],
+  "Failed to decline booking": [
+    "Impossible de refuser la réservation",
+    "No se pudo rechazar la reserva"
+  ],
+  "Failed to delete event": [
+    "Impossible de supprimer l’événement",
+    "No se pudo eliminar el evento"
+  ],
+  "Failed to load event details": [
+    "Impossible de charger l’événement",
+    "No se pudo cargar el evento"
+  ],
+  "Failed to load event details. Please try again.": [
+    "Impossible de charger l’événement. Réessayez.",
+    "No se pudo cargar el evento. Inténtalo otra vez."
+  ],
+  "Failed to mark event as completed": [
+    "Impossible de marquer l’événement comme terminé",
+    "No se pudo marcar el evento como terminado"
+  ],
+  "Failed to mark event as completed. Please try again.": [
+    "Impossible de marquer l’événement comme terminé. Réessayez.",
+    "No se pudo marcar el evento como terminado. Inténtalo otra vez."
+  ],
+  "Failed to pause event": [
+    "Impossible de mettre l’événement en pause",
+    "No se pudo pausar el evento"
+  ],
+  "Failed to publish event": [
+    "Impossible de publier l’événement",
+    "No se pudo publicar el evento"
+  ],
+  "Failed to publish event. Please try again.": [
+    "Impossible de publier l’événement. Réessayez.",
+    "No se pudo publicar el evento. Inténtalo otra vez."
+  ],
+  "Failed to resume event": [
+    "Impossible de reprendre l’événement",
+    "No se pudo reanudar el evento"
+  ],
+  "Failed to submit completion feedback": [
+    "Impossible d’envoyer votre avis",
+    "No se pudo enviar tu opinión"
+  ],
+  "Failed to unpublish event": [
+    "Impossible de retirer l’événement",
+    "No se pudo retirar el evento"
+  ],
+  "Failed to unpublish event. Please try again.": [
+    "Impossible de retirer l’événement. Réessayez.",
+    "No se pudo retirar el evento. Inténtalo otra vez."
+  ],
+  "Failed to update event": [
+    "Impossible d’enregistrer l’événement",
+    "No se pudo guardar el evento"
+  ],
+  "Failed to update event. Please try again.": [
+    "Impossible d’enregistrer l’événement. Réessayez.",
+    "No se pudo guardar el evento. Inténtalo otra vez."
+  ],
+  "Failed to create event. Please try again.": [
+    "Impossible de créer l’événement. Réessayez.",
+    "No se pudo crear el evento. Inténtalo otra vez."
+  ],
+  "Failed to fetch events": [
+    "Impossible de charger vos événements",
+    "No se pudieron cargar tus eventos"
+  ],
+  "No payment records found for this event.": [
+    "Aucun paiement pour cet événement.",
+    "No hay pagos de este evento."
+  ],
+  "Payments & Milestones": [
+    "Paiements et étapes",
+    "Pagos y etapas"
+  ],
+  "Posted again, but nobody fits right now. Find a Photographer to book one yourself.": [
+    "Publié à nouveau, mais personne ne convient en ce moment. Choisissez vous-même un photographe.",
+    "Publicado otra vez, pero nadie encaja ahora. Elige tú un fotógrafo."
+  ],
+  "Review Candidates & Confirm": [
+    "Voir les réponses et choisir",
+    "Ver las respuestas y elegir"
+  ],
+  "View Candidates & Select": [
+    "Voir les réponses et choisir",
+    "Ver las respuestas y elegir"
+  ],
+  "Selection Required": [
+    "À vous de choisir",
+    "Te toca elegir"
+  ],
+  "The event you are looking for may have been removed or you may not have permission to view it.": [
+    "Cet événement a peut-être été supprimé, ou vous n’avez pas le droit de le voir.",
+    "Puede que este evento se haya eliminado, o que no tengas permiso para verlo."
+  ],
+  "Verified local creators have accepted your event brief. Compare their match tiers, reviews, ratings, and proposed rates to confirm your photographer and lock your date.": [
+    "Des photographes ont dit oui à votre événement. Comparez-les et choisissez le vôtre.",
+    "Hay fotógrafos que dijeron que sí a tu evento. Compáralos y elige el tuyo."
+  ],
+  "Hybrid Matching Active": [
+    "Nous demandons aux photographes",
+    "Estamos preguntando a los fotógrafos"
+  ],
+  "Your event brief has been broadcast to verified local photographers.": [
+    "Votre événement a été envoyé aux photographes qui conviennent.",
+    "Tu evento se envió a los fotógrafos que encajan."
+  ],
+  "Your Event Offer": [
+    "Votre offre",
+    "Tu oferta"
+  ],
+  "Your event": [
+    "Votre événement",
+    "Tu evento"
+  ],
+  "Event photo not saved": [
+    "La photo de l’événement n’est pas enregistrée",
+    "La foto del evento no se guardó"
+  ],
+  "Could not load packages. Please try again.": [
+    "Impossible de charger les forfaits. Réessayez.",
+    "No se pudieron cargar los paquetes. Inténtalo otra vez."
+  ],
+  "Could not load packages": [
+    "Impossible de charger les forfaits",
+    "No se pudieron cargar los paquetes"
+  ],
+  "Authentication required. Please log in again.": [
+    "Reconnectez-vous, s’il vous plaît.",
+    "Entra otra vez, por favor."
+  ],
+  "Group Stream Discount": [
+    "Réduction de groupe pour le direct",
+    "Descuento de grupo para el directo"
+  ],
+  "That location rule cannot be saved.": [
+    "Cette règle de lieu ne peut pas être enregistrée.",
+    "Esa regla de lugar no se puede guardar."
+  ],
+  "Choose your photographer": [
+    "Choisissez votre photographe",
+    "Elige tu fotógrafo"
+  ],
+  "Matching": [
+    "Nous cherchons",
+    "Buscando"
+  ],
+  "Needs a photographer": [
+    "Il manque un photographe",
+    "Falta un fotógrafo"
+  ],
+  "No match yet": [
+    "Personne encore",
+    "Nadie todavía"
+  ],
+  "Photographers said yes": [
+    "Des photographes ont dit oui",
+    "Hay fotógrafos que dijeron que sí"
+  ],
+  "Album Sent Successfully": [
+    "L’album est envoyé",
+    "El álbum está enviado"
+  ],
+  "Creating album...": [
+    "Création de l’album...",
+    "Creando el álbum..."
+  ],
+  "Failed to Resend Invitation": [
+    "L’invitation n’a pas pu être renvoyée",
+    "No se pudo reenviar la invitación"
+  ],
+  "Failed to Send Album": [
+    "L’album n’a pas pu être envoyé",
+    "No se pudo enviar el álbum"
+  ],
+  "Failed to create album. Please try again.": [
+    "Impossible de créer l’album. Réessayez.",
+    "No se pudo crear el álbum. Inténtalo otra vez."
+  ],
+  "Failed to end stream. Please try again.": [
+    "Impossible de terminer le direct. Réessayez.",
+    "No se pudo terminar el directo. Inténtalo otra vez."
+  ],
+  "Failed to go live. Please try again.": [
+    "Impossible de passer en direct. Réessayez.",
+    "No se pudo empezar el directo. Inténtalo otra vez."
+  ],
+  "Failed to pause stream. Please try again.": [
+    "Impossible de mettre le direct en pause. Réessayez.",
+    "No se pudo pausar el directo. Inténtalo otra vez."
+  ],
+  "Failed to publish again. Please try again.": [
+    "Impossible de publier à nouveau. Réessayez.",
+    "No se pudo publicar otra vez. Inténtalo de nuevo."
+  ],
+  "Failed to reset stream. Please try again.": [
+    "Impossible de réinitialiser le direct. Réessayez.",
+    "No se pudo reiniciar el directo. Inténtalo otra vez."
+  ],
+  "Failed to start stream. Please try again.": [
+    "Impossible de démarrer le direct. Réessayez.",
+    "No se pudo iniciar el directo. Inténtalo otra vez."
+  ],
+  "Invitation Resent": [
+    "Invitation renvoyée",
+    "Invitación reenviada"
+  ],
+  "Network error. Please check your connection and try again.": [
+    "Problème de connexion. Vérifiez votre réseau et réessayez.",
+    "Problema de conexión. Revisa tu red e inténtalo otra vez."
+  ],
+  "Please fill in price and currency for PAID album": [
+    "Indiquez un prix et une devise pour un album payant",
+    "Escribe un precio y una moneda para un álbum de pago"
+  ],
+  "Please select at least one photo to upload.": [
+    "Choisissez au moins une photo.",
+    "Elige al menos una foto."
+  ],
+  "Preparing your photos for Find my photos... this can take a minute for a large album": [
+    "Vos photos se préparent pour « Trouver mes photos ». Un grand album peut prendre une minute.",
+    "Preparamos tus fotos para «Encontrar mis fotos». Un álbum grande puede tardar un minuto."
+  ],
+  "Sending invitation...": [
+    "Envoi de l’invitation...",
+    "Enviando la invitación..."
+  ],
+  "That email address does not look right. Fix it, or leave it empty to share the access code yourself.": [
+    "Cette adresse e-mail semble fausse. Corrigez-la, ou laissez vide pour donner le code vous-même.",
+    "Ese correo no parece correcto. Corrígelo, o déjalo vacío para dar el código tú mismo."
+  ],
+  "Booking request sent successfully!": [
+    "Votre demande est envoyée.",
+    "Tu solicitud está enviada."
+  ],
+  "Failed to fetch packages": [
+    "Impossible de charger les forfaits",
+    "No se pudieron cargar los paquetes"
+  ],
+  "Failed to fetch photographers": [
+    "Impossible de charger les photographes",
+    "No se pudieron cargar los fotógrafos"
+  ],
+  "Failed to invite photographer": [
+    "Impossible d’inviter ce photographe",
+    "No se pudo invitar a este fotógrafo"
+  ],
+  "Failed to send booking request": [
+    "Impossible d’envoyer votre demande",
+    "No se pudo enviar tu solicitud"
+  ],
+  "Failed to submit review": [
+    "Impossible d’envoyer votre avis",
+    "No se pudo enviar tu opinión"
+  ],
+  "Invitation sent successfully!": [
+    "L’invitation est envoyée.",
+    "La invitación está enviada."
+  ],
+  "Please enter a valid email address": [
+    "Indiquez une adresse e-mail valable",
+    "Escribe un correo válido"
+  ],
+  "Please fill in all required fields": [
+    "Complétez tous les champs nécessaires",
+    "Rellena todos los campos necesarios"
+  ],
+  "Please select a photographer package": [
+    "Choisissez un forfait",
+    "Elige un paquete"
+  ],
+  "Please select an event to review": [
+    "Choisissez l’événement à noter",
+    "Elige el evento que quieres valorar"
+  ],
+  "Please write a review comment": [
+    "Écrivez quelques mots",
+    "Escribe unas palabras"
+  ],
+  "Review submitted successfully!": [
+    "Votre avis est envoyé.",
+    "Tu opinión está enviada."
+  ],
+  "Email again": [
+    "Renvoyer l’e-mail",
+    "Enviar otra vez el correo"
+  ],
+  "Emailed. Waiting for them to open the link and set a password. It works once and expires in 7 days.": [
+    "E-mail envoyé. Il reste à ouvrir le lien et à choisir un mot de passe. Il marche une fois, pendant 7 jours.",
+    "Correo enviado. Falta abrir el enlace y elegir una contraseña. Funciona una vez, durante 7 días."
+  ],
+  "Emailed. Waiting for them to sign in with their own login and add your workspace.": [
+    "E-mail envoyé. Il reste à se connecter et à ajouter votre espace.",
+    "Correo enviado. Falta entrar con su cuenta y añadir tu espacio."
+  ],
+  "It expired before you answered.": [
+    "Elle a expiré avant votre réponse.",
+    "Caducó antes de que respondieras."
+  ],
+  "It was cancelled.": [
+    "Elle a été annulée.",
+    "Se canceló."
+  ],
+  "It was not answered in time.": [
+    "Il n’y a pas eu de réponse à temps.",
+    "No hubo respuesta a tiempo."
+  ],
+  "Left": [
+    "Parti",
+    "Se fue"
+  ],
+  "Removed": [
+    "Retiré",
+    "Retirado"
+  ],
+  "Send again": [
+    "Renvoyer",
+    "Enviar otra vez"
+  ],
+  "They can work in your workspace.": [
+    "Cette personne peut travailler dans votre espace.",
+    "Esta persona puede trabajar en tu espacio."
+  ],
+  "They declined.": [
+    "Cette personne a refusé.",
+    "Esta persona dijo que no."
+  ],
+  "They left your workspace.": [
+    "Cette personne a quitté votre espace.",
+    "Esta persona dejó tu espacio."
+  ],
+  "Waiting for them to answer.": [
+    "En attente de sa réponse.",
+    "Esperando su respuesta."
+  ],
+  "Waiting for your answer.": [
+    "En attente de votre réponse.",
+    "Esperando tu respuesta."
+  ],
+  "You can work in this workspace.": [
+    "Vous pouvez travailler dans cet espace.",
+    "Puedes trabajar en este espacio."
+  ],
+  "You cancelled it.": [
+    "Vous l’avez annulée.",
+    "La cancelaste."
+  ],
+  "You declined.": [
+    "Vous avez refusé.",
+    "Dijiste que no."
+  ],
+  "You left this workspace.": [
+    "Vous avez quitté cet espace.",
+    "Dejaste este espacio."
+  ],
+  "You removed their access.": [
+    "Vous avez retiré son accès.",
+    "Le quitaste el acceso."
+  ],
+  "Your access was removed.": [
+    "Votre accès a été retiré.",
+    "Te quitaron el acceso."
+  ],
+  "Agenda": [
+    "Agenda",
+    "Agenda"
+  ],
+  "Any date": [
+    "Toutes les dates",
+    "Cualquier fecha"
+  ],
+  "Any date. Choose a date in the calendar": [
+    "Toutes les dates. Choisissez une date dans le calendrier",
+    "Cualquier fecha. Elige una fecha en el calendario"
+  ],
+  "Awaiting your reply": [
+    "En attente de votre réponse",
+    "Esperando tu respuesta"
+  ],
+  "Calendar": [
+    "Calendrier",
+    "Calendario"
+  ],
+  "Calendar mode": [
+    "Mois ou semaine",
+    "Mes o semana"
+  ],
+  "Event status": [
+    "État de l’événement",
+    "Estado del evento"
+  ],
+  "Events layout": [
+    "Présentation des événements",
+    "Presentación de los eventos"
+  ],
+  "Jump to next": [
+    "Aller au prochain",
+    "Ir al siguiente"
+  ],
+  "Month": [
+    "Mois",
+    "Mes"
+  ],
+  "Next week": [
+    "Semaine suivante",
+    "Semana siguiente"
+  ],
+  "Ongoing now": [
+    "En ce moment",
+    "Ahora mismo"
+  ],
+  "Previous week": [
+    "Semaine précédente",
+    "Semana anterior"
+  ],
+  "Show the whole week": [
+    "Montrer toute la semaine",
+    "Mostrar toda la semana"
+  ],
+  "Week": [
+    "Semaine",
+    "Semana"
+  ],
+  "Caption (optional)": [
+    "Quelques mots, si vous voulez",
+    "Unas palabras, si quieres"
+  ],
+  "Could not send your wish. Please try again.": [
+    "Impossible d’envoyer votre vœu. Réessayez.",
+    "No se pudo enviar tu deseo. Inténtalo otra vez."
+  ],
+  "Only the host sees it": [
+    "Seul l’hôte le voit",
+    "Solo lo ve el anfitrión"
+  ],
+  "Preview of your video wish": [
+    "Aperçu de votre vœu en vidéo",
+    "Vista previa de tu deseo en vídeo"
+  ],
+  "Public": [
+    "Public",
+    "Público"
+  ],
+  "Record": [
+    "Filmer",
+    "Grabar"
+  ],
+  "Record again": [
+    "Filmer à nouveau",
+    "Grabar otra vez"
+  ],
+  "Record or upload up to": [
+    "Filmez ou envoyez jusqu’à",
+    "Graba o sube hasta"
+  ],
+  "Send wish": [
+    "Envoyer le vœu",
+    "Enviar el deseo"
+  ],
+  "Shown in the feed after the host approves it": [
+    "Visible quand l’hôte l’a accepté",
+    "Se ve cuando el anfitrión lo acepta"
+  ],
+  "Text wish": [
+    "Vœu écrit",
+    "Deseo escrito"
+  ],
+  "Video wish": [
+    "Vœu en vidéo",
+    "Deseo en vídeo"
+  ],
+  "We could not open your camera. You can upload a video instead.": [
+    "Votre caméra ne s’ouvre pas. Vous pouvez envoyer une vidéo à la place.",
+    "No se pudo abrir tu cámara. Puedes subir un vídeo."
+  ],
+  "Who can see this wish?": [
+    "Qui peut voir ce vœu ?",
+    "¿Quién puede ver este deseo?"
+  ],
+  "Wish sent": [
+    "Vœu envoyé",
+    "Deseo enviado"
+  ],
+  "You must choose before sending.": [
+    "Choisissez avant d’envoyer.",
+    "Elige antes de enviar."
+  ],
+  "Your wish": [
+    "Votre vœu",
+    "Tu deseo"
+  ],
+  "seconds.": [
+    "secondes.",
+    "segundos."
+  ],
+  "Approved by the host": [
+    "Accepté par l’hôte",
+    "Aceptado por el anfitrión"
+  ],
+  "Close video": [
+    "Fermer la vidéo",
+    "Cerrar el vídeo"
+  ],
+  "Could not load the wishes.": [
+    "Impossible de charger les vœux.",
+    "No se pudieron cargar los deseos."
+  ],
+  "Hide my wish": [
+    "Cacher mon vœu",
+    "Ocultar mi deseo"
+  ],
+  "Latest wishes": [
+    "Derniers vœux",
+    "Últimos deseos"
+  ],
+  "Load more": [
+    "En voir plus",
+    "Ver más"
+  ],
+  "Loading wishes": [
+    "Les vœux arrivent",
+    "Cargando los deseos"
+  ],
+  "No wishes yet. Be the first to send one.": [
+    "Pas encore de vœux. Envoyez le premier.",
+    "Todavía no hay deseos. Envía el primero."
+  ],
+  "Open or download the video": [
+    "Ouvrir ou télécharger la vidéo",
+    "Abrir o descargar el vídeo"
+  ],
+  "Sign in to report a wish": [
+    "Connectez-vous pour signaler un vœu",
+    "Entra para denunciar un deseo"
+  ],
+  "This video can’t be played here.": [
+    "Cette vidéo ne peut pas être lue ici.",
+    "Este vídeo no se puede ver aquí."
+  ],
+  "This video is still being prepared. Try again in a minute.": [
+    "Cette vidéo se prépare encore. Réessayez dans une minute.",
+    "Este vídeo todavía se está preparando. Inténtalo en un minuto."
+  ],
+  "Wishes and memories": [
+    "Vœux et souvenirs",
+    "Deseos y recuerdos"
+  ],
+  "Album access": [
+    "Accès à l’album",
+    "Acceso al álbum"
+  ],
+  "Anyone with the new link will be able to view and download every photo, with no code or email. The current access code and any emailed invitation stop working, and the download limit and extra photo price are removed.": [
+    "Toute personne qui a le nouveau lien pourra voir et télécharger toutes les photos, sans code ni e-mail. Le code actuel et les invitations envoyées ne marchent plus. La limite de téléchargement et le prix des photos en plus disparaissent.",
+    "Cualquiera con el nuevo enlace podrá ver y descargar todas las fotos, sin código ni correo. El código actual y las invitaciones enviadas dejan de funcionar. Se quitan el límite de descargas y el precio de las fotos extra."
+  ],
+  "Make private": [
+    "Rendre privé",
+    "Hacer privado"
+  ],
+  "Make public": [
+    "Rendre public",
+    "Hacer público"
+  ],
+  "Make this album private": [
+    "Rendre cet album privé",
+    "Hacer privado este álbum"
+  ],
+  "Make this album public": [
+    "Rendre cet album public",
+    "Hacer público este álbum"
+  ],
+  "Private: viewers need the access code": [
+    "Privé : il faut le code",
+    "Privado: hace falta el código"
+  ],
+  "Public: anyone with the link": [
+    "Public : toute personne avec le lien",
+    "Público: cualquiera con el enlace"
+  ],
+  "Send to one person by email (optional)": [
+    "Envoyer à une personne par e-mail, si vous voulez",
+    "Enviar a una persona por correo, si quieres"
+  ],
+  "The public link stops working right away, and a new 6-digit access code is created. Viewers will need that code. You can also send it to one person by email.": [
+    "Le lien public ne marche plus tout de suite, et un nouveau code à 6 chiffres est créé. Il faudra ce code pour voir l’album. Vous pouvez aussi l’envoyer à une personne par e-mail.",
+    "El enlace público deja de funcionar enseguida y se crea un código nuevo de 6 cifras. Hará falta ese código para ver el álbum. También puedes enviarlo a una persona por correo."
+  ],
+  "This album is now private. Share the new access code.": [
+    "Cet album est maintenant privé. Partagez le nouveau code.",
+    "Este álbum ahora es privado. Comparte el código nuevo."
+  ],
+  "This album is now public. Share the new link.": [
+    "Cet album est maintenant public. Partagez le nouveau lien.",
+    "Este álbum ahora es público. Comparte el enlace nuevo."
+  ],
+  "Who can open this album": [
+    "Qui peut ouvrir cet album",
+    "Quién puede abrir este álbum"
+  ],
+  "16:9, for TV and computers": [
+    "16:9, pour la télé et l’ordinateur",
+    "16:9, para la tele y el ordenador"
+  ],
+  "9:16, for phones and Stories": [
+    "9:16, pour le téléphone et les Stories",
+    "9:16, para el teléfono y las Stories"
+  ],
+  "Clip": [
+    "Clip vidéo",
+    "Clip de vídeo"
+  ],
+  "Could not load the clips.": [
+    "Impossible de charger les clips.",
+    "No se pudieron cargar los clips."
+  ],
+  "Create": [
+    "Créer",
+    "Crear"
+  ],
+  "Creating, this takes a few minutes. You can leave this page open.": [
+    "Le clip se prépare, cela prend quelques minutes. Vous pouvez laisser cette page ouverte.",
+    "El clip se está haciendo, tarda unos minutos. Puedes dejar esta página abierta."
+  ],
+  "Creating...": [
+    "Un instant...",
+    "Un momento..."
+  ],
+  "Downloading...": [
+    "Téléchargement...",
+    "Descargando..."
+  ],
+  "It could not be created.": [
+    "Impossible de le créer.",
+    "No se pudo crear."
+  ],
+  "Landscape": [
+    "Horizontal",
+    "Horizontal"
+  ],
+  "Loading your clips...": [
+    "Vos clips arrivent...",
+    "Cargando tus clips..."
+  ],
+  "Pick new random cards": [
+    "Prendre d’autres cartes au hasard",
+    "Elegir otras tarjetas al azar"
+  ],
+  "Wish clips are not available right now. Please try again later.": [
+    "Les clips de vœux ne sont pas disponibles en ce moment. Réessayez plus tard.",
+    "Los clips de deseos no están disponibles ahora. Inténtalo más tarde."
+  ],
+  "A photobook is a selection of your favourite photos. You choose them, send the book to the photographer who took them, and they tidy it up and send it back for you to review.": [
+    "Un livre photo réunit vos photos préférées. Vous les choisissez et envoyez le livre au photographe qui les a prises. Il le met en ordre et vous le renvoie pour que vous le regardiez.",
+    "Un fotolibro reúne tus fotos favoritas. Las eliges y envías el libro al fotógrafo que las hizo. Lo ordena y te lo devuelve para que lo mires."
+  ],
+  "Content albums: photos that are free to view, or priced ones once you have bought them.": [
+    "Albums à vendre : les photos gratuites, et les payantes une fois achetées.",
+    "Álbumes a la venta: las fotos gratis, y las de pago cuando las has comprado."
+  ],
+  "Event albums: the albums from your events.": [
+    "Albums d’événements : ceux de vos événements.",
+    "Álbumes de eventos: los de tus eventos."
+  ],
+  "Extras (event books only): an event comes with a number of free photos. Photos beyond that are charged at the photographer's price per extra photo, and you pay before you review the finished book. Books made from free, purchased or content albums never have extras.": [
+    "Photos en plus, seulement pour un événement : un événement comprend un nombre de photos gratuites. Les autres sont au prix du photographe, et vous payez avant de voir le livre terminé. Les livres faits d’autres albums n’ont jamais de supplément.",
+    "Fotos extra, solo en un evento: un evento incluye un número de fotos gratis. Las demás van al precio del fotógrafo, y pagas antes de ver el libro terminado. Los libros hechos con otros álbumes nunca tienen extras."
+  ],
+  "Free albums you have opened with your email.": [
+    "Les albums gratuits que vous avez ouverts avec votre e-mail.",
+    "Los álbumes gratis que abriste con tu correo."
+  ],
+  "One photographer per book: every photo in a book must come from the same photographer, because the book is sent to them. Albums from another photographer switch off once you have chosen a photo.": [
+    "Un photographe par livre : toutes les photos viennent du même photographe, car c’est à lui que le livre est envoyé. Les autres albums se ferment dès que vous avez choisi une photo.",
+    "Un fotógrafo por libro: todas las fotos son del mismo fotógrafo, porque el libro se le envía. Los otros álbumes se cierran cuando eliges una foto."
+  ],
+  "Paid and priced content photos you have not bought are never shown in the picker and can never be added. A photobook does not give anyone access to a photo they did not buy.": [
+    "Les photos payantes que vous n’avez pas achetées ne sont jamais montrées ici. Un livre photo ne donne à personne une photo qui n’a pas été achetée.",
+    "Las fotos de pago que no has comprado nunca aparecen aquí. Un fotolibro no da a nadie una foto que no compró."
+  ],
+  "Purchased photos: only the photos you bought from a paid album.": [
+    "Photos achetées : seulement celles que vous avez achetées.",
+    "Fotos compradas: solo las que compraste."
+  ],
+  "Review: when the photographer sends the book back it shows as Ready to review. Accept it to finish. For an event book, accepting also releases the event's final payment to the photographer. Or choose Request changes, write what should change, and the book goes back to them. If the photographer closes a book instead, it shows as Closed by photographer.": [
+    "Regarder le livre : quand il revient, acceptez-le pour terminer. Pour un livre d’événement, cela verse aussi le dernier paiement au photographe. Sinon, demandez des changements et écrivez lesquels, et le livre repart. Si le photographe ferme le livre, vous le voyez aussi.",
+    "Mirar el libro: cuando vuelve, acéptalo para terminar. En un libro de evento, eso también paga lo último al fotógrafo. O pide cambios y escribe cuáles, y el libro vuelve a él. Si el fotógrafo cierra el libro, también lo ves."
+  ],
+  "Where the photos can come from:": [
+    "D’où peuvent venir les photos :",
+    "De dónde pueden venir las fotos:"
+  ],
+  "Your own albums, if you are a photographer.": [
+    "Vos propres albums, si vous êtes photographe.",
+    "Tus propios álbumes, si haces fotos."
+  ],
+  "Additional hour of session or event coverage": [
+    "Une heure de plus sur place",
+    "Una hora más de cobertura"
+  ],
+  "Additional shooter added to your coverage team": [
+    "Un photographe de plus dans l’équipe",
+    "Un fotógrafo más en el equipo"
+  ],
+  "Express 48h Delivery": [
+    "Livraison en 48 heures",
+    "Entrega en 48 horas"
+  ],
+  "Extra Hour Coverage": [
+    "Une heure de plus",
+    "Una hora más"
+  ],
+  "Extra Photographer / Videographer": [
+    "Photographe ou vidéaste en plus",
+    "Fotógrafo o videógrafo extra"
+  ],
+  "Indoor Studio": [
+    "En studio",
+    "En el estudio"
+  ],
+  "Priority editing & turnaround within 48 hours": [
+    "Retouches en priorité, en 48 heures",
+    "Edición con prioridad, en 48 horas"
+  ],
+  "Schedule photo sessions at least 2 days in advance before expected dates (birthday, graduation, baby shower) for seamless editing.": [
+    "Réservez au moins 2 jours avant la date, pour laisser le temps aux retouches.",
+    "Reserva al menos 2 días antes de la fecha, para que haya tiempo de editar."
+  ],
+  "Smoke / Fog Machine": [
+    "Machine à fumée",
+    "Máquina de humo"
+  ],
+  "Special effects fog/smoke machine for ceremony or reception": [
+    "De la fumée pour la cérémonie ou la fête",
+    "Humo para la ceremonia o la fiesta"
+  ],
+  "All time": [
+    "Depuis le début",
+    "Desde el principio"
+  ],
+  "Please enter a valid Airtel phone number.": [
+    "Indiquez un numéro Airtel valable.",
+    "Escribe un número Airtel válido."
+  ],
+  "Please enter a valid MTN phone number.": [
+    "Indiquez un numéro MTN valable.",
+    "Escribe un número MTN válido."
+  ],
+  "Please fill in your bank, account number, and account holder name.": [
+    "Indiquez votre banque, le numéro et le nom du compte.",
+    "Escribe tu banco, el número y el nombre de la cuenta."
+  ],
+  "For users in Rwanda, you must select either MTN or Airtel Mobile Money as a payment method.": [
+    "Au Rwanda, choisissez MTN ou Airtel Money.",
+    "En Ruanda, elige MTN o Airtel Money."
+  ],
+  "An error occurred while loading photobook details.": [
+    "Impossible de charger ce livre photo.",
+    "No se pudo cargar este fotolibro."
+  ],
+  "Failed to load photobook details. Please try again.": [
+    "Impossible de charger ce livre photo. Réessayez.",
+    "No se pudo cargar este fotolibro. Inténtalo otra vez."
+  ],
+  "Photobook not found.": [
+    "Ce livre photo est introuvable.",
+    "No encontramos este fotolibro."
+  ],
+  "Photographer Editing": [
+    "Chez le photographe",
+    "Con el fotógrafo"
+  ],
+  "Resubmitted / Pending Payment": [
+    "Renvoyé, à payer",
+    "Devuelto, por pagar"
+  ],
+  "Sent to Photographer": [
+    "Envoyé au photographe",
+    "Enviado al fotógrafo"
+  ],
+  "Add a picture of this project before saving it.": [
+    "Ajoutez une photo de ce travail avant d’enregistrer.",
+    "Añade una foto de este trabajo antes de guardar."
+  ],
+  "Availability added successfully": [
+    "Vos jours sont enregistrés",
+    "Tus días están guardados"
+  ],
+  "Cover photo saved successfully": [
+    "La photo de couverture est enregistrée",
+    "La foto de portada está guardada"
+  ],
+  "Equipment added successfully": [
+    "Le matériel est ajouté",
+    "El equipo está añadido"
+  ],
+  "Equipment name is required": [
+    "Indiquez le nom du matériel",
+    "Escribe el nombre del equipo"
+  ],
+  "Experience deleted successfully": [
+    "Le travail est supprimé",
+    "El trabajo está eliminado"
+  ],
+  "Failed to add equipment": [
+    "Impossible d’ajouter ce matériel",
+    "No se pudo añadir este equipo"
+  ],
+  "Failed to delete experience": [
+    "Impossible de supprimer ce travail",
+    "No se pudo eliminar este trabajo"
+  ],
+  "Failed to delete project": [
+    "Impossible de supprimer cette photo",
+    "No se pudo eliminar esta foto"
+  ],
+  "Failed to delete skill": [
+    "Impossible de supprimer ce savoir-faire",
+    "No se pudo eliminar esta habilidad"
+  ],
+  "Failed to save package": [
+    "Impossible d’enregistrer le forfait",
+    "No se pudo guardar el paquete"
+  ],
+  "Failed to save project": [
+    "Impossible d’enregistrer cette photo",
+    "No se pudo guardar esta foto"
+  ],
+  "Failed to save profile": [
+    "Impossible d’enregistrer votre profil",
+    "No se pudo guardar tu perfil"
+  ],
+  "Finish your profile first": [
+    "Terminez d’abord votre profil",
+    "Primero termina tu perfil"
+  ],
+  "Image size should be less than 5MB": [
+    "La photo doit faire moins de 5 Mo",
+    "La foto debe pesar menos de 5 MB"
+  ],
+  "Not authenticated": [
+    "Reconnectez-vous, s’il vous plaît",
+    "Entra otra vez, por favor"
+  ],
+  "Only letters, spaces, hyphens and apostrophes allowed": [
+    "Seulement des lettres, des espaces, des tirets et des apostrophes",
+    "Solo letras, espacios, guiones y apóstrofos"
+  ],
+  "Only letters, numbers and underscores allowed": [
+    "Seulement des lettres, des chiffres et le tiret bas",
+    "Solo letras, números y guion bajo"
+  ],
+  "Our team needs a few more things before it can look at your profile. The card at the top of this page says what.": [
+    "Il nous manque encore quelques informations avant de regarder votre profil. Le haut de cette page dit lesquelles.",
+    "Nos faltan algunas cosas antes de mirar tu perfil. Arriba en esta página dice cuáles."
+  ],
+  "Please select an image file": [
+    "Choisissez une photo",
+    "Elige una foto"
+  ],
+  "Profile picture saved successfully": [
+    "Votre photo est enregistrée",
+    "Tu foto está guardada"
+  ],
+  "Project added successfully": [
+    "La photo est ajoutée",
+    "La foto está añadida"
+  ],
+  "Project deleted successfully": [
+    "La photo est supprimée",
+    "La foto está eliminada"
+  ],
+  "Project title is required": [
+    "Donnez un titre à cette photo",
+    "Ponle un título a esta foto"
+  ],
+  "Skill added successfully": [
+    "C’est ajouté",
+    "Añadido"
+  ],
+  "Skill deleted successfully": [
+    "C’est supprimé",
+    "Eliminado"
+  ],
+  "Skill name is required": [
+    "Indiquez un nom",
+    "Escribe un nombre"
+  ],
+  "This project is already saved. To change it, choose a new picture first.": [
+    "Cette photo est déjà enregistrée. Pour la changer, choisissez-en d’abord une autre.",
+    "Esta foto ya está guardada. Para cambiarla, elige primero otra."
+  ],
+  "Your username can be at most 40 characters.": [
+    "Votre nom peut avoir 40 caractères au plus.",
+    "Tu nombre puede tener 40 caracteres como mucho."
+  ],
+  "Failed to upload profile picture. Please try again.": [
+    "Impossible d’envoyer votre photo. Réessayez.",
+    "No se pudo subir tu foto. Inténtalo otra vez."
+  ],
+  "Location / Address is required. Please fill in at least your district and country.": [
+    "Indiquez au moins votre district et votre pays.",
+    "Escribe al menos tu distrito y tu país."
+  ],
+  "Please enter a valid phone number.": [
+    "Indiquez un numéro de téléphone valable.",
+    "Escribe un número de teléfono válido."
+  ],
+  "Profile updated successfully!": [
+    "Votre profil est enregistré.",
+    "Tu perfil está guardado."
+  ],
+  "Add a title for this album.": [
+    "Donnez un titre à cet album.",
+    "Ponle un título a este álbum."
+  ],
+  "Not visible on Find my photos": [
+    "Pas visible sur « Trouver mes photos »",
+    "No visible en «Encontrar mis fotos»"
+  ],
+  "Preparing the photos did not finish. Click Retry publishing and it starts again. Nothing is uploaded twice.": [
+    "La préparation des photos s’est arrêtée. Appuyez sur Réessayer et elle reprend. Rien n’est envoyé deux fois.",
+    "La preparación de las fotos se paró. Pulsa Reintentar y sigue. Nada se sube dos veces."
+  ],
+  "Preparing the photos is taking longer than usual. It keeps going on our side. Click Retry publishing in a minute to check.": [
+    "La préparation des photos est plus longue que d’habitude. Elle continue chez nous. Vérifiez dans une minute avec Réessayer.",
+    "Preparar las fotos tarda más de lo normal. Seguimos con ello. Compruébalo en un minuto con Reintentar."
+  ],
+  "Preparing your photos. Buyers can already find the ones that are ready.": [
+    "Vos photos se préparent. Celles qui sont prêtes se trouvent déjà.",
+    "Tus fotos se están preparando. Las que están listas ya se encuentran."
+  ],
+  "Published, but no faces were detected yet. A selfie search only matches photos with a clear face.": [
+    "Publié, mais aucun visage n’a encore été trouvé. La recherche par selfie marche seulement avec un visage net.",
+    "Publicado, pero aún no encontramos caras. La búsqueda con selfi solo funciona con una cara clara."
+  ],
+  "Saved as draft": [
+    "Gardé pour plus tard",
+    "Guardado para después"
+  ],
+  "Saved as draft, not yet submitted": [
+    "Gardé, pas encore envoyé",
+    "Guardado, sin enviar"
+  ],
+  "Submit it for review when you are ready. It is not visible to buyers until it is approved.": [
+    "Envoyez-le quand il est prêt. Personne ne le voit avant que nous l’ayons accepté.",
+    "Envíalo cuando esté listo. Nadie lo ve hasta que lo aceptemos."
+  ],
+  "Submitted for review": [
+    "Envoyé pour examen",
+    "Enviado para revisión"
+  ],
+  "The album is saved but is not on Find my photos yet. Click Retry publishing.": [
+    "L’album est enregistré, mais pas encore sur « Trouver mes photos ». Appuyez sur Réessayer.",
+    "El álbum está guardado, pero aún no en «Encontrar mis fotos». Pulsa Reintentar."
+  ],
+  "We lost the connection before the photos were published. Check your internet and click Retry publishing.": [
+    "La connexion s’est coupée avant la publication. Vérifiez votre réseau et appuyez sur Réessayer.",
+    "Se cortó la conexión antes de publicar. Revisa tu red y pulsa Reintentar."
+  ],
+  "We'll notify you when it's live": [
+    "Nous vous prévenons quand il est en ligne",
+    "Te avisamos cuando esté en línea"
+  ],
+  "Failed to delete message. Please try again.": [
+    "Impossible de supprimer le message. Réessayez.",
+    "No se pudo eliminar el mensaje. Inténtalo otra vez."
+  ],
+  "Failed to edit message. Please try again.": [
+    "Impossible de modifier le message. Réessayez.",
+    "No se pudo editar el mensaje. Inténtalo otra vez."
+  ],
+  "Failed to send message. Please try again.": [
+    "Impossible d’envoyer le message. Réessayez.",
+    "No se pudo enviar el mensaje. Inténtalo otra vez."
+  ],
+  "A solid option worth a look": [
+    "Un bon choix à regarder",
+    "Una buena opción para mirar"
   ]
 }
