@@ -14,6 +14,7 @@ import Dialog from '../Dialog';
 import { Choice, Dots, Find, Nothing, Pick, Sure, Top, useKitWords } from '../kit';
 import { Missing, Pen, Shape, Sign, named } from '../parts';
 import { Face } from '../talk/Inbox';
+import Tip from './Tip';
 import { usePeopleWords } from './words';
 import './people.css';
 
@@ -56,6 +57,7 @@ export default function Crew({ ctl: c }: { ctl: C }) {
       {c.selectedPhotographer && <Who c={c} p={c.selectedPhotographer} pay={pay} inbox={inbox(c.selectedPhotographer)} />}
       {c.showRebookModal && c.rebookPhotographer && <Again c={c} p={c.rebookPhotographer} inbox={inbox(c.rebookPhotographer)} />}
       {c.showReviewModal && c.reviewPhotographer && <Review c={c} p={c.reviewPhotographer} />}
+      {c.tipEventId && c.pendingReviewPhotographer && <Tip eventId={c.tipEventId} name={first(c.pendingReviewPhotographer)} onDone={(paid) => { c.setSuccessMessage(paid ? w.tip.thanks(first(c.pendingReviewPhotographer!)) : w.tip.out); c.setTipEventId(null); c.setPendingReviewPhotographer(null); c.setShowSuccessModal(true); }} />}
       {c.showReportModal && c.reportPhotographer && <Report c={c} p={c.reportPhotographer} />}
       {c.showInviteModal && <Invite c={c} />}
       {c.showPaymentModal && paid && <PayNowModal isOpen onClose={() => { c.setShowPaymentModal(false); c.setPaymentBooking(null); }} payment={paid} onPaymentSuccess={() => { c.setShowPaymentModal(false); c.setPaymentBooking(null); c.retryPhotographers(); }} />}

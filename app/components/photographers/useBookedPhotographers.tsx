@@ -146,6 +146,8 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
   const [customTipAmount, setCustomTipAmount] = useState('');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   // New states for tip flow
+  /** The event a tip may be given for, right after its review. */
+  const [tipEventId, setTipEventId] = useState<string | null>(null);
   const [showTipPromptModal, setShowTipPromptModal] = useState(false);
   const [showTipSelectionModal, setShowTipSelectionModal] = useState(false);
   const [showTipPaymentModal, setShowTipPaymentModal] = useState(false);
@@ -608,13 +610,17 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
       // Close review modal and reset
       setShowReviewModal(false);
+      const reviewed = selectedReviewEventId;
       setReviewRating(5);
       setReviewText('');
       setSelectedReviewEventId('');
       setReviewEvents([]);
       setReviewError(null);
 
-      // The tip step is off. Its "payment" screen never charged anything: it only
+      // The look has a tip step that is really paid (app/look/people/Tip.tsx).
+      if (look) { setTipEventId(reviewed); return; }
+
+      // In the older views the tip step is off. Its "payment" screen never charged anything: it only
       // called record-tip, which the backend used to accept and book as a paid tip
       // for the photographer, and now refuses. A tip must go through a real
       // gateway checkout before this prompt comes back.
@@ -855,6 +861,8 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
 
 
   return {
+    tipEventId,
+    setTipEventId,
     photographersLoaded,
     photographersError,
     retryPhotographers,

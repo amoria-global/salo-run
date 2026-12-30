@@ -3,6 +3,7 @@
 // app/pages/photographer/profile.tsx's behaviour, moved verbatim into a hook so the classic page and the Compact Glass page share one source
 // of truth (no behaviour change).
 import React, { useState, useRef, useMemo, useEffect, useCallback } from "react";
+import { planAvailability } from '@/lib/availabilityPlan';
 import { useRouter, useSearchParams } from "next/navigation";
 import localforage from "localforage";
 import { platformAlert } from "@/app/components/PlatformAlert";
@@ -774,13 +775,22 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
     if (!user) return;
     setIsSavingAvailability(true);
     try {
-      const daysToSave = daysOfWeek.filter(day => basicInfo.availability?.[day]?.enabled);
+      const plan = planAvailability(user.availabilities ?? [], daysOfWeek.map(day => {
+        const d = basicInfo.availability?.[day] ?? defaultAvailability[day];
+        return { day, enabled: !!d?.enabled, start: parseTimeToAPI(d?.startTime ?? ''), end: parseTimeToAPI(d?.endTime ?? '') };
+      }));
+      const send = async (path: string, body?: { day: string; start: string; end: string }) => {
+        const res = await dashboardAuthFetch(`${getApiUrl()}/api/remote/photographer/${path}`, {
+          method: 'POST', headers: body ? { 'Content-Type': 'application/json' } : {},
+          ...(body ? { body: JSON.stringify({ dayOfWeek: body.day.toUpperCase(), startTime: body.start, endTime: body.end }) } : {}),
+        });
+        return res.ok && (await res.json().catch(() => null))?.action !== 0;
+      };
       let allSuccess = true;
-      for (const day of daysToSave) {
-        const dayData = basicInfo.availability[day];
-        const success = await addAvailabilityToAPI(day, dayData.startTime, dayData.endTime);
-        if (!success) allSuccess = false;
-      }
+      for (const d of plan.add) allSuccess = await send('add-availability', d) && allSuccess;
+      for (const d of plan.change) allSuccess = await send(`update-availability/${d.id}`, d) && allSuccess;
+      for (const id of plan.remove) allSuccess = await send(`delete-availability/${id}`) && allSuccess;
+      await refreshUserProfile();
       if (allSuccess) {
         showToast('success', 'Availability saved successfully!');
       } else {
@@ -796,7 +806,7 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   // Validation handlers for sensitive input fields
   const handleFullNameChange = (value: string) => {
     // Allow only letters, spaces, and common name characters (hyphens, apostrophes)
-    if (value === '' || /^[a-zA-Z\s'-]*$/.test(value)) {
+    if (value === '' || /^[\p{L}\p{M}\s'’.-]*$/u.test(value)) {
       setBasicInfo(prev => ({ ...prev, fullName: value }));
       setValidationErrors(prev => ({ ...prev, fullName: '' }));
     } else {
@@ -2049,6 +2059,11 @@ export function usePhotographerProfile(userType: 'photographer' | 'freelancer' =
   };
 
   const removeExperience = async (id: string) => {
+    // Added on this page and never saved: there is nothing on the server to delete.
+    if (/^[0-9]{12,}$/.test(id)) {
+      setExperienceData(prev => ({ ...prev, experiences: prev.experiences.filter(e => e.id !== id) }));
+      return;
+    }
     const success = await deleteExperienceFromAPI(id);
     if (success) {
       setExperienceData(prev => ({
