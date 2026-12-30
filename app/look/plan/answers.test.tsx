@@ -38,6 +38,12 @@ describe('agreeing on a price', () => {
     expect(chosen).not.toHaveBeenCalled(); expect(text()).toContain('The sum is USD 225, not RWF 50,000'); expect(text()).toContain('Nothing has been paid yet.');
     await press('Go to payment'); expect(chosen).toHaveBeenCalledTimes(1);
   });
+  it('does not offer a price the photographer never said yes to', async () => {
+    await open({ candidates: [who({ deliveryPolicy: 'PHOTOGRAPHER_PACKAGE', pricingMode: 'PACKAGE', matchedPackageId: 'k1', matchedPackageName: 'full day', matchedPackagePrice: 450 })] }); await toPrice();
+    const own = [...document.querySelectorAll('label')].find((l) => l.textContent!.startsWith('Your own offer'))!; expect(own.querySelector('input')!.disabled).toBe(true); expect(own.textContent).toContain('They asked for the price of a package');
+    expect(text()).toContain('Book and pay USD 225');
+  });
+  it('shows an accepted offer in francs when only the delivery is theirs', async () => { await open({ candidates: [who({ deliveryPolicy: 'PHOTOGRAPHER_PACKAGE', pricingMode: 'CLIENT_OFFER' })] }); expect(text()).toContain('RWF 100,000Takes your offer'); });
   it('books once, however often it is pressed', async () => {
     select.mockReturnValue(new Promise(() => {})); await open(); await toPrice(); await press(/^Book and pay/); expect([...document.querySelectorAll('button')].find((b) => b.textContent === 'Booking')!.disabled).toBe(true); expect(select).toHaveBeenCalledTimes(1);
   });

@@ -5,14 +5,14 @@
  */
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { clientAlbumLink } from '@/app/components/gallery/useClientGallery';
 import { useAlbumDetail } from '@/app/components/gallery/useAlbumDetail';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { archivedOn, archiveFeeText } from '@/lib/archivedCopy';
-import { rowsOf, useAsk } from '../ask';
-import { isSingle, useDesign, useDesignWords } from '../designs/designs';
+import { rowsOf, saveSetting, useAsk } from '../ask';
+import { isSingle, useAccountDesign, useDesignWords, type Design } from '../designs/designs';
 import Hang from '../designs/Hang';
 import Picker from '../designs/Picker';
 import Print from '../designs/Print';
@@ -33,8 +33,9 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
   const c = useAlbumDetail(role), w = usePhotoWords(), { t, language } = useLanguage(), a = c.album, base = `/user/${role}`;
   // The page of one album does not carry its share code, the list does.
   const [list] = useAsk<Row[]>('/api/remote/customer/albums'), code = rowsOf(list).find((x) => x.id === a?.id)?.shareCode ?? null, link = clientAlbumLink({ shareCode: code });
-  // An album belongs to several people and the server keeps no design for it, so everybody chooses for their own device.
-  const look = useDesign('album', a?.id, null), design = look.design, dw = useDesignWords(), [picking, setPicking] = useState(false);
+  // An album belongs to several people, so everybody has a design of their own, kept with their account.
+  const kept = `/api/remote/${role === 'client' ? 'customer' : 'coordinator'}/preferences`, [prefs] = useAsk<Record<string, string>>(kept), keepDesign = useCallback((d: Design) => saveSetting(`${kept}/album_design_${a?.id}`, d), [kept, a?.id]);
+  const look = useAccountDesign(a?.id, prefs.state === 'here' ? prefs.data?.[`album_design_${a?.id}`] ?? null : undefined, keepDesign), design = look.design, dw = useDesignWords(), [picking, setPicking] = useState(false);
   const [choosing, setChoosing] = useState(false), [chosen, setChosen] = useState<Set<number>>(new Set()), [share, setShare] = useState(false), [saving, setSaving] = useState<{ at: number; of: number } | null>(null), [said, setSaid] = useState<string | null>(null), last = useRef(-1), stop = useRef(false), press = useRef(0);
   const images = useMemo(() => a?.images ?? [], [a]), name = named(a?.title);
   useEffect(() => () => { stop.current = true; }, []);

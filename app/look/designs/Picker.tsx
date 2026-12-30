@@ -38,7 +38,7 @@ export default function Picker({ forAll, busy, failed, onClose, ...rest }: Param
       <h2 id={id}><Pen text={w.title} brand={false} /></h2>
       <p>{forAll ? w.book : w.mine}</p>
       <Designs {...rest} />
-      {failed && <p className="wrong" role="alert">{w.failed}</p>}
+      {failed && <p className="wrong" role="alert">{forAll ? w.failed : w.failedMine}</p>}
       <div className="dg-acts"><button type="button" className="ln-btn ln-btn-pink" disabled={busy} onClick={onClose}>{busy ? w.saving : w.done}</button></div>
     </Dialog>
   );

@@ -48,6 +48,7 @@ interface CandidatesShortlistModalProps {
 }
 
 const TIER_ROW = 4;
+const acceptedOffer = (c: CandidateSummary) => c.deliveryPolicy !== 'PHOTOGRAPHER_PACKAGE' || c.pricingMode === 'CLIENT_OFFER';
 
 /**
  * The client's view of a posted event, matching the mobile app (`event/candidates.tsx` + `CandidateCard.tsx`):
@@ -206,6 +207,7 @@ export default function CandidatesShortlistModal({
     }
   }, [choosing, choosingPackages, nearestChoosingPkgId, selectedPackageChoice]);
 
+  /** An answer that asks for the photographer's own package is no yes to the client's price. The server refuses it as well. */
   const openChoosingModal = useCallback(
     (cand: CandidateSummary, explicitPackageId?: string) => {
       setEscrow(50);
@@ -217,7 +219,7 @@ export default function CandidatesShortlistModal({
         (cand.matchedPackageId || cand.matchedPackagePrice != null || cand.proposedPrice != null)
       ) {
         setSelectedPackageChoice(cand.matchedPackageId || '__suggested_pkg__');
-      } else if (eventBudget != null && eventBudget > 0) {
+      } else if (eventBudget != null && eventBudget > 0 && acceptedOffer(cand)) {
         setSelectedPackageChoice('CLIENT_OFFER');
       } else if (cand.matchedPackageId) {
         setSelectedPackageChoice(cand.matchedPackageId);
@@ -319,7 +321,7 @@ export default function CandidatesShortlistModal({
       line: [data?.eventDate, data?.startTime && `${hhmm(data.startTime)}–${hhmm(data.endTime)}`, data?.city || data?.venue, budgetLabel(data?.minBudget, data?.maxBudget)].filter(Boolean).join(', '),
       charge: (c) => candidateChargingSummary(c, eventBudget, 'RWF'), pageOf: (c) => (c.slug ? `${getLandingUrl()}/${c.slug}` : `${getLandingUrl()}/user/photographers/view-profile?id=${encodeURIComponent(c.photographerId)}`),
       detail, setDetail, choosing, choose: (c) => { setNotice(null); openChoosingModal(c); }, stop: () => { if (!submitting) { setDetail(choosing); setChoosing(null); } },
-      packages: choosingPackages, loadingPackages: packagesLoading, suggestedId: choosing?.deliveryPolicy === 'PHOTOGRAPHER_PACKAGE' && choosing.pricingMode !== 'CLIENT_OFFER' ? choosingPackages.find((p) => p.id === choosing.matchedPackageId || p.id === '__suggested_pkg__')?.id ?? null : null, nearestId: nearestChoosingPkgId,
+      packages: choosingPackages, loadingPackages: packagesLoading, suggestedId: choosing?.deliveryPolicy === 'PHOTOGRAPHER_PACKAGE' && choosing.pricingMode !== 'CLIENT_OFFER' ? choosingPackages.find((p) => p.id === choosing.matchedPackageId || p.id === '__suggested_pkg__')?.id ?? null : null, nearestId: nearestChoosingPkgId, offerAccepted: !!choosing && acceptedOffer(choosing),
       pick: selectedPackageChoice, setPick: setSelectedPackageChoice, agreed: { amount: agreedPrice, currency: agreedCurrency }, firsts: escrowOptions, first: escrow, setFirst: setEscrow, confirm: () => void confirmChoice(), busy: submitting,
       booked: booked && { name: booked.candidate.name || booked.candidate.photographerName, percent: booked.result?.escrowPercentage ?? escrow, due: promised?.due ?? null, currency: promised?.currency ?? 'RWF', expected: promised?.expected ?? null, expectedCurrency: promised?.expectedCurrency ?? 'RWF', pay: () => onPhotographerSelected(booked.candidate.photographerId, booked.result, booked.candidate) },
       openEvent: () => onPhotographerSelected('', null), repost: data?.canRepost && onRepost ? () => { onClose(); onRepost(); } : undefined, direct: data?.canConvertToDirect ? () => void switchToDirect() : undefined, switching: converting, close: onClose,

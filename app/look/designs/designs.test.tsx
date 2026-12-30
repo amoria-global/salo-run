@@ -10,7 +10,7 @@ import type { PbPhoto } from '@/lib/photobooks';
 import { pagesOf } from '../books/pages';
 import Hang from './Hang';
 import { Designs } from './Picker';
-import { DESIGNS, DESIGN_WORDS, useDesign } from './designs';
+import { DESIGNS, DESIGN_WORDS, useAccountDesign, useDesign } from './designs';
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 let roots: Root[] = [];
@@ -46,6 +46,14 @@ describe('which design somebody sees', () => {
     expect(use('album', 'a1', null).current.design).toBe('black');
     expect(use('album', 'a2', null).current.design).toBe('own');
   });
+});
+
+describe('how somebody sees an album, on every device of theirs', () => {
+  const useIt = (saved: string | null | undefined, save = vi.fn().mockResolvedValue(null)) => { const now = {} as { current: ReturnType<typeof useAccountDesign> }; function Probe() { now.current = useAccountDesign('a1', saved, save); return null; } show(<Probe />); return Object.assign(now, { save }); };
+  it('is what the account says, not what this device remembers from before', () => { localStorage.setItem('ck_design:album:a1', 'oak'); expect(useIt('leather').current.design).toBe('leather'); expect(localStorage.getItem('ck_design:album:a1')).toBe('leather'); });
+  it('is what this device remembers while the account has not answered, so nothing jumps', () => { localStorage.setItem('ck_design:album:a1', 'oak'); expect(useIt(undefined).current.design).toBe('oak'); });
+  it('is saved with the account at once', async () => { const x = useIt(null); await act(() => x.current.choose('instant')); expect(x.save).toHaveBeenCalledWith('instant'); expect(x.current).toMatchObject({ design: 'instant', failed: false, busy: false }); });
+  it('stays on this device, and says so, when the account cannot be reached', async () => { const x = useIt(null, vi.fn().mockRejectedValue(new Error('no'))); await act(() => x.current.choose('black')); expect(x.current).toMatchObject({ design: 'black', failed: true }); expect(localStorage.getItem('ck_design:album:a1')).toBe('black'); });
 });
 
 describe('choosing', () => {

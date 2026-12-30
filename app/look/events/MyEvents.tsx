@@ -81,7 +81,7 @@ function Poster({ e, c, role, today }: { e: Ev; c: Ctl; role: R; today: string }
     <li className="poster" data-over={over || undefined}>
       <Link href={at} className="poster-art" aria-label={`${w.open}: ${name}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {e.coverImage ? <img src={e.coverImage} alt="" loading="lazy" onError={(x) => { x.currentTarget.hidden = true; }} /> : <i>{name.slice(0, 1)}</i>}
+        {e.coverImage ? <img src={e.coverImage} alt="" loading="lazy" onError={(x) => { x.currentTarget.hidden = true; }} /> : <i aria-hidden="true">{name.slice(0, 1)}</i>}
         {d && <span className="poster-day"><b>{d.getDate()}</b>{d.toLocaleDateString(language, { month: 'short' })}</span>}
         <span className="poster-say"><small>{[e.category && t(e.category), away !== null && !over && (away < 0 ? '' : away === 0 ? w.today : away === 1 ? w.tomorrow : w.inDays(away))].filter(Boolean).join(', ')}</small><b>{name}</b><span>{[time, place].filter(Boolean).join(', ')}</span></span>
       </Link>

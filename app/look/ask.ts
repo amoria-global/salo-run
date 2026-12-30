@@ -18,6 +18,14 @@ export async function fetchData<T>(path: string): Promise<T> {
   return body.data as T;
 }
 
+/** One setting of the person. What was asked before is forgotten, so the next page does not show the old answer. */
+export async function saveSetting(path: string, value: string): Promise<void> {
+  const res = await dashboardAuthFetch(`${getApiUrl()}${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value }) }), body = await res.json().catch(() => null);
+  if (!res.ok || body?.action !== 1) throw new Error(body?.message ?? `${res.status}`);
+  const list = path.slice(0, path.lastIndexOf('/'));
+  for (const place of [...kept.keys()]) if (place.endsWith(`|${list}`)) kept.set(place, { ...(kept.get(place) as object), [path.slice(list.length + 1)]: value });
+}
+
 /** {@code from}: where the data comes from, a path or a function. Null asks nothing. */
 export function useAsk<T>(key: string | null, load?: () => Promise<T>): [Answer<T>, () => void] {
   const { user } = useDashboardAuth(), who = user?.id;
