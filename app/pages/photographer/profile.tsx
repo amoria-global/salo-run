@@ -22,6 +22,8 @@ import KycBadge from '../../components/KycBadge';
 import KycVerificationModal from '../../components/KycVerificationModal';
 import { usePhotographerProfile, type PhotographerProfileController } from '../../components/profile/usePhotographerProfile';
 import { useUiGlass } from '../../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookStudio from '@/app/look/you/Studio';
 import GlassProfile from '../../components/glass/pages/GlassProfile';
 import { useDashboardAuth, dashboardAuthFetch } from '../../providers/AuthProvider';
 import { usePermissions } from '@/app/lib/usePermissions';
@@ -3798,7 +3800,8 @@ const ClassicProfile = ({ ctl }: { ctl: PhotographerProfileController }) => {
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PhotographerProfilePage = ({ userType = 'photographer' }: PhotographerProfilePageProps) => {
   const ctl = usePhotographerProfile(userType);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookStudio ctl={ctl} />;
   return glass ? <GlassProfile ctl={ctl} /> : <ClassicProfile ctl={ctl} />;
 };
 

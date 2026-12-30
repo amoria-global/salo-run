@@ -12694,5 +12694,1065 @@
   "Permanently delete my account": [
     "Supprimer mon compte pour toujours",
     "Borrar mi cuenta para siempre"
+  ],
+  "Add Delivery Policy": [
+    "Ajouter vos délais de livraison",
+    "Añadir tus plazos de entrega"
+  ],
+  "Add at least one package before publishing.": [
+    "Ajoutez au moins un forfait avant de publier.",
+    "Añade al menos un paquete antes de publicar."
+  ],
+  "Add custom included item...": [
+    "Ajouter autre chose de compris...",
+    "Añadir otra cosa incluida..."
+  ],
+  "Add custom rule...": [
+    "Ajouter une règle à vous...",
+    "Añadir una regla tuya..."
+  ],
+  "Add item to package...": [
+    "Ajouter au forfait...",
+    "Añadir al paquete..."
+  ],
+  "Back to My Packages (": [
+    "Retour à mes forfaits (",
+    "Volver a mis paquetes ("
+  ],
+  "Basic": [
+    "Simple",
+    "Básico"
+  ],
+  "Complete photography session with edited high-resolution photos and online gallery delivery.": [
+    "Séance photo complète, avec photos retouchées en haute résolution et livraison en galerie en ligne.",
+    "Sesión completa con fotos editadas en alta resolución y entrega en una galería en línea."
+  ],
+  "Custom Title": [
+    "Votre propre titre",
+    "Título propio"
+  ],
+  "Custom add-on name...": [
+    "Nom de votre option...",
+    "Nombre de tu extra..."
+  ],
+  "Default Session Category": [
+    "Catégorie habituelle",
+    "Categoría habitual"
+  ],
+  "Deleting...": [
+    "Suppression...",
+    "Borrando..."
+  ],
+  "Delivery Policy": [
+    "Délais de livraison",
+    "Plazos de entrega"
+  ],
+  "Delivery Turnaround Policy": [
+    "En combien de temps vous livrez",
+    "En cuánto tiempo entregas"
+  ],
+  "Drone Capturing & self-priced extras": [
+    "Drone et options à votre prix",
+    "Dron y extras a tu precio"
+  ],
+  "Drone Capturing (Self-Priced)": [
+    "Images par drone (à votre prix)",
+    "Imágenes con dron (a tu precio)"
+  ],
+  "Drone spotted in menu · Tap to price": [
+    "Drone trouvé dans votre carte · donnez un prix",
+    "Dron visto en tu menú · pon un precio"
+  ],
+  "Duration (Hours)": [
+    "Durée (heures)",
+    "Duración (horas)"
+  ],
+  "Edited Photos": [
+    "Photos retouchées",
+    "Fotos editadas"
+  ],
+  "Edited high-resolution photos • Online gallery delivery": [
+    "Photos retouchées en haute résolution • Galerie en ligne",
+    "Fotos editadas en alta resolución • Galería en línea"
+  ],
+  "Enter custom package title...": [
+    "Le titre de votre forfait...",
+    "El título de tu paquete..."
+  ],
+  "Enter your Drone Capturing price (RWF) — 0 leaves it OFF": [
+    "Votre prix pour le drone (RWF). 0 veut dire que vous ne le proposez pas",
+    "Tu precio para el dron (RWF). 0 significa que no lo ofreces"
+  ],
+  "Flexible hours": [
+    "Heures souples",
+    "Horas flexibles"
+  ],
+  "HIGHEST AMOUNT • DIAMOND": [
+    "LE PLUS GRAND • DIAMANT",
+    "EL MÁS ALTO • DIAMANTE"
+  ],
+  "Included Items (": [
+    "Compris (",
+    "Incluido ("
+  ],
+  "Indoor (": [
+    "Intérieur (",
+    "Interior ("
+  ],
+  "Outdoor (": [
+    "Extérieur (",
+    "Exterior ("
+  ],
+  "Indoor (Studio)": [
+    "Intérieur (studio)",
+    "Interior (estudio)"
+  ],
+  "Outdoor (Events)": [
+    "Extérieur (événements)",
+    "Exterior (eventos)"
+  ],
+  "Loading your packages...": [
+    "Chargement de vos forfaits...",
+    "Cargando tus paquetes..."
+  ],
+  "Manage your Indoor (Studio) and Outdoor (Event) packages, delivery policies, and self-priced Drone Capturing.": [
+    "Vos forfaits en studio et sur place, vos délais de livraison et vos images par drone.",
+    "Tus paquetes en estudio y en eventos, tus plazos de entrega y tus imágenes con dron."
+  ],
+  "Manual Upload": [
+    "Ajouter à la main",
+    "Añadir a mano"
+  ],
+  "My Packages": [
+    "Mes forfaits",
+    "Mis paquetes"
+  ],
+  "Next: Review by Session": [
+    "Ensuite : vérifier par séance",
+    "Después: revisar por sesión"
+  ],
+  "No packages in this view yet": [
+    "Pas encore de forfait ici",
+    "Aún no hay paquetes aquí"
+  ],
+  "OFF (Enter amount to enable)": [
+    "Non proposé (donnez un prix pour le proposer)",
+    "No lo ofreces (pon un precio para ofrecerlo)"
+  ],
+  "Other Studio Policies": [
+    "Autres règles du studio",
+    "Otras reglas del estudio"
+  ],
+  "Package Title (Tier Policy or Custom)": [
+    "Titre du forfait",
+    "Título del paquete"
+  ],
+  "Please enter a valid package price.": [
+    "Donnez un prix valable.",
+    "Pon un precio válido."
+  ],
+  "Please select a currency before publishing.": [
+    "Choisissez une monnaie avant de publier.",
+    "Elige una moneda antes de publicar."
+  ],
+  "Please select a currency.": [
+    "Choisissez une monnaie.",
+    "Elige una moneda."
+  ],
+  "Please select at least one brochure image or PDF.": [
+    "Choisissez au moins une image ou un PDF.",
+    "Elige al menos una imagen o un PDF."
+  ],
+  "Price (": [
+    "Prix (",
+    "Precio ("
+  ],
+  "Price (RWF)": [
+    "Prix (RWF)",
+    "Precio (RWF)"
+  ],
+  "Price needed": [
+    "Prix à donner",
+    "Falta el precio"
+  ],
+  "Publishing...": [
+    "Publication...",
+    "Publicando..."
+  ],
+  "Save Add-ons": [
+    "Enregistrer les options",
+    "Guardar los extras"
+  ],
+  "Save Delivery Policy": [
+    "Enregistrer les délais",
+    "Guardar los plazos"
+  ],
+  "Save Package": [
+    "Enregistrer le forfait",
+    "Guardar el paquete"
+  ],
+  "Update Package": [
+    "Mettre à jour le forfait",
+    "Actualizar el paquete"
+  ],
+  "Tap to add turnaround & studio rules": [
+    "Ajoutez vos délais et vos règles",
+    "Añade tus plazos y tus reglas"
+  ],
+  "Upload & Create Packages": [
+    "Envoyer et créer les forfaits",
+    "Subir y crear paquetes"
+  ],
+  "Upload Document": [
+    "Envoyer un document",
+    "Subir un documento"
+  ],
+  "Upload Menu / Add Packages": [
+    "Envoyer ma carte / ajouter des forfaits",
+    "Subir mi menú / añadir paquetes"
+  ],
+  "+ Upload Menu / Create Package": [
+    "+ Envoyer ma carte / créer un forfait",
+    "+ Subir mi menú / crear un paquete"
+  ],
+  "Upload your existing PDF or photo menu to extract all your packages automatically, or add a custom package manually.": [
+    "Envoyez votre carte en PDF ou en photo et nous en tirons vos forfaits, ou ajoutez-en un à la main.",
+    "Sube tu menú en PDF o foto y sacamos tus paquetes, o añade uno a mano."
+  ],
+  "Upload your menu PDF/photo to organize packages automatically or create a custom package manually.": [
+    "Envoyez votre carte en PDF ou en photo pour classer vos forfaits, ou créez-en un à la main.",
+    "Sube tu menú en PDF o foto para ordenar tus paquetes, o crea uno a mano."
+  ],
+  "e.g. Delivery in 5–7 days via online gallery": [
+    "p. ex. livraison en 5 à 7 jours, en galerie en ligne",
+    "p. ej. entrega en 5 a 7 días, en una galería en línea"
+  ],
+  "Align": [
+    "Alignez",
+    "Alinea"
+  ],
+  "Back (not needed)": [
+    "Verso (pas nécessaire)",
+    "Reverso (no hace falta)"
+  ],
+  "Back side of document is required": [
+    "Il faut aussi le verso",
+    "También hace falta el reverso"
+  ],
+  "Camera access denied or unavailable.": [
+    "La caméra est refusée ou absente.",
+    "La cámara está denegada o no disponible."
+  ],
+  "Center your face in the oval": [
+    "Placez votre visage dans l’ovale",
+    "Pon tu cara dentro del óvalo"
+  ],
+  "Complete current step to continue": [
+    "Terminez cette étape pour continuer",
+    "Termina este paso para seguir"
+  ],
+  "Could not load liveness model. Please refresh and try again.": [
+    "La vérification du visage n’a pas pu être chargée. Actualisez la page et réessayez.",
+    "No se pudo cargar la comprobación de la cara. Actualiza la página e inténtalo otra vez."
+  ],
+  "Date of birth is required": [
+    "Il faut votre date de naissance",
+    "Falta tu fecha de nacimiento"
+  ],
+  "Document type is required": [
+    "Choisissez le type de document",
+    "Elige el tipo de documento"
+  ],
+  "Document type mismatch. Cannot continue": [
+    "Le document ne correspond pas au type choisi",
+    "El documento no coincide con el tipo elegido"
+  ],
+  "Driver": [
+    "Permis",
+    "Conducir"
+  ],
+  "Driver's License": [
+    "Permis de conduire",
+    "Permiso de conducir"
+  ],
+  "Front & back": [
+    "Recto et verso",
+    "Anverso y reverso"
+  ],
+  "Full legal name is required": [
+    "Il faut votre nom complet",
+    "Falta tu nombre completo"
+  ],
+  "Gender is required": [
+    "Choisissez votre genre",
+    "Elige tu género"
+  ],
+  "Go to next step": [
+    "Étape suivante",
+    "Paso siguiente"
+  ],
+  "Government ID document is required": [
+    "Il faut une pièce d’identité",
+    "Hace falta un documento de identidad"
+  ],
+  "Government ID front is required": [
+    "Il faut le recto de la pièce d’identité",
+    "Hace falta el anverso del documento"
+  ],
+  "ID · Back": [
+    "Pièce · verso",
+    "Documento · reverso"
+  ],
+  "Identity check": [
+    "Vérification d’identité",
+    "Comprobación de identidad"
+  ],
+  "KYC submitted successfully": [
+    "Vos papiers sont envoyés",
+    "Tus papeles están enviados"
+  ],
+  "KYC verification": [
+    "Vérification d’identité",
+    "Comprobación de identidad"
+  ],
+  "Liveness model failed to load. Check your connection and try starting the camera.": [
+    "La vérification du visage n’a pas été chargée. Vérifiez votre connexion et relancez la caméra.",
+    "No se cargó la comprobación de la cara. Revisa tu conexión y vuelve a abrir la cámara."
+  ],
+  "Liveness verified! Capturing…": [
+    "C’est bien vous ! Photo en cours…",
+    "¡Eres tú! Tomando la foto…"
+  ],
+  "Loading liveness model…": [
+    "Préparation…",
+    "Preparando…"
+  ],
+  "Preparing camera (downloading liveness model...)": [
+    "Préparation de la caméra...",
+    "Preparando la cámara..."
+  ],
+  "Look straight • Good lighting • No glasses or hat": [
+    "Regardez droit devant • Bonne lumière • Sans lunettes ni chapeau",
+    "Mira al frente • Buena luz • Sin gafas ni gorro"
+  ],
+  "Looking for your face…": [
+    "Nous cherchons votre visage…",
+    "Buscando tu cara…"
+  ],
+  "National ID": [
+    "Carte d’identité",
+    "Documento nacional"
+  ],
+  "Network error. Please try again.": [
+    "Problème de connexion. Réessayez.",
+    "Problema de conexión. Inténtalo otra vez."
+  ],
+  "Passport": [
+    "Passeport",
+    "Pasaporte"
+  ],
+  "Passports only require the photo page.": [
+    "Pour un passeport, la page avec la photo suffit.",
+    "En un pasaporte basta la página con la foto."
+  ],
+  "Photo page only": [
+    "La page avec la photo",
+    "Solo la página con la foto"
+  ],
+  "Place your document on a flat surface with good lighting. Align it inside the frame.": [
+    "Posez le document à plat, avec une bonne lumière, et placez-le dans le cadre.",
+    "Pon el documento en una superficie plana con buena luz, dentro del marco."
+  ],
+  "Please complete all required fields": [
+    "Remplissez tout ce qui est demandé",
+    "Rellena todo lo que se pide"
+  ],
+  "Please review your information before submitting.": [
+    "Relisez avant d’envoyer.",
+    "Revisa tus datos antes de enviar."
+  ],
+  "Previous submission rejected": [
+    "Votre dernier envoi a été refusé",
+    "Tu último envío fue rechazado"
+  ],
+  "Retake the photo, upload a different one, or change the document type above.": [
+    "Reprenez la photo, choisissez-en une autre ou changez le type de document en haut.",
+    "Repite la foto, elige otra o cambia arriba el tipo de documento."
+  ],
+  "Selfie photo is required": [
+    "Il faut une photo de votre visage",
+    "Hace falta una foto de tu cara"
+  ],
+  "Submission failed": [
+    "L’envoi n’a pas marché",
+    "No se pudo enviar"
+  ],
+  "Submit verification": [
+    "Envoyer",
+    "Enviar"
+  ],
+  "Submitting your verification": [
+    "Envoi en cours",
+    "Enviando"
+  ],
+  "Take a clear, well-lit selfie. Center your face inside the oval.": [
+    "Prenez une photo claire de votre visage, au milieu de l’ovale.",
+    "Hazte una foto clara, con la cara en medio del óvalo."
+  ],
+  "Take a selfie with your camera": [
+    "Prenez votre visage en photo",
+    "Hazte una foto de la cara"
+  ],
+  "This does not look like a document. Cannot continue": [
+    "Cela ne ressemble pas à un document",
+    "Esto no parece un documento"
+  ],
+  "This image looks like a credit-card shaped ID, not a passport page. Double-check your selection.": [
+    "Cette image ressemble à une carte, pas à un passeport. Vérifiez votre choix.",
+    "Esta imagen parece una tarjeta, no un pasaporte. Revisa tu elección."
+  ],
+  "This image looks like a passport page, not a credit-card shaped ID. Double-check your selection.": [
+    "Cette image ressemble à un passeport, pas à une carte. Vérifiez votre choix.",
+    "Esta imagen parece un pasaporte, no una tarjeta. Revisa tu elección."
+  ],
+  "This looks like a face photo, not an identification document. The face fills too much of the image. Please photograph the entire document (ID card or passport page).": [
+    "C’est une photo de visage, pas un document. Photographiez tout le document.",
+    "Es una foto de una cara, no un documento. Fotografía el documento entero."
+  ],
+  "Too dark. Move to a well-lit area": [
+    "Trop sombre. Allez vers la lumière",
+    "Muy oscuro. Ve a un sitio con luz"
+  ],
+  "Too slow. Retrying this step…": [
+    "Trop lent. On recommence…",
+    "Muy lento. Repetimos…"
+  ],
+  "Verify your identity to unlock withdrawals and full platform features.": [
+    "Montrez que c’est vous pour pouvoir retirer votre argent.",
+    "Demuestra que eres tú para poder retirar tu dinero."
+  ],
+  "We could not start a secure verification session. Check your connection and try again.": [
+    "La vérification n’a pas pu commencer. Vérifiez votre connexion et réessayez.",
+    "No se pudo empezar la comprobación. Revisa tu conexión e inténtalo otra vez."
+  ],
+  "We could not start your camera. Check that your browser has camera permission": [
+    "La caméra ne démarre pas. Autorisez-la dans votre navigateur",
+    "La cámara no se abre. Permítela en tu navegador"
+  ],
+  "Wrong document. Cannot continue": [
+    "Ce n’est pas le bon document",
+    "No es el documento correcto"
+  ],
+  "You must be at least 18 years old to complete verification": [
+    "Il faut avoir 18 ans ou plus",
+    "Hay que tener 18 años o más"
+  ],
+  "of document inside the frame": [
+    "du document dans le cadre",
+    "del documento dentro del marco"
+  ],
+  "or upload a photo instead": [
+    "ou envoyez une photo",
+    "o sube una foto"
+  ],
+  "Approximate area · about 1 km": [
+    "Zone approximative · environ 1 km",
+    "Zona aproximada · alrededor de 1 km"
+  ],
+  "Area search is unavailable right now.": [
+    "La recherche ne marche pas en ce moment.",
+    "La búsqueda no funciona ahora."
+  ],
+  "Areas only, no street addresses. Only areas in countries Connekyt supports are listed.": [
+    "Des quartiers seulement, pas d’adresses, dans les pays où Connekyt travaille.",
+    "Solo barrios, sin direcciones, en los países donde trabaja Connekyt."
+  ],
+  "Checking this area…": [
+    "Nous vérifions ce quartier…",
+    "Comprobando esta zona…"
+  ],
+  "Choose an area or neighbourhood, not a street address.": [
+    "Choisissez un quartier, pas une adresse.",
+    "Elige un barrio, no una dirección."
+  ],
+  "Choose the area or neighbourhood where you usually work. We place you on the map at its centre.": [
+    "Choisissez le quartier où vous travaillez le plus. Nous vous plaçons en son centre sur la carte.",
+    "Elige el barrio donde más trabajas. Te ponemos en su centro en el mapa."
+  ],
+  "Clients see this approximate area and a rounded distance. Your address is never shown.": [
+    "Les clients voient cette zone approximative et une distance arrondie, jamais votre adresse.",
+    "Los clientes ven esta zona aproximada y una distancia redondeada, nunca tu dirección."
+  ],
+  "Connekyt is not available in that country yet.": [
+    "Connekyt n’est pas encore dans ce pays.",
+    "Connekyt aún no está en ese país."
+  ],
+  "Loading your service area…": [
+    "Chargement de votre zone…",
+    "Cargando tu zona…"
+  ],
+  "Map of your service area, approximate": [
+    "Carte de votre zone, approximative",
+    "Mapa de tu zona, aproximado"
+  ],
+  "Not set · you're not on the map. Clients searching nearby will find you once you choose an area.": [
+    "Vous n’êtes pas encore sur la carte. Choisissez une zone et les clients proches vous trouvent.",
+    "Aún no estás en el mapa. Elige una zona y los clientes cercanos te encuentran."
+  ],
+  "Remove my area": [
+    "Retirer ma zone",
+    "Quitar mi zona"
+  ],
+  "Removing takes you off the map straight away.": [
+    "Vous disparaissez aussitôt de la carte.",
+    "Desapareces del mapa enseguida."
+  ],
+  "Removing…": [
+    "Un instant…",
+    "Un momento…"
+  ],
+  "Save service area": [
+    "Enregistrer ma zone",
+    "Guardar mi zona"
+  ],
+  "Search area or neighbourhood": [
+    "Chercher un quartier",
+    "Buscar un barrio"
+  ],
+  "Service area": [
+    "Où vous travaillez",
+    "Dónde trabajas"
+  ],
+  "Try a nearby neighbourhood or district.": [
+    "Essayez un quartier voisin.",
+    "Prueba un barrio cercano."
+  ],
+  "We could not check that area right now.": [
+    "Ce quartier n’a pas pu être vérifié.",
+    "No se pudo comprobar esa zona."
+  ],
+  "We could not load your service area.": [
+    "Votre zone n’a pas pu être chargée.",
+    "No se pudo cargar tu zona."
+  ],
+  "We could not remove your service area. Please try again.": [
+    "Votre zone n’a pas pu être retirée. Réessayez.",
+    "No se pudo quitar tu zona. Inténtalo otra vez."
+  ],
+  "We could not save your service area. Please try again.": [
+    "Votre zone n’a pas pu être enregistrée. Réessayez.",
+    "No se pudo guardar tu zona. Inténtalo otra vez."
+  ],
+  "Where you appear on the map. Clients see an approximate area, never your address.": [
+    "Votre place sur la carte. Les clients voient une zone approximative, jamais votre adresse.",
+    "Tu lugar en el mapa. Los clientes ven una zona aproximada, nunca tu dirección."
+  ],
+  "You're off the map": [
+    "Vous n’êtes plus sur la carte",
+    "Ya no estás en el mapa"
+  ],
+  "approximate area": [
+    "zone approximative",
+    "zona aproximada"
+  ],
+  "Clients who use Post My Event are matched with photographers automatically. Your public Instagram profile is one of the things that helps us get to know your work.": [
+    "Quand un client décrit son événement, nous cherchons les photographes qui conviennent. Votre Instagram public nous aide à connaître votre travail.",
+    "Cuando un cliente describe su evento, buscamos fotógrafos que encajen. Tu Instagram público nos ayuda a conocer tu trabajo."
+  ],
+  "We only look at public profile information. We never post, message or ask for your password.": [
+    "Nous regardons seulement ce qui est public. Nous ne publions rien, n’écrivons à personne et ne demandons jamais votre mot de passe.",
+    "Solo miramos lo público. No publicamos, no escribimos a nadie y nunca pedimos tu contraseña."
+  ],
+  "It is optional and you can remove it at any time.": [
+    "C’est facultatif et vous pouvez le retirer à tout moment.",
+    "Es opcional y puedes quitarlo cuando quieras."
+  ],
+  "Connected. Your profile is used for matching.": [
+    "C’est relié. Votre profil nous aide à vous proposer.",
+    "Conectado. Tu perfil nos ayuda a proponerte."
+  ],
+  "Saved. Thank you!": [
+    "Enregistré. Merci !",
+    "Guardado. ¡Gracias!"
+  ],
+  "Saved. We'll check it shortly.": [
+    "Enregistré. Nous le regardons bientôt.",
+    "Guardado. Lo miramos pronto."
+  ],
+  "So we can send you events near you.": [
+    "Pour vous proposer des événements près de vous.",
+    "Para proponerte eventos cerca de ti."
+  ],
+  "Waiting for admin approval to remove your Instagram. Your current Instagram stays until it is approved.": [
+    "Notre équipe regarde votre demande de retrait. En attendant, votre Instagram reste.",
+    "Nuestro equipo mira tu petición de quitarlo. Mientras tanto, tu Instagram sigue ahí."
+  ],
+  "We couldn't find that profile. Check the username, and make sure the account is public.": [
+    "Ce profil est introuvable. Vérifiez le nom et que le compte est public.",
+    "No encontramos ese perfil. Revisa el nombre y que la cuenta sea pública."
+  ],
+  "Your username or a link to your profile, e.g. @yourstudio or instagram.com/yourstudio": [
+    "Votre nom ou le lien de votre profil, p. ex. @votrestudio",
+    "Tu nombre o el enlace de tu perfil, p. ej. @tuestudio"
+  ],
+  "A change could not be saved.": [
+    "Un changement n’a pas pu être enregistré.",
+    "Un cambio no se pudo guardar."
+  ],
+  "Could not load the saved rules.": [
+    "Les règles n’ont pas pu être chargées.",
+    "No se pudieron cargar las reglas."
+  ],
+  "Different prices by location": [
+    "Des prix différents selon le pays",
+    "Precios distintos según el país"
+  ],
+  "Location pricing and access": [
+    "Prix et accès par pays",
+    "Precio y acceso por país"
+  ],
+  "Saved": [
+    "Enregistré",
+    "Guardado"
+  ],
+  "Add price": [
+    "Ajouter un prix",
+    "Añadir un precio"
+  ],
+  "Block": [
+    "Bloquer",
+    "Bloquear"
+  ],
+  "Block place": [
+    "Bloquer ce lieu",
+    "Bloquear este lugar"
+  ],
+  "Charge a different price in some places. A country price wins over its continent, and a continent over the default price.": [
+    "Un autre prix dans certains lieux. Le prix d’un pays passe avant celui du continent, et celui-ci avant le prix habituel.",
+    "Otro precio en algunos lugares. El precio de un país manda sobre el del continente, y este sobre el habitual."
+  ],
+  "Loading places": [
+    "Chargement des lieux",
+    "Cargando lugares"
+  ],
+  "No location rules yet. Everyone pays the same price.": [
+    "Pas encore de règle. Tout le monde paie le même prix.",
+    "Aún sin reglas. Todos pagan lo mismo."
+  ],
+  "Rule type": [
+    "Genre de règle",
+    "Tipo de regla"
+  ],
+  "Search a country or continent": [
+    "Chercher un pays ou un continent",
+    "Buscar un país o continente"
+  ],
+  "We could not load the list of places.": [
+    "La liste des lieux n’a pas pu être chargée.",
+    "No se pudo cargar la lista de lugares."
+  ],
+  "Confirm turn off": [
+    "Oui, désactiver",
+    "Sí, desactivar"
+  ],
+  "Could not copy. Select the key and copy it by hand.": [
+    "La copie n’a pas marché. Sélectionnez la clé et copiez-la à la main.",
+    "No se pudo copiar. Selecciona la clave y cópiala a mano."
+  ],
+  "Enter a code from your authenticator app to turn it off.": [
+    "Écrivez un code de votre application pour désactiver.",
+    "Escribe un código de tu aplicación para desactivarlo."
+  ],
+  "Enter the 6-digit code from your app": [
+    "Écrivez les 6 chiffres de votre application",
+    "Escribe las 6 cifras de tu aplicación"
+  ],
+  "Failed to start setup": [
+    "L’activation n’a pas pu commencer",
+    "No se pudo empezar la activación"
+  ],
+  "It is your only sign-in method. Two-factor authentication protects the money in your wallet, so you will not be able to withdraw until you turn a method back on. Your balance stays safe.": [
+    "C’est votre seul second verrou. Sans lui, vous ne pouvez plus retirer d’argent tant que vous n’en activez pas un autre. Votre solde reste en sécurité.",
+    "Es tu único segundo candado. Sin él no puedes retirar dinero hasta que actives otro. Tu saldo sigue a salvo."
+  ],
+  "Key copied to the clipboard.": [
+    "La clé est copiée.",
+    "La clave está copiada."
+  ],
+  "Or enter this key manually:": [
+    "Ou écrivez cette clé à la main :",
+    "O escribe esta clave a mano:"
+  ],
+  "Resend code": [
+    "Envoyer un nouveau code",
+    "Enviar otro código"
+  ],
+  "Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.)": [
+    "Scannez ce code avec votre application (Google Authenticator, Authy ou une autre)",
+    "Escanea este código con tu aplicación (Google Authenticator, Authy u otra)"
+  ],
+  "That sign-in method is now off.": [
+    "C’est désactivé.",
+    "Está desactivado."
+  ],
+  "Turning this off will disable withdrawals": [
+    "Sans cela, plus de retraits",
+    "Sin esto no hay retiros"
+  ],
+  "Two-factor authentication is on.": [
+    "Le second verrou est activé.",
+    "El segundo candado está activado."
+  ],
+  "Verify & turn on": [
+    "Vérifier et activer",
+    "Comprobar y activar"
+  ],
+  "Your wallet has funds. Turn on two-factor authentication to withdraw them.": [
+    "Il y a de l’argent dans votre portefeuille. Activez le second verrou pour le retirer.",
+    "Hay dinero en tu billetera. Activa el segundo candado para retirarlo."
+  ],
+  "Finish these first": [
+    "Terminez d’abord ceci",
+    "Termina antes esto"
+  ],
+  "We could not delete your account. Please try again.": [
+    "Votre compte n’a pas pu être supprimé. Réessayez.",
+    "No se pudo borrar tu cuenta. Inténtalo otra vez."
+  ],
+  "You can delete your account once these are done. Come back to this page when they are.": [
+    "Vous pourrez supprimer votre compte quand ce sera fait. Revenez alors ici.",
+    "Podrás borrar tu cuenta cuando esté hecho. Vuelve aquí entonces."
+  ],
+  "Something our team needs is still missing. The card at the top of this page says what.": [
+    "Il manque encore quelque chose à notre équipe. La carte en haut de cette page dit quoi.",
+    "A nuestro equipo aún le falta algo. La tarjeta de arriba dice qué."
+  ],
+  "We look at it and write to you as soon as clients can find you. Until then you can keep working on it.": [
+    "Nous le regardons et vous écrivons dès que les clients peuvent vous trouver. D’ici là, vous pouvez continuer.",
+    "Lo miramos y te escribimos en cuanto los clientes puedan encontrarte. Mientras tanto puedes seguir."
+  ],
+  "Your changes are saved": [
+    "Vos changements sont enregistrés",
+    "Tus cambios están guardados"
+  ],
+  "Your profile is with our team": [
+    "Votre profil est chez notre équipe",
+    "Tu perfil está con nuestro equipo"
+  ],
+  "Could not load this album": [
+    "Cet album n’a pas pu être chargé",
+    "No se pudo cargar este álbum"
+  ],
+  "Could not save your decision": [
+    "Votre choix n’a pas pu être enregistré",
+    "No se pudo guardar tu decisión"
+  ],
+  "Could not update collaborators": [
+    "Les collaborateurs n’ont pas pu être mis à jour",
+    "No se pudieron actualizar los colaboradores"
+  ],
+  "Create an invite link and send it to a photographer you work with. Once they accept, you can follow their progress here.": [
+    "Créez un lien et envoyez-le à un photographe. Dès qu’il accepte, vous suivez son avancement ici.",
+    "Crea un enlace y envíalo a un fotógrafo. En cuanto acepte, sigues su avance aquí."
+  ],
+  "Everything they sent has been decided.": [
+    "Vous avez déjà tout regardé.",
+    "Ya lo has decidido todo."
+  ],
+  "Invite a photographer. Photos they submit will wait here for your decision.": [
+    "Invitez un photographe. Ses photos attendent ici votre choix.",
+    "Invita a un fotógrafo. Sus fotos esperan aquí tu decisión."
+  ],
+  "Note for the photographer": [
+    "Un mot pour le photographe",
+    "Una nota para el fotógrafo"
+  ],
+  "Photos you approve or reject are listed here.": [
+    "Les photos que vous acceptez ou refusez sont ici.",
+    "Aquí están las fotos que aceptas o rechazas."
+  ],
+  "Show everyone": [
+    "Montrer tout le monde",
+    "Mostrar a todos"
+  ],
+  "Showing only photos from": [
+    "Seulement les photos de",
+    "Solo las fotos de"
+  ],
+  "They stay out of the album. The photographer is told, with your note if you add one.": [
+    "Elles restent hors de l’album. Le photographe le sait, avec votre mot si vous en écrivez un.",
+    "Se quedan fuera del álbum. El fotógrafo lo sabe, con tu nota si la escribes."
+  ],
+  "They will no longer be able to submit photos to this album. Photos they already submitted stay in your review queue. To bring them back, send them a new link.": [
+    "Plus de nouvelles photos de cette personne. Celles déjà envoyées restent à regarder. Pour la faire revenir, envoyez un nouveau lien.",
+    "Ya no podrá enviar fotos a este álbum. Las que envió siguen esperando tu decisión. Para que vuelva, envíale otro enlace."
+  ],
+  "You are all caught up. New photos from your collaborators will appear here.": [
+    "Vous avez tout regardé. Les nouvelles photos arrivent ici.",
+    "Lo has visto todo. Las fotos nuevas llegan aquí."
+  ],
+  "Your note:": [
+    "Votre mot :",
+    "Tu nota:"
+  ],
+  "joined · created": [
+    "rejoints · créé",
+    "unidos · creado"
+  ],
+  "photos ·": [
+    "photos ·",
+    "fotos ·"
+  ],
+  "An unexpected error occurred while uploading. Please try again.": [
+    "L’envoi n’a pas marché. Réessayez.",
+    "No se pudo subir. Inténtalo otra vez."
+  ],
+  "Could not leave this album": [
+    "Vous n’avez pas pu quitter cet album",
+    "No pudiste salir de este álbum"
+  ],
+  "Dismiss errors": [
+    "Masquer",
+    "Ocultar"
+  ],
+  "File too large": [
+    "Fichier trop grand",
+    "Archivo muy grande"
+  ],
+  "Invalid format": [
+    "Format non accepté",
+    "Formato no válido"
+  ],
+  "Unsupported format": [
+    "Format non accepté",
+    "Formato no válido"
+  ],
+  "Larger than 20 MB": [
+    "Plus de 20 Mo",
+    "Más de 20 MB"
+  ],
+  "Low resolution": [
+    "Image trop petite",
+    "Imagen muy pequeña"
+  ],
+  "Resolution too low": [
+    "Image trop petite",
+    "Imagen muy pequeña"
+  ],
+  "Nothing here": [
+    "Rien ici",
+    "Nada aquí"
+  ],
+  "Only JPEG, PNG or WebP": [
+    "Seulement JPEG, PNG ou WebP",
+    "Solo JPEG, PNG o WebP"
+  ],
+  "Only JPEG, PNG, or WebP images are supported.": [
+    "Seulement des images JPEG, PNG ou WebP.",
+    "Solo imágenes JPEG, PNG o WebP."
+  ],
+  "Photos you submit show up here with their review status.": [
+    "Vos photos envoyées sont ici, avec la réponse.",
+    "Tus fotos enviadas están aquí, con la respuesta."
+  ],
+  "Remove all": [
+    "Tout retirer",
+    "Quitar todo"
+  ],
+  "Submission rejected": [
+    "Photo refusée",
+    "Foto rechazada"
+  ],
+  "The file exceeds the 20 MB size limit. Please select a photo under 20 MB.": [
+    "Le fichier dépasse 20 Mo. Choisissez une photo plus légère.",
+    "El archivo pasa de 20 MB. Elige una foto más ligera."
+  ],
+  "Upload failed": [
+    "L’envoi n’a pas marché",
+    "No se pudo subir"
+  ],
+  "You have not submitted anything yet": [
+    "Vous n’avez encore rien envoyé",
+    "Aún no has enviado nada"
+  ],
+  "ready to submit": [
+    "prêtes à envoyer",
+    "listas para enviar"
+  ],
+  "Could not join this album": [
+    "Vous n’avez pas pu rejoindre cet album",
+    "No pudiste unirte a este álbum"
+  ],
+  "Invite links last 14 days. Ask the album owner for a new one.": [
+    "Un lien marche 14 jours. Demandez-en un nouveau.",
+    "Un enlace dura 14 días. Pide otro."
+  ],
+  "Send this link to the photographers you want to invite. Any number of them can join with it.": [
+    "Envoyez ce lien aux photographes de votre choix. Il marche pour plusieurs personnes.",
+    "Envía este enlace a los fotógrafos que quieras. Sirve para varios."
+  ],
+  "The album owner cancelled it. Ask them for a new one if you should still join.": [
+    "Il a été annulé. Demandez-en un nouveau si vous devez encore participer.",
+    "Fue cancelado. Pide otro si aún debes participar."
+  ],
+  "The album owner removed you after this link was made. Ask them for a new link to rejoin.": [
+    "Vous avez été retiré après la création de ce lien. Demandez-en un nouveau.",
+    "Te quitaron después de crear este enlace. Pide uno nuevo."
+  ],
+  "This invite link is not valid": [
+    "Ce lien ne marche pas",
+    "Este enlace no sirve"
+  ],
+  "This is your own album": [
+    "C’est votre propre album",
+    "Es tu propio álbum"
+  ],
+  "This link has expired": [
+    "Ce lien a expiré",
+    "Este enlace ha caducado"
+  ],
+  "This link was cancelled": [
+    "Ce lien a été annulé",
+    "Este enlace fue cancelado"
+  ],
+  "You were removed from this album": [
+    "Vous avez été retiré de cet album",
+    "Te quitaron de este álbum"
+  ],
+  "Accept and open workspace": [
+    "Accepter et ouvrir l’espace",
+    "Aceptar y abrir el espacio"
+  ],
+  "Cancel invitation": [
+    "Annuler l’invitation",
+    "Cancelar la invitación"
+  ],
+  "Cancel this invitation?": [
+    "Annuler cette invitation ?",
+    "¿Cancelar esta invitación?"
+  ],
+  "Changes your collaborators make will be listed here.": [
+    "Ce que font vos collaborateurs est noté ici.",
+    "Aquí se anota lo que hacen tus colaboradores."
+  ],
+  "Collaborator activity": [
+    "Ce qu’ils ont fait",
+    "Lo que hicieron"
+  ],
+  "Could not load the activity. Try again later.": [
+    "Cette liste n’a pas pu être chargée. Réessayez plus tard.",
+    "No se pudo cargar esta lista. Inténtalo más tarde."
+  ],
+  "Could not send the invitation": [
+    "L’invitation n’est pas partie",
+    "No se pudo enviar la invitación"
+  ],
+  "Hide": [
+    "Masquer",
+    "Ocultar"
+  ],
+  "Leave this workspace?": [
+    "Quitter cet espace ?",
+    "¿Salir de este espacio?"
+  ],
+  "No account yet": [
+    "Pas encore de compte",
+    "Aún sin cuenta"
+  ],
+  "Not active yet.": [
+    "Pas encore actif.",
+    "Aún no está activo."
+  ],
+  "Nothing yet": [
+    "Encore rien",
+    "Aún nada"
+  ],
+  "Remove access": [
+    "Retirer l’accès",
+    "Quitar el acceso"
+  ],
+  "Remove access?": [
+    "Retirer l’accès ?",
+    "¿Quitar el acceso?"
+  ],
+  "This invitation is no longer open. It may have been answered, cancelled or expired. Ask the photographer to send a new one.": [
+    "Cette invitation n’est plus ouverte. Demandez-en une nouvelle au photographe.",
+    "Esta invitación ya no está abierta. Pide otra al fotógrafo."
+  ],
+  "We could not open this invitation. Check your connection, and that you are signed in with the address it was sent to.": [
+    "Cette invitation ne s’ouvre pas. Vérifiez votre connexion et que vous êtes connecté avec la bonne adresse.",
+    "No se pudo abrir esta invitación. Revisa tu conexión y que entraste con el correo correcto."
+  ],
+  "You already work in": [
+    "Vous travaillez déjà dans",
+    "Ya trabajas en"
+  ],
+  "You would handle bookings, events, albums, clients and messages with them. Money, the wallet and account settings stay with them, and your own account stays separate.": [
+    "Vous vous occupez ensemble des réservations, événements, albums, clients et messages. L’argent et les réglages restent au propriétaire, et votre compte reste à part.",
+    "Lleváis juntos reservas, eventos, álbumes, clientes y mensajes. El dinero y los ajustes quedan con el dueño, y tu cuenta sigue aparte."
+  ],
+  "Your invitation": [
+    "Votre invitation",
+    "Tu invitación"
+  ],
+  "invited you to their workspace": [
+    "vous invite dans son espace",
+    "te invita a su espacio"
+  ],
+  "Accepted your invitation but has not sent a photo yet.": [
+    "A accepté, mais n’a encore envoyé aucune photo.",
+    "Aceptó, pero aún no ha enviado fotos."
+  ],
+  "All their photos (": [
+    "Toutes ses photos (",
+    "Todas sus fotos ("
+  ],
+  "Review their photos (": [
+    "Regarder ses photos (",
+    "Mirar sus fotos ("
+  ],
+  "Invite a photographer to start collecting photos for this album.": [
+    "Invitez un photographe pour réunir des photos dans cet album.",
+    "Invita a un fotógrafo para reunir fotos en este álbum."
+  ],
+  "No longer a collaborator": [
+    "Ne participe plus",
+    "Ya no participa"
+  ],
+  "No photos submitted yet": [
+    "Aucune photo envoyée",
+    "Aún sin fotos enviadas"
+  ],
+  "Past collaborators (": [
+    "Ont participé (",
+    "Participaron ("
+  ],
+  "Their photos stay in the album and are counted above.": [
+    "Ses photos restent dans l’album et sont comptées en haut.",
+    "Sus fotos siguen en el álbum y cuentan arriba."
+  ],
+  "Copy this link": [
+    "Copiez ce lien",
+    "Copia este enlace"
+  ],
+  "Could not create the link": [
+    "Le lien n’a pas pu être créé",
+    "No se pudo crear el enlace"
+  ],
+  "Paste the invite link a photographer sent you.": [
+    "Collez le lien qu’un photographe vous a envoyé.",
+    "Pega el enlace que te envió un fotógrafo."
+  ],
+  "Send it to as many photographers as you like. Anyone with it can join until it expires in 14 days or you cancel it.": [
+    "Envoyez-le à autant de photographes que vous voulez. Il marche 14 jours, ou jusqu’à ce que vous l’annuliez.",
+    "Envíalo a todos los fotógrafos que quieras. Sirve 14 días, o hasta que lo canceles."
+  ],
+  "Who is it for?": [
+    "Pour qui ?",
+    "¿Para quién es?"
+  ],
+  "Your invite link is ready": [
+    "Votre lien est prêt",
+    "Tu enlace está listo"
   ]
 }
