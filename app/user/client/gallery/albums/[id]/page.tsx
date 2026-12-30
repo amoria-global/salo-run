@@ -1,5 +1,5 @@
-import AlbumDetailPage from '@/app/pages/client/album-detail';
+import PhotoDoor from '@/app/look/photos/PhotoDoor';
 
 export default function Page() {
-  return <AlbumDetailPage userRole="client" />;
+  return <PhotoDoor role="client" one />;
 }

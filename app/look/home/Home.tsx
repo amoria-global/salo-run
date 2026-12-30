@@ -5,7 +5,7 @@
  */
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { useDashboardAuth } from '@/app/providers/AuthProvider';
 import { useWorkspace } from '@/app/providers/WorkspaceProvider';
@@ -21,6 +21,7 @@ import { Missing, Pen, Shape, Sign, Sum, named, useHour } from '../parts';
 import { baseOf, type Role } from '../rooms';
 import Shelf from '../books/Shelf';
 import { ClosedBox } from '../books/Box';
+import Pile, { shotsOf } from '../photos/Pile';
 import Figures from './Figures';
 import Keepsake from './Keepsake';
 import { comingUp, dayOf, daysUntil, isLive, isPending, pictureOf, placeOf, waitingFor, type AlbumRow, type EventRow, type Request, type Waiting } from './waiting';
@@ -35,7 +36,7 @@ export const useToday = () => useMemo(() => isoDay(new Date()), []);
 const EVENTS: Record<Role, string> = { client: '/api/remote/customer/events?page=0&size=100', 'event-coordinator': '/api/remote/coordinator/events?page=0&size=100', photographer: '/api/remote/photographer/events' };
 
 type Album = AlbumRow & { photographer?: string; date?: string; receivedDate?: string; thumbnail?: string; coverImage?: string; photoCount?: number; isLocked?: boolean; images?: { fileUrl?: string; thumbUrl?: string }[]; status?: string };
-const shots = (a: Album, n = 3): string[] => [a.thumbnail, a.coverImage, ...(a.images ?? []).map((i) => i.thumbUrl || i.fileUrl)].map((u) => normalizeImageUrl(u)).filter((u, i, all): u is string => !!u && all.indexOf(u) === i).slice(0, n);
+const shots = shotsOf;
 
 export default function Home({ role }: { role: Role }) {
   const w = useHomeWords(), base = baseOf(role), today = useToday(), router = useRouter();
@@ -217,17 +218,8 @@ function Albums({ albums, mine, again }: { albums: Answer<unknown>; mine: Album[
         : !mine.length ? <div className="hm-none"><h3>{a.none}</h3><p>{a.noneLine}</p><a className="ln-btn ln-btn-2 ln-btn-line" href={`${site}/user/find-my-photos`}>{a.find}</a></div> : (
           <ul className="hm-piles">
             {mine.slice(0, 8).map((x) => {
-              const pics = shots(x), fresh = !x.isLocked && !!now && !!x.receivedDate && now - Date.parse(x.receivedDate) < 12096e5;
-              return (
-                <li key={x.id}><Link href={`/user/client/gallery/albums/${x.id}`} className="pile" data-locked={x.isLocked || undefined}>
-                  <span className="pile-pics" aria-hidden="true">{pics.slice().reverse().map((src, i) => {
-                    const turn = pics.length - 1 - i;
-                    // eslint-disable-next-line @next/next/no-img-element
-                    return <img key={src} src={src} alt="" loading="lazy" style={{ '--i': turn } as CSSProperties} />;
-                  })}{x.isLocked && <i className="pile-sleeve"><Sign name="lock" size={22} /></i>}{fresh && <i className="pile-new">{a.fresh}</i>}</span>
-                  <b>{named(x.title)}</b><small>{x.isLocked ? a.locked : [a.photos(x.photoCount ?? 0), x.photographer && a.by(named(x.photographer))].filter(Boolean).join(', ')}</small>
-                </Link></li>
-              );
+              const fresh = !x.isLocked && !!now && !!x.receivedDate && now - Date.parse(x.receivedDate) < 12096e5;
+              return <li key={x.id}><Pile album={x} href={`/user/client/gallery/albums/${x.id}`} name={named(x.title)} locked={x.isLocked} fresh={fresh ? a.fresh : undefined} line={x.isLocked ? a.locked : [a.photos(x.photoCount ?? 0), x.photographer && a.by(named(x.photographer))].filter(Boolean).join(', ')} /></li>;
             })}
           </ul>
         )}

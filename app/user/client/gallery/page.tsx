@@ -1,5 +1,5 @@
-import ClientGallery from '../../../pages/client/gallery';
+import PhotoDoor from '@/app/look/photos/PhotoDoor';
 
-export default function ClientGalleryPage() {
-  return <ClientGallery />;
+export default function Page() {
+  return <PhotoDoor role="client" />;
 }

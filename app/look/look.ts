@@ -19,7 +19,7 @@ export const isRoomPath = (path: string) => /^\/user\/(photographer|client|event
 export const isDrawn = (path: string) =>
   /^\/user\/(client|event-coordinator)\/home\/?$/.test(path) || /^\/user\/photographer\/dashboard\/?$/.test(path)
   || /^\/user\/(client|event-coordinator|photographer)\/photobooks(\/[^/]+)?\/?$/.test(path)
-  || /^\/user\/(client|event-coordinator)\/gallery\/photobooks\/[^/]+\/?$/.test(path);
+  || /^\/user\/(client|event-coordinator)\/gallery(\/(photobooks|albums)\/[^/]+)?\/?$/.test(path);
 
 /**
  * Runs first in <head>. The server has already written the colours it knows; this settles "as my device does", which only the device

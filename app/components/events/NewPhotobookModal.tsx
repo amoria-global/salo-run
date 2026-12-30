@@ -29,7 +29,7 @@ const CHIPS: { key: ChipKey; label: CopyKey }[] = [
   { key: 'purchased', label: 'chip_purchased' }, { key: 'content', label: 'chip_content' }, { key: 'mine', label: 'chip_mine' },
 ];
 
-export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
+export default function NewPhotobookModal({ onClose, onCreated, albumId }: { onClose: () => void; onCreated: (id: string) => void; /** Begins in this album, when the person comes from one. */ albumId?: string }) {
   const { language } = useLanguage();
   const t = useCallback((k: CopyKey, p?: Record<string, string | number>) => pbCopy(language, k, p), [language]);
 
@@ -91,6 +91,13 @@ export default function NewPhotobookModal({ onClose, onCreated }: { onClose: () 
     lastIndex.current = -1;
     void loadPhotos(a.id);
   };
+
+  const begun = useRef(false);
+  useEffect(() => {
+    const from = albumId && !begun.current ? albums?.find((a) => a.id === albumId) : undefined;
+    if (from) { begun.current = true; openAlbum(from); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [albums, albumId]);
 
   const list = current ? photos[current.id] ?? [] : [];
   const isOn = (id: string) => picked.some((x) => x.id === id);
