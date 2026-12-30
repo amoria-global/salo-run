@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { clientAlbumLink } from '@/app/components/gallery/useClientGallery';
 import { useAlbumDetail } from '@/app/components/gallery/useAlbumDetail';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { archivedOn, archiveFeeText } from '@/lib/archivedCopy';
 import { rowsOf, useAsk } from '../ask';
 import { isSingle, useDesign, useDesignWords } from '../designs/designs';
@@ -87,7 +88,7 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
                       <li key={m.id ?? i} data-on={chosen.has(i) || undefined}>
                         <button type="button" aria-label={choosing ? w.pick(i + 1) : w.look(i + 1)} aria-pressed={choosing ? chosen.has(i) : undefined} onClick={hit(i)} onTouchStart={() => hold(i)} onTouchEnd={let_} onTouchMove={let_} onContextMenu={(e) => { if (press.current) e.preventDefault(); }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          {design === 'own' ? <img src={m.fileUrl} alt={m.caption ?? ''} loading="lazy" decoding="async" draggable={false} /> : <Print design={design} src={m.fileUrl} alt={m.caption ?? ''} caption={m.caption} />}{choosing && <i><Sign name="check" size={18} /></i>}</button>
+                          {design === 'own' ? <img src={smallOf(m.fileUrl)} alt={m.caption ?? ''} loading="lazy" decoding="async" draggable={false} onError={(e) => { showOriginal(e.currentTarget, m.fileUrl); }} /> : <Print design={design} src={smallOf(m.fileUrl)} alt={m.caption ?? ''} caption={m.caption} onError={(e) => { showOriginal(e.currentTarget, m.fileUrl); }} />}{choosing && <i><Sign name="check" size={18} /></i>}</button>
                       </li>
                     );
                   })}
@@ -111,7 +112,7 @@ export default function Album({ role }: { role: Exclude<Role, 'photographer'> })
       {c.lightboxIndex !== null && images.length > 0 && (isSingle(design)
         ? <Hang design={design} shots={images.map((m, i) => ({ id: m.id ?? String(i), src: m.fileUrl, caption: m.caption }))} start={c.lightboxIndex} name={name} locked="" onClose={c.closeLightbox} acts={actsOf} />
         : <Viewer shots={images.map((m) => ({ url: m.fileUrl, caption: m.caption }))} at={c.lightboxIndex} onMove={c.setLightboxIndex} onClose={c.closeLightbox} acts={actsOf(c.lightboxIndex)} />)}
-      {picking && <Picker kind="album" design={design} photos={images.slice(0, 4).map((m) => m.fileUrl)} forAll={false} busy={look.busy} failed={look.failed} onChoose={(d) => void look.choose(d)} onClose={() => setPicking(false)} />}
+      {picking && <Picker kind="album" design={design} photos={images.slice(0, 4).map((m) => smallOf(m.fileUrl))} forAll={false} busy={look.busy} failed={look.failed} onChoose={(d) => void look.choose(d)} onClose={() => setPicking(false)} />}
       {share && <Share title={w.shareTitle(name)} line={w.shareLine} link={link} code={code} text={w.shareText(name)} file={`Connekyt_${code}.png`} onClose={() => setShare(false)} />}
       {c.showDeleteConfirm && <Sure title={w.removeTitle} line={w.removeLine(name)} yes={w.removeYes} bad busy={c.actionLoading} onNo={() => c.setShowDeleteConfirm(false)} onYes={() => void c.handleDelete()} />}
       {c.showRestore && <Restore album={{ id: a.id, title: name, eventId: a.eventId, photographer: a.photographer, lockedAt: a.lockedAt, archiveFee: a.archiveFee, archiveCurrency: a.archiveCurrency }} colors={c.colors} actualTheme={c.actualTheme} onClose={() => c.setShowRestore(false)} onRestored={() => { c.setShowRestore(false); void c.fetchAlbum(); }} />}

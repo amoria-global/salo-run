@@ -4,6 +4,7 @@
  * space by the style sheet, with photographs of real wood, cloth and velvet on them, so it costs a phone no more than a few pictures.
  */
 import type { CSSProperties, ReactNode } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import type { Pb } from '@/lib/photobooks';
 import { named } from '../parts';
 import { bindingOf } from './pages';
@@ -15,7 +16,7 @@ export function Cover({ book, flat = false }: { book: Pb; flat?: boolean }) {
   return (
     <span className="cv" data-flat={flat || undefined} style={{ '--cloth': cloth, '--ink': ink, '--len': Math.max(10, name.length) } as CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <span className="cv-pic">{picture && <img src={picture} alt="" draggable={false} />}</span><b>{name}</b>
+      <span className="cv-pic">{picture && <img src={smallOf(picture)} alt="" draggable={false} onError={(e) => { showOriginal(e.currentTarget, picture); }} />}</span><b>{name}</b>
     </span>
   );
 }

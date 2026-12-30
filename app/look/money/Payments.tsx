@@ -15,6 +15,7 @@ import { useFrame } from '../Frame';
 import { Choice, Top } from '../kit';
 import { Missing, Shape, named } from '../parts';
 import { Columns, Lines, Pages, Sums, Title, type Line } from './parts';
+import { useFrameWords } from '../words';
 import { useMoneyWords } from './words';
 
 const TONE: Record<PaymentStatus, Line['tone']> = { paid: 'good', pending: 'wait', failed: 'bad', refunded: undefined, partially_paid: 'blue' }, SAY: Record<PaymentStatus, string> = { paid: 'Paid', pending: 'Pending', failed: 'Failed', refunded: 'Refunded', partially_paid: 'Partially paid' };
@@ -48,19 +49,22 @@ export function useLine(escrow: boolean, format: (n: number) => string, on: { pa
 
 export function ClientPayments({ ctl: c, modals }: { ctl: ClientPaymentsController; modals: ReactNode }) {
   const w = useMoneyWords(), { formatPriceIso: money } = useCurrency(), { language } = useLanguage(), line = useLine(true, money, { pay: c.handlePayNow as never, receipt: c.handleDownloadReceipt as never, view: c.handleViewPayment as never }, { id: c.highlightId, ref: c.highlightRowRef as unknown as Ref<HTMLLIElement> });
+  // Everything is known before anything is said, and nothing is pushed down afterwards.
+  const say = useFrameWords(), ready = c.paymentsLoaded && c.balanceState !== 'loading', sure = ready && c.balanceState === 'here', clear = sure && c.totalPending <= 0 && c.totalPaid > 0;
   return (
     <>
       <main className="ln kt mo" data-no-translate=""><div className="ln-in">
-        <Top title={c.paymentsLoaded && c.totalPending <= 0 && c.totalPaid > 0 ? w.paid.clear : w.paid.title} line={c.paymentsLoaded && c.totalPending <= 0 && c.totalPaid > 0 ? w.paid.clearLine : w.paid.line}><button type="button" className="ln-btn ln-btn-line" onClick={() => c.setShowReportModal(true)}>{w.report}</button></Top>
-        <Due c={c} /><Sums list={sumsOf(c, w, money)} />
+        <Top title={clear ? w.paid.clear : w.paid.title} line={clear ? w.paid.clearLine : w.paid.line}><button type="button" className="ln-btn ln-btn-line" onClick={() => c.setShowReportModal(true)}>{w.report}</button></Top>
+        {!ready ? <div role="status" aria-label={say.loading} style={{ display: 'grid', gap: 20, marginTop: 28 }}><Shape h={120} /><Shape h={420} /></div> : <>
+        {sure ? <><Due c={c} /><Sums list={sumsOf(c, w, money)} /></> : <Missing say={w.missing} again={w.again} onAgain={() => void c.retryBalance()} />}
         <section aria-labelledby="mo-list"><Title id="mo-list" text={w.history} />
-          {!c.paymentsLoaded ? <Shape h={260} /> : c.paymentsError && !c.payments.length ? <Missing say={w.missing} again={w.again} onAgain={c.retryPayments} /> : !c.payments.length ? <p className="hm-quiet"><b>{w.none}.</b> {w.noneLine}</p> : <><Lines rows={c.payments.map((p) => line(p as never, fmtDay(p.when, language, { short: true }) || p.date))} /><Pages at={c.currentPage} of={c.totalPages} go={c.setCurrentPage} /></>}
+          {c.paymentsError && !c.payments.length ? <Missing say={w.missing} again={w.again} onAgain={c.retryPayments} /> : !c.payments.length ? <p className="hm-quiet"><b>{w.none}.</b> {w.noneLine}</p> : <><Lines rows={c.payments.map((p) => line(p as never, fmtDay(p.when, language, { short: true }) || p.date))} /><Pages at={c.currentPage} of={c.totalPages} go={c.setCurrentPage} /></>}
         </section>
         <Went c={c} set={c.setActiveTimeFilter as never} />
         <section aria-labelledby="mo-gifts"><Title id="mo-gifts" text={w.gifts}><button type="button" className={`ln-btn ln-btn-2 ${c.hasWithdrawalMethod ? 'ln-btn-navy' : 'ln-btn-line'}`} onClick={() => (c.hasWithdrawalMethod ? c.setShowWithdrawModal(true) : c.setShowGiftsPaymentMethodModal(true))}>{c.hasWithdrawalMethod ? w.withdraw : w.setUp}</button></Title>
           <p className="mo-big">{money(c.totalGifts)}</p>
           {!c.giftStreams.length ? <p className="hm-quiet">{w.giftsNone}</p> : <Lines rows={c.giftStreams.map((s) => ({ id: String(s.id), day: s.date, name: named(s.streamTitle), what: w.givers(s.gifters.length), amount: money(s.gifters.reduce((n, g) => n + g.amount, 0)), state: '', tone: undefined, main: { word: w.who, quiet: true, go: () => c.handleViewGiftSenders(s) }, deeds: [] }))} />}
-        </section>
+        </section></>}
       </div></main>
       {modals}
     </>
@@ -73,11 +77,13 @@ const giver = (raw: string) => (raw && /^\d+$/.test(raw.replace(/[+\s]/g, '')) ?
 
 export function OrganizerPayments({ ctl: c, modals }: { ctl: CoordinatorPaymentsController; modals: ReactNode }) {
   const w = useMoneyWords(), { formatPriceIso: money } = useCurrency(), { t, language } = useLanguage(), line = useLine(false, money, { pay: c.handlePayNow as never, receipt: c.handleDownloadReceipt as never, view: c.handleViewPayment as never }), waiting = !c.paymentsLoaded || (c.isLoadingPayments && !c.payments.length), label = (s: string) => t(s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Pending');
+  const say = useFrameWords();
   return (
     <>
       <main className="ln kt mo" data-no-translate=""><div className="ln-in">
         <Top title={w.taken.title} line={w.taken.line}>{c.hasWithdrawalMethod ? <button type="button" className="ln-btn ln-btn-pink" onClick={() => c.setShowWithdrawModal(true)}>{w.withdraw}</button> : <button type="button" className="ln-btn ln-btn-pink" onClick={() => c.setShowStreamFeeWithdrawModal(true)}>{w.setUp}</button>}<button type="button" className="ln-btn ln-btn-line" onClick={() => c.setShowReportModal(true)}>{w.report}</button></Top>
         {c.paymentsError && c.payments.length > 0 && <p className="wrong" role="alert">{t(c.paymentsError)} {w.some}</p>}
+        {waiting ? <div role="status" aria-label={say.loading} style={{ display: 'grid', gap: 20, marginTop: 28 }}><Shape h={150} /><Shape h={420} /></div> : <>
         <Due c={c} />
         <div className="mo-two">
           <section aria-labelledby="mo-tix"><Title id="mo-tix" text={w.streams} /><p className="mo-big">{money(c.totalStreamFees)}</p>{!c.streamFeeEvents.length ? <p className="hm-quiet">{w.streamsNone}</p> : <ul className="few">{c.streamFeeEvents.map((s) => <li key={s.id}><p><b>{named(s.viewerName)}</b><small>{named(s.eventTitle)}, {fmtDay(s.date, language)}</small></p><strong>{money(s.amount, s.currency)}</strong><span className="kt-state" data-tone={tone(s.status)}>{label(s.status)}</span></li>)}</ul>}</section>
@@ -85,9 +91,9 @@ export function OrganizerPayments({ ctl: c, modals }: { ctl: CoordinatorPayments
         </div>
         <Sums list={sumsOf(c, w, money)} />
         <section aria-labelledby="mo-list"><Title id="mo-list" text={w.history} />
-          {waiting ? <Shape h={260} /> : c.paymentsError && !c.payments.length ? <Missing say={w.missing} again={w.again} onAgain={() => void c.fetchPayments()} /> : !c.payments.length ? <p className="hm-quiet"><b>{w.none}.</b> {w.noneLine}</p> : <><Lines rows={c.paginatedPayments.map((p) => line(p as never, fmtDay(p.date, language, { short: true }) || p.date))} /><Pages at={c.currentPage} of={c.totalPages} go={c.setCurrentPage} /></>}
+          {c.paymentsError && !c.payments.length ? <Missing say={w.missing} again={w.again} onAgain={() => void c.fetchPayments()} /> : !c.payments.length ? <p className="hm-quiet"><b>{w.none}.</b> {w.noneLine}</p> : <><Lines rows={c.paginatedPayments.map((p) => line(p as never, fmtDay(p.date, language, { short: true }) || p.date))} /><Pages at={c.currentPage} of={c.totalPages} go={c.setCurrentPage} /></>}
         </section>
-        <Went c={c} set={c.setActiveTimeFilter as never} />
+        <Went c={c} set={c.setActiveTimeFilter as never} /></>}
       </div></main>
       {modals}
     </>

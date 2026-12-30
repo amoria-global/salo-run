@@ -6,6 +6,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { useDashboardAuth } from '@/app/providers/AuthProvider';
 import { useWorkspace } from '@/app/providers/WorkspaceProvider';
@@ -96,7 +97,7 @@ function Table({ albums, mine, books, next, name }: { albums: Answer<unknown>; m
         {pics.map(({ src, a }, i) => (
           <Link key={src} href={`${at}/gallery/albums/${a.id}`} className="pr" data-at={i} aria-label={`${named(a.title)}, ${w.albums.photos(a.photoCount ?? 0)}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" fetchPriority={i === 0 ? 'high' : undefined} />{i === 0 && <b>{named(a.title)}</b>}
+            <img src={smallOf(src)} alt="" fetchPriority={i === 0 ? 'high' : undefined} onError={(e) => { showOriginal(e.currentTarget, src); }} />{i === 0 && <b>{named(a.title)}</b>}
           </Link>
         ))}
         {book && <Link href={`${at}/gallery/photobooks/${book.id}`} className="hm-box" aria-label={named(book.name)}><ClosedBox book={book} /></Link>}
@@ -130,6 +131,7 @@ function Backstage({ events, next, today, name }: { events: Answer<unknown>; nex
             {next ? <Link href={`${at}/events?post=1`} className="ln-btn hm-glass">{o.plan}</Link> : canHost && <Link href={`${at}/host?new=1`} className="ln-btn hm-glass">{o.golive}</Link>}
           </div>
         </div>
+        {events.state === 'loading' && <div className="hm-sheet" aria-hidden="true"><i className="hm-clip" /><div style={{ height: 'var(--sheet)' }} /></div>}
         {next && (
           <article className="hm-sheet" aria-labelledby="hm-sheet"><i className="hm-clip" aria-hidden="true" />
             <h2 id="hm-sheet">{s.title}</h2>
@@ -151,7 +153,7 @@ function StudioHero({ coming, today, albums, known, name }: { coming: EventRow[]
       <div className="hm-room" aria-hidden="true">
         {/* eslint-disable @next/next/no-img-element */}
         <img className="hm-day" src="/made/rooms/studio-day.webp" alt="" loading="lazy" /><img className="hm-night" src="/made/rooms/studio-night.webp" alt="" fetchPriority="high" />
-        {picture && <span className="hm-print"><img src={picture} alt="" /></span>}
+        {picture && <span className="hm-print"><img src={smallOf(picture)} alt="" onError={(e) => { showOriginal(e.currentTarget, picture); }} /></span>}
         {/* eslint-enable @next/next/no-img-element */}
       </div>
       <div className="ln-in hm-say"><Hello name={name} /><h1><Pen text={s.title} /></h1><p>{known ? s.line(soon) : ' '}</p>

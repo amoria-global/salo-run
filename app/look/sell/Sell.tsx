@@ -2,6 +2,7 @@
 /** Albums sold by the piece: each one a print with its price on a tag. Nothing goes on sale before somebody looked at it. */
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { usePermissions } from '@/app/lib/usePermissions';
 import { useAsk } from '../ask';
@@ -54,7 +55,7 @@ export default function Sell({ currencies, defaultCurrencyId, openSignal }: { cu
                 <li key={a.id}>
                   <div className="sell-pic">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {cover && <img src={cover} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}
+                    {cover && <img src={smallOf(cover)} alt="" loading="lazy" onError={(e) => { if (!showOriginal(e.currentTarget, cover)) e.currentTarget.hidden = true; }} />}
                     {a.pricePerImage != null && <span className="tag"><b>{priced(a.pricePerImage, a.currencyAbbreviation ?? 'USD', language)}</b><small>{w.each}</small></span>}
                   </div>
                   <div className="sell-line"><div><h3>{name}</h3><p>{[a.contentCategoryLabel && t(a.contentCategoryLabel), w.photos(a.imageCount ?? 0)].filter(Boolean).join(', ')}</p></div>

@@ -5,6 +5,7 @@
  */
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { normalizeImageUrl } from '@/lib/api';
 import { Sign } from '../parts';
 import './pile.css';
@@ -22,7 +23,7 @@ export default function Pile({ album, href, name, line, fresh, locked, band, chi
       <span className="pile-pics" aria-hidden="true">
         {pics.length ? pics.slice().reverse().map((src, i) => {
           // eslint-disable-next-line @next/next/no-img-element
-          return <img key={src} src={src} alt="" loading="lazy" style={{ '--i': pics.length - 1 - i } as CSSProperties} />;
+          return <img key={src} src={smallOf(src)} alt="" loading="lazy" onError={(e) => { showOriginal(e.currentTarget, src); }} style={{ '--i': pics.length - 1 - i } as CSSProperties} />;
         }) : <span className="pile-bare"><Sign name="photo" size={34} /></span>}
         {locked && <i className="pile-sleeve"><Sign name="lock" size={22} /></i>}{band && <i className="pile-band">{band}</i>}{fresh && <i className="pile-new">{fresh}</i>}
       </span>

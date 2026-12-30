@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import { clientAlbumLink } from '@/app/components/gallery/useClientGallery';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { useTheme } from '@/app/context/ThemeContext';
@@ -63,7 +64,7 @@ export default function Gallery({ role }: { role: Role }) {
           <article className="ph-lead">
             <Link href={at(lead)} className="ph-sheet" aria-label={`${w.open}: ${named(lead.title)}`}>{shotsOf(lead, 5).map((src, i) => {
               // eslint-disable-next-line @next/next/no-img-element
-              return <img key={src} src={src} alt="" fetchPriority={i === 0 ? 'high' : undefined} />;
+              return <img key={src} src={smallOf(src)} alt="" fetchPriority={i === 0 ? 'high' : undefined} onError={(e) => { showOriginal(e.currentTarget, src); }} />;
             })}</Link>
             <div><p className="kt-state" data-tone="new">{now && lead.receivedDate && now - Date.parse(lead.receivedDate) < 12096e5 ? w.newest : w.came(day(lead.receivedDate))}</p><h2>{named(lead.title)}</h2><p>{line(lead)}</p>
               <div className="ln-acts"><Link href={at(lead)} className="ln-btn ln-btn-navy">{w.open}</Link>{link(lead) && <button type="button" className="ln-btn ln-btn-line" onClick={() => setShare(lead)}>{w.share}</button>}<Dots label={w.deeds(named(lead.title))} deeds={deeds(lead).slice(1)} /></div></div>

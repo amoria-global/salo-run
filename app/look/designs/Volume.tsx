@@ -1,6 +1,7 @@
 'use client';
 /** A closed book on the table: an album in leather with its name in gold, or a magazine with a photo to the edges. */
 import type { CSSProperties } from 'react';
+import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import type { Pb } from '@/lib/photobooks';
 import { named } from '../parts';
 import type { Design } from './designs';
@@ -11,7 +12,7 @@ export function Front({ design, book, line }: { design: Design; book: Pb; line?:
   return (
     <span className="fr-cov" data-cover={design} style={{ '--len': Math.max(8, name.length) } as CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {design !== 'leather' && src && <img src={src} alt="" loading="lazy" draggable={false} />}
+      {design !== 'leather' && src && <img src={smallOf(src)} alt="" loading="lazy" draggable={false} onError={(e) => { showOriginal(e.currentTarget, src); }} />}
       <b>{name}</b>{line && <small>{line}</small>}
     </span>
   );
