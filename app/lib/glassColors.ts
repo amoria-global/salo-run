@@ -96,3 +96,7 @@ export const glassDarkColors: Colors = {
 export function isGlassDocument(): boolean {
   return typeof document !== 'undefined' && document.documentElement.classList.contains('ui-glass');
 }
+
+/** The website's colours under the old names, for pages that are not redrawn yet and stand in the new frame (app/look). */
+export const lookLightColors: Colors = { ...glassLightColors, bgPrimary: '#FFFFFF', bgTertiary: '#EBEDF0', bgHover: '#F1F4F8', bgActive: '#083A85', textPrimary: '#14181F', textSecondary: '#414B5A', textTertiary: '#5A6677', textLink: '#083A85', borderPrimary: '#D9E0EA', borderSecondary: '#BCC8D8', borderFocus: '#083A85', brandPrimary: '#083A85', brandSecondary: '#052047', radius: '14px', radiusLg: '14px', radiusXl: '16px' };
+export const lookDarkColors: Colors = { ...glassDarkColors, bgPrimary: '#0B111D', bgSecondary: '#121C2F', bgTertiary: '#1C2942', bgSidebar: '#121C2F', bgCard: '#162136', bgHover: '#1C2942', bgActive: '#2A63C4', bgInput: '#0F1829', bgModal: '#162136', textPrimary: '#EEF3FB', textSecondary: '#B4C0D4', textTertiary: '#97A5BC', textLink: '#9CC2FF', borderPrimary: '#24324C', borderSecondary: '#435576', borderFocus: '#9CC2FF', brandPrimary: '#2A63C4', brandSecondary: '#3A76DA', radius: '14px', radiusLg: '14px', radiusXl: '16px' };

@@ -1,5 +1,5 @@
-import HomeSwitch from '@/app/components/glass/home/HomeSwitch';
+import HomeDoor from '@/app/look/home/HomeDoor';
 
 export default function Page() {
-  return <HomeSwitch />;
+  return <HomeDoor role="photographer" />;
 }

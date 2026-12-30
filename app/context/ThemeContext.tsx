@@ -2,7 +2,9 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { glassDarkColors, glassLightColors, isGlassDocument } from '../lib/glassColors';
+import { glassDarkColors, glassLightColors, isGlassDocument, lookDarkColors, lookLightColors } from '../lib/glassColors';
+import { useLook } from '../look/LookContext';
+import { setTheme as turnTo, useThemeNow } from '../look/theme';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type UserRole = 'photographer' | 'client' | 'default';
@@ -113,6 +115,26 @@ const darkColors = {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  return useLook() ? <SharedTheme>{children}</SharedTheme> : <OwnTheme>{children}</OwnTheme>;
+}
+
+/** In the look of the website there is one choice for both places (app/look/theme.ts). This hands it to the pages that still ask here. */
+function SharedTheme({ children }: { children: ReactNode }) {
+  const actualTheme = useThemeNow();
+  const currentRole = detectRoleFromPath(usePathname());
+  const [byDevice, setByDevice] = useState(false);
+  useEffect(() => { try { setByDevice(localStorage.getItem('connekt-theme') === 'system'); } catch { /* not remembered */ } }, []);
+  const colors = actualTheme === 'dark' ? lookDarkColors : lookLightColors;
+  useEffect(() => { Object.entries(colors).forEach(([key, value]) => document.documentElement.style.setProperty(`--${key}`, value)); }, [colors]);
+  const setTheme = (t: ThemeMode) => {
+    turnTo(t === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t);
+    setByDevice(t === 'system');
+    if (t === 'system') try { localStorage.setItem('connekt-theme', 'system'); } catch { /* not remembered */ }
+  };
+  return <ThemeContext.Provider value={{ theme: byDevice ? 'system' : actualTheme, actualTheme, setTheme, colors, currentRole }}>{children}</ThemeContext.Provider>;
+}
+
+function OwnTheme({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [theme, setThemeState] = useState<ThemeMode>('light');
   const [actualTheme, setActualTheme] = useState<'light' | 'dark'>('light');

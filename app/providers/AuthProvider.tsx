@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { getApiUrl, normalizeImageUrl } from '@/lib/api';
+import { getLoginUrl } from '@/lib/urls';
 import { getPlatformConfig } from '@/lib/platformConfig';
 import { fetchWithRetry as retryingFetch } from '@/lib/fetchRetry';
 import { WORKSPACE_LOST_EVENT, WORKSPACE_NOT_AVAILABLE, setActiveWorkspaceId, workspaceHeaders } from '../lib/workspace';
@@ -227,6 +228,17 @@ function clearAuthFromStorage(): void {
   } catch (error) {
     console.error('[Dashboard Auth] Failed to clear auth storage:', error);
   }
+}
+
+/**
+ * The session is over: log in on the website and come back to this very page. It used to forget the page, and only photographers were
+ * brought there at all; everybody else stayed on a page that could no longer load anything. Asked once, however many calls fail.
+ */
+let leaving = false;
+function loginAgain(): void {
+  if (leaving) return;
+  leaving = true;
+  window.location.href = getLoginUrl({ sessionExpired: true, returnUrl: window.location.href });
 }
 
 /**
@@ -496,15 +508,9 @@ async function fetchUserProfile(token: string | null): Promise<{ user: Dashboard
           if (user) return { user, reason: 'success' };
         }
       }
-      // Token refresh failed. redirect photographer to login to prevent stale data
+      // The session could not be renewed.
       if (typeof window !== 'undefined') {
-        const isPhotographer = window.location.pathname.includes('/photographer') ||
-          document.cookie.includes('userRole=photographer');
-        if (isPhotographer) {
-          clearAuthFromStorage();
-          const landingUrl = process.env.NEXT_PUBLIC_LANDING_URL as string;
-          window.location.href = `${landingUrl}/user/auth/login?session_expired=true`;
-        }
+        if (window.location.pathname.startsWith('/user/')) { clearAuthFromStorage(); loginAgain(); }
       }
       return { user: null, reason: 'unauthorized' };
     }
@@ -657,8 +663,7 @@ function AuthProviderInner({ children }: { children: React.ReactNode }) {
         console.warn('[Dashboard Auth] Session invalidated. redirecting to login');
         clearAuthFromStorage();
         setUser(null);
-        const landingUrl = process.env.NEXT_PUBLIC_LANDING_URL as string;
-        window.location.href = `${landingUrl}/user/auth/login?session_expired=true`;
+        loginAgain();
       }
       // server_error / network_error: keep current user state, try again next tick.
     }, INTERVAL);
@@ -720,8 +725,7 @@ function AuthProviderInner({ children }: { children: React.ReactNode }) {
         clearAuthFromStorage();
         setUser(null);
         setToken(null);
-        const landingUrl = process.env.NEXT_PUBLIC_LANDING_URL as string;
-        window.location.href = `${landingUrl}/user/auth/login?session_expired=true`;
+        loginAgain();
       }
     }, CHECK_INTERVAL);
 
@@ -969,13 +973,7 @@ export async function dashboardAuthFetch(
     const renewed = await attemptDashboardTokenRefresh();
     if (!renewed) {
       if (typeof window !== 'undefined') {
-        const isPhotographer = window.location.pathname.includes('/photographer') ||
-          document.cookie.includes('userRole=photographer');
-        if (isPhotographer) {
-          clearAuthFromStorage();
-          const landingUrl = process.env.NEXT_PUBLIC_LANDING_URL as string;
-          window.location.href = `${landingUrl}/user/auth/login?session_expired=true`;
-        }
+        if (window.location.pathname.startsWith('/user/')) { clearAuthFromStorage(); loginAgain(); }
       }
       return response;
     }

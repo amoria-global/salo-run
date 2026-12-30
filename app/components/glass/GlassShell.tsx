@@ -21,6 +21,8 @@ import { useLanguage } from '@/app/context/LanguageContext';
 import { useNavBadges } from '../navBadges';
 import { SHARED_WORKSPACE_HIDDEN } from '../sidebar';
 import { useTopbarState } from '../topbarState';
+import Frame from '@/app/look/Frame';
+import { useLook } from '@/app/look/LookContext';
 import GlassMotion from './GlassMotion';
 import { NAV, bottomNav, isActive, roleFromPath, subTabsFor, tabNav, type GlassNavItem, type GlassRole } from './nav';
 import GlassTopbar from './GlassTopbar';
@@ -31,6 +33,7 @@ const COLLAPSE_KEY = 'ck-glass-sidebar-collapsed';
 
 export default function GlassShell({ children }: { children: ReactNode }) {
   const glass = useUiGlass();
+  if (useLook()) return <Frame>{children}</Frame>;
   if (!glass) return <>{children}</>;
   return <GlassFrame>{children}</GlassFrame>;
 }
@@ -82,7 +85,7 @@ function GlassFrame({ children }: { children: ReactNode }) {
 
       <div className="g-content">
         <div className="g-banners"><GlassBanners role={role} state={top} /></div>
-        <SubTabs role={role} />
+        <MoneyTabs role={role} />
         <div id="g-main" tabIndex={-1} className="g-page-host" ref={hostRef}>{children}</div>
       </div>
 
@@ -108,7 +111,7 @@ function GlassFrame({ children }: { children: ReactNode }) {
 }
 
 /** Tabs between a page group's routes (Wallet, Transactions, All transactions, Payroll report). */
-function SubTabs({ role }: { role: GlassRole }) {
+export function MoneyTabs({ role }: { role: GlassRole }) {
   const pathname = usePathname() || '';
   const { t } = useLanguage();
   const { visible } = useVisible(role);

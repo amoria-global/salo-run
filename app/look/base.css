@@ -1,0 +1,128 @@
+/*
+ * The look the website and the dashboard share: colours by day and by night, headings with the pen, buttons, chips and lists of choices.
+ * Taken over from the website (app/styles/base.css) and kept the same on purpose: change it there first, then here. Everything stands
+ * under "ln", and heading and button sizes come from sizes.css.
+ */
+@font-face { font-family: 'Pragati Narrow'; src: url(/fonts/pragati-narrow-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pragati Narrow'; src: url(/fonts/pragati-narrow-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Alex Brush'; src: url(/fonts/alex-brush-400.woff2) format('woff2'); font-display: swap; }
+html.ui-look { font-size: 16px; -webkit-text-size-adjust: 100%; }
+html.ui-look body.lk { font-family: 'Pragati Narrow', 'Arial Narrow', sans-serif; background: #fff; }
+html.ui-look[data-ck-theme="dark"] body.lk { background: #0b111d; }
+.ln :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
+.ln :where(button) { font: inherit; color: inherit; border-radius: 20px; }
+.ln :where(a) { color: inherit; }
+/* The older sheets give every button a corner of their own; here a button is round, as on the website. They go with those sheets. */
+.ln :is(.ln-btn, .ln-chip) { border-radius: 24px; } .nv :is(.fr-due, .nv-login, .nv-signup) { border-radius: 20px; }
+.ln {
+  --navy: #083A85; --deep: #052047; --pink: #F20C8F; --pink-ink: #B8046A; --coral: #FF6363; --ink: #14181f; --soft: #414b5a; --rule: #d9e0ea; --pale: #f7f9fc; --grey: #ebedf0;
+  /* Surfaces and lines by what they are for; dark.css gives each its night value. */
+  --page: #fff; --card: #fff; --float: rgba(255, 255, 255, .9); --hollow: #e8ecf2; --edge: #bcc8d8; --mute: #5a6677; --dot: rgba(30, 58, 120, .16); --under: rgba(8, 58, 133, .3); --veil: 245, 247, 251; --perf: #c3cedd;
+  --fill: #083A85; --fill-h: #052047; --mix: linear-gradient(96deg, #D90A80, #083A85); --red: #D40029;
+  --brand: linear-gradient(96deg, #F20C8F, #083A85); --logo: linear-gradient(96deg, #FF6363, #083A85);
+  --out: cubic-bezier(.2, .8, .2, 1); --side: clamp(20px, 4vw, 48px); --gap: clamp(44px, 4.2vw, 62px);
+  color: var(--ink); background: var(--page); font-size: 17px; line-height: 1.45; overflow-x: clip;
+}
+.ln :where(h1, h2, h3) { font-weight: 700; color: var(--ink); line-height: 1.08; letter-spacing: -.005em; text-wrap: balance; }
+.ln h2 { font-size: var(--ck-h2); }
+.ln h3 { font-size: var(--ck-h3); line-height: 1.2; }
+.ln ul, .ln ol { list-style: none; }
+.ln img { display: block; }
+.ln :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.ln-in { max-width: 1240px; margin-inline: auto; padding-inline: var(--side); }
+.ln-dots { background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px); background-size: 17px 17px; }
+.ln-fine { font-size: 15px; line-height: 1.4; color: var(--soft); }
+.ln-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The pen. Real words in the heading, set larger, sitting on the same line, written from left to right as they come into view. */
+.ln-ink { font-family: 'Alex Brush', cursive; font-style: normal; font-weight: 400; font-size: 1.5em; line-height: .72; letter-spacing: 0; padding: .2em .14em .34em .2em; margin: -.2em -.1em -.34em -.15em; display: inline-block; vertical-align: -.045em; color: var(--ink); }
+.ln-ink-grad { color: var(--pink-ink); background: var(--brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ln :is(h2, h3) .ln-ink { animation: ln-write linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes ln-write { from { -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 45%, transparent 55%) 100% 0 / 260% 100% no-repeat; } to { -webkit-mask: linear-gradient(100deg, #000 45%, transparent 55%) 0 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 45%, transparent 55%) 0 0 / 260% 100% no-repeat; } }
+
+/* Buttons. globals.css gives every <button> its pill; links match it here. */
+.ln-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--ck-main-h); padding: 6px calc(var(--ck-main-p) - 2px); border: 2px solid transparent; font: inherit; font-size: var(--ck-main-t); font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .18s, color .18s, border-color .18s, transform .18s var(--out); }
+a.ln-btn { border-radius: 20px; }
+.ln-btn-2 { min-height: var(--ck-btn-h); padding: 5px calc(var(--ck-btn-p) - 1px); border-width: 1.5px; font-size: var(--ck-btn-t); }
+.ln-btn:active { transform: scale(.97); }
+/* A breath deeper than the brand pink: at 16 px, white on #F20C8F is 4.0 to 1 and the standard asks for 4.5. */
+.ln-btn-pink { background: #E00B84; color: #fff; }
+.ln-btn-pink:hover { background: #c4066f; }
+.ln-btn-navy, .ln-btn-white { background: var(--fill); color: #fff; }
+.ln-btn-navy:hover, .ln-btn-white:hover { background: var(--fill-h); }
+.ln-btn-line { background: var(--card); color: var(--navy); border-color: var(--navy); }
+.ln-btn-line:hover { background: var(--fill); color: #fff; }
+.ln-btn-red { position: relative; color: #fff; background: #D40029; border: 0; }
+.ln-btn-red:hover { background: #B00022; }
+.ln-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ln-text { display: inline-flex; align-items: center; min-height: 44px; font: inherit; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--under); cursor: pointer; transition: text-decoration-color .18s; }
+.ln-text:hover { text-decoration-color: var(--pink); }
+.ln-chips { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.ln-chip { min-height: var(--ck-pill-h); padding: 4px calc(var(--ck-pill-p) - 1px); font: inherit; font-size: var(--ck-pill-t); font-weight: 700; line-height: 1.15; color: var(--ink); background: var(--card); border: 1px solid var(--edge); cursor: pointer; transition: background-color .18s, color .18s, border-color .18s, transform .18s var(--out); }
+.ln-chip:hover { border-color: var(--navy); color: var(--navy); }
+.ln-chip:active { transform: scale(.96); }
+.ln-chip[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: #fff; }
+.ln-blank { padding-block: 32px; font-size: 19px; display: grid; gap: 12px; justify-items: start; }
+.ln-pause { position: absolute; z-index: 3; right: 14px; bottom: 14px; width: var(--ck-icon); height: var(--ck-icon); display: grid; place-items: center; color: var(--ink); background: var(--float); border: 0; cursor: pointer; }
+.ln-pause:hover { background: var(--card); color: var(--navy); }
+
+.ln-after { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.ln :is(.ln-after, .ln-book-end p, .ln-hero-in small, .ln-help) a { font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+.ln .dk :is(.ln-text, .ln-after a) { color: #fff; }
+
+/* Questions that open. */
+.ln-faq details { border-top: 1px solid var(--rule); }
+.ln-faq details:last-child { border-bottom: 1px solid var(--rule); }
+.ln-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 48px; padding: 9px 0; font-size: 18px; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
+.ln-faq summary:hover { color: var(--navy); }
+.ln-faq summary::-webkit-details-marker { display: none; }
+.ln-faq summary::after { content: ''; flex: none; width: 14px; height: 14px; background: linear-gradient(var(--navy) 0 0) 50% / 100% 2px no-repeat, linear-gradient(var(--navy) 0 0) 50% / 2px 100% no-repeat; transition: rotate .25s var(--out); }
+.ln-faq [open] summary::after { rotate: 45deg; }
+.ln-faq details p { padding: 0 34px 14px 0; max-width: 44em; }
+
+@media (max-width: 767px) {
+  .ln { font-size: 17px; --gap: 32px; }
+}
+
+/*
+ * Lists of choices. They stay real select fields, for the keyboard, for screen readers and for forms, but the list that opens is ours and
+ * no longer the browser's grey one. A browser that cannot do this yet (Firefox, older Safari) and the wheel of an iPhone show their own.
+ */
+@supports (appearance: base-select) {
+  .ln select, .ln select::picker(select) { appearance: base-select; }
+  .ln select { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; } .ln select:disabled { opacity: .55; cursor: default; }
+  .ln select::picker-icon { content: ''; flex: none; width: 9px; height: 9px; margin: 0 3px 4px 0; border: solid currentColor; border-width: 0 2.4px 2.4px 0; rotate: 45deg; opacity: .75; transition: rotate .25s, margin .25s; } .ln select:open::picker-icon { rotate: 225deg; margin-bottom: -5px; }
+  .ln select::picker(select) {
+    max-height: min(344px, 62vh); margin-block: 7px; padding: 7px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; font-size: 17px; font-weight: 400; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 30px 60px -22px rgba(4, 9, 20, .7);
+    opacity: 0; translate: 0 -8px; transition: opacity .18s, translate .24s var(--out), overlay .24s allow-discrete, display .24s allow-discrete;
+  }
+  .ln select:open::picker(select) { opacity: 1; translate: 0; } @starting-style { .ln select:open::picker(select) { opacity: 0; translate: 0 -8px; } }
+  .ln option { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 8px 13px; line-height: 1.25; color: var(--ink); background: none; border-radius: 10px; cursor: pointer; } .ln option + option { margin-top: 2px; } .ln option[value=""] { color: var(--soft); }
+  .ln option:is(:hover, :focus-visible) { background: var(--hollow); outline: 0; } .ln option:checked { font-weight: 700; color: #fff; background: var(--fill); }
+  .ln option::checkmark { content: ''; order: 9; flex: none; width: 7px; height: 13px; margin: -3px 3px 0 auto; border: solid #fff; border-width: 0 2.4px 2.4px 0; rotate: 42deg; }
+  /* Money carries its flag. */
+  .ln [data-money] option::before { content: ''; flex: none; width: 27px; height: 19px; background: var(--flag, none) 50% / cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(20, 24, 31, .14); }
+  .ln option:is([value="USD"], [data-code="USD"]) { --flag: url(/flags/us.svg); } .ln option:is([value="RWF"], [data-code="RWF"]) { --flag: url(/flags/rw.svg); } .ln option:is([value="EUR"], [data-code="EUR"]) { --flag: url(/flags/eu.svg); } .ln option:is([value="KES"], [data-code="KES"]) { --flag: url(/flags/ke.svg); } .ln option:is([value="UGX"], [data-code="UGX"]) { --flag: url(/flags/ug.svg); } .ln option:is([value="TZS"], [data-code="TZS"]) { --flag: url(/flags/tz.svg); }
+  @media (prefers-reduced-motion: reduce) { .ln select::picker(select), .ln select::picker-icon { transition: none; } }
+}
+
+/* Night. An event hall after the lights go down: night blue instead of black, photographs as the light sources. */
+/* A page that has no dark version yet (data-ck-plain, set by the bar) keeps its own ground; only its bar, its footer and our windows turn. */
+html[data-ck-theme="dark"] { color-scheme: dark; }
+html[data-ck-theme="dark"] body { background: #0b111d; }
+[data-ck-theme="dark"] .ln {
+  --ink: #eef3fb; --soft: #b4c0d4; --mute: #97a5bc; --navy: #9cc2ff; --pink-ink: #ff8ac9; --red: #ff6079;
+  --page: #0b111d; --pale: #0f1829; --grey: #0d1422; --card: #162136; --float: rgba(18, 28, 46, .86); --hollow: #1c2942;
+  --rule: #24324c; --edge: #435576; --dot: rgba(150, 182, 235, .12); --under: rgba(156, 194, 255, .4); --veil: 11, 17, 29; --perf: #3a4c6e;
+  --fill: #2a63c4; --fill-h: #3a76da; --mix: linear-gradient(96deg, #D90A80, #2a56b0); --brand: linear-gradient(96deg, #ff62b2, #8fbcff);
+}
+[data-ck-theme="dark"] .ln-btn-line { background: rgba(18, 28, 46, .7); }
+[data-ck-theme="dark"] .ln-btn-line:hover { background: var(--fill); border-color: var(--fill); }
+
+
+/* Turning from one to the other opens like an iris, from the switch. */
+.ck-turning::view-transition-old(root), .ck-turning::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

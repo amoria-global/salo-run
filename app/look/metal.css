@@ -1,0 +1,5 @@
+/* Silver, gold, diamond: polished metal, bright by day and by night, with dark ink on it. */
+[data-metal] { --m-ink: #14181f; --metal: linear-gradient(120deg, #aab4c0, #e9edf2 28%, #c3cbd5 48%, #f7f9fb 66%, #b4bdc9); }
+[data-metal="gold"] { --metal: linear-gradient(120deg, #c9942e, #f6dc8f 28%, #dcae4c 48%, #fff1c2 66%, #d1a03c); }
+[data-metal="diamond"] { --metal: linear-gradient(120deg, #9fd4f2, #e8e2ff 26%, #ffd9ee 46%, #d9f6ff 66%, #bcb4f5); }
+[data-metal="navy"] { --m-ink: #fff; --metal: linear-gradient(120deg, #06306f, #1a5bb5 40%, #083A85 60%, #12509f); }

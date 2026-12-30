@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getLandingUrl } from '@/lib/urls';
 import { isBlockedInSharedWorkspace } from '@/app/lib/workspace';
+import { LOOK_HEADER, isRoomPath } from '@/app/look/look';
 import { UI_GLASS_COOKIE, emailFromToken, isGlassPath, parseAllowlist, parseMode, glassEnabledFor } from '@/app/lib/uiGlass';
 
 /**
@@ -64,7 +65,7 @@ export function proxy(request: NextRequest) {
   const isBackgroundFetch =
     fetchDest !== null && fetchDest !== 'document';
   if (isBackgroundFetch && pathname.startsWith('/user')) {
-    return NextResponse.next();
+    return passOn(request);
   }
 
   // Auth sources, in priority order:
@@ -191,13 +192,13 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(to);
     }
     if (pathRole === 'photographer' && inWorkspace && (userRole === 'collaborator' || userRole === 'client')) {
-      return withUiFlag(request, NextResponse.next());
+      return withUiFlag(request);
     }
     // Pages every signed-in role shares (the access explanation and the password change) are not a role's pages: the
     // role check below used to bounce a full page load of them to the role's home, which also swallowed the
     // workspace redirect above.
     if (pathRole === 'not-authorized' || pathname === '/user/auth/change-password') {
-      return withUiFlag(request, NextResponse.next());
+      return withUiFlag(request);
     }
     if (userRole === 'collaborator' && !inWorkspace) {
       const landingBase = getLandingUrl();
@@ -233,7 +234,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  return withUiFlag(request, NextResponse.next());
+  return withUiFlag(request);
 }
 
 /**
@@ -241,10 +242,10 @@ export function proxy(request: NextRequest) {
  * server's UI_GLASS settings and the signed-in account's email, and written to a cookie the head script reads. Any
  * other answer clears the cookie, so switching the flag off takes effect on the next page load.
  */
-function withUiFlag(request: NextRequest, response: NextResponse): NextResponse {
+function withUiFlag(request: NextRequest): NextResponse {
+  const response = passOn(request);
   if (!isGlassPath(request.nextUrl.pathname)) return response;
-  const token = request.cookies.get('amoria_auth')?.value || request.cookies.get('authToken')?.value;
-  const on = glassEnabledFor(parseMode(process.env.UI_GLASS), parseAllowlist(process.env.UI_GLASS_ALLOWLIST), emailFromToken(token));
+  const on = hasLook(request) || glassEnabledFor(parseMode(process.env.UI_GLASS), parseAllowlist(process.env.UI_GLASS_ALLOWLIST), emailOf(request));
   const has = request.cookies.get(UI_GLASS_COOKIE)?.value === 'glass';
   if (on && !has) {
     response.cookies.set(UI_GLASS_COOKIE, 'glass', { path: '/', maxAge: 60 * 60 * 24 * 7, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:' });
@@ -252,6 +253,20 @@ function withUiFlag(request: NextRequest, response: NextResponse): NextResponse 
     response.cookies.delete(UI_GLASS_COOKIE);
   }
   return response;
+}
+
+const emailOf = (request: NextRequest) => emailFromToken(request.cookies.get('amoria_auth')?.value || request.cookies.get('authToken')?.value);
+
+/** The look of the website (app/look/look.ts), for the same accounts the allowlist names. */
+function hasLook(request: NextRequest): boolean {
+  return isRoomPath(request.nextUrl.pathname) && glassEnabledFor(parseMode(process.env.UI_LOOK), parseAllowlist(process.env.UI_GLASS_ALLOWLIST), emailOf(request));
+}
+
+/** Lets the request through and tells the root layout which look it is for. A visitor cannot send the header themselves: it is always rewritten. */
+function passOn(request: NextRequest): NextResponse {
+  const headers = new Headers(request.headers);
+  if (hasLook(request)) headers.set(LOOK_HEADER, '1'); else headers.delete(LOOK_HEADER);
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {

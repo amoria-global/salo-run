@@ -1,0 +1,33 @@
+/* The shared window and the form fields inside it. Colours come from base.css. The same as on the website. */
+.dg { position: fixed; inset: 0; z-index: 10002; display: flex; padding: 24px 18px; overflow-y: auto; background: rgba(4, 9, 20, .72); animation: dg-dim .2s ease-out; }
+.dg-box { position: relative; width: 100%; max-width: 460px; margin: auto; padding: 30px 30px 26px; color: var(--ink); background: var(--card); border-radius: var(--ck-card); outline: 0; box-shadow: 0 50px 100px -30px #000; animation: dg-in .36s var(--out); }
+.ln .dg-box:focus-visible { outline: 0; }
+.dg-box[data-wide] { max-width: 560px; }
+.dg-box h2 { padding-right: 40px; font-size: clamp(27px, 3vw, 34px); }
+.dg-box h2 + p { margin-top: 10px; color: var(--soft); }
+.dg-x { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--soft); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.dg-x:hover { color: var(--ink); background: var(--hollow); }
+.dg-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+.dg[data-side] { padding: 0; } .dg[data-side] .dg-box { display: flex; flex-direction: column; max-width: 430px; min-height: 100%; margin: 0 0 0 auto; border-radius: 0; animation-name: dg-side; }
+.dg[data-top] { align-items: flex-start; padding-top: clamp(24px, 9vh, 90px); } .dg[data-top] .dg-box { max-width: 760px; margin: 0 auto auto; padding: 0; animation-name: dg-top; }
+.ln .fld { display: grid; gap: 6px; margin-top: 16px; font-weight: 700; }
+.ln .fld input { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 17px; font-weight: 400; color: var(--ink); background: var(--page); border: 1.5px solid var(--edge); border-radius: 10px; outline: 0; transition: border-color .16s, box-shadow .16s; }
+.ln .fld input::placeholder { color: var(--mute); opacity: 1; }
+.ln .fld input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy) 26%, transparent); }
+.ln .fld input[aria-invalid="true"] { border-color: var(--red); }
+.ln .fld small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.ln .wrong { margin-top: 12px; padding: 10px 14px; font-size: 16px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--red) 13%, var(--card)); border-left: 3px solid var(--red); }
+
+@keyframes dg-dim { from { opacity: 0; } }
+@keyframes dg-side { from { opacity: 0; transform: translateX(60px); } }
+@keyframes dg-top { from { opacity: 0; transform: translateY(-14px) scale(.985); } }
+@keyframes dg-in { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 599px) {
+  .dg { padding: 40px 0 0; }
+  .dg-box { max-width: none !important; margin: auto 0 0; padding: 26px 20px calc(22px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
+  .dg[data-side] { padding: 40px 0 0; } .dg[data-side] .dg-box { min-height: 0; border-radius: 18px 18px 0 0; margin: auto 0 0; animation-name: dg-in; }
+  .dg[data-top] { padding: 0; } .dg[data-top] .dg-box { min-height: 100%; margin: 0; padding-bottom: env(safe-area-inset-bottom); border-radius: 0; }
+  .dg-acts > * { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .dg, .dg-box { animation: none; } }

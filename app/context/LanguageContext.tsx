@@ -182,8 +182,8 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT", "SVG"]);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>("en");
+export function LanguageProvider({ children, start }: { children: React.ReactNode; /** The language the server already knows from the shared cookie, so the first words are the right ones. */ start?: LanguageCode }) {
+  const [language, setLanguageState] = useState<LanguageCode>(start ?? "en");
   const { isAuthenticated, user } = useDashboardAuth();
   const originalTextMapRef = useRef<WeakMap<Text, string>>(new WeakMap());
   const originalPlaceholderMapRef = useRef<WeakMap<Element, string>>(new WeakMap());
