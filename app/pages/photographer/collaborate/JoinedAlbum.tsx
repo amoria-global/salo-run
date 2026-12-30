@@ -219,7 +219,7 @@ export default function JoinedAlbum({ albumId }: { albumId: string }) {
   if (!data) {
     return (
       <Shell>
-        <div aria-busy="true" aria-label="Loading album" className="space-y-4">
+        <div role="status" aria-busy="true" aria-label="Loading album" className="space-y-4">
           <Skeleton height={80} rounded={16} />
           <Skeleton height={160} rounded={16} />
         </div>

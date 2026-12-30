@@ -225,7 +225,7 @@ function JoinedAlbumCard({ album }: { album: JoinedAlbum }) {
 
 function GridSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading albums">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-busy="true" aria-label="Loading albums">
       {Array.from({ length: 6 }).map((_, i) => (
         <Card key={i} padding={0} className="overflow-hidden">
           <Skeleton height={180} rounded={0} />

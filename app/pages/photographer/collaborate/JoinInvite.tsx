@@ -47,7 +47,7 @@ export default function JoinInvite({ token }: { token: string }) {
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-10">
       <Card padding={0} className="w-full max-w-md overflow-hidden">
         {!preview && !error ? (
-          <div aria-busy="true" aria-label="Loading invite">
+          <div role="status" aria-busy="true" aria-label="Loading invite">
             <Skeleton height={176} rounded={0} />
             <div className="space-y-3 p-6"><Skeleton height={22} width="80%" /><Skeleton height={14} width="60%" /><Skeleton height={44} rounded={999} /></div>
           </div>

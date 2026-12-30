@@ -6,9 +6,9 @@ import './designs.css';
 
 export default function Print({ design, src, alt = '', caption, eager = false, children, onError }: { design: Design; src?: string; alt?: string; caption?: string | null; eager?: boolean; /** Instead of a photo, when there is none to show. */ children?: ReactNode; onError?: (e: SyntheticEvent<HTMLImageElement>) => void }) {
   return (
-    <span className="pr" data-print={design}>
+    <span className="fpr" data-print={design}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} onError={onError} /> : <span className="pr-none">{children}</span>}
+      {src ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} onError={onError} /> : <span className="fpr-none">{children}</span>}
       {design === 'instant' && <em aria-hidden="true">{caption}</em>}
     </span>
   );

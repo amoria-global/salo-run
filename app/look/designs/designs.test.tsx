@@ -63,7 +63,7 @@ describe('choosing', () => {
 describe('walking past the photos', () => {
   it('gives each photo its own frame, draws only what is near, and goes on with the arrows', () => {
     const close = vi.fn(), container = show(<Hang design="oak" shots={shots} start={0} name="Aline And Eric" locked="Locked" onClose={close} />);
-    const frames = () => [...container.querySelectorAll('.pr')];
+    const frames = () => [...container.querySelectorAll('.fpr')];
     expect(frames().length).toBeLessThan(10); expect(frames().every((f) => f.querySelectorAll('img').length === 1)).toBe(true);
     expect(where()).toBe('1 of 400'); expect(button('Photo before').disabled).toBe(true);
     key('ArrowRight'); expect(where()).toBe('2 of 400');
