@@ -18,10 +18,10 @@ export default function Past({ ctl: c }: { ctl: ClientStreamsController }) {
   const w = useLiveWords(), p = w.past, { t, language } = useLanguage(), all = c.streams, kinds = [...new Set(all.map((s) => s.eventType).filter(Boolean))], narrowed = !!c.searchQuery || c.filterType !== 'all';
   const [first, ...rest] = c.filteredStreams, open = (s: CompletedStream, what: 'said' | 'filmed') => { c.setSelectedStream(s); if (what === 'said') c.setShowMessagesModal(true); else c.setShowVideosModal(true); };
   const shut = () => { c.setShowMessagesModal(false); c.setShowVideosModal(false); c.setSelectedStream(null); c.setSelectedVideo(null); };
-  const Screen = ({ s, big }: { s: CompletedStream; big?: boolean }) => {
+  const screen = (s: CompletedStream, big = false) => {
     const fresh = c.getUnviewedVideoCount(s), name = named(s.streamTitle || s.eventTitle), H = big ? 'h2' : 'h3';
     return (
-      <li className="tv" data-big={big || undefined}>
+      <li key={s.id} className="tv" data-big={big || undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="tv-face"><img src={s.coverImage || '/coverr.jpg'} alt="" loading={big ? 'eager' : 'lazy'} onError={cover} />{fresh > 0 && <b className="tv-new">{p.fresh(fresh)}</b>}{s.duration && <span>{s.duration}</span>}</div>
         <div className="tv-say"><H>{name}</H><p>{[fmtDay(s.streamDate, language), clock(s.streamTime), s.eventType && t(s.eventType)].filter(Boolean).join(', ')}</p>{big && s.photographerName && <p>{p.by(named(s.photographerName))}</p>}{s.totalViewers > 0 && <p><b>{s.totalViewers.toLocaleString(language)}</b> {p.viewers}</p>}
@@ -37,7 +37,7 @@ export default function Past({ ctl: c }: { ctl: ClientStreamsController }) {
           : !all.length ? <Nothing title={p.none} line={p.noneLine} />
             : <><Top title={p.title} line={p.line} />
               {all.length > 4 && <div className="kt-tools">{kinds.length > 1 && <Choice value={c.filterType} onChange={c.setFilterType} label={p.kind} options={[['all', p.all], ...kinds.map((k) => [k, t(k)] as [string, string])]} />}<Find value={c.searchQuery} onChange={c.setSearchQuery} label={p.find} /></div>}
-              {!first ? <p className="hm-quiet"><b>{p.no}.</b> {p.noLine}</p> : <ul className="tvs">{!narrowed && <Screen s={first} big />}{(narrowed ? c.filteredStreams : rest).map((s) => <Screen key={s.id} s={s} />)}</ul>}</>}
+              {!first ? <p className="hm-quiet"><b>{p.no}.</b> {p.noLine}</p> : <ul className="tvs">{!narrowed && screen(first, true)}{(narrowed ? c.filteredStreams : rest).map((s) => screen(s))}</ul>}</>}
       {at && c.showMessagesModal && <Said s={at} onClose={shut} />}
       {at && c.showVideosModal && <Filmed c={c} s={at} onClose={shut} />}
       {c.deleteTarget && <Sure bad title={p.sure} line={p.sureLine(named(c.deleteTarget.streamTitle))} yes={c.isDeleting ? p.deleting : p.yes} busy={c.isDeleting} error={c.deleteFailed ? p.failed : null} onYes={() => void c.handleDeleteStream()} onNo={() => c.setDeleteTarget(null)} />}
