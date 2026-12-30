@@ -79,6 +79,29 @@
     "pathVariables" : [ "id" ]
   }, {
     "method" : "GET",
+    "path" : "/api/admin/booking-cases",
+    "controller" : "AdminBookingCaseApiController#list",
+    "params" : [ {
+      "name" : "open",
+      "required" : false
+    }, {
+      "name" : "page",
+      "required" : false
+    }, {
+      "name" : "size",
+      "required" : false
+    } ]
+  }, {
+    "method" : "POST",
+    "path" : "/api/admin/booking-cases/{id}/decide",
+    "controller" : "AdminBookingCaseApiController#decide",
+    "body" : {
+      "type" : "DecisionRequest",
+      "properties" : [ "note", "percent" ]
+    },
+    "pathVariables" : [ "id" ]
+  }, {
+    "method" : "GET",
     "path" : "/api/admin/bookings/all",
     "controller" : "AdminBookingApiController#getBookings",
     "params" : [ {
@@ -3107,6 +3130,43 @@
     "body" : {
       "type" : "Map"
     }
+  }, {
+    "method" : "GET",
+    "path" : "/api/remote/booking-cases/event/{eventId}",
+    "controller" : "BookingCaseController#look",
+    "pathVariables" : [ "eventId" ]
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/booking-cases/event/{eventId}/cancel",
+    "controller" : "BookingCaseController#cancel",
+    "body" : {
+      "type" : "CancelRequest",
+      "properties" : [ "note", "percent", "reason" ]
+    },
+    "pathVariables" : [ "eventId" ]
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/booking-cases/event/{eventId}/complaint",
+    "controller" : "BookingCaseController#complain",
+    "body" : {
+      "type" : "ComplaintRequest",
+      "properties" : [ "note", "reason" ]
+    },
+    "pathVariables" : [ "eventId" ]
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/booking-cases/{id}/answer",
+    "controller" : "BookingCaseController#answer",
+    "body" : {
+      "type" : "AnswerRequest",
+      "properties" : [ "text" ]
+    },
+    "pathVariables" : [ "id" ]
+  }, {
+    "method" : "POST",
+    "path" : "/api/remote/booking-cases/{id}/withdraw",
+    "controller" : "BookingCaseController#withdraw",
+    "pathVariables" : [ "id" ]
   }, {
     "method" : "GET",
     "path" : "/api/remote/bookings",
@@ -8117,6 +8177,10 @@
     "method" : "GET",
     "path" : "/api/remote/public/hybrid/options",
     "controller" : "HybridProfileController#options"
+  }, {
+    "method" : "GET",
+    "path" : "/api/remote/public/money-rules",
+    "controller" : "BookingCaseController#rules"
   }, {
     "method" : "POST",
     "path" : "/api/remote/public/newsletter/subscribe",
