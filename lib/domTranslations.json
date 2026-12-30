@@ -12666,5 +12666,33 @@
   "No album matches that search": [
     "Aucun album de ce nom",
     "Ningún álbum así"
+  ],
+  "Authenticator app": [
+    "Application de codes",
+    "Aplicación de códigos"
+  ],
+  "A code from an app like Google Authenticator or Authy": [
+    "Un code d’une application comme Google Authenticator ou Authy",
+    "Un código de una aplicación como Google Authenticator o Authy"
+  ],
+  "Set up": [
+    "Activer",
+    "Activar"
+  ],
+  "A code sent to your email": [
+    "Un code envoyé par e-mail",
+    "Un código enviado a tu correo"
+  ],
+  "What happens": [
+    "Ce qui se passe",
+    "Qué pasa"
+  ],
+  "Your name, contact details, photos and profile are removed and you are signed out everywhere. Payment records stay as the law requires. This cannot be undone.": [
+    "Votre nom, vos coordonnées, vos photos et votre profil sont supprimés et vous êtes déconnecté partout. Les traces de paiement restent, comme la loi le demande. C’est définitif.",
+    "Se borran tu nombre, tus datos de contacto, tus fotos y tu perfil, y se cierra tu sesión en todas partes. Los registros de pago quedan, como exige la ley. No se puede deshacer."
+  ],
+  "Permanently delete my account": [
+    "Supprimer mon compte pour toujours",
+    "Borrar mi cuenta para siempre"
   ]
 }

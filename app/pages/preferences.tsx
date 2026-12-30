@@ -16,6 +16,8 @@ import { parsePhone } from '@/lib/phone/phoneKit';
 import TwoFactorMethods from '../components/TwoFactorMethods';
 import { usePreferences, type PreferencesController, type PreferencesPageProps, TabParamHandler, SunIcon, MoonIcon, SystemIcon, CreditCardIcon, MobileIcon, PlusIcon, EditIcon, TrashIcon, CloseIcon, CheckIcon } from '../components/preferences/usePreferences';
 import { useUiGlass } from '../lib/useUiGlass';
+import { useLook } from '@/app/look/LookContext';
+import LookSettings from '@/app/look/you/Settings';
 import GlassPreferences from '../components/glass/pages/GlassPreferences';
 
 const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; userType: 'photographer' | 'client' | 'event-coordinator' }) => {
@@ -1923,7 +1925,8 @@ const ClassicPreferences = ({ ctl, userType }: { ctl: PreferencesController; use
 /** One controller for both views, so the classic page (UI_GLASS=off) and the Compact Glass page behave the same. */
 const PreferencesPage = ({ userType = 'photographer' }: PreferencesPageProps) => {
   const ctl = usePreferences(userType);
-  const glass = useUiGlass();
+  const glass = useUiGlass(), look = useLook();
+  if (look) return <LookSettings ctl={ctl} role={userType} />;
   return glass ? <GlassPreferences ctl={ctl} userType={userType} /> : <ClassicPreferences ctl={ctl} userType={userType} />;
 };
 
