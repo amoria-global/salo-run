@@ -53,6 +53,9 @@ type Raw = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
 const num = (v: unknown) => (typeof v === 'number' && !Number.isNaN(v) ? v : undefined);
 
+/** Only something a browser can open. An old test left "img1.jpg" as a cover, and the shelf showed a broken picture for it. */
+const addressOf = (v: string | undefined) => (v && /^(https?:|blob:|data:|\/)/i.test(v.trim()) ? normalizeImageUrl(v.trim()) || undefined : undefined);
+
 export function mapPb(r: Raw): Pb {
   const items = Array.isArray(r.mediaItems) ? (r.mediaItems as Raw[]) : [];
   return {
@@ -60,7 +63,7 @@ export function mapPb(r: Raw): Pb {
     name: str(r.name) ?? 'Photobook',
     description: str(r.description),
     status: str(r.status),
-    coverImage: normalizeImageUrl(str(r.coverImage)) || undefined,
+    coverImage: addressOf(str(r.coverImage)),
     toName: str(r.photographerName),
     senderName: str(r.senderName),
     mediaCount: num(r.mediaCount) ?? items.length,

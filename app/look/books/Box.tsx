@@ -4,19 +4,18 @@
  * space by the style sheet, with photographs of real wood, cloth and velvet on them, so it costs a phone no more than a few pictures.
  */
 import type { CSSProperties, ReactNode } from 'react';
-import { showOriginal, smallOf } from '@/lib/smallPhoto';
 import type { Pb } from '@/lib/photobooks';
 import { named } from '../parts';
 import { bindingOf } from './pages';
+import { CoverPhoto, useCover } from './CoverPhoto';
 import './box.css';
 
 /** The front of the book: cloth, one photo let into it, the name in foil. */
 export function Cover({ book, flat = false }: { book: Pb; flat?: boolean }) {
-  const { cloth, ink } = bindingOf(book), picture = book.coverImage ?? book.photos[0]?.thumb ?? book.photos[0]?.url, name = named(book.name);
+  const { cloth, ink } = bindingOf(book), cover = useCover(book), name = named(book.name);
   return (
-    <span className="cv" data-flat={flat || undefined} style={{ '--cloth': cloth, '--ink': ink, '--len': Math.max(10, name.length) } as CSSProperties}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <span className="cv-pic">{picture && <img src={smallOf(picture)} alt="" draggable={false} onError={(e) => { showOriginal(e.currentTarget, picture); }} />}</span><b>{name}</b>
+    <span className="cv" data-flat={flat || undefined} data-bare={!cover.src || undefined} style={{ '--cloth': cloth, '--ink': ink, '--len': Math.max(10, name.length) } as CSSProperties}>
+      {cover.src && <span className="cv-pic"><CoverPhoto {...cover} /></span>}<b>{name}</b>
     </span>
   );
 }
