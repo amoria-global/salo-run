@@ -3,6 +3,7 @@
 // app/pages/client/photographers.tsx's state, effects and handlers, moved verbatim so the classic page and the Compact Glass page share one
 // source of truth (no behaviour change).
 
+import { endOf } from '@/lib/events/endOf';
 import { bookingIsOwed, totalOwedUsd } from '@/lib/bookingMoney';
 import { isOwedType } from '@/lib/owedPayments';
 import { mapCoordinatorStatus } from '../payments/useCoordinatorPayments';
@@ -750,7 +751,9 @@ export function useBookedPhotographers({ userRole = 'client' }: PhotographersPag
           eventType: rebookEventType,
           eventDate: rebookDate,
           startTime: rebookTime,
-          endTime: rebookTime,
+          endTime: endOf(rebookTime, rebookPackages.find((p) => p.id === rebookPackageId)?.durationHours),
+          // The server wants this answered for every event. The host can allow it at any time on the page of the event.
+          allowWishInvites: false,
           location: rebookLocation,
           notes: rebookNotes,
         }),
