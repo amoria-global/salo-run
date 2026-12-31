@@ -14,6 +14,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getApiUrl } from '@/lib/api';
 import type { Payment } from './UnlockModal';
+import { payableNow } from '@/app/look/deal/deal';
 import { desktopAlertPermission, freshUnread, playAlert, showDesktopAlert, strongestAlert } from '@/app/lib/notificationAlerts';
 
 export interface NotificationItem {
@@ -175,8 +176,8 @@ export function useTopbarState(userRole: TopbarRole = 'client') {
         const pendingRes = await dashboardAuthFetch(`${apiUrl}/api/remote/${pendingBase}/payments/pending`, { method: 'GET' });
         if (pendingRes.ok) {
           const pendingData = await pendingRes.json();
-          if (pendingData.action === 1 && Array.isArray(pendingData.data) && pendingData.data.length > 0) {
-            const payments = pendingData.data;
+          const payments: any[] = pendingData.action === 1 && Array.isArray(pendingData.data) ? await payableNow(pendingData.data) : [];
+          if (payments.length > 0) {
             const total = payments.reduce((sum: number, p: any) => sum + ((p.amountInUsd ?? p.amount ?? 0) - (p.paidAmountInUsd ?? p.paidAmount ?? 0)), 0);
             setPendingPaymentWarning({
               count: payments.length, totalAmount: total,
