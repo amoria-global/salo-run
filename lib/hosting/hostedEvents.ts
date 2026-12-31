@@ -25,6 +25,8 @@ export type HostingEligibility = {
 
 export type HostedEventInput = {
   title: string;
+  /** The name of the category. The event page and its cards are dressed by it (owner's order of 2026-12-31: a host has to choose one). */
+  eventType: string;
   description?: string;
   eventDate: string;
   startTime?: string;
@@ -226,8 +228,8 @@ export async function runHostFlow(
 }
 
 /** allowWishInvites is null until the host chooses; the form blocks both publish buttons until then. */
-export type HostForm = { title: string; date: string; startTime: string; paid: boolean; price: string; allowWishInvites?: boolean | null };
-export type HostFormErrors = Partial<Record<'title' | 'date' | 'startTime' | 'price' | 'cover' | 'wishInvites', string>>;
+export type HostForm = { title: string; date: string; startTime: string; paid: boolean; price: string; category: string; allowWishInvites?: boolean | null };
+export type HostFormErrors = Partial<Record<'title' | 'date' | 'startTime' | 'price' | 'cover' | 'category' | 'wishInvites', string>>;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -235,6 +237,7 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 export function validateHostForm(form: HostForm, hasCover: boolean, today: string): HostFormErrors {
   const errors: HostFormErrors = {};
   if (form.title.trim().length < 3) errors.title = 'Give your event a title of at least 3 characters.';
+  if (!form.category.trim()) errors.category = 'Choose what kind of event it is.';
   if (!DATE.test(form.date) || Number.isNaN(Date.parse(form.date))) errors.date = 'Pick a date.';
   else if (form.date < today) errors.date = 'The date cannot be in the past.';
   if (form.startTime.trim() !== '' && !TIME.test(form.startTime.trim())) errors.startTime = 'Use 24-hour time, like 18:30.';
@@ -300,3 +303,16 @@ export function publishActionFor(published: boolean, status: EventStatus, endedS
 }
 
 export const UNPUBLISH_BODY = 'It will be hidden from Explore and its public link will stop working. Your photos, wishes and data are kept, and you can republish it at any time.';
+
+/** What the server offers today, for when its list does not come: a slow line must not stop a host from posting. */
+const KNOWN_CATEGORIES = ['Wedding', 'Birthday', 'Concert', 'Entertainment', 'Conference', 'Corporate', 'Graduation', 'Religious', 'Sports', 'Fashion', 'Cultural', 'Gathering', 'Academic', 'Anniversary', 'Baby Shower', 'Other'];
+/** The categories in the server's words, the ones hosts need most first and "Other" last. */
+export async function listCategories(apiUrl: string, fetcher: Fetcher = fetch): Promise<string[]> {
+  try {
+    const body = await (await fetcher(`${apiUrl}/api/remote/public/events/categories`)).json();
+    const names = (Array.isArray(body?.data) ? body.data : []).map((c: { name?: unknown }) => c?.name).filter((n: unknown): n is string => typeof n === 'string' && !!n.trim());
+    if (body?.action !== 1 || !names.length) return KNOWN_CATEGORIES;
+    const at = (n: string) => { const i = KNOWN_CATEGORIES.indexOf(n); return n === 'Other' ? 999 : i < 0 ? 500 : i; };
+    return [...names].sort((a, b) => at(a) - at(b));
+  } catch { return KNOWN_CATEGORIES; }
+}

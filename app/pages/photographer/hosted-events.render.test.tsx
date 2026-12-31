@@ -117,6 +117,12 @@ describe('HostedEventsPage', () => {
     const title = host.querySelector('input[placeholder^="e.g. Friday"]') as HTMLInputElement;
     await act(async () => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(title, 'Rooftop set'); title.dispatchEvent(new Event('input', { bubbles: true })); });
     await act(async () => { buttonByText('Publish and go live')!.click(); });
+    // a host has to say what kind of event it is
+    expect(host.textContent).toContain('Choose what kind of event it is.');
+    const kind = host.querySelector('select') as HTMLSelectElement;
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(kind, 'Concert'); kind.dispatchEvent(new Event('change', { bubbles: true })); });
+    expect(host.textContent).not.toContain('Choose what kind of event it is.');
+    await act(async () => { buttonByText('Publish and go live')!.click(); });
     await act(async () => { buttonByText('Publish and schedule for later')!.click(); });
     const alert = host.querySelector('fieldset [role="alert"]')!;
     expect(alert.textContent).toContain('Choose whether viewers can invite others');

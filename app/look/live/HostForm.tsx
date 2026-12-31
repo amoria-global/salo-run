@@ -12,15 +12,15 @@ import { named } from '../parts';
 import { useLiveWords } from './words';
 
 export type HostFormView = {
-  title: string; setTitle: (v: string) => void; cover: File | null; pickCover: (file: File) => void; date: string; min: string; setDate: (v: string) => void; time: string; setTime: (v: string) => void; paid: boolean; setPaid: (v: boolean) => void; mayPaid: boolean; price: string; setPrice: (v: string) => void;
+  title: string; setTitle: (v: string) => void; category: string; /** What the server offers. */ categories: string[]; setCategory: (v: string) => void; cover: File | null; pickCover: (file: File) => void; date: string; min: string; setDate: (v: string) => void; time: string; setTime: (v: string) => void; paid: boolean; setPaid: (v: boolean) => void; mayPaid: boolean; price: string; setPrice: (v: string) => void;
   keep: { host: string; platform: string; each: number } | null; place: string; setPlace: (v: string) => void; about: string; setAbout: (v: string) => void; /** May people send wishes? Nothing is chosen for them. */ wish: boolean | null; setWish: (v: boolean) => void; places: ReactNode; errors: HostFormErrors; busy: boolean; failure: string | null; saved: boolean; profile: string; submit: (goLive: boolean) => void; close: () => void;
 };
 const HOURS = ['14:00', '16:00', '18:00', '19:00', '20:00', '21:00'];
 
 export default function HostForm(p: HostFormView) {
-  const w = useLiveWords(), f = w.form, words = useMakeWords(), m = words.event, { t, language } = useLanguage(), [step, setStep] = useState(1), [tried, setTried] = useState<number[]>([]), files = useMemo(() => (p.cover ? [p.cover] : []), [p.cover]), seen = useSeen(files)[0], label = f.title.replace(/[{}]/g, ''), about = { title: p.title, category: 'Live show' }, say = sayFor(about), invite = isWedding(about) ? m.wishes : m.moments;
+  const w = useLiveWords(), f = w.form, words = useMakeWords(), m = words.event, { t, language } = useLanguage(), [step, setStep] = useState(1), [tried, setTried] = useState<number[]>([]), files = useMemo(() => (p.cover ? [p.cover] : []), [p.cover]), seen = useSeen(files)[0], label = f.title.replace(/[{}]/g, ''), about = { title: p.title, category: p.category || 'Live show' }, say = sayFor(about), invite = isWedding(about) ? m.wishes : m.moments;
   // What is missing is said on the step where it can be put right.
-  const e = p.errors, need = { cover: p.cover ? '' : m.need.cover, title: p.title.trim() ? '' : m.need.title, date: p.date ? '' : m.need.eventDate }, wrong = [!!(need.cover || need.title), !!(need.date || e.date || e.startTime), !!(e.price || e.wishInvites)], shows = (n: number) => tried.includes(n);
+  const e = p.errors, need = { cover: p.cover ? '' : m.need.cover, title: p.title.trim() ? '' : m.need.title, category: p.category ? '' : m.need.category, date: p.date ? '' : m.need.eventDate }, wrong = [!!(need.cover || need.title || need.category), !!(need.date || e.date || e.startTime), !!(e.price || e.wishInvites)], shows = (n: number) => tried.includes(n);
   const next = () => { if (wrong[step - 1]) { setTried([...tried, step]); toWrong(); } else setStep(step + 1); };
   const send = (live: boolean) => { const bad = wrong.slice(0, 2).indexOf(true); if (bad >= 0) { setTried([1, 2]); setStep(bad + 1); return; } p.submit(live); };
   const d = p.date ? new Date(`${p.date}T12:00`).toLocaleDateString(language, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
@@ -32,6 +32,7 @@ export default function HostForm(p: HostFormView) {
       {step === 1 && <>
         <div className="mk-field" data-bad={(shows(1) && !!need.cover) || undefined}><Lay kind="cover" say={seen ? f.change : f.cover} line={f.coverLine} seen={seen} disabled={p.busy} onFiles={(x) => p.pickCover(x[0])} />{shows(1) && need.cover && <small className="mk-bad" role="alert">{need.cover}</small>}</div>
         <Ask name={f.name} wrong={shows(1) ? need.title : null}><input className="mk-big" value={p.title} maxLength={120} disabled={p.busy} placeholder={f.nameLike} onChange={(x) => p.setTitle(x.target.value)} /></Ask>
+        <Ask name={m.kind} wrong={shows(1) ? need.category : null} group><Few look="chips" label={m.kind} value={p.category || null} disabled={p.busy} onPick={p.setCategory} options={p.categories.map((c) => ({ value: c, label: t(c) }))} /></Ask>
         <Ask name={f.about} free><textarea rows={3} value={p.about} disabled={p.busy} onChange={(x) => p.setAbout(x.target.value)} /></Ask>
       </>}
       {step === 2 && <>

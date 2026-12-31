@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  setWishInvites, bucketOf, publishActionFor, getUnpublishImpact, unpublishWarning, createHostedEvent, getEligibility, listHostedEvents, parseEligibility, runHostFlow, validateHostForm,
+  setWishInvites, bucketOf, publishActionFor, getUnpublishImpact, unpublishWarning, createHostedEvent, getEligibility, listCategories, listHostedEvents, parseEligibility, runHostFlow, validateHostForm,
   type HostDeps, type HostedEventInput,
 } from './hostedEvents';
 
 const json = (body: unknown, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () => body }) as Response;
-const input: HostedEventInput = { title: 'Rooftop set', eventDate: '2026-11-10', allowWishInvites: true };
+const input: HostedEventInput = { title: 'Rooftop set', eventType: 'Concert', eventDate: '2026-11-10', allowWishInvites: true };
 const cover = new File(['x'], 'c.jpg', { type: 'image/jpeg' });
 
 function deps(over: Partial<HostDeps> = {}) {
@@ -95,7 +95,15 @@ describe('location rules', () => {
 });
 
 describe('validateHostForm and bucketOf', () => {
-  const ok = { title: 'Rooftop set', date: '2026-11-10', startTime: '', paid: false, price: '', allowWishInvites: true as boolean | null };
+  const ok = { title: 'Rooftop set', date: '2026-11-10', startTime: '', paid: false, price: '', category: 'Concert', allowWishInvites: true as boolean | null };
+  it('does not let a host post without a category', () => {
+    expect(validateHostForm({ ...ok, category: ' ' }, true, '2026-11-01')).toEqual({ category: 'Choose what kind of event it is.' });
+  });
+  it('offers the categories of the server with Other last, and a list of its own when they do not come', async () => {
+    const names = (l: string[]) => json({ action: 1, data: l.map((name) => ({ id: name, name })) });
+    expect(await listCategories('https://api', vi.fn().mockResolvedValue(names(['Other', 'Something new', 'Concert', 'Wedding'])))).toEqual(['Wedding', 'Concert', 'Something new', 'Other']);
+    for (const f of [vi.fn().mockRejectedValue(new Error('offline')), vi.fn().mockResolvedValue(json({ action: 0 }))]) expect(await listCategories('https://api', f)).toContain('Concert');
+  });
   it('requires a Wish invites choice, and accepts either one', () => {
     expect(validateHostForm({ ...ok, allowWishInvites: null }, true, '2026-11-01')).toEqual({ wishInvites: 'Choose whether viewers can invite others' });
     expect(validateHostForm({ ...ok, allowWishInvites: undefined }, true, '2026-11-01')).toEqual({ wishInvites: 'Choose whether viewers can invite others' });
