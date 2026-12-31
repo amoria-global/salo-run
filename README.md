@@ -1,4 +1,4 @@
-# Amoria Connekt — Dashboard
+# Connekyt Dashboard
 
 Role-based dashboard application for **Amoria** — providing personalized interfaces for photographers, clients, and event coordinators to manage their bookings, events, and payments.
 
