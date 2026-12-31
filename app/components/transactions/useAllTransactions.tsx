@@ -225,7 +225,7 @@ export function useAllTransactions() {
 <body>
   <div class="header">
     <h1>TRANSACTION RECEIPT</h1>
-    <p>Amoria connekt</p>
+    <p>Connekyt</p>
   </div>
   <div class="content">
     <div class="row">

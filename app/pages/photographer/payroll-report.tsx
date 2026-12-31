@@ -450,7 +450,7 @@ const PayrollReport = () => {
                 textAlign: 'center'
               }}>
                 <p style={{ margin: 0 }}>
-                  This report was generated on {payrollData.generatedDate} | Amoria connekt
+                  This report was generated on {payrollData.generatedDate} | Connekyt
                 </p>
               </div>
             </div>
