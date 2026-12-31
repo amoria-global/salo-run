@@ -19,6 +19,22 @@ export function useDealOf(eventId: string | null): Deal | NoDeal | null {
 /** The first payment is still shut: the photographer has not answered, or a signature is missing. */
 export const isShut = (d: Deal | NoDeal | null) => !!d && d.required && (isDeal(d) ? d.status === 'OPEN' : d.status === 'WAITING_FOR_ANSWER');
 
+type Bill = { paymentType?: string | null; eventId?: string | null; paidAmount?: number | null };
+/**
+ * What can be paid now. The server lists the first payment of a booking from the day it is asked for, also while a signature is missing, and
+ * "Pay now" stood above "You both sign first". Asked only for bookings nobody has paid anything for; without an answer the bill stays.
+ */
+export async function payableNow<T extends Bill>(bills: T[]): Promise<T[]> {
+  const shut = new Set<string>(), ask = [...new Set(bills.filter((b) => (b.paymentType ?? 'BOOKING').toUpperCase() === 'BOOKING' && !(Number(b.paidAmount) > 0) && b.eventId).map((b) => b.eventId!))].slice(0, 10);
+  await Promise.all(ask.map(async (id) => {
+    try {
+      const res = await dashboardAuthFetch(`${getApiUrl()}/api/remote/contracts/event/${id}`);
+      if (res.ok && isShut((await res.json())?.data ?? null)) shut.add(id);
+    } catch { /* the bill stays */ }
+  }));
+  return bills.filter((b) => !(b.eventId && shut.has(b.eventId) && (b.paymentType ?? 'BOOKING').toUpperCase() === 'BOOKING'));
+}
+
 /** {@code unsure}: the answer got lost on the way, so nobody may say that nothing was signed. */
 export type Signed = { ok: true; deal: Deal } | { ok: false; unsure: boolean; say?: string };
 export async function sign(deal: Deal, name: string, language: Lang, portfolio: boolean | null): Promise<Signed> {

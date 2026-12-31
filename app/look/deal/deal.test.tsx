@@ -12,7 +12,7 @@ vi.mock('@/app/context/CurrencyContext', () => ({ useCurrency: () => ({}) }));
 vi.mock('@/lib/api', () => ({ getApiUrl: () => '' }));
 import DealPage from './DealPage';
 import DealNote from './DealNote';
-import { isFullName, isShut, pieces } from './deal';
+import { isFullName, isShut, payableNow, pieces } from './deal';
 
 const deal = (more: Partial<Deal> = {}): Deal => ({ id: 'c1', number: 'CK-2027-001001', status: 'OPEN', required: true, party: 'CLIENT', myName: 'Aline Uwase', eventId: 'e1', eventTitle: 'wedding', sha256: 'abc', text: { en: '# Contract\n\n## 1. Who\nThe **Client** <b>x</b>\n- one\n- two\n| a | b |\n| c | d |\n# Part A', fr: '# Contrat', es: '# Contrato' }, signatures: [], canSign: true, ...more });
 const json = (body: unknown, status = 200) => ({ ok: status < 400, status, json: async () => body, headers: new Headers() });
@@ -27,6 +27,20 @@ const posts = () => ask.mock.calls.filter(([, o]) => o?.method === 'POST');
 
 beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; ask.mockReset(); host = document.body.appendChild(document.createElement('div')); root = createRoot(host); });
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); });
+
+describe('what can be paid now', () => {
+  const bill = (eventId: string, more: object = {}) => ({ eventId, paymentType: 'BOOKING', paidAmount: 0, ...more });
+  it('leaves out a first payment that waits for the answer or a signature, and nothing else', async () => {
+    const at: Record<string, unknown> = { open: deal(), wait: { status: 'WAITING_FOR_ANSWER', required: true }, signed: deal({ status: 'SIGNED' }), old: { status: 'NONE', required: false } };
+    ask.mockImplementation(async (u: string) => json({ action: 1, data: at[u.split('/').pop()!] }));
+    const left = await payableNow([bill('open'), bill('wait'), bill('signed'), bill('old'), bill('open', { paymentType: 'PHOTOBOOK_EXTRAS' })]);
+    expect(left.map((x) => `${x.eventId} ${x.paymentType}`)).toEqual(['signed BOOKING', 'old BOOKING', 'open PHOTOBOOK_EXTRAS']);
+  });
+  it('keeps the bill where the server gives no answer, and does not ask about one that is partly paid', async () => {
+    ask.mockRejectedValueOnce(new Error('gone')).mockResolvedValueOnce(json({ action: 0 }, 404));
+    expect(await payableNow([bill('a'), bill('b'), bill('c', { paidAmount: 5 })])).toHaveLength(3); expect(ask).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('the paper', () => {
   it('knows the six signs and nothing else', () => {
