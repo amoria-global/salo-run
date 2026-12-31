@@ -2175,7 +2175,7 @@ export const MyEventsPageModals = ({ ctl }: { ctl: ClientEventsController }) => 
                 <span style={{ fontSize: '0.95rem', fontWeight: '600', color: colors.textPrimary }}>Payment Terms</span>
               </div>
               <p style={{ fontSize: '0.8rem', color: colors.textSecondary, marginBottom: '0.75rem', lineHeight: 1.4 }}>
-                Choose how much to pay upfront. All funds are held in escrow and released upon event completion.
+                Choose how much to pay first. The last part goes to the photographer only when your photos are there.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
                 {([50, 70, 100] as const).map(pct => (

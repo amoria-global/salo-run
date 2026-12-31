@@ -16158,5 +16158,9 @@
   "Give your event a title": [
     "Donnez un nom à votre événement",
     "Ponle un nombre a tu evento"
+  ],
+  "The client pays everything first. Half is yours when it arrives, the rest when you deliver and the client confirms.": [
+    "Le client paie tout d’abord. La moitié est à vous à l’arrivée, le reste quand vous livrez et que le client confirme.",
+    "El cliente paga todo primero. La mitad es tuya cuando llega, el resto cuando entregas y el cliente confirma."
   ]
 }

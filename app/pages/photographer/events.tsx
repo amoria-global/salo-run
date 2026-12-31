@@ -2110,8 +2110,8 @@ export const EventsModals = ({ ctl }: { ctl: PhotographerEventsController }) => 
                 </div>
                 <div style={{ fontSize: '0.82rem', color: actualTheme === 'dark' ? '#BFDBFE' : '#1E40AF', lineHeight: 1.5, paddingLeft: 6 }}>
                   {bookingActionTarget.escrowPercentage === 100
-                    ? '100% paid upfront by the client, held in escrow and released upon event completion.'
-                    : `${bookingActionTarget.escrowPercentage}% paid upfront (held in escrow) + ${100 - bookingActionTarget.escrowPercentage}% upon event completion.`}
+                    ? 'The client pays everything first. Half is yours when it arrives, the rest when you deliver and the client confirms.'
+                    : `The client pays ${bookingActionTarget.escrowPercentage}% first and ${100 - bookingActionTarget.escrowPercentage}% later. Half of each payment is yours when it arrives, the rest when you deliver and the client confirms.`}
                 </div>
               </div>
             )}
