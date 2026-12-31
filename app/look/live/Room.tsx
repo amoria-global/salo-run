@@ -53,12 +53,22 @@ function Film({ stream }: { stream: MediaStream }) {
 export default function Room(p: Props) {
   const w = useRoomWords(), say = useSay(), { t } = useLanguage(), status = p.connectionStatus, live = status === 'connected', paused = status === 'paused', ended = status === 'ended', stopped = status === 'stopped', begun = live || paused;
   const [way, setWay] = useState<'camera' | 'studio'>('camera'), [tab, setTab] = useState<Tab>('wishes'), [asks, setAsks] = useState<'end' | 'leave' | 'share' | null>(null), [count, setCount] = useState(0), [going, setGoing] = useState(false), [shown, setShown] = useState(false), [copied, setCopied] = useState('');
-  const cam = useCamera(way === 'camera' && !ended ? p.whipUrl : undefined, p.onStartStream), bars = useRef<HTMLSpanElement>(null), heard = useLoud(cam.muted ? null : cam.stream, bars), far = useArriving(p.whepUrl, !ended && !cam.stream && (way === 'studio' || live)), film = cam.stream ?? far;
-  const ready = way === 'camera' ? cam.sending === 'yes' : !!far, filming = !!cam.stream && begun, hidden = p.isPublished === false && !ended, name = named(p.eventTitle);
+  // Decided to go on air: from here the picture leaves this device, and the event goes live as soon as it has arrived.
+  const [aired, setAired] = useState(false), cam = useCamera(way === 'camera' && !ended ? p.whipUrl : undefined, aired || begun, p.onStartStream), bars = useRef<HTMLSpanElement>(null), heard = useLoud(cam.muted ? null : cam.stream, bars), far = useArriving(p.whepUrl, !ended && !cam.stream && (way === 'studio' || live)), film = cam.stream ?? far;
+  const ready = way === 'camera' ? !!cam.stream && !!p.whipUrl : !!far, onLine = aired || begun, filming = !!cam.stream && begun, hidden = p.isPublished === false && !ended, name = named(p.eventTitle);
   const link = `https://connekyt.com/user/events/live-stream?eventId=${encodeURIComponent(p.eventId)}${p.inviteToken ? `&token=${encodeURIComponent(p.inviteToken)}` : ''}`;
 
   const latest = useRef(p); useEffect(() => { latest.current = p; });
-  const air = useCallback(() => { setGoing(true); Promise.resolve(latest.current.onResumeStream() as unknown).finally(() => setGoing(false)); }, []);
+  const [told, setTold] = useState(false), announce = useCallback(() => { setGoing(true); setTold(true); Promise.resolve(latest.current.onResumeStream() as unknown).finally(() => setGoing(false)); }, []);
+  const air = useCallback(() => { if (way === 'camera') { setGoing(true); setAired(true); } else announce(); }, [way, announce]);
+  const arrived = aired && !told && cam.sending === 'yes';
+  useEffect(() => { if (arrived) announce(); }, [arrived, announce]);
+  // A studio program is on air as soon as its picture arrives. Those who asked to be told still have to be told, once.
+  const [sawOff, setSawOff] = useState(false); if (!sawOff && status === 'disconnected' && p.whipUrl) setSawOff(true);
+  const untold = way === 'studio' && live && sawOff && !told;
+  // The server said no, or the line would not hold: nothing more is sent.
+  const refused = aired && !begun && !going && !!p.error, failed = aired && !begun && cam.sending === 'bad';
+  useEffect(() => { if (refused) { setAired(false); setTold(false); } if (failed) setGoing(false); }, [refused, failed]);
   // Three seconds to breathe in, and to change one's mind.
   useEffect(() => { if (!count) return; const x = window.setTimeout(() => { if (count === 1) { setCount(0); air(); } else setCount(count - 1); }, 1000); return () => window.clearTimeout(x); }, [count, air]);
   // Closing the tab by mistake would switch the camera off in front of everybody.
@@ -70,7 +80,7 @@ export default function Room(p: Props) {
     document.addEventListener('keydown', key); return () => { document.body.style.overflow = was; document.removeEventListener('keydown', key); };
   }, []);
   const copy = (text: string, what: string) => navigator.clipboard.writeText(text).then(() => { setCopied(what); window.setTimeout(() => setCopied(''), 2200); }).catch(() => undefined);
-  const end = () => { setAsks(null); cam.off(); p.onEndStream(); };
+  const off = () => { setAired(false); setGoing(false); setTold(false); cam.off(); }, end = () => { setAsks(null); off(); p.onEndStream(); };
 
   const tone = live ? 'live' : paused ? 'paused' : stopped ? 'stopped' : ended ? 'ended' : ready ? 'ready' : 'off', trouble = cam.trouble ? w[cam.trouble] : p.error ? t(p.error) : '';
   const lamp = (label: string, on: 'yes' | 'try' | 'no' | 'bad', say: string, more?: ReactNode) => <li data-on={on}><i aria-hidden="true" /><p><b>{label}</b><span>{say}</span></p>{more}</li>;
@@ -96,7 +106,7 @@ export default function Room(p: Props) {
             {way === 'camera' ? <>
               {lamp(w.lamps.camera, cam.stream ? 'yes' : 'no', cam.stream ? w.cameraOn : w.cameraOff)}
               {lamp(w.lamps.sound, cam.muted || !cam.stream ? 'no' : heard ? 'yes' : 'try', !cam.stream ? w.cameraOff : cam.muted ? w.soundOff : heard ? w.soundOn : w.soundQuiet, <span ref={bars} className="rm-loud" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} style={{ '--i': i } as React.CSSProperties} />)}</span>)}
-              {lamp(w.lamps.line, cam.sending === 'yes' ? 'yes' : cam.sending === 'bad' ? 'bad' : cam.stream ? 'try' : 'no', cam.sending === 'yes' ? w.lineOn : cam.sending === 'bad' ? w.lineBad : cam.stream ? w.lineTry : w.lineOff)}
+              {!onLine ? lamp(w.lamps.line, ready ? 'yes' : cam.stream ? 'try' : 'no', ready ? w.lineReady : cam.stream ? w.lineTry : w.lineOff) : lamp(w.lamps.line, cam.sending === 'yes' ? 'yes' : cam.sending === 'bad' ? 'bad' : cam.stream ? 'try' : 'no', cam.sending === 'yes' ? w.lineOn : cam.sending === 'bad' ? w.lineBad : cam.stream ? w.lineTry : w.lineOff)}
             </> : lamp(w.lamps.camera, far ? 'yes' : 'no', far ? w.arrives : w.arrivesNot)}
           </ul>}
           <div className="rm-desk">
@@ -106,10 +116,11 @@ export default function Room(p: Props) {
               {way === 'studio' && !p.whipUrl && <button type="button" className="ln-btn ln-btn-pink rm-go" onClick={p.onStartStream}>{w.linkGet}</button>}
               {!begun && !stopped && ((way === 'camera' && cam.stream && cam.sending !== 'bad') || (way === 'studio' && p.whipUrl)) && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going || count > 0 || (way === 'camera' && !ready)} onClick={() => setCount(3)}>{going ? w.going : way === 'camera' && !ready ? w.connecting : w.go}</button>}
               {stopped && (cam.stream || way === 'studio') && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going || (way === 'camera' && !ready)} onClick={air}>{going ? w.going : w.again}</button>}
-              {paused && <button type="button" className={`ln-btn ${film ? 'ln-btn-red rm-go' : 'ln-btn-line'}`} disabled={going} onClick={air}>{w.resume}</button>}
+              {paused && <button type="button" className={`ln-btn ${film ? 'ln-btn-red rm-go' : 'ln-btn-line'}`} disabled={going} onClick={announce}>{w.resume}</button>}
+              {untold && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going} onClick={announce}>{w.tell}</button>}
               {live && <button type="button" className="ln-btn ln-btn-navy" onClick={p.onPauseStream}>{w.pause}</button>}
               {(begun || stopped) && stopIt}
-              {cam.stream && <><button type="button" className="ln-btn ln-btn-line" aria-pressed={cam.muted} onClick={cam.mute}>{cam.muted ? w.unmute : w.mute}</button>{cam.many && <button type="button" className="ln-btn ln-btn-line" onClick={() => void cam.other()}>{w.other}</button>}{!live && <button type="button" className="ln-text" onClick={cam.off}>{w.out}</button>}</>}
+              {cam.stream && <><button type="button" className="ln-btn ln-btn-line" aria-pressed={cam.muted} onClick={cam.mute}>{cam.muted ? w.unmute : w.mute}</button>{cam.many && <button type="button" className="ln-btn ln-btn-line" onClick={() => void cam.other()}>{w.other}</button>}{!live && <button type="button" className="ln-text" onClick={off}>{w.out}</button>}</>}
             </>}
           </div>
           {hidden && p.onPublishAgain && <p className="kt-note rm-hid">{w.publishLine} <button type="button" className="ln-text" onClick={p.onPublishAgain}>{w.publish}</button></p>}
@@ -124,7 +135,7 @@ export default function Room(p: Props) {
           <div className="lv rm-side">{tab === 'wishes' ? p.wishes : <>{p.inviteToken && <section className="rm-code" data-no-translate=""><p>{w.code}<b>{p.inviteToken}</b></p><button type="button" className="ln-btn ln-btn-2 ln-btn-line" onClick={() => void copy(p.inviteToken!, 'code')}>{copied === 'code' ? w.copied : w.copy}</button></section>}{p.invite}</>}</div></aside>
       </div>
       {asks === 'end' && <Sure title={w.endSure} line={w.endLine} yes={w.endYes} bad onNo={() => setAsks(null)} onYes={end} />}
-      {asks === 'leave' && <Sure title={w.leaveSure} line={w.leaveLine} yes={w.leaveYes} bad onNo={() => setAsks(null)} onYes={() => { cam.off(); p.onClose(); }} />}
+      {asks === 'leave' && <Sure title={w.leaveSure} line={w.leaveLine} yes={w.leaveYes} bad onNo={() => setAsks(null)} onYes={() => { off(); p.onClose(); }} />}
       {asks === 'share' && <Share title={w.share} line={p.inviteToken ? w.shareLine : undefined} link={link} code={p.inviteToken} text={name} file="connekyt-live.png" onClose={() => setAsks(null)} />}
     </div>
   );

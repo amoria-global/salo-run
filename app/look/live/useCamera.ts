@@ -1,7 +1,7 @@
 'use client';
 /**
- * The camera of this device: shown here at once, and sent to the live service as soon as its address is known. Sending is not being live:
- * nobody sees anything until the event goes live. A connection that breaks off is tried again a few times before the person is asked.
+ * The camera of this device: shown here at once, and sent to the live service only when {@code send} says so. The server takes an arriving
+ * picture for being live, so nothing may leave this device before the person has decided to go on air. A connection that breaks off is tried again a few times before the person is asked.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WHIPClient } from '@/lib/whip-client';
@@ -15,7 +15,7 @@ export function whyNot(e: unknown): Trouble {
   return /NotAllowed|Permission|Security/i.test(all) ? 'denied' : /NotFound|Overconstrained/i.test(all) ? 'missing' : /NotReadable|TrackStart|in use/i.test(all) ? 'taken' : 'broken';
 }
 
-export function useCamera(whipUrl: string | undefined, getAddress: () => void) {
+export function useCamera(whipUrl: string | undefined, send: boolean, getAddress: () => void) {
   const [stream, setStream] = useState<MediaStream | null>(null), [opening, setOpening] = useState(false), [trouble, setTrouble] = useState<Trouble | null>(null), [sending, setSending] = useState<Sending>('no'), [muted, setMuted] = useState(false), [many, setMany] = useState(false), [round, setRound] = useState(0);
   const now = useRef<MediaStream | null>(null), client = useRef<WHIPClient | null>(null), tries = useRef(0);
 
@@ -33,9 +33,9 @@ export function useCamera(whipUrl: string | undefined, getAddress: () => void) {
     } catch (e) { setTrouble(navigator.mediaDevices ? whyNot(e) : 'missing'); } finally { setOpening(false); }
   };
 
-  // Send as soon as there is a picture and an address for it.
+  // Only on air is the picture sent.
   useEffect(() => {
-    if (!stream || !whipUrl) return;
+    if (!stream || !whipUrl || !send) { setSending('no'); return; }
     let gone = false, timer = 0;
     setSending('trying');
     const broke = () => {
@@ -46,7 +46,7 @@ export function useCamera(whipUrl: string | undefined, getAddress: () => void) {
     client.current = c;
     c.publish(stream).then(() => { if (gone) void c.stop(); else setSending('yes'); }).catch(broke);
     return () => { gone = true; window.clearTimeout(timer); if (client.current === c) cut(); };
-  }, [stream, whipUrl, round, cut]);
+  }, [stream, whipUrl, send, round, cut]);
 
   // A phone that falls asleep films nothing.
   useEffect(() => {

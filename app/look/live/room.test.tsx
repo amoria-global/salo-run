@@ -23,14 +23,19 @@ const text = () => document.body.textContent!;
 beforeEach(() => { Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', { configurable: true, writable: true, value: null }); Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: vi.fn(async () => stream), enumerateDevices: async () => [] } }); root = createRoot(document.body.appendChild(document.createElement('div'))); });
 afterEach(async () => { await act(async () => root.unmount()); document.body.innerHTML = ''; vi.useRealTimers(); vi.clearAllMocks(); });
 
-it('turns on the camera first, fetches the address by itself, and is ready only when the picture arrives there', async () => {
-  await draw(); expect(button('Go live')).toBeUndefined(); await press('Turn on the camera'); expect(p.onStartStream).toHaveBeenCalledOnce(); expect(publish).not.toHaveBeenCalled(); expect(button('Connecting')!.disabled).toBe(true);
-  await draw({ whipUrl: 'https://x/whip' }); expect(publish).toHaveBeenCalledOnce(); expect(button('Go live')!.disabled).toBe(false);
+it('sends nothing before the person goes on air: the server takes an arriving picture for being live', async () => {
+  vi.useFakeTimers(); await draw(); expect(button('Go live')).toBeUndefined(); await press('Turn on the camera'); expect(p.onStartStream).toHaveBeenCalledOnce(); expect(button('Connecting')!.disabled).toBe(true);
+  await draw({ whipUrl: 'https://x/whip' }); expect(button('Go live')!.disabled).toBe(false); expect(publish).not.toHaveBeenCalled(); expect(text()).toContain('Ready to go');
+  await press('Go live'); await press('Not yet'); await act(async () => { vi.advanceTimersByTime(9000); }); expect(publish).not.toHaveBeenCalled(); expect(p.onResumeStream).not.toHaveBeenCalled();
+  await press('Go live'); for (const _ of [1, 2, 3]) await act(async () => { vi.advanceTimersByTime(1000); }); expect(publish).toHaveBeenCalledOnce(); expect(p.onResumeStream).toHaveBeenCalledOnce();
 });
-it('counts to three before people see anything, and lets go in time', async () => {
-  vi.useFakeTimers(); await draw({ whipUrl: 'https://x/whip' }); await press('Turn on the camera'); await press('Go live'); expect(p.onResumeStream).not.toHaveBeenCalled(); await press('Not yet');
-  await act(async () => { vi.advanceTimersByTime(5000); }); expect(p.onResumeStream).not.toHaveBeenCalled();
-  await press('Go live'); for (const _ of [1, 2, 3]) await act(async () => { vi.advanceTimersByTime(1000); }); expect(p.onResumeStream).toHaveBeenCalledOnce();
+it('tells those who asked for it even when the server was faster, and only once', async () => {
+  vi.useFakeTimers(); let arrive = () => {}; publish.mockImplementationOnce(() => new Promise<void>((r) => { arrive = r; })); await draw({ whipUrl: 'https://x/whip' }); await press('Turn on the camera'); await press('Go live'); for (const _ of [1, 2, 3]) await act(async () => { vi.advanceTimersByTime(1000); });
+  await draw({ whipUrl: 'https://x/whip', connectionStatus: 'connected' }); expect(p.onResumeStream).not.toHaveBeenCalled(); await act(async () => { arrive(); }); expect(p.onResumeStream).toHaveBeenCalledOnce(); await draw({ whipUrl: 'https://x/whip', connectionStatus: 'connected', viewerCount: 9 }); expect(p.onResumeStream).toHaveBeenCalledOnce();
+});
+it('stops sending when the server refuses', async () => {
+  vi.useFakeTimers(); await draw({ whipUrl: 'https://x/whip' }); await press('Turn on the camera'); await press('Go live'); for (const _ of [1, 2, 3]) await act(async () => { vi.advanceTimersByTime(1000); });
+  await draw({ whipUrl: 'https://x/whip', error: 'Your identity has to be checked first' }); expect(stopped).toHaveBeenCalled(); expect(text()).toContain('Your identity has to be checked first'); expect(button('Go live')).toBeDefined();
 });
 it('asks before the room is left in the middle of a stream, and before it ends', async () => {
   await draw({ whipUrl: 'https://x/whip' }); await press('Turn on the camera'); await draw({ whipUrl: 'https://x/whip', connectionStatus: 'connected', viewerCount: 3 }); expect(text()).toContain('3 people are watching');
@@ -41,6 +46,10 @@ it('says that nothing is lost when the server stopped it, and shows it to people
 it('gives a studio program its address, hidden until it is wanted', async () => {
   await draw({ whipUrl: 'https://x/whip/secret' }); await act(async () => { [...document.querySelectorAll('label')].find((l) => l.textContent!.startsWith('A studio program'))!.querySelector('input')!.click(); });
   const line = document.querySelector<HTMLInputElement>('.rm-studio input')!; expect(line.type).toBe('password'); await press('Show it'); expect(line.type).toBe('text'); expect(line.value).toBe('https://x/whip/secret');
+});
+it('lets a studio program tell everybody, but not for a stream that was on before the room was opened', async () => {
+  const studio = async () => { await act(async () => { [...document.querySelectorAll('label')].find((l) => l.textContent!.startsWith('A studio program'))!.querySelector('input')!.click(); }); };
+  await draw({ whipUrl: 'https://x/whip' }); await studio(); await draw({ whipUrl: 'https://x/whip', connectionStatus: 'connected' }); await press('Tell everybody'); expect(p.onResumeStream).toHaveBeenCalledOnce(); expect(button('Tell everybody')).toBeUndefined();
 });
 it('explains a camera that does not open in words a person can act on', () => { expect(whyNot({ name: 'NotAllowedError' })).toBe('denied'); expect(whyNot({ name: 'NotReadableError' })).toBe('taken'); expect(whyNot({ name: 'NotFoundError' })).toBe('missing'); expect(whyNot(null)).toBe('broken'); });
 it('shows the refusal of the server', async () => { await draw({ error: 'You are not allowed to stream this event' }); expect(document.querySelector('[role=alert]')!.textContent).toContain('You are not allowed'); });
