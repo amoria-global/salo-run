@@ -63,9 +63,6 @@ export default function Room(p: Props) {
   const air = useCallback(() => { if (way === 'camera') { setGoing(true); setAired(true); } else announce(); }, [way, announce]);
   const arrived = aired && !told && cam.sending === 'yes';
   useEffect(() => { if (arrived) announce(); }, [arrived, announce]);
-  // A studio program is on air as soon as its picture arrives. Those who asked to be told still have to be told, once.
-  const [sawOff, setSawOff] = useState(false); if (!sawOff && status === 'disconnected' && p.whipUrl) setSawOff(true);
-  const untold = way === 'studio' && live && sawOff && !told;
   // The server said no, or the line would not hold: nothing more is sent.
   const refused = aired && !begun && !going && !!p.error, failed = aired && !begun && cam.sending === 'bad';
   useEffect(() => { if (refused) { setAired(false); setTold(false); } if (failed) setGoing(false); }, [refused, failed]);
@@ -117,7 +114,6 @@ export default function Room(p: Props) {
               {!begun && !stopped && ((way === 'camera' && cam.stream && cam.sending !== 'bad') || (way === 'studio' && p.whipUrl)) && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going || count > 0 || (way === 'camera' && !ready)} onClick={() => setCount(3)}>{going ? w.going : way === 'camera' && !ready ? w.connecting : w.go}</button>}
               {stopped && (cam.stream || way === 'studio') && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going || (way === 'camera' && !ready)} onClick={air}>{going ? w.going : w.again}</button>}
               {paused && <button type="button" className={`ln-btn ${film ? 'ln-btn-red rm-go' : 'ln-btn-line'}`} disabled={going} onClick={announce}>{w.resume}</button>}
-              {untold && <button type="button" className="ln-btn ln-btn-red rm-go" disabled={going} onClick={announce}>{w.tell}</button>}
               {live && <button type="button" className="ln-btn ln-btn-navy" onClick={p.onPauseStream}>{w.pause}</button>}
               {(begun || stopped) && stopIt}
               {cam.stream && <><button type="button" className="ln-btn ln-btn-line" aria-pressed={cam.muted} onClick={cam.mute}>{cam.muted ? w.unmute : w.mute}</button>{cam.many && <button type="button" className="ln-btn ln-btn-line" onClick={() => void cam.other()}>{w.other}</button>}{!live && <button type="button" className="ln-text" onClick={off}>{w.out}</button>}</>}

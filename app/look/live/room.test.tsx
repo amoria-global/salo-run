@@ -47,9 +47,5 @@ it('gives a studio program its address, hidden until it is wanted', async () => 
   await draw({ whipUrl: 'https://x/whip/secret' }); await act(async () => { [...document.querySelectorAll('label')].find((l) => l.textContent!.startsWith('A studio program'))!.querySelector('input')!.click(); });
   const line = document.querySelector<HTMLInputElement>('.rm-studio input')!; expect(line.type).toBe('password'); await press('Show it'); expect(line.type).toBe('text'); expect(line.value).toBe('https://x/whip/secret');
 });
-it('lets a studio program tell everybody, but not for a stream that was on before the room was opened', async () => {
-  const studio = async () => { await act(async () => { [...document.querySelectorAll('label')].find((l) => l.textContent!.startsWith('A studio program'))!.querySelector('input')!.click(); }); };
-  await draw({ whipUrl: 'https://x/whip' }); await studio(); await draw({ whipUrl: 'https://x/whip', connectionStatus: 'connected' }); await press('Tell everybody'); expect(p.onResumeStream).toHaveBeenCalledOnce(); expect(button('Tell everybody')).toBeUndefined();
-});
 it('explains a camera that does not open in words a person can act on', () => { expect(whyNot({ name: 'NotAllowedError' })).toBe('denied'); expect(whyNot({ name: 'NotReadableError' })).toBe('taken'); expect(whyNot({ name: 'NotFoundError' })).toBe('missing'); expect(whyNot(null)).toBe('broken'); });
 it('shows the refusal of the server', async () => { await draw({ error: 'You are not allowed to stream this event' }); expect(document.querySelector('[role=alert]')!.textContent).toContain('You are not allowed'); });

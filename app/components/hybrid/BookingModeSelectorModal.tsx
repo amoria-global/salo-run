@@ -280,7 +280,7 @@ export default function BookingModeSelectorModal({
           }}
         >
           <i className="bi bi-shield-check" aria-hidden style={{ color: colors.statusSuccess }} />
-          Either way you pay 50%, 70% or 100% upfront, held in escrow by Connekyt until your photos are delivered.
+          Either way you pay 50%, 70% or 100% first. The last part goes to the photographer only when your photos are there.
         </div>
       </div>
     </div>
