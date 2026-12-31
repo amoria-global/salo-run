@@ -18,7 +18,7 @@ import OwnerGoLive from '../../components/live/OwnerGoLive';
 import { WishInvitesField, focusWishInvitesField } from '../../components/wishes/WishInvitesField';
 import { wishInvitesStatus } from '@/lib/wishes/wishInvites';
 import {
-  UNPUBLISH_BODY, bucketOf, createHostedEvent, getEarningsPreview, getEligibility, getUnpublishImpact, listHostedEvents, publishHostedEvent,
+  UNPUBLISH_BODY, bucketOf, createHostedEvent, getEarningsPreview, getEligibility, getUnpublishImpact, listCategories, listHostedEvents, publishHostedEvent,
   runHostFlow, setEventPublished, setWishInvites as setWishInvitesApi, uploadCover, validateHostForm,
   type EarningsPreview, type HostedBucket, type HostedEvent, type UnpublishImpact, type HostFormErrors, type HostingEligibility, type HostProgress,
 } from '@/lib/hosting/hostedEvents';
@@ -290,6 +290,9 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
 }) {
   const look = useLook();
   const [title, setTitle] = useState('');
+  const [category, setCategory] = useState('');
+  const [categories, setCategories] = useState<string[]>([]);
+  useEffect(() => { let on = true; void listCategories(apiUrl).then((l) => { if (on) setCategories(l); }); return () => { on = false; }; }, [apiUrl]);
   const [date, setDate] = useState(todayYmd());
   const [startTime, setStartTime] = useState('');
   const [description, setDescription] = useState('');
@@ -323,11 +326,11 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
 
   const submit = async (goLive: boolean) => {
     if (inFlight.current) return;
-    const found = validateHostForm({ title, date, startTime, paid, price, allowWishInvites: wishInvites }, !!cover, todayYmd());
+    const found = validateHostForm({ title, date, startTime, paid, price, category, allowWishInvites: wishInvites }, !!cover, todayYmd());
     setErrors(found);
     if (Object.keys(found).length > 0 || !cover) {
       // The choice has no default, so a missing one is the likeliest reason to stop: bring the field into view.
-      if (found.wishInvites && !found.cover && !found.title && !found.price) focusWishInvitesField();
+      if (found.wishInvites && !found.cover && !found.title && !found.category && !found.price) focusWishInvitesField();
       return;
     }
     // A rule typed into the new-rule row but not added would be lost on save: finish or cancel it first.
@@ -344,7 +347,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
           publish: (id) => publishHostedEvent(apiUrl, fetcher, id),
         },
         {
-          title: title.trim(), eventDate: date, startTime: startTime.trim() || undefined,
+          title: title.trim(), eventType: category, eventDate: date, startTime: startTime.trim() || undefined,
           description: description.trim() || undefined, location: location.trim() || undefined,
           streamFee: paid ? priceNow : undefined,
           allowWishInvites: wishInvites === true,
@@ -369,7 +372,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
 
   if (look) {
     return (
-      <LookHostForm title={title} setTitle={setTitle} cover={cover} pickCover={(file) => { setCover(file); setErrors((x) => ({ ...x, cover: undefined })); }}
+      <LookHostForm title={title} setTitle={setTitle} category={category} categories={categories} setCategory={(v) => { setCategory(v); setErrors((x) => ({ ...x, category: undefined })); }} cover={cover} pickCover={(file) => { setCover(file); setErrors((x) => ({ ...x, cover: undefined })); }}
         date={date} min={todayYmd()} setDate={setDate} time={startTime} setTime={setStartTime} paid={paid} setPaid={setPaid} mayPaid={elig.canHostPaid} price={price} setPrice={setPrice}
         keep={livePreview && { host: livePreview.hostPercent, platform: livePreview.platformPercent, each: livePreview.hostEarnsPerTicket }} place={location} setPlace={setLocation} about={description} setAbout={setDescription}
         wish={wishInvites} setWish={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }}
@@ -393,6 +396,13 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
         <label style={label}>Title *
           <input style={field} value={title} maxLength={120} disabled={busy} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Friday night live set" />
           {err(errors.title)}
+        </label>
+        <label style={label}>What kind of event? *
+          <select style={field} value={category} disabled={busy} onChange={(e) => { setCategory(e.target.value); setErrors((x) => ({ ...x, category: undefined })); }}>
+            <option value="">Choose one</option>
+            {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          {err(errors.category)}
         </label>
         <div role="radiogroup" aria-label="Ticket" style={{ display: 'flex', gap: 8 }}>
           {(['Free', 'Paid'] as const).map((k) => {
@@ -420,7 +430,7 @@ function HostForm({ elig, apiUrl, fetcher, colors, profilePath, onClose, onDone 
             {livePreview ? <span style={{ color: colors.textPrimary, fontWeight: 500 }}>{`You keep ${livePreview.hostPercent}% of each ticket, about ${Math.round(livePreview.hostEarnsPerTicket).toLocaleString()}. The platform keeps ${livePreview.platformPercent}%.`}</span> : null}
           </label>
         ) : null}
-        <WishInvitesField event={{ title, category: 'Live show' }} value={wishInvites} disabled={busy} error={errors.wishInvites}
+        <WishInvitesField event={{ title, category: category || 'Live show' }} value={wishInvites} disabled={busy} error={errors.wishInvites}
           onChange={(v) => { setWishInvites(v); setErrors((x) => ({ ...x, wishInvites: undefined })); }} />
         <LocationRulesField geo={geo} currencies={currencyChoices} disabled={busy} id="host-geo-rules" />
         <label style={label}>Date *
