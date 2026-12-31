@@ -7,6 +7,8 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import Modal from '../ui/Modal';
+import { useLook } from '@/app/look/LookContext';
+import { Begin } from '@/app/look/make/Small';
 import type { GetStartedAction, GetStartedKey } from '../../lib/getStarted';
 
 export default function GetStartedModal({
@@ -21,7 +23,7 @@ export default function GetStartedModal({
   onDismissChange: (forever: boolean) => void;
 }) {
   const [forever, setForever] = useState(initialDismissed);
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null), look = useLook();
   const first = actions[0];
 
   useEffect(() => {
@@ -30,6 +32,7 @@ export default function GetStartedModal({
     return () => { before?.focus?.(); };
   }, []);
 
+  if (look) return <Begin actions={actions} forever={forever} onForever={(on) => { setForever(on); onDismissChange(on); }} onPick={(key) => onPick(key as GetStartedKey)} onClose={onClose} />;
   return (
     <Modal
       isOpen

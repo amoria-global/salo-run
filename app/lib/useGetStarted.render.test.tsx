@@ -103,4 +103,11 @@ describe('Get started opens only for an account that has created nothing', () =>
     await settle();
     expect(latest.open).toBe(false);
   });
+
+  it('does not open over the window a link asked for', async () => {
+    window.history.replaceState(null, '', '/user/client/events?mode=select');
+    await mount();
+    expect(latest.open).toBe(false);
+    window.history.replaceState(null, '', '/');
+  });
 });

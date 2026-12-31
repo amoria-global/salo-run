@@ -20,6 +20,8 @@ export function useGetStarted({ role, canHost, canCreate = true, listLoaded, has
   const cacheKey = `${GET_STARTED_PREF_KEY}.${user?.id ?? 'anon'}`;
   const [dismissed, setDismissed] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
+  // Somebody who comes by a link that opens a window knows what they want: a second window over it would only be in the way.
+  const [led] = useState(() => typeof window !== 'undefined' && /[?&](post|mode|sell|edit|candidates|photographerId|new|event)=/.test(window.location.search));
   const [created, setCreated] = useState<boolean | null>(null);
   const wantCheck = listLoaded && !hasItems && dismissed === false && actions.length > 0 && !shownThisSession();
 
@@ -61,7 +63,7 @@ export function useGetStarted({ role, canHost, canCreate = true, listLoaded, has
   }, [user?.id, role, cacheKey]);
 
   // Adjusted while rendering (React's pattern for "open when this becomes true"), so no effect sets it.
-  if (!open && shouldAutoOpen({ actions: actions.length, listLoaded: listLoaded && created !== null, hasItems: hasItems || created === true, dismissed, shownThisSession: shownThisSession() })) {
+  if (!open && !led && shouldAutoOpen({ actions: actions.length, listLoaded: listLoaded && created !== null, hasItems: hasItems || created === true, dismissed, shownThisSession: shownThisSession() })) {
     markShown();
     setOpen(true);
   }

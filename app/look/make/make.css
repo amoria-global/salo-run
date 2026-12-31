@@ -97,6 +97,8 @@
 .mk-to { margin-top: 16px !important; } .mk-to b { display: block; font-size: 20px; color: var(--ink); } .mk-say { display: grid; gap: 10px; margin-top: 12px; color: var(--soft); } .mk-low { margin-top: 18px; } .ln .mk-low button { height: 330px; } .dg-box:has(> .mk-low) { max-width: 720px; }
 @media (max-width: 599px) { .mk-sent { margin: -26px -20px 18px; height: 180px; } .ln .mk-low button { height: 210px; } }
 
+.mk-begin { grid-template-columns: 1fr; margin-top: 20px; } .mk-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; margin-top: 18px; } .mk-end label { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--soft); cursor: pointer; } .mk-end input { width: 22px; height: 22px; accent-color: #E00B84; }
+
 @keyframes mk-dim { from { opacity: 0; } } @keyframes mk-in { from { opacity: 0; translate: 0 26px; } } @keyframes mk-ask { from { opacity: 0; translate: 22px 0; } } @keyframes mk-rise { from { opacity: 0; translate: 0 10px; } } @keyframes mk-print { from { opacity: 0; filter: brightness(2.4) saturate(0); } } @keyframes mk-tab { from { scale: 1 0; } }
 
 @media (max-width: 1000px) { .mk-box { grid-template-columns: 286px minmax(0, 1fr); } .mk-wall { padding: 20px; } .mk-room { padding-inline: 24px; } .mk-main > footer, .mk-wrong { padding-inline: 24px !important; } .mk-trail { display: none; } .mk-main > header:has(.mk-trail) .mk-at { display: block; margin-left: auto; } .mk-main > header:has(.mk-at) .mk-x { margin-left: 0; } }

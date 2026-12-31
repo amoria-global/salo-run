@@ -19,6 +19,7 @@ import localforage from 'localforage';
 import { useRouter, useSearchParams } from 'next/navigation';
 import GetStartedModal from '@/app/components/events/GetStartedModal';
 import { confirmYear } from '@/app/lib/farFutureDate';
+import { clock } from '@/lib/events/clock';
 import { useGetStarted } from '@/app/lib/useGetStarted';
 import { CREATE_LABEL } from '@/app/lib/getStarted';
 import GeoPricingManager from '@/app/components/GeoPricingManager';
@@ -1195,8 +1196,8 @@ export function useCoordinatorEvents() {
     setEditCategory((event.category as EventCategory) || '');
     setEditStatus(event.status.toLowerCase() === 'live' ? 'LIVE' : 'UPCOMING');
     setEditDate(event.date);
-    setEditTime(event.time);
-    setEditEndTime(event.endTime || '');
+    setEditTime(clock(event.time));
+    setEditEndTime(clock(event.endTime));
     setEditDuration(event.duration);
     // Parse venue name and address from location.address
     // location.address may be "Venue, Address" (from 4-part location) or just "Venue"
