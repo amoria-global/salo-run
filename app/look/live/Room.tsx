@@ -9,6 +9,7 @@ import type StreamPreview from '@/app/components/StreamPreview';
 import StreamGiftOverlay from '@/app/components/StreamGiftOverlay';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { useSay } from '@/lib/wishes/Say';
+import { steadyLink } from '@/lib/streaming/steadyLink';
 import { WHEPPlayer } from '@/lib/whip-client';
 import { Share, Sure } from '../kit';
 import { Few } from '../make/Making';
@@ -51,10 +52,12 @@ function Film({ stream }: { stream: MediaStream }) {
 }
 
 export default function Room(p: Props) {
+  // Every answer of the server signs the same link anew; the picture must not break off for that.
+  const [whep, setWhep] = useState(p.whepUrl), steady = steadyLink(whep, p.whepUrl); if (steady !== whep) setWhep(steady);
   const w = useRoomWords(), say = useSay(), { t } = useLanguage(), status = p.connectionStatus, live = status === 'connected', paused = status === 'paused', ended = status === 'ended', stopped = status === 'stopped', begun = live || paused;
   const [way, setWay] = useState<'camera' | 'studio'>('camera'), [tab, setTab] = useState<Tab>('wishes'), [asks, setAsks] = useState<'end' | 'leave' | 'share' | null>(null), [count, setCount] = useState(0), [going, setGoing] = useState(false), [shown, setShown] = useState(false), [copied, setCopied] = useState('');
   // Decided to go on air: from here the picture leaves this device, and the event goes live as soon as it has arrived.
-  const [aired, setAired] = useState(false), cam = useCamera(way === 'camera' && !ended ? p.whipUrl : undefined, aired || begun, p.onStartStream), bars = useRef<HTMLSpanElement>(null), heard = useLoud(cam.muted ? null : cam.stream, bars), far = useArriving(p.whepUrl, !ended && !cam.stream && (way === 'studio' || live)), film = cam.stream ?? far;
+  const [aired, setAired] = useState(false), cam = useCamera(way === 'camera' && !ended ? p.whipUrl : undefined, aired || begun, p.onStartStream), bars = useRef<HTMLSpanElement>(null), heard = useLoud(cam.muted ? null : cam.stream, bars), far = useArriving(whep, !ended && !cam.stream && (way === 'studio' || live)), film = cam.stream ?? far;
   const ready = way === 'camera' ? !!cam.stream && !!p.whipUrl : !!far, onLine = aired || begun, filming = !!cam.stream && begun, hidden = p.isPublished === false && !ended, name = named(p.eventTitle);
   const link = `https://connekyt.com/user/events/live-stream?eventId=${encodeURIComponent(p.eventId)}${p.inviteToken ? `&token=${encodeURIComponent(p.inviteToken)}` : ''}`;
 
