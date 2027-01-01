@@ -1,6 +1,7 @@
 'use client';
 /** On the page of an event: cancelling it, saying that something went wrong, and what became of either. The server decides what goes back; here it is said before anybody presses. */
 import { useId, useState } from 'react';
+import Menu from '../Menu';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { dashboardAuthFetch } from '@/app/providers/AuthProvider';
 import { getApiUrl } from '@/lib/api';
@@ -50,7 +51,7 @@ function Cancel({ o, party, eventId, onClose, done }: { o: Offer; party: string;
   return (
     <Dialog labelledBy={id} onClose={onClose} busy={s.busy} closeLabel={w.close}><h2 id={id}><Pen text={w.title} brand={false} /></h2>
       <p className="cs-back"><b>{line}</b></p><p>{w.after}</p>
-      <label className="fld">{w.why}<select value={reason} onChange={(e) => setReason(e.target.value)}><option value="" />{Object.entries(w.reasons).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label className="fld">{w.why}<Menu value={reason} onChange={(v) => setReason(v)} options={[{ value: '', label: '' }, ...Object.entries(w.reasons).map(([value, label]) => ({ value, label }))]} /></label>
       <label className="fld">{w.say}<textarea rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} /></label>
       {s.bad && <p className="wrong" role="alert">{s.bad}</p>}
       <div className="dg-acts"><button type="button" className="ln-btn ln-btn-line" disabled={s.busy} onClick={onClose}>{w.keep}</button><button type="button" className="ln-btn ln-btn-red" disabled={s.busy} onClick={() => void s.go(`event/${eventId}/cancel`, { reason: reason || 'OTHER', note, percent: o.percent }, onClose)}>{s.busy ? w.busy : w.yes}</button></div>
@@ -62,7 +63,7 @@ function Complain({ eventId, onClose, done }: { eventId: string; onClose: () => 
   const w = useCaseWords(), id = useId(), s = useSending(done), [reason, setReason] = useState('OTHER'), [note, setNote] = useState('');
   return (
     <Dialog labelledBy={id} onClose={onClose} busy={s.busy} closeLabel={w.close}><h2 id={id}><Pen text={w.wrong} brand={false} /></h2><p>{w.wrongLine}</p>
-      <label className="fld">{w.what}<select value={reason} onChange={(e) => setReason(e.target.value)}>{Object.entries(w.about).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>
+      <label className="fld">{w.what}<Menu value={reason} onChange={(v) => setReason(v)} options={Object.entries(w.about).map(([value, label]) => ({ value, label }))} /></label>
       <label className="fld">{w.tell}<textarea rows={5} maxLength={2000} value={note} aria-describedby={`${id}h`} onChange={(e) => { setNote(e.target.value); s.setBad(null); }} /></label><p id={`${id}h`} className="ln-fine">{w.tellHint}</p>
       {s.bad && <p className="wrong" role="alert">{s.bad}</p>}
       <div className="dg-acts"><button type="button" className="ln-btn ln-btn-line" disabled={s.busy} onClick={onClose}>{w.close}</button><button type="button" className="ln-btn ln-btn-pink" disabled={s.busy} onClick={() => (note.trim().length < 20 ? s.setBad(w.short) : void s.go(`event/${eventId}/complaint`, { reason, note }, onClose))}>{s.busy ? w.busy : w.send}</button></div>

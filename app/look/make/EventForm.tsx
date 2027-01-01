@@ -5,6 +5,7 @@
  * room around them. What is missing is said in its own place, on the step where it stands.
  */
 import { useEffect, useState } from 'react';
+import Menu from '../Menu';
 import { eventPriceError } from '@/app/components/eventPriceValidation';
 import { eventFieldId } from '@/app/components/events/AttendanceField';
 import LocationRulesField from '@/app/components/LocationRulesField';
@@ -107,7 +108,7 @@ export default function EventForm({ ctl: c, role, mode }: { ctl: Ctl; role: 'cli
         </>}
         {part === 'price' && <>
           <div className="mk-price"><Ask name={w.fee} wrong={say('price') ?? (need.price && price !== '' ? need.price : null)}><input id={eventFieldId('price')} inputMode="numeric" className="mk-sum" value={price.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} disabled={working} placeholder="0" aria-invalid={!!need.price && price !== ''} onChange={(e) => set('Price')(e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','))} /></Ask>
-            <Ask name={w.money}><select data-money="" value={money} disabled={working} onChange={(e) => set('PriceCurrency')(e.target.value)}>{((c.currencyOptions ?? []) as { value: string }[]).map((o) => <option key={o.value} value={o.value}>{o.value}</option>)}</select></Ask></div>
+            <Ask name={w.money}><Menu money value={money} disabled={working} onChange={(v) => set('PriceCurrency')(v)} options={((c.currencyOptions ?? []) as { value: string }[]).map((o) => o.value)} /></Ask></div>
           <Ask name={w.group} wrong={say('group')} hint={sum > 0 && Number(group) > 0 ? w.groupSum(size, priced(Math.round(sum * (1 - Number(group) / 100)) * size, money, language)) : w.groupLine(size)} group>
             <Few look="chips" label={w.group} value={group || null} disabled={working} onPick={(v) => set('GroupDiscount')(v)} options={[...new Set(['0', '10', '20', '30', '50', ...(group ? [group] : [])])].sort((a, b) => Number(a) - Number(b)).map((n) => ({ value: n, label: n === '0' ? w.none : w.off(Number(n)) }))} /></Ask>
           <details className="mk-more"><summary>{w.places}</summary><div data-translate=""><LocationRulesField geo={make ? c.geoCreate : c.geoEdit} currencies={c.currencyChoices ?? []} disabled={working || (!make && !c.editRulesLoaded)} id={`${pre}-geo-rules`} /></div></details>

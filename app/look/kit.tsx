@@ -1,6 +1,7 @@
 'use client';
 /** Parts that several sections share: the top of a page, finding something, a question before a serious step, sharing, a small menu, an empty place. */
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import Menu from './Menu';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { brandedQrPngDataUrl, brandedQrSvg } from '@/lib/qr/brandedQr';
 import Dialog from './Dialog';
@@ -31,7 +32,7 @@ export function Find({ value, onChange, label }: { value: string; onChange: (v: 
   return <label className="kt-find"><Sign name="search" size={19} /><span className="ln-hear">{label}</span><input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={label} /></label>;
 }
 export function Pick<T extends string>({ value, onChange, label, options }: { value: T; onChange: (v: T) => void; label: string; options: [T, string][] }) {
-  return <label className="kt-pick"><span className="ln-hear">{label}</span><select value={value} onChange={(e) => onChange(e.target.value as T)}>{options.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label>;
+  return <span className="kt-pick"><Menu label={label} value={value} onChange={(v) => onChange(v as T)} options={options.map(([k, t]) => ({ value: k, label: t }))} /></span>;
 }
 export function Choice<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; label?: string; options: [T, string, number?][] }) {
   return <div className="ln-chips" role="group" aria-label={label}>{options.map(([k, t, n]) => <button key={k} type="button" className="ln-chip" aria-pressed={value === k} onClick={() => onChange(k)}>{t}{n !== undefined ? ` ${n}` : ''}</button>)}</div>;

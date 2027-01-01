@@ -46,7 +46,7 @@
 .pay-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pay-figs { display: flex; font-variant-numeric: tabular-nums; } .pay-figs b::before { content: attr(data-x); } .pay-figs i { display: block; height: 1.1em; overflow: hidden; font-style: normal; } .pay-figs i::before { content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9'; display: block; white-space: pre; translate: 0 calc(var(--n) * -1.1em); transition: translate .75s cubic-bezier(.2, .9, .2, 1) calc(var(--at) * 28ms); }
 @starting-style { .pay-figs i::before { translate: 0 0; } }
-.ln .pay-sum select { min-height: 40px; padding: 5px 12px; font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: rgba(4, 9, 20, .42); border: 1px solid rgba(255, 255, 255, .34); border-radius: 20px; } @supports not (appearance: base-select) { .pay-sum option { color: #14181f; background: #fff; } }
+.ln .pay-sum button.pk { min-height: 40px; padding: 5px 12px; font: inherit; font-size: 16px; font-weight: 700; color: #fff; background: rgba(4, 9, 20, .42); border: 1px solid rgba(255, 255, 255, .34); border-radius: 20px; }
 .pay-stub dl { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; font-size: 15px; } .pay-stub dl div { display: flex; gap: 6px; } .pay-stub dt { color: rgba(255, 255, 255, .84); } .pay-stub dd { font-weight: 700; }
 
 .pay-scene { --px: 0; --py: 0; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 430px; perspective: 1100px; pointer-events: none; } .pay-scene [data-x]::before { content: attr(data-x); }

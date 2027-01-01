@@ -7,6 +7,7 @@ import { createContext, Suspense, useCallback, useContext, useEffect, useRef, us
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import Menu from './Menu';
 import { SUPPORTED_LANGUAGES, useLanguage } from '@/app/context/LanguageContext';
 import { requestDesktopAlerts } from '@/app/lib/notificationAlerts';
 import { usePermissions } from '@/app/lib/usePermissions';
@@ -136,7 +137,7 @@ function Bar() {
   const leave = () => { setOpen(null); setSheet(false); top.setShowLogoutModal(true); };
   const due = role === 'photographer' ? null : top.pendingPaymentWarning, thumb = thumbOf(role), unread = top.unreadCount, letters = counts.messageCount;
   const needsProof = !!user && user.kycStatus !== 'APPROVED' && user.kycStatus !== 'PENDING' && user.customerType !== 'Viewer' && !top.isCollaborator;
-  const money = <select value={top.currency} onChange={(e) => top.setCurrency(e.target.value as typeof top.currency)}>{top.currencies.map((x) => <option key={x.code} value={x.code}>{x.code}</option>)}</select>;
+  const money = <Menu money value={top.currency} onChange={(v) => top.setCurrency(v as typeof top.currency)} options={top.currencies.map((x) => x.code)} />;
 
   return (
     <>
