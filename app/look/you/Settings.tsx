@@ -1,6 +1,7 @@
 'use client';
 /** Preferences. What is saved, the checks of a money account and the gates of a withdrawal are those of usePreferences. */
 import { Suspense, useId, useState, type ReactNode } from 'react';
+import Menu from '../Menu';
 import { TabParamHandler, type PreferencesController } from '@/app/components/preferences/usePreferences';
 import DeleteAccountSection from '@/app/components/preferences/DeleteAccountSection';
 import AddReferralCode from '@/app/components/referral/AddReferralCode';
@@ -64,7 +65,7 @@ function Add({ c, dark }: { c: C; dark: boolean }) {
         <fieldset className="wd-pick set-kind"><legend>{s.kind}</legend>{([['mtn', s.momo, '/pay/momo.webp'], ['airtel', s.airtel, '/pay/airtel.svg'], ['bank', s.bank, '']] as const).map(([k, n, img]) => <label key={k}><input type="radio" name={`${id}k`} checked={c.paymentType === k} onChange={() => c.setPaymentType(k)} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {img ? <img src={img} alt="" width={38} height={38} /> : <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3" /></svg>}<span><b>{n}</b></span></label>)}</fieldset>
-        {bank ? <><label className="fld">{s.bankPick}<select value={c.selectedBank} onChange={(e) => c.setSelectedBank(e.target.value)}><option value="" />{c.bankProviders.map((b) => <option key={b.id} value={b.name}>{b.name}</option>)}</select></label><label className="fld">{s.number}<input inputMode="numeric" autoComplete="off" value={c.bankAccountNumber} onChange={(e) => c.setBankAccountNumber(e.target.value)} /></label><label className="fld">{s.holder}<input autoComplete="name" value={c.bankAccountName} onChange={(e) => c.setBankAccountName(e.target.value)} /><small>{s.holderNote}</small></label></>
+        {bank ? <><label className="fld">{s.bankPick}<Menu value={c.selectedBank} onChange={(v) => c.setSelectedBank(v)} options={[{ value: '', label: '' }, ...c.bankProviders.map((b) => b.name)]} /></label><label className="fld">{s.number}<input inputMode="numeric" autoComplete="off" value={c.bankAccountNumber} onChange={(e) => c.setBankAccountNumber(e.target.value)} /></label><label className="fld">{s.holder}<input autoComplete="name" value={c.bankAccountName} onChange={(e) => c.setBankAccountName(e.target.value)} /><small>{s.holderNote}</small></label></>
           : <><div className="fld"><span>{s.phoneN}</span><InternationalPhoneInput key={c.phoneFieldKey} defaultIso2={c.defaultPhoneIso2} dark={dark} ariaLabel={s.phoneN} onChange={(v) => { c.setMobilePhone(v); c.setValidationError(''); }} /></div><label className="fld">{s.holder}<input autoComplete="name" value={c.accountHolderName} onChange={(e) => c.setAccountHolderName(e.target.value)} /><small>{s.holderNote}</small></label></>}
         {c.validationError && <p className="wrong" role="alert">{t(c.validationError)}</p>}
         <div className="dg-acts"><button type="submit" className="ln-btn ln-btn-pink" disabled={busy}>{busy ? w.saving : s.addGo}</button></div>

@@ -4,6 +4,7 @@
  * live rates, a saved account and the identity check are asked for in the order the server asks for them.
  */
 import { useId, useState, type ReactNode } from 'react';
+import Menu from '../Menu';
 import OtpInput from '@/app/components/OtpInput';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { formatCountdown } from '@/app/lib/otp';
@@ -74,7 +75,7 @@ export default function Withdraw(p: WithdrawView) {
         {face === 'form' && form && (
           <form onSubmit={(e) => { e.preventDefault(); if (p.ready && !p.busy) p.go(); }}>
             <div className="wd-have"><p>{w.have}{p.balanceFailed ? <b>{w.lost} <button type="button" className="ln-text" onClick={p.reload}>{w.again}</button></b> : <strong>{p.total}</strong>}</p>
-              <label className="kt-pick"><span className="ln-hear">{w.inMoney}</span><select value={p.money.code} onChange={(e) => p.money.set(e.target.value)}>{p.money.list.map((c) => <option key={c}>{c}</option>)}</select></label></div>
+              <span className="kt-pick"><Menu money label={w.inMoney} value={p.money.code} onChange={(v) => p.money.set(v)} options={p.money.list} /></span></div>
             {!!p.waiting?.length && <div className="wd-late"><b>{w.late}</b><ul>{p.waiting.map((x) => <li key={x.id}><span>{x.event}<small>{x.cancelled ? w.off : x.from ? w.fromDay(new Date(x.from).toLocaleDateString(language, { day: 'numeric', month: 'long' })) : ''}</small></span><b>{x.sum}</b></li>)}</ul></div>}
             {p.sources.length > 1 && <fieldset className="wd-pick"><legend>{w.from}</legend>{p.sources.map((s) => <label key={s.source} data-off={s.off || undefined}><input type="radio" name={`${id}f`} checked={p.source === s.source} disabled={s.off} onChange={() => p.setSource(s.source)} /><span><b>{t(s.label)}</b><small>{s.shown}</small></span></label>)}</fieldset>}
             <label className="fld wd-sum">{w.amount}<span><i>{p.money.code}</i><input inputMode="decimal" autoComplete="off" placeholder="0" value={p.amount} onChange={(e) => p.setAmount(e.target.value)} aria-invalid={!!p.amountError} aria-describedby={p.amountError ? `${id}e` : undefined} /></span></label>

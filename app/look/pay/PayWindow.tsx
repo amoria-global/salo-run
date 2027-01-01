@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import Menu from '../Menu';
 import { findCountry } from '@/lib/payments/supportedCountries';
 import InternationalPhoneInput, { type PhoneValue } from '@/app/components/phone/InternationalPhoneInput';
 import { CountryPicker } from './CountryPicker';
@@ -87,7 +88,7 @@ export default function PayWindow(p: {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {p.alone && <p className="pay-brand"><img src="/logo-192.png" alt="" width={34} height={34} />Connekyt</p>}
           <h2>{p.title}</h2>{p.subtitle && <p>{p.subtitle}</p>}
-          <div className="pay-sum">{p.money && <Roll text={p.money} />}{p.face === 'method' && p.onCurrency && <label><span className="pay-only">{c.seeIn}</span><select data-money="" value={p.currency} onChange={(e) => p.onCurrency?.(e.target.value)}>{[...new Set([...SEE_IN, p.currency])].map((x) => <option key={x} value={x}>{x}</option>)}</select></label>}</div>
+          <div className="pay-sum">{p.money && <Roll text={p.money} />}{p.face === 'method' && p.onCurrency && <label><span className="pay-only">{c.seeIn}</span><Menu money value={p.currency} onChange={p.onCurrency} options={[...new Set([...SEE_IN, p.currency])]} /></label>}</div>
           {p.parts.length > 1 && <dl>{p.parts.map((x) => <div key={x.label}><dt>{x.label}</dt><dd>{x.money}</dd></div>)}</dl>}
           <Stage face={p.face} method={chosen} methods={p.methods} number={typed} money={p.money} ask={c.ask} emblem={p.method || p.face !== 'method' ? undefined : p.emblem} />
         </aside>

@@ -1,0 +1,15 @@
+/* The menu of the platform (Menu.tsx). Each page gives the button its own size; the list is the same everywhere. */
+button.pk.ck-keep-radius { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; white-space: nowrap; cursor: pointer; }
+button.pk:disabled { opacity: .55; cursor: default; } .pk > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .pk[data-money] > span { flex: 1; }
+.pk::after { content: ''; flex: none; width: 9px; height: 9px; margin: 0 3px 4px 0; border: solid currentColor; border-width: 0 2.4px 2.4px 0; rotate: 45deg; opacity: .75; transition: rotate .25s, margin .25s; } .pk[aria-expanded="true"]::after { rotate: 225deg; margin-bottom: -5px; }
+:is(.pk, .pk-pop) :is(img, i) { flex: none; width: 27px; height: 19px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(128, 138, 155, .4); }
+.pk-pop { position: fixed; z-index: 2147483000; inset: auto; left: var(--left, 12px); top: var(--top, 12px); min-width: max(var(--least, 0px), 150px); max-width: min(420px, calc(100vw - 24px)); max-height: var(--most, 344px); margin: 0; padding: 7px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; text-align: left; font-size: 17px; font-weight: 400; line-height: 1.25; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 30px 60px -22px rgba(4, 9, 20, .7); }
+.pk-pop:not([data-open]) { display: none; } .pk-pop[data-open] { display: block; animation: pk-in .22s cubic-bezier(.2, .8, .2, 1); }
+.pk-pop [role=option] { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 8px 13px; border-radius: 10px; cursor: pointer; } .pk-pop [role=option] + [role=option] { margin-top: 2px; }
+.pk-pop b { font-weight: inherit; } .pk-pop small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 400; color: var(--soft); } .pk-pop small:empty { display: none; } .pk-pop:has(small) b { min-width: 42px; font-weight: 700; } .pk-pop [data-none] { color: var(--soft); }
+.pk-pop [data-at] { background: var(--hollow); } .pk-pop [aria-selected="true"] { font-weight: 700; color: #fff; background: var(--fill); } .pk-pop [aria-selected="true"] small { color: rgba(255, 255, 255, .86); }
+.pk-pop [aria-selected="true"]::after { content: ''; flex: none; width: 7px; height: 13px; margin: -3px 3px 0 auto; border: solid #fff; border-width: 0 2.4px 2.4px 0; rotate: 42deg; }
+@keyframes pk-in { from { opacity: 0; translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .pk-pop[data-open] { animation: none; } .pk::after { transition: none; } }
+/* In a form it is a field like the others, not a pill. */
+.ln :is(.fld, .kt-field, .st-days, .mk-price, .bk-field) button.pk.ck-keep-radius { border-radius: 10px !important; }

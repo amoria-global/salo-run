@@ -5,6 +5,7 @@
  * usePhotographerEvents.
  */
 import { useMemo, useState } from 'react';
+import Menu from '../Menu';
 import type { PhotographerEventsController } from '@/app/components/events/photographer/usePhotographerEvents';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { isPlausibleEmail } from '@/lib/emailCheck';
@@ -123,7 +124,7 @@ export function Cost({ name, value, onChange, money, onMoney, all, wrong, disabl
   const w = useMakeWords().event;
   return (
     <div className="mk-price"><Ask name={name} wrong={wrong}><input className="mk-sum" inputMode="decimal" value={value} disabled={disabled} placeholder="0" aria-invalid={!!wrong} onChange={(e) => onChange(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''))} /></Ask>
-      <Ask name={w.money}><select data-money="" value={money} disabled={disabled} onChange={(e) => onMoney(e.target.value)}>{!money && <option value="" />}{all.map((m) => <option key={m.id || m.code} value={m.id || m.code} data-code={m.code}>{m.code}</option>)}</select></Ask></div>
+      <Ask name={w.money}><Menu money value={money} disabled={disabled} onChange={onMoney} options={all.map((m) => ({ value: m.id || m.code, label: m.code, code: m.code }))} /></Ask></div>
   );
 }
 

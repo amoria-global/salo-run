@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useId, useState } from 'react';
+import Menu from '@/app/look/Menu';
 
 const OTHER = '__other__';
 
@@ -22,7 +23,7 @@ interface PickProps {
  * (anything already saved) shows in that text box. With no options (the list failed to load) it is a plain text box.
  * Pair it with a <label htmlFor={id}>.
  */
-export function PickOrType({ id, value, onChange, options, placeholder = 'Choose one', typePlaceholder, disabled, className, style }: PickProps) {
+export function PickOrType({ id, value, onChange, options, placeholder = 'Choose one', typePlaceholder, disabled, className, style, menu }: PickProps & { /** The menu of the redesigned pages in place of the browser's. */ menu?: boolean }) {
   const auto = useId();
   const fieldId = id ?? auto;
   const [typing, setTyping] = useState(false);
@@ -34,7 +35,8 @@ export function PickOrType({ id, value, onChange, options, placeholder = 'Choose
   const custom = typing || (value !== '' && !options.includes(value));
   return (
     <>
-      <select id={fieldId} className={className} style={style} disabled={disabled} value={custom ? OTHER : value}
+      {menu ? <Menu id={fieldId} disabled={disabled} value={custom ? OTHER : value} onChange={v => { setTyping(v === OTHER); onChange(v === OTHER ? '' : v); }}
+        options={[{ value: '', label: placeholder }, ...options, { value: OTHER, label: 'Something else, I will type it' }]} /> : <select id={fieldId} className={className} style={style} disabled={disabled} value={custom ? OTHER : value}
         onChange={e => {
           if (e.target.value === OTHER) { setTyping(true); onChange(''); return; }
           setTyping(false);
@@ -43,7 +45,7 @@ export function PickOrType({ id, value, onChange, options, placeholder = 'Choose
         <option value="">{placeholder}</option>
         {options.map(o => <option key={o} value={o}>{o}</option>)}
         <option value={OTHER}>Something else, I will type it</option>
-      </select>
+      </select>}
       {custom && (
         <input id={`${fieldId}-own`} type="text" className={className} disabled={disabled} value={value} autoFocus={typing}
           aria-label="Your own wording" placeholder={typePlaceholder ?? 'Type it here'}
