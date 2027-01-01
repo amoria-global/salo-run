@@ -29,6 +29,8 @@ import { useFrameWords } from './words';
 
 const Search = dynamic(() => import('./Search'), { ssr: false });
 
+/** The tour of the User Guide that fits the account. */
+const GUIDE: Record<Role, string> = { client: '/user/guide#home', photographer: '/user/guide#ready', 'event-coordinator': '/user/guide#plan' };
 type State = { role: Role; top: ReturnType<typeof useTopbarState>; counts: ReturnType<typeof useNavBadges>; canHost: boolean; hostLine: string; visible: (r: Room) => boolean };
 const FrameState = createContext<State | null>(null);
 /** What the frame already knows: the person, unread counts, the wallet, what is to be paid. A page asks here instead of the server. */
@@ -130,7 +132,7 @@ function Bar() {
   const inMore = more.some((g) => g.rooms.some((r) => isHere(r, path, search))) && !rooms.some((r) => isHere(r, path, search));
   const count = (r: Room) => (r.count === 'messages' ? counts.messageCount : r.count === 'opportunities' ? counts.opportunityCount : 0);
   const link = (r: Room, className?: string) => <Link href={r.href} className={className} aria-current={isHere(r, path, search) ? 'page' : undefined}>{c.rooms[r.word]}<N n={count(r)} /></Link>;
-  const siteLinks: [string, string][] = [[c.siteLinks.find, '/user/find-my-photos'], [c.siteLinks.photographers, '/user/photographers'], [c.siteLinks.events, '/user/events'], [c.siteLinks.explore, '/explore']];
+  const siteLinks: [string, string][] = [[c.siteLinks.find, '/user/find-my-photos'], [c.siteLinks.photographers, '/user/photographers'], [c.siteLinks.events, '/user/events'], [c.siteLinks.explore, '/explore'], [c.siteLinks.guide, GUIDE[role]]];
   const leave = () => { setOpen(null); setSheet(false); top.setShowLogoutModal(true); };
   const due = role === 'photographer' ? null : top.pendingPaymentWarning, thumb = thumbOf(role), unread = top.unreadCount, letters = counts.messageCount;
   const needsProof = !!user && user.kycStatus !== 'APPROVED' && user.kycStatus !== 'PENDING' && user.customerType !== 'Viewer' && !top.isCollaborator;
